@@ -3,6 +3,7 @@
 
 #include "languagemanager.h"
 #include "opponents.h"
+#include "players.h"
 
 #include <QComboBox>
 #include <QCoreApplication>
@@ -23,7 +24,6 @@ namespace rated {
 
 namespace {
 
-const int kStartElo = 1200;
 const int kMinElo = 100;
 const int kMaxHistory = 50;
 
@@ -34,9 +34,14 @@ struct TimeChoice
 const TimeChoice kTimes[] = { { 5, 3 }, { 10, 5 }, { 15, 10 }, { 30, 0 }, { 0, 0 } };
 const int kDefaultTime = 2;
 
+QString key(const QString &id, const char *name)
+{
+    return players::key(id, QStringLiteral("rated/") + QLatin1String(name));
+}
+
 QString key(const char *name)
 {
-    return QStringLiteral("rated/") + QLatin1String(name);
+    return key(players::activeId(), name);
 }
 
 QString encode(const Record &r)
@@ -83,27 +88,56 @@ QString engineFor(int elo, QString *name, int *effective)
 
 } // namespace
 
+int startElo(const QString &id)
+{
+    switch (players::get(id).level) {
+    case players::Beginner: return 800;
+    case players::Club: return 1600;
+    default: return 1200;
+    }
+}
+
+int elo(const QString &id)
+{
+    return QSettings().value(key(id, "elo"), startElo(id)).toInt();
+}
+
+int games(const QString &id)
+{
+    return QSettings().value(key(id, "games"), 0).toInt();
+}
+
 int elo()
 {
-    return QSettings().value(key("elo"), kStartElo).toInt();
+    return elo(players::activeId());
 }
 
 int games()
 {
-    return QSettings().value(key("games"), 0).toInt();
+    return games(players::activeId());
 }
 
-QVector<Record> history()
+int count(const char *what)
+{
+    return QSettings().value(key(what), 0).toInt();
+}
+
+QVector<Record> history(const QString &id)
 {
     QVector<Record> list;
-    for (const QString &s : QSettings().value(key("history")).toStringList())
+    for (const QString &s : QSettings().value(key(id, "history")).toStringList())
         list << decode(s);
     return list;
 }
 
+QVector<Record> history()
+{
+    return history(players::activeId());
+}
+
 void reset()
 {
-    QSettings().remove(QStringLiteral("rated"));
+    QSettings().remove(players::key(players::activeId(), QStringLiteral("rated")));
 }
 
 bool hasPending()
@@ -157,13 +191,14 @@ void begin(const GameSettings &settings)
     QSettings().setValue(key("pending"), encode(r));
 }
 
-Record finish(double score, bool abandoned)
+namespace {
+
+// Changes the rating of player id by the result of r against r.opponentElo
+Record apply(const QString &id, Record r, double score, bool abandoned)
 {
     QSettings s;
-    Record r = decode(s.value(key("pending")).toString());
-    s.remove(key("pending"));
-    const int before = elo();
-    const int n = games();
+    const int before = elo(id);
+    const int n = games(id);
     const double expected = 1.0 / (1.0 + qPow(10.0, (r.opponentElo - before) / 400.0));
     const int k = n < 20 ? 40 : 20;
     const int after = qMax(kMinElo, before + qRound(k * (score - expected)));
@@ -171,16 +206,43 @@ Record finish(double score, bool abandoned)
     r.change = after - before;
     r.eloAfter = after;
     r.abandoned = abandoned;
-    s.setValue(key("elo"), after);
-    s.setValue(key("games"), n + 1);
-    QStringList list = s.value(key("history")).toStringList();
+    s.setValue(key(id, "elo"), after);
+    s.setValue(key(id, "games"), n + 1);
+    QStringList list = s.value(key(id, "history")).toStringList();
     list.prepend(encode(r));
     while (list.size() > kMaxHistory)
         list.removeLast();
-    s.setValue(key("history"), list);
+    s.setValue(key(id, "history"), list);
     const char *counter = score > 0.75 ? "wins" : score > 0.25 ? "draws" : "losses";
-    s.setValue(key(counter), s.value(key(counter), 0).toInt() + 1);
+    s.setValue(key(id, counter), s.value(key(id, counter), 0).toInt() + 1);
     return r;
+}
+
+} // namespace
+
+Record finish(double score, bool abandoned)
+{
+    QSettings s;
+    Record r = decode(s.value(key("pending")).toString());
+    s.remove(key("pending"));
+    return apply(players::activeId(), r, score, abandoned);
+}
+
+QPair<Record, Record> finishBetweenPlayers(const QString &whiteId, const QString &blackId, double whiteScore)
+{
+    // both changes from the ratings before the game
+    const players::Profile w = players::get(whiteId), b = players::get(blackId);
+    Record rw, rb;
+    rw.date = rb.date = QDate::currentDate().toString(Qt::ISODate);
+    rw.opponent = b.displayName();
+    rw.opponentElo = elo(blackId);
+    rw.white = true;
+    rb.opponent = w.displayName();
+    rb.opponentElo = elo(whiteId);
+    rb.white = false;
+    rw = apply(whiteId, rw, whiteScore, false);
+    rb = apply(blackId, rb, 1.0 - whiteScore, false);
+    return qMakePair(rw, rb);
 }
 
 bool resolvePending(Record *record)
@@ -267,7 +329,7 @@ RatedGameDialog::RatedGameDialog(QWidget *parent)
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     connect(resetButton, &QPushButton::clicked, this, [this] {
         if (QMessageBox::question(this, tr("Rated game"),
-                                  tr("Start again with %1 Elo and forget all rated games?").arg(rated::kStartElo))
+                                  tr("Start again with %1 Elo and forget all rated games?").arg(rated::startElo(players::activeId())))
             == QMessageBox::Yes) {
             rated::reset();
             updateTexts();
@@ -287,14 +349,13 @@ RatedGameDialog::RatedGameDialog(QWidget *parent)
 
 void RatedGameDialog::updateTexts()
 {
-    QSettings s;
-    m_elo->setText(tr("Your rating: %1 Elo").arg(rated::elo()));
+    m_elo->setText(tr("%1: %2 Elo").arg(players::active().displayName()).arg(rated::elo()));
     const int n = rated::games();
     m_stats->setText(n == 0 ? tr("No rated games yet.")
                             : tr("%n rated game(s): %1 won, %2 drawn, %3 lost", nullptr, n)
-                                  .arg(s.value(QStringLiteral("rated/wins"), 0).toInt())
-                                  .arg(s.value(QStringLiteral("rated/draws"), 0).toInt())
-                                  .arg(s.value(QStringLiteral("rated/losses"), 0).toInt()));
+                                  .arg(rated::count("wins"))
+                                  .arg(rated::count("draws"))
+                                  .arg(rated::count("losses")));
     m_history->clear();
     const QLocale locale = uiLocale();
     for (const rated::Record &r : rated::history()) {

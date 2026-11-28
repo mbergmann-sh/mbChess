@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # mbChess - builds a Debian package from a Linux build (bin/ of the build folder):
-#   install/output/mbchess_<version>_<arch>.deb
+#   install/output/mbchess_<version>~<system>_<arch>.deb   (in the source folder, not in
+#   the build folder), e.g. mbchess_0.1.34~debian13_amd64.deb, mbchess_0.1.34~ubuntu24.04_amd64.deb
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Usage:
@@ -9,7 +10,7 @@
 # together with tools/make-linux-package.py)
 #
 # Install the package with
-#   sudo apt install ./install/output/mbchess_<version>_amd64.deb
+#   sudo apt install ./install/output/mbchess_<version>~<system>_amd64.deb
 # (apt also installs the Qt 6 libraries it needs). Remove it with  sudo apt remove mbchess
 #
 # Layout of the package:
@@ -178,6 +179,25 @@ def version():
     return m.group(1)
 
 
+def distro_tag():
+    """Short name of the system the build runs on, from /etc/os-release:
+    "debian13", "ubuntu24.04", "linuxmint22"; Debian testing/sid without a number: the
+    code name ("debianforky"). Empty when unknown. Only [a-z0-9.] (valid in a Debian
+    version and in file names)."""
+    info = {}
+    try:
+        for line in Path("/etc/os-release").read_text(encoding="utf-8").splitlines():
+            if "=" in line:
+                k, v = line.split("=", 1)
+                info[k.strip()] = v.strip().strip('"').strip("'")
+    except OSError:
+        return ""
+    ident = info.get("ID", "")
+    release = info.get("VERSION_ID") or info.get("VERSION_CODENAME", "")
+    tag = re.sub(r"[^a-z0-9.]", "", (ident + release).lower())
+    return tag if ident else ""
+
+
 def architecture():
     try:
         return subprocess.run(["dpkg", "--print-architecture"], capture_output=True,
@@ -301,7 +321,7 @@ def desktop_file():
     return text
 
 
-def build(ver, build_dir, out_dir, keep):
+def build(upstream, build_dir, out_dir, keep, distro=True):
     bin_dir = Path(build_dir) / "bin"
     if not (bin_dir / "mbchess").is_file():
         sys.exit(f"mbChess-Debian-Paket: {bin_dir / 'mbchess'} not found. Build mbChess first.")
@@ -309,6 +329,11 @@ def build(ver, build_dir, out_dir, keep):
         sys.exit("mbChess-Debian-Paket: dpkg-deb not found (Debian/Ubuntu: package dpkg).")
     offer_deps()
     arch = architecture()
+    # The package is built against the libraries of this system, so its name says which
+    # system that is: mbchess_0.1.34~debian13_amd64.deb. "~" sorts before the plain version,
+    # so a later 0.1.34 or 0.1.35 still counts as newer.
+    tag = distro_tag() if distro else ""
+    ver = f"{upstream}~{tag}" if tag else upstream
     out_dir.mkdir(parents=True, exist_ok=True)
     name = f"{PACKAGE}_{ver}_{arch}.deb"
 
@@ -365,7 +390,7 @@ def build(ver, build_dir, out_dir, keep):
         stamp = time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime())
         write_gz(doc / "changelog.gz",
                  f"{PACKAGE} ({ver}) unstable; urgency=medium\n\n"
-                 f"  * mbChess {ver}, see README.md.\n\n -- {MAINTAINER}  {stamp}\n")
+                 f"  * mbChess {upstream}, built on {tag or 'Linux'}, see README.md.\n\n -- {MAINTAINER}  {stamp}\n")
         for f in ("README.md", "CREDITS.md"):
             if (ROOT / f).is_file():
                 write_gz(doc / (f + ".gz"), (ROOT / f).read_text(encoding="utf-8"))
@@ -420,9 +445,11 @@ def build(ver, build_dir, out_dir, keep):
         if res.returncode != 0:
             sys.exit("mbChess-Debian-Paket: dpkg-deb failed")
         tmp.replace(out_dir / name)
-        say(f"{out_dir / name}")
         say(f"Depends: {', '.join(depends)}")
-        say(f"install with:  sudo apt install {out_dir / name}")
+        final = (out_dir / name).resolve()
+        line = "=" * 72
+        print(f"\n{line}\nmbChess-Debian-Paket fertig / Debian package ready:\n  {final}\n"
+              f"Installieren / install:\n  sudo apt install {final}\n{line}\n", flush=True)
     finally:
         if keep:
             say(f"package tree kept in {work}")
@@ -445,12 +472,14 @@ def main():
     ap.add_argument("--build-dir", required=True, help="mbChess build folder (contains bin/)")
     ap.add_argument("--out", default=str(ROOT / "install" / "output"), help="output folder")
     ap.add_argument("--keep", action="store_true", help="keep the package tree (for checks)")
+    ap.add_argument("--no-distro", action="store_true",
+                    help="no system name (e.g. ~debian13) in the version and file name")
     ap.add_argument("--install-deps", action="store_true",
                     help="first install missing build packages (tools/install-build-deps.sh)")
     args = ap.parse_args()
     if args.install_deps and not install_deps():
         sys.exit("mbChess-Debian-Paket: build packages are missing, see above")
-    build(version(), args.build_dir, Path(args.out), args.keep)
+    build(version(), args.build_dir, Path(args.out), args.keep, not args.no_distro)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ qtHaveModule(serialport) {
     HEADERS += dgtdialog.h
     SOURCES += dgtdialog.cpp
 }
+mbchessLinkLib(net)
 mbchessLinkLib(pgn)
 mbchessLinkLib(book)
 mbchessLinkLib(engine)
@@ -35,6 +36,8 @@ HEADERS += \
     evalgraphwidget.h \
     gamelistwidget.h \
     gamemanager.h \
+    online.h \
+    onlinepanel.h \
     opponents.h \
     trainer.h \
     trainingpanel.h \
@@ -48,6 +51,10 @@ HEADERS += \
     boardtrainingdialog.h \
     mastergamesdialog.h \
     ratedgame.h \
+    players.h \
+    playerdialog.h \
+    events.h \
+    eventsdialog.h \
     piecepalette.h \
     matesearchdialog.h \
     splashscreen.h \
@@ -72,6 +79,8 @@ SOURCES += \
     evalgraphwidget.cpp \
     gamelistwidget.cpp \
     gamemanager.cpp \
+    online.cpp \
+    onlinepanel.cpp \
     opponents.cpp \
     trainer.cpp \
     trainingpanel.cpp \
@@ -85,6 +94,10 @@ SOURCES += \
     boardtrainingdialog.cpp \
     mastergamesdialog.cpp \
     ratedgame.cpp \
+    players.cpp \
+    playerdialog.cpp \
+    events.cpp \
+    eventsdialog.cpp \
     matesearchdialog.cpp \
     splashscreen.cpp \
     statusfield.cpp \
@@ -160,7 +173,8 @@ unix:!macx:!android {
 
 # Strings of the libraries are translated together with the program.
 lupdate_only {
-    SOURCES += ../libs/engine/uciengine.cpp ../libs/engine/xboard.cpp ../libs/dgt/dgtboard.cpp
+    SOURCES += ../libs/engine/uciengine.cpp ../libs/engine/xboard.cpp ../libs/dgt/dgtboard.cpp \
+               ../libs/net/session.cpp ../libs/net/fics.cpp ../libs/net/lichess.cpp ../libs/net/lan.cpp
 }
 
 # The manual (docs/manual) next to the program, as the Windows installer puts it:

@@ -62,9 +62,10 @@ you also find "mbChess help".
 ## Linux and macOS
 
 For Debian, Ubuntu and their derivatives the download page offers a Debian package
-(`mbchess_<version>_amd64.deb`). Install it in a terminal with
+for your system, e.g. `mbchess_<version>~debian13_amd64.deb` for Debian 13 or
+`mbchess_<version>~ubuntu24.04_amd64.deb` for Ubuntu 24.04. Install it in a terminal with
 
-    sudo apt install ./mbchess_<version>_amd64.deb
+    sudo apt install ./mbchess_<version>~debian13_amd64.deb
 
 `apt` also installs the Qt 6 libraries it needs (Debian 12 and newer, Ubuntu 24.04 and newer).
 The program then lives in `/opt/mbChess`, together with the engines, the voice recorder, the
@@ -120,6 +121,7 @@ size, position and layout by itself.
 | **Clock** | the players' names and their time; the side to move is highlighted |
 | **Engine** | what the engine is calculating: depth, evaluation, main line, speed |
 | **Training** | task, hints and buttons of a training task (as a tab next to "Engine") |
+| **Online** | connection, seeks, messages and buttons of an online game (as a tab next to "Engine") |
 | **Notation** | the moves of the game with variations and comments, below it the move input |
 | **Evaluation** | the evaluation graph of the game |
 | **Games** | the game list of an open database |
@@ -128,9 +130,10 @@ size, position and layout by itself.
 
 | Menu | Contents |
 | --- | --- |
-| **File** | open and save games, step through a database, FEN, benchmarks, quit |
-| **Play** | New game, ready-made opponents, engine against engine, game with tutor, rated game |
+| **File** | players and business card, open and save games, step through a database, FEN, benchmarks, quit |
+| **Play** | New game, ready-made opponents, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments |
 | **Training** | Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Mate search |
+| **Online** | games on FICS, Lichess and against another mbChess (own server, WLAN or internet), invitation by email, online panel, disconnect |
 | **Game** | take back, move now, resign, step through the game, set up a position |
 | **Engines** | engine analysis, analysis engine and lines, manage engines, endgame tablebases |
 | **Board** | flip board, coordinates, board style, pieces, sounds, voice, DGT board |
@@ -147,6 +150,7 @@ The status bar at the bottom is divided into sections:
 - **Chessbook:** progress while a chessbook is read (only while reading).
 - **Opening:** the ECO code and the name of the opening.
 - **Benchmark:** progress of a running engine benchmark with a button to cancel it.
+- **Player:** the name of the active player. A click on it opens "Players and business card".
 - **DGT:** the state of the DGT board, for example "✓ matches the game" or "please play Nf6 on
   the board".
 
@@ -172,7 +176,7 @@ same menu are quicker (chapter "The Play menu").
 | --- | --- |
 | **Opponent** | Engine (computer), Human (both sides on this board) or Engine against engine |
 | **Your colour** | White, Black or Random |
-| **Your name** | shown at the clock and in the saved PGN |
+| **Player** | who plays: one of the players of "Players and business card". The name is shown at the clock and in the saved PGN; the chosen player becomes the active player |
 | **Engine** | the opponent. "Other engine…" picks a program file, "Manage…" opens the engine list |
 | **Strength** | from "Beginner (about 1350 Elo)" to "Full strength" |
 | **CPU cores**, **Hash table** | computing power and memory of the engine |
@@ -218,7 +222,7 @@ training task, a benchmark on the board, quitting the program) ask first.
 # The Play menu
 
 Besides "New game" the **Play** menu offers ready-made opponents: one click and the game
-starts. Colour, time control, your name, cores, hash and books are taken from the last settings
+starts. Colour, time control, cores, hash and books are taken from the last settings
 of "New game". The tooltip of each opponent describes its style and names the engine that plays
 it. If that engine is missing, mbChess takes a suitable other one; if there is none at all, the
 opponent is greyed out.
@@ -320,7 +324,9 @@ control and click **Start the game**.
 
 ![The "Rated game" dialog](images/rated.png)
 
-- You start at **1200 Elo**. Your opponent is an engine (Texel preferred) set exactly to your
+- Each player has a rating of their own (chapter "Players and business card"). Depending on
+  the playing strength on the business card you start at **800** (beginner), **1200** (casual
+  player) or **1600 Elo** (club player). Your opponent is an engine (Texel preferred) set exactly to your
   current rating.
 - After the game the rating changes by the Elo formula: by up to 40 points in the first 20
   games, then by up to 20.
@@ -329,7 +335,103 @@ control and click **Start the game**.
 - A game left unfinished (for example by a new game or by quitting the program) counts as
   lost.
 
-**Reset rating…** starts again at 1200 Elo and forgets all rated games.
+**Reset rating…** starts again at the start rating and forgets all rated games of the active
+player.
+
+Rated games between two players at one board are described under "Challenge a player".
+
+## Challenge a player
+
+**Play → Challenge a player…** starts a game between two players of this computer. Both play on
+the screen board or on a DGT board; no engine is involved.
+
+![Challenge a player](images/challenge.png)
+
+- **Challenger** and **Opponent**: two players of "Players and business card" (File menu). If
+  there is only one, mbChess offers to add more.
+- **Colour of the challenger**: White, Black or random (in a match for the first game, then the
+  colours alternate).
+- **Time control**: from 5 min + 3 s to 60 min + 30 s, or no clock.
+- **A game (not rated)**: counts only in the players' statistics.
+- **A rated game**: the mbChess ratings of **both** players change by the Elo formula (as in
+  the rated game against the computer). The dialog shows the expected score first.
+- **A match over** 2 to 40 games, rated or not.
+
+After each game mbChess shows the result, in rated games the new ratings and in a match the
+score; **Next game** continues the match, **Table…** opens "Matches and tournaments". The PGN
+names the players as "Last name, First name" and has the event name, the round and the town of
+the player with White (Site). A game that is broken off (for example by a new game) does not
+count; it can be played later.
+
+## Matches and tournaments
+
+**Play → Matches and tournaments…** shows all challenges, matches and tournaments: the list on
+the left, table and games of the chosen entry on the right.
+
+![A round robin with crosstable](images/roundrobin.png)
+
+- **Challenge…** creates a game, a rated game or a match (as above).
+- **New tournament…** creates a tournament: name, system, time control, rated or not and the
+  participants (at least three).
+- **Play this game** starts the chosen game on the board (a double click does the same).
+- **Enter result…** enters the result of a game played on a wooden board; the game is then
+  marked "(by hand)".
+- **Open games** opens the played games of the entry as a game database.
+- **Delete** removes the entry with its games; ratings and statistics stay.
+- **Players…** opens "Players and business card".
+
+**Round robin:** everyone plays everyone, once or twice (second cycle with colours swapped).
+The pairings are fixed from the start (Berger tables); with an odd number of players one is
+free in each round. The **crosstable** shows each result (1, ½, 0; · for open), the points and
+the Sonneborn-Berger score (SB) as first tie-break.
+
+**Swiss system:** a fixed number of rounds (at most as many as possible without anyone meeting
+the same opponent twice). The first round is paired by mbChess rating, each further round as
+soon as the one before is complete: by points, within a score group top half against bottom
+half, without repeats, White to the player who had it less often. With an odd number the
+lowest player without a bye gets the bye and one point. The table is ordered by points, then
+**Buchholz** (sum of the opponents' points) and Sonneborn-Berger.
+
+![A Swiss system tournament](images/swiss.png)
+
+Matches and tournaments are saved all the time and can be played over several evenings.
+
+# Players and business card
+
+Several people can play mbChess on one computer. Each gets a **business card** with a rating,
+statistics and settings of their own. **File → Players and business card…** (Ctrl+Shift+P) or a
+click on "Player" in the status bar opens it; it also appears at the start of the program and
+greets the active player.
+
+![Players and business card](images/players.png)
+
+- **Player**: the list of all players. **New player** adds one, **Delete** removes the one shown
+  with rating and statistics (the last one stays). **OK** makes the player shown the active
+  player.
+- **Business card**: salutation, first name, last name, town, club, e-mail (for invitations to
+  online games), computer and a rating of the federation (Elo/DWZ). The name is shown at the
+  clock and as "Last name, First name" in the PGN, the town as "Site", the federation rating
+  as WhiteElo/BlackElo.
+- **Photo…** (or a click on the picture) chooses a photo of your own; mbChess cuts it to a
+  square and stores a copy. **mbChess picture** goes back to mbChess' picture with the
+  initials.
+- **Playing strength**: beginner, casual player or club player. With **Apply these presets**
+  mbChess sets for this player:
+
+| Playing strength | Tutor | Opponent in "New game" | Start rating |
+| --- | --- | --- | --- |
+| Beginner | on, already at inaccuracies | about 1000 Elo | 800 |
+| Casual player | on, at mistakes | about 1500 Elo | 1200 |
+| Club player | off (when switched on, only at blunders) | about 2000 Elo | 1600 |
+
+- **Statistic**: the mbChess rating with the number of rated games and the record against the
+  computer and against other players.
+- **Don't show at start**: the card no longer appears at the start of the program.
+- **About mbChess** shows the about box, **Help** this manual.
+
+mbChess remembers the tutor, its level, the strength and the time control of "New game" for
+each player; when the player changes, their settings apply. During a running rated game the
+player cannot be changed.
 
 # The Training menu
 
@@ -504,6 +606,137 @@ Put more puzzles into the folder `Training` next to the program:
   move first; for tactics the themes as a sixth column, for example `fork pin`).
 - Or a CSV file from the lichess.org puzzle database (`lichess_db_puzzle.csv` or a part of it);
   mbChess sorts the puzzles in by itself.
+
+# The Online menu
+
+In the **Online** menu you play games against people at other computers: on FICS, on Lichess
+or directly against another mbChess. The board, the DGT
+board, the notation and the clock work as in any other game: you move on the board (with the
+mouse, by typing or on the DGT board), mbChess sends the move to the server and shows your
+opponent's move as soon as it arrives. mbChess sets the clock whenever the server reports it;
+what the server says counts.
+
+So that nobody gets outside help, mbChess switches the engine analysis and the tutor off in
+online games, and moves cannot be taken back. After the game the analysis works again, and the
+game can be saved as PGN like any other (with the names, ratings and the server in the
+headers).
+
+## The Online panel
+
+When you connect, the **Online** panel opens (as a tab next to "Engine"; open it again with
+**Online → Show the online panel**). It shows:
+
+- at the top the state of the connection, e.g. "FICS: connected as GuestABCD", and during a
+  game the players, the time control and your colour,
+- the buttons **Offer draw**, **Resign**, **Abort** (ends the game without a result, only in the
+  first moves), **Rematch**, **Invite by email...** and **Disconnect**. When your opponent
+  offers a draw, a line with **Accept** and **Decline** appears above them,
+- **Look for a game**: minutes and seconds per move, colour, rated or not and, if you like, a
+  particular opponent. Without an opponent an open seek goes to everybody, with one a challenge
+  to that player. **Stop looking** withdraws both,
+- the **open seeks and challenges** of other players. A double-click (or **Play**) accepts a
+  seek; a challenge to you is shown in bold and can also be declined,
+- below, the messages of the server and your opponents. In the line beneath you write to your
+  opponent (on FICS: any FICS command).
+
+**Game → Resign** and the resign button of the toolbar send the resignation to the server. If
+you start another game, open a file or quit mbChess during an online game, mbChess asks first;
+the online game is then aborted (before the second move) or resigned.
+
+![A game on FICS](images/online.png)
+
+## FICS
+
+**Online → FICS (Free Internet Chess Server)...** connects to FICS (`freechess.org`, port
+5000), a free chess server with players from all over the world. As a **guest** you can play at
+once, but only unrated games; with a free account from www.freechess.org your games are rated.
+mbChess remembers name, server and port, but not the password.
+
+After logging in, the Online panel lists the open seeks for normal chess (blitz, lightning,
+standard; variants such as crazyhouse or suicide are left out). Accept one, or look for a game
+yourself. If your time runs out, FICS decides that itself; if your opponent's does, mbChess
+claims the win ("flag").
+
+You can type any FICS command into the input line, e.g. `say Good luck!` (to your opponent),
+`tell name text`, `finger name` (about a player) or `who` (who is there). `help` shows the FICS
+help.
+
+## Lichess
+
+**Online → Lichess (lichess.org)...** connects to Lichess, the large free chess server. mbChess
+plays there through the Lichess **Board API**: you make the moves yourself, on the board in
+mbChess or on the DGT board. Engines must not help you on Lichess; that is why mbChess offers no
+engine games (bot accounts) there.
+
+Lichess needs an account (free) and a **personal access token**. This is how you get it:
+
+1. In the login window click **Create a token on lichess.org...**. The Lichess page opens with the
+   rights mbChess needs ("Play games with the board API" and "Create, accept, decline challenges")
+   already ticked.
+2. Log in to Lichess, click **Create** at the bottom and copy the token (it starts with `lip_`).
+3. Paste the token into the **Token** field and click **Connect**.
+
+With **Remember the token on this computer** mbChess keeps the token in its settings; otherwise it
+asks again next time. You delete a token you no longer need on lichess.org under Preferences →
+API access tokens.
+
+After logging in, look for a game in the Online panel: without an opponent an open seek to
+everybody (it stays until an opponent is found or you click **Stop looking**), with the name of a
+Lichess player a challenge to that player. Challenges to you appear in bold in the list; a
+double-click accepts them. If a game of your account is already running when you connect (started
+in the browser, for example), mbChess takes it over with all its moves. Lichess decides about the
+clock, draws, resignations and time forfeits. In the input line you write to your opponent (the
+game's chat). **Rematch** challenges the last opponent again with colours reversed.
+
+![A game on Lichess](images/lichess.png)
+
+## Against another mbChess (own server)
+
+Two mbChess can also play each other directly, without a chess server: in the same **WLAN**
+(or network) or over the **internet**. One mbChess offers the game, the other joins. On each
+side a human (on the board or the DGT board) or an engine plays; so two engines on two computers
+can play each other too.
+
+**Offer a game.** **Online → Offer a game (own server)...** asks for your name (from the active
+player, see the player management), who plays here (you or an engine with strength and threads),
+your colour (White, Black or random), the time control (minutes and seconds per move; 0 + 0
+plays without a clock) and the port (default 16016). Then mbChess waits for an opponent. The
+Online panel shows this computer's address, the port and a five-character **join code**; only
+someone who knows the code can join. After a game mbChess waits for the next opponent until you
+click **Disconnect**.
+
+![Offer a game](images/lan-host.png)
+
+**Join a game.** **Online → Join a game of another mbChess...** lists the games offered in the
+WLAN. Click one (address and port are filled in), enter the join code and choose who plays
+here. Over the internet you type address and port from the invitation yourself. As soon as the
+connection stands, the game begins.
+
+![Join a game](images/lan-join.png)
+
+**Over the internet.** The router of the one who offers the game must forward the port (TCP,
+default 16016) to that computer ("port forwarding" in the router's settings); the opponent then
+enters the public address of this router (shown in the router's settings or on pages like "what
+is my IP"). A firewall on the computer must allow incoming connections for mbChess; Windows asks
+the first time you offer a game. To find games in the WLAN mbChess also uses UDP port 16017.
+
+During the game moves, clock times, draw offers, resignation, rematch (with colours swapped) and
+messages go directly between the two mbChess. Mate, stalemate and draws by rule are detected by
+both sides; if the connection breaks, the game ends without a result.
+
+![A game against another mbChess](images/lan-game.png)
+
+## Invite by email
+
+**Online → Invite by email...** (also in the Online panel) invites one person to a game against
+you. mbChess asks for the email address and opens your mail program with a ready invitation that
+you only have to send. For FICS it says under which name you are logged in and with which
+command (`match your-name minutes seconds`) your guest challenges you, for Lichess a link that opens "Play with a friend" against you on
+lichess.org, for a game you offer yourself (own server) address, port and join code. mbChess
+asks for the address first: in the WLAN this computer's, over the internet the public one of
+your router. It also says where to get mbChess. For FICS and Lichess the time control comes
+from "Look for a game". mbChess itself sends nothing; without a mail program it puts the
+invitation into the clipboard and shows it.
 
 # Opening and saving games
 
@@ -753,6 +986,9 @@ standing on the board.
 If the board is switched off or unplugged, mbChess says so and connects again as soon as it
 answers.
 
+In online games (menu **Online**) you play your moves on the DGT board too; the status bar shows
+your opponent's move as it shows an engine's.
+
 During an engine benchmark and an engine-against-engine game the board pauses: moves on it are
 ignored and the status bar shows "DGT: paused …". Afterwards it works again by itself.
 
@@ -785,6 +1021,7 @@ K D T L S).
 | Key | Command |
 | --- | --- |
 | Ctrl+N | Play → New game |
+| Ctrl+Shift+P | File → Players and business card |
 | Ctrl+O | Open game (PGN) |
 | Ctrl+S | Save game as PGN |
 | Ctrl+Q | Quit |
@@ -823,11 +1060,30 @@ mbChess stores its settings in the registry on Windows
 `~/Library/Preferences/com.mbchess.mbChess.plist` on macOS. Your rating, training progress,
 best times and records are kept there too.
 
+The players' photos and the matches and tournaments (one `.json` file with the pairings and one
+`.pgn` file with the games each) are kept in the program data: `%APPDATA%\mbChess\mbChess` on
+Windows, `~/.local/share/mbChess/mbChess` on Linux, `~/Library/Application Support/mbChess/mbChess`
+on macOS (subfolders `players` and `events`).
+
 # Troubleshooting
 
 **The engine does not start.** Check in **Engines → Manage engines** whether the engine
 answers. An engine has to speak the UCI protocol; engines that only speak XBoard are not
 supported.
+
+**No connection to FICS.** mbChess needs an outgoing connection to `freechess.org`, port 5000.
+Some company and school networks block this port; then only another network helps. A firewall
+on the computer must let mbChess into the internet.
+
+**Lichess does not accept the token.** The token needs the rights "Play games with the board API"
+and "Create, accept, decline challenges". Create a new one with **Create a token on lichess.org...**
+in the login window.
+
+**The other mbChess does not find my game.** In the WLAN both computers must be in the same
+network; some guest WLANs keep the devices apart. Then type address and port by hand. Over the
+internet the router of the one who offers the game needs port forwarding (TCP 16016), and the
+firewall must allow incoming connections for mbChess. "The join code is wrong": take the code
+from the Online panel of the one who offers the game; it changes each time a game is offered.
 
 **I cannot move.** During a game moves are made only at the end (End key). If the engine is
 to move, wait or press Space. While you follow a benchmark your own moves are locked. While the

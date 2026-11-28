@@ -1,1 +1,1 @@
-Linux-Archiv (mbChess-<Version>-linux-x86_64.tar.gz) hierher hochladen.
+Linux-Archive und -Pakete (mbChess-<Version>-<System>-x86_64.tar.gz, mbchess_<Version>~<System>_amd64.deb) hierher hochladen.

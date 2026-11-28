@@ -12,6 +12,7 @@
 #include <chesscore/position.h>
 
 #include <QDialog>
+#include <QPair>
 #include <QString>
 #include <QVector>
 
@@ -33,10 +34,20 @@ struct Record
     bool abandoned = false;
 };
 
+// The values of the active player (players.h); each player has a rating of their own
 int elo();
 int games();
 QVector<Record> history();   // newest first
 void reset();
+int count(const char *what); // "wins", "draws", "losses"
+// The same for any player
+int elo(const QString &playerId);
+int games(const QString &playerId);
+QVector<Record> history(const QString &playerId);
+int startElo(const QString &playerId); // before the first game: 800 / 1200 / 1600 by level
+
+// A rated game between two players of the player management (both ratings change).
+QPair<Record, Record> finishBetweenPlayers(const QString &whiteId, const QString &blackId, double whiteScore);
 
 // Settings for a rated game; false with *error if there is no engine.
 bool prepare(GameSettings::ColorChoice color, const TimeControl &tc, GameSettings *settings, QString *error);

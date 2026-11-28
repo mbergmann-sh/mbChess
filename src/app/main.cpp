@@ -7,6 +7,7 @@
 #include "guitheme.h"
 #include "languagemanager.h"
 #include "mainwindow.h"
+#include "players.h"
 #include "splashscreen.h"
 
 #include <compat/compat.h>
@@ -16,6 +17,7 @@
 #include <QElapsedTimer>
 #include <QIcon>
 #include <QSettings>
+#include <QTimer>
 
 #include <memory>
 
@@ -61,6 +63,8 @@ int main(int argc, char *argv[])
         splash->step(5, QApplication::translate("main", "Settings and language"));
     }
 
+    players::init(); // player management: the first profile, the rating of older versions
+
     MainWindow window(&languages);
     if (parser.isSet(fenOption) && !window.setPositionFromFen(parser.value(fenOption)))
         qWarning("Ignoring invalid FEN: %s", qPrintable(parser.value(fenOption)));
@@ -84,5 +88,8 @@ int main(int argc, char *argv[])
         splash->finish(&window);
         startup::setSplash(nullptr);
     }
+    // the business card of the player at the start (as in Fritz), unless switched off there
+    if (players::showAtStart())
+        QTimer::singleShot(300, &window, [&window] { window.showPlayerCard(true); });
     return app.exec();
 }

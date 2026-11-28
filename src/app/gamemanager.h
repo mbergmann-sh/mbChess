@@ -99,6 +99,10 @@ public:
 
     // --- Moves ---
     void applyMove(mbc::Move move);       // from board or keyboard
+    // Online games: a move of the opponent from the server (no localMoveMade signal).
+    bool applyRemoteMove(mbc::Move move);
+    // Online games: the clocks as the server has them; running: the side to move's clock runs.
+    void syncClock(qint64 whiteMs, qint64 blackMs, bool running);
     void takeBack();
     void moveNow();
     void resign();
@@ -119,6 +123,10 @@ signals:
     void engineError(const QString &message);
     void statusMessage(const QString &text, int timeoutMs);
     void chessbookProgress(const QString &text);     // empty: no chessbook is being built
+    // Online games: the local player (human or engine) made this move, for the server.
+    void localMoveMade(const QString &uci);
+    // Online games: a clock reached 0 here; the server (or the session) decides.
+    void onlineFlagFell(mbc::Color side);
 
 private:
     void connectEngine(mbc::engine::UciEngine *engine);
@@ -163,6 +171,7 @@ private:
     mbc::Game::NodeId m_searchNode = -1;  // where the running engine search started
     mbc::Evaluation m_lastEval;           // last score of that search (White's view)
     bool m_builtinThinking = false;
+    bool m_applyingRemote = false;        // applyRemoteMove() runs
     int m_gameSerial = 0;
     std::function<mbc::Move(const mbc::Position &)> m_trainerMover;       // a player built into mbChess "thinks" (timer)
     QStringList m_lastPv;                 // its last main line (ponder move if bestmove has none)

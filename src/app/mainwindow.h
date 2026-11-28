@@ -48,6 +48,7 @@ class BenchmarkRunner;
 class BenchmarkWindow;
 class EngineAnalysis;
 class Trainer;
+class OnlineController;
 class TrainingPanel;
 struct BenchmarkGame;
 
@@ -63,6 +64,8 @@ public:
     // Opens a PGN file as game database: the game list shows all games, the first
     // one is loaded (for analysis). Shows a message on errors.
     bool openPgnFile(const QString &file);
+    // Menu File > Players and business card; atStart: shown when the program starts
+    void showPlayerCard(bool atStart = false);
     // Startup: is a DGT board there (stored port first, then all ports)? Runs in the
     // background; true if a search was started.
     bool dgtStartupCheck(bool quiet = true);
@@ -149,6 +152,11 @@ private:
     void startRatedGame();
     void finishRatedGame(double score, bool abandoned);
     void startResistanceTraining(mbc::Color color);
+    void challengePlayer();
+    void showEvents(const QString &selectId = QString());
+    void startEventGame(const QString &eventId, int pairing);
+    void finishEventGame(mbc::Result result);
+    void onActivePlayerChanged();
     bool tutorGameActive() const;
     void playUserMove(mbc::Move move);   // after the checks of board and keyboard input
     void updateTutor();
@@ -291,6 +299,14 @@ private:
     Tutor *m_tutor = nullptr;
     QAction *m_tutorGameAction = nullptr;
     QAction *m_ratedGameAction = nullptr;
+    // Player management and games between players (players.h, events.h)
+    QAction *m_playersAction = nullptr;
+    QAction *m_challengeAction = nullptr;
+    QAction *m_eventsAction = nullptr;
+    StatusField *m_playerStatus = nullptr;
+    int m_eventSerial = -1;           // GameManager::gameSerial() of a game of an event
+    QString m_eventId;
+    int m_eventPairing = -1;
     int m_ratedSerial = -1;           // GameManager::gameSerial() of the rated game
     bool m_ratedWhite = true;
     QAction *m_tutorAction = nullptr;
@@ -300,6 +316,8 @@ private:
     int m_tutorSerial = -1;
     QString m_tutorFen;
     TrainingPanel *m_trainingPanel = nullptr;
+    OnlineController *m_online = nullptr;   // menu Online, panel Online, games over the network
+    QDockWidget *m_onlineDock = nullptr;
     QDockWidget *m_trainingDock = nullptr;
     QAction *m_manageEnginesAction = nullptr;
     QAction *m_tablebaseAction = nullptr;

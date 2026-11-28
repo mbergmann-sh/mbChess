@@ -15,6 +15,7 @@ SUBDIRS += \
     book \
     engine \
     gaviota \
+    net \
     app \
     tests
 
@@ -27,9 +28,11 @@ engine.subdir    = src/libs/engine
 engine.depends   = chesscore
 gaviota.subdir   = src/libs/gaviota
 gaviota.depends  = chesscore
+net.subdir       = src/libs/net
+net.depends      = chesscore
 
 app.subdir  = src/app
-app.depends = chesscore pgn book engine gaviota
+app.depends = chesscore pgn book engine gaviota net
 
 # DGT e-boards need Qt Serial Port (Qt Maintenance Tool: "Qt Serial Port").
 # Without it mbChess builds without DGT support.
@@ -43,7 +46,7 @@ qtHaveModule(serialport) {
 }
 
 tests.subdir  = tests
-tests.depends = chesscore pgn book engine
+tests.depends = chesscore pgn book engine net
 qtHaveModule(serialport): tests.depends += dgt
 
 # Free UCI engines, built from engines/ into bin/engines/ (see engines/README.md).
@@ -71,7 +74,7 @@ installer {
     !no_voicerecorder: installer.depends += voicerecorder
 }
 
-# Later phases add: net, training (see docs/ARCHITEKTUR.md)
+# Later phases add: training (see docs/ARCHITEKTUR.md)
 
 OTHER_FILES += \
     README.md \

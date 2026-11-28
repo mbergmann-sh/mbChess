@@ -35,7 +35,7 @@ zurückkopiert hast.
 | System  | Datei aus dem Build                                   | Ordner auf dem Server |
 |---------|-------------------------------------------------------|-----------------------|
 | Windows | `install/output/mbChess-<Version>-Setup-de.exe` und `-en.exe` | `builds/windows/` |
-| Linux   | `install/output/mbChess-<Version>-linux-x86_64.tar.gz` | `builds/linux/` |
+| Linux   | `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`, `mbchess_<Version>~<System>_amd64.deb` | `builds/linux/` |
 
 Die Windows-Installer entstehen auf Windows mit `qmake CONFIG+=installer`
 (oder `install\make-installer.bat`), das Linux-Archiv auf Linux mit

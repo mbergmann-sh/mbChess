@@ -6,6 +6,7 @@ SUBDIRS += \
     tst_chesscore \
     tst_pgn \
     tst_book \
-    tst_engine
+    tst_engine \
+    tst_net
 
 qtHaveModule(serialport): SUBDIRS += tst_dgt

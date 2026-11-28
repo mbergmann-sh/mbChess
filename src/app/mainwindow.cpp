@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mainwindow.h"
 
+#include "online.h"
+#include "onlinepanel.h"
+
 #include "trainer.h"
 #include "trainingpanel.h"
 
@@ -13,6 +16,10 @@
 #include "boardtrainingdialog.h"
 #include "mastergamesdialog.h"
 #include "ratedgame.h"
+#include "events.h"
+#include "eventsdialog.h"
+#include "playerdialog.h"
+#include "players.h"
 #include "betaexpiry.h"
 #include "tutor.h"
 #include "tutordialog.h"
@@ -134,6 +141,7 @@ MainWindow::MainWindow(LanguageManager *languages, QWidget *parent)
     retranslateUi();
     restoreWindowState();
     m_trainingDock->hide(); // shown with a training task
+    m_onlineDock->hide();   // shown when connecting (menu Online)
 
 #ifdef MBCHESS_HAVE_DGT
     m_dgt = new dgt::Board(this);
@@ -215,6 +223,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     }
     saveWindowState();
     m_ratedSerial = -1; // an unfinished rated game counts as lost at the next rated game
+    m_online->shutdown(); // an online game is resigned, the connection closed
     m_gm->stopPlaying();
     if (m_benchmark && m_benchmark->isRunning())
         m_benchmark->cancel();
@@ -232,6 +241,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
 void MainWindow::createUi()
 {
     m_fileMenu = menuBar()->addMenu(QString());
+    m_playersAction = m_fileMenu->addAction(QString(), this, [this] { showPlayerCard(); });
+    m_playersAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_P));
+    m_fileMenu->addSeparator();
     m_openAction = m_fileMenu->addAction(QString(), this, &MainWindow::openPgn);
     m_openAction->setShortcut(QKeySequence::Open);
     m_saveAction = m_fileMenu->addAction(QString(), this, &MainWindow::savePgn);
@@ -316,6 +328,10 @@ void MainWindow::createUi()
     // Rated game: against an engine at the player's own mbChess rating
     m_playMenu->addSeparator();
     m_ratedGameAction = m_playMenu->addAction(QString(), this, &MainWindow::startRatedGame);
+    // Games between the players of the player management
+    m_challengeAction = m_playMenu->addAction(QString(), this, &MainWindow::challengePlayer);
+    m_eventsAction = m_playMenu->addAction(QString(), this, [this] { showEvents(); });
+    connect(players::notifier(), &players::Notifier::activeChanged, this, &MainWindow::onActivePlayerChanged);
 
     // Training: puzzles and endgames on the main board, and the mate search
     m_trainer = new Trainer(m_gm, m_languages, this);
@@ -348,13 +364,22 @@ void MainWindow::createUi()
     connect(m_boardTrainingMenu, &QMenu::aboutToShow, this, &MainWindow::fillBoardTrainingMenu);
     m_trainingMenu->addSeparator();
 
+    // Online: games over the network (FICS, Lichess, another mbChess)
+    m_online = new OnlineController(m_gm, this);
+    menuBar()->addMenu(m_online->createMenu(this));
+
     m_gameMenu = menuBar()->addMenu(QString());
     m_takeBackAction = m_gameMenu->addAction(QString(), m_gm, &GameManager::takeBack);
     m_takeBackAction->setShortcut(QKeySequence::Undo);
     m_moveNowAction = m_gameMenu->addAction(QString(), m_gm, &GameManager::moveNow);
     m_moveNowAction->setShortcut(QKeySequence(Qt::Key_Space));
     m_gameMenu->addSeparator();
-    m_resignAction = m_gameMenu->addAction(QString(), m_gm, &GameManager::resign);
+    m_resignAction = m_gameMenu->addAction(QString(), this, [this] {
+        if (m_online->inGame())
+            m_online->resign(); // the server decides
+        else
+            m_gm->resign();
+    });
     m_gameMenu->addSeparator();
     m_startAction = m_gameMenu->addAction(QString(), this, &MainWindow::goToStart);
     m_startAction->setShortcut(QKeySequence(Qt::Key_Home));
@@ -495,6 +520,11 @@ void MainWindow::createUi()
     benchLayout->addWidget(m_benchmarkProgress);
     benchLayout->addWidget(m_benchmarkCancelButton);
     statusBar()->addPermanentWidget(m_benchmarkStatus);
+    m_playerStatus = new StatusField(this);
+    m_playerStatus->setMaximumTextWidth(220);
+    m_playerStatus->setCursor(Qt::PointingHandCursor);
+    m_playerStatus->installEventFilter(this);
+    statusBar()->addPermanentWidget(m_playerStatus);
     m_dgtStatus = new StatusField(this);
     m_dgtStatus->setMaximumTextWidth(360);
     m_dgtStatus->hide();
@@ -640,6 +670,15 @@ void MainWindow::createUi()
     connect(m_trainingPanel, &TrainingPanel::nextRequested, this, &MainWindow::trainingNext);
     connect(m_trainingPanel, &TrainingPanel::stopRequested, this, &MainWindow::trainingStop);
 
+    m_onlineDock = makeDock("onlineDock", m_online->panel());
+    m_online->confirmEndGame = [this](const QString &title, const QString &what) { return confirmEndGame(title, what); };
+    m_online->startGame = [this](const GameSettings &s, const Position &start) { startGame(s, start); };
+    m_online->showStatus = [this](const QString &text, int ms) { showStatus(text, ms); };
+    m_online->showPanel = [this] {
+        m_onlineDock->show();
+        m_onlineDock->raise();
+    };
+
     // Default layout: clock, engine and notation right of the board; below board and
     // right column a strip across the whole width (evaluation graph, later more).
     // The separators between them are splitters: dragging the vertical one scales the board.
@@ -657,6 +696,9 @@ void MainWindow::createUi()
     // The training panel shares the place of the engine panel; shown with a task.
     tabifyDockWidget(m_engineDock, m_trainingDock);
     m_trainingDock->hide();
+    // The online panel too; shown when connecting.
+    tabifyDockWidget(m_engineDock, m_onlineDock);
+    m_onlineDock->hide();
     resizeDocks({ m_notationDock }, { 420 }, Qt::Horizontal);
     setStyleSheet(QStringLiteral(
         "QMainWindow::separator { background: palette(mid); width: 5px; height: 5px; }"
@@ -666,7 +708,7 @@ void MainWindow::createUi()
     m_saveStateTimer->setSingleShot(true);
     m_saveStateTimer->setInterval(1000);
     connect(m_saveStateTimer, &QTimer::timeout, this, &MainWindow::saveWindowState);
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock }) {
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock }) {
         connect(dock, &QDockWidget::dockLocationChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::visibilityChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::topLevelChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
@@ -674,7 +716,7 @@ void MainWindow::createUi()
     createToolBar();
 
     m_viewMenu->addAction(m_toolBar->toggleViewAction());
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock })
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock })
         m_viewMenu->addAction(dock->toggleViewAction());
     m_viewMenu->addSeparator();
     m_guiThemeMenu = m_viewMenu->addMenu(QString());
@@ -811,6 +853,12 @@ void MainWindow::retranslateUi()
     m_tutorGameAction->setText(tr("Game with &tutor..."));
     m_tutorAction->setText(tr("T&utor helps"));
     m_ratedGameAction->setText(tr("&Rated game..."));
+    m_challengeAction->setText(tr("C&hallenge a player..."));
+    m_challengeAction->setToolTip(tr("A game, a rated game or a match between two players of this computer"));
+    m_eventsAction->setText(tr("Matches and t&ournaments..."));
+    m_playersAction->setText(tr("&Players and business card..."));
+    m_playerStatus->setCaption(tr("Player"));
+    m_playerStatus->setToolTip(tr("Click to change the player (File > Players and business card)"));
     m_tutorAction->setToolTip(tr("In games against the computer the tutor looks at each of your moves and speaks up "
                                  "before a bad one is played"));
     m_tutorLevelMenu->setTitle(tr("Tutor speaks &up at"));
@@ -849,6 +897,8 @@ void MainWindow::retranslateUi()
     m_boardTrainingMenu->setTitle(tr("&Board and memory"));
     m_trainingDock->setWindowTitle(tr("Training"));
     m_trainingPanel->retranslate();
+    m_onlineDock->setWindowTitle(tr("Online"));
+    m_online->retranslate();
     fillMateMenu();
     m_engineMenu->setTitle(tr("&Engines"));
     m_manageEnginesAction->setText(tr("Manage e&ngines..."));
@@ -906,7 +956,7 @@ void MainWindow::retranslateUi()
 
     m_gm->updatePlayerNames();
     m_clockWidget->refresh();
-    updateView();
+    onActivePlayerChanged();
 }
 
 bool MainWindow::eventFilter(QObject *watched, QEvent *event)
@@ -921,6 +971,10 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
             event->ignore();
             return true;
         }
+    }
+    if (watched == m_playerStatus && event->type() == QEvent::MouseButtonRelease) {
+        showPlayerCard();
+        return true;
     }
     return QMainWindow::eventFilter(watched, event);
 }
@@ -995,7 +1049,7 @@ void MainWindow::startGame(const GameSettings &settings, const Position &start)
 {
     if (m_watching)
         m_benchmarkFollowAction->setChecked(false); // an own game ends following the benchmark
-    m_board->setFlipped(settings.mode == GameSettings::HumanBlackVsEngine);
+    m_board->setFlipped(settings.online ? settings.remoteColor == White : settings.mode == GameSettings::HumanBlackVsEngine);
     m_board->setAutoQueen(settings.autoQueen);
     m_gm->startGame(settings, start);
 }
@@ -1008,6 +1062,16 @@ void MainWindow::onGameEnded(Result result, const QString &reason)
             : result == Result::Unknown            ? 0
             : (result == Result::WhiteWins) == white ? 1 : 0;
         finishRatedGame(score, result == Result::Unknown);
+    }
+    const GameSettings &gs = m_gm->settings();
+    if (m_eventSerial >= 0 && m_eventSerial == m_gm->gameSerial()) {
+        finishEventGame(result);
+    } else if (result != Result::Unknown && !m_watching && !m_trainer->isOnBoard() && gs.hasEngine()
+               && !gs.engineVsEngine() && gs.builtinPlayer != GameSettings::BuiltinTrainer) {
+        // the player's statistic against the computer
+        const bool white = gs.mode == GameSettings::HumanWhiteVsEngine;
+        players::addResult(players::activeId(), players::Against::Computer,
+                           result == Result::Draw ? 0.5 : (result == Result::WhiteWins) == white ? 1 : 0);
     }
     if (result == Result::Draw)
         m_sound->announce(m_game.status() == GameStatus::Stalemate ? QStringLiteral("stalemate")
@@ -1092,6 +1156,176 @@ void MainWindow::startRatedGame()
     rated::begin(s);
     showStatus(tr("Rated game against %1.").arg(s.opponentName), 6000);
     updateView();
+}
+
+// ---------------------------------------------------------------------------
+// Player management, games between players
+
+void MainWindow::showPlayerCard(bool atStart)
+{
+    const QString before = players::activeId();
+    PlayerDialog dialog(this, atStart);
+    connect(&dialog, &PlayerDialog::helpRequested, this, &MainWindow::showManual);
+    connect(&dialog, &PlayerDialog::aboutRequested, this, &MainWindow::showAbout);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    if (players::activeId() != before && (ratedGameActive() || (m_eventSerial >= 0 && m_eventSerial == m_gm->gameSerial()
+                                                                  && !m_gm->isGameOver()))) {
+        // the rating of the running game belongs to the player who started it
+        players::setActive(before);
+        QMessageBox::information(this, tr("Players and business card"),
+                                 tr("The player can be changed when the running rated game is over. "
+                                    "The changes of the cards are stored."));
+    }
+}
+
+void MainWindow::onActivePlayerChanged()
+{
+    const players::Profile p = players::active();
+    m_playerStatus->setText(p.displayName());
+    if (m_tutorAction) {
+        const QSignalBlocker block(m_tutorAction);
+        m_tutorAction->setChecked(Tutor::isEnabled());
+        for (QAction *a : std::as_const(m_tutorLevelActions))
+            a->setChecked(a->data().toInt() == int(Tutor::level()));
+    }
+    updateView();
+}
+
+void MainWindow::challengePlayer()
+{
+    if (m_benchmark && m_benchmark->isRunning()) {
+        showStatus(tr("Not possible while the benchmark runs."), 5000);
+        return;
+    }
+    if (players::count() < 2) {
+        if (QMessageBox::question(this, tr("Challenge a player"),
+                                  tr("A challenge needs a second player. Add players now?"))
+            == QMessageBox::Yes)
+            showPlayerCard();
+        if (players::count() < 2)
+            return;
+    }
+    ChallengeDialog dialog(this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    const events::Event e = dialog.createdEvent();
+    events::save(e);
+    startEventGame(e.id, 0);
+}
+
+void MainWindow::showEvents(const QString &selectId)
+{
+    EventsDialog dialog(this, selectId);
+    QString pgnFile;
+    connect(&dialog, &EventsDialog::openPgnRequested, this, [&pgnFile](const QString &file) { pgnFile = file; });
+    connect(&dialog, &EventsDialog::managePlayersRequested, this, [this] { showPlayerCard(); });
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    if (!pgnFile.isEmpty()) {
+        openPgnFile(pgnFile);
+        return;
+    }
+    if (!dialog.eventToPlay().isEmpty())
+        startEventGame(dialog.eventToPlay(), dialog.pairingToPlay());
+}
+
+void MainWindow::startEventGame(const QString &eventId, int index)
+{
+    if (m_benchmark && m_benchmark->isRunning()) {
+        showStatus(tr("Not possible while the benchmark runs."), 5000);
+        return;
+    }
+    const events::Event e = events::load(eventId);
+    if (!e.isValid() || index < 0 || index >= e.pairings.size())
+        return;
+    const events::Pairing p = e.pairings.at(index);
+    const players::Profile w = players::get(p.white), b = players::get(p.black);
+    if (p.played() || p.isBye() || !w.isValid() || !b.isValid())
+        return;
+    if (!confirmEndGame(e.name, tr("A new game ends this game.")))
+        return;
+    GameSettings g = GameSettings::load(); // books, auto queen, ...
+    g.mode = GameSettings::HumanVsHuman;
+    g.timeControl.baseMs = e.baseMs;
+    g.timeControl.incrementMs = e.incrementMs;
+    g.opponentName.clear();
+    g.whiteName = w.displayName();
+    g.blackName = b.displayName();
+    g.extraTags.clear();
+    g.extraTags.insert(QStringLiteral("Event"), e.name);
+    if (!w.city.isEmpty())
+        g.extraTags.insert(QStringLiteral("Site"), w.city);
+    g.extraTags.insert(QStringLiteral("Round"), e.type == events::Type::Game ? QStringLiteral("-")
+                                                : e.type == events::Type::Match
+                                                ? QString::number(p.round)
+                                                : QStringLiteral("%1.%2").arg(p.round).arg(p.board));
+    g.extraTags.insert(QStringLiteral("White"), w.pgnName());
+    g.extraTags.insert(QStringLiteral("Black"), b.pgnName());
+    if (w.officialElo > 0)
+        g.extraTags.insert(QStringLiteral("WhiteElo"), QString::number(w.officialElo));
+    if (b.officialElo > 0)
+        g.extraTags.insert(QStringLiteral("BlackElo"), QString::number(b.officialElo));
+    startGame(g, Position::startPosition());
+    m_eventSerial = m_gm->gameSerial();
+    m_eventId = e.id;
+    m_eventPairing = index;
+    showStatus(tr("%1: %2 (White) against %3 (Black).").arg(e.name, w.displayName(), b.displayName()), 8000);
+    updateView();
+}
+
+void MainWindow::finishEventGame(Result result)
+{
+    m_eventSerial = -1;
+    if (result == Result::Unknown)
+        return; // not counted; the game can be played again
+    events::Event e = events::load(m_eventId);
+    if (!e.isValid() || m_eventPairing < 0 || m_eventPairing >= e.pairings.size())
+        return;
+    const events::Pairing p = e.pairings.at(m_eventPairing);
+    const double score = result == Result::Draw ? 0.5 : result == Result::WhiteWins ? 1 : 0;
+    const int whiteBefore = rated::elo(p.white), blackBefore = rated::elo(p.black);
+    if (!events::setResult(e, m_eventPairing, score, false))
+        return;
+    events::save(e);
+    events::appendPgn(e.id, pgn::write(m_game));
+
+    QString text = tr("<p><b>%1 – %2: %3</b></p>")
+                       .arg(e.playerName(p.white), e.playerName(p.black), events::resultText(score));
+    if (e.rated)
+        text += tr("<p>mbChess ratings: %1 %2 → %3, %4 %5 → %6</p>")
+                    .arg(e.playerName(p.white))
+                    .arg(whiteBefore)
+                    .arg(rated::elo(p.white))
+                    .arg(e.playerName(p.black))
+                    .arg(blackBefore)
+                    .arg(rated::elo(p.black));
+    if (e.type != events::Type::Game) {
+        const QVector<events::Standing> table = events::standings(e);
+        QStringList rows;
+        for (const events::Standing &s : table.mid(0, 5))
+            rows << tr("%1. %2: %3").arg(s.rank).arg(s.name).arg(s.points);
+        text += tr("<p>%1 (%2):<br>%3</p>").arg(e.name, events::statusText(e), rows.join(QStringLiteral("<br>")));
+    }
+    const int next = e.nextOpenPairing();
+    bool nextPlayable = false;
+    if (next >= 0) {
+        const events::Pairing &n = e.pairings.at(next);
+        nextPlayable = !n.isBye() && players::get(n.white).isValid() && players::get(n.black).isValid();
+        if (nextPlayable)
+            text += tr("<p>Next game: %1 – %2</p>").arg(e.playerName(n.white), e.playerName(n.black));
+    }
+    const QString id = e.id;
+    QTimer::singleShot(0, this, [this, text, id, next, nextPlayable] {
+        QMessageBox box(QMessageBox::Information, tr("Matches and tournaments"), text, QMessageBox::Close, this);
+        QPushButton *play = nextPlayable ? box.addButton(tr("&Next game"), QMessageBox::AcceptRole) : nullptr;
+        QPushButton *table = box.addButton(tr("&Table..."), QMessageBox::ActionRole);
+        box.exec();
+        if (play && box.clickedButton() == play)
+            startEventGame(id, next);
+        else if (box.clickedButton() == table)
+            showEvents(id);
+    });
 }
 
 void MainWindow::finishRatedGame(double score, bool abandoned)
@@ -1580,6 +1814,8 @@ bool MainWindow::confirmEndGame(const QString &title, const QString &what, bool 
     }
     if (ok && ratedGameActive())
         finishRatedGame(0, true); // a rated game left unfinished counts as lost
+    if (ok && running && m_online->inGame())
+        m_online->leaveGame(); // an online game: aborted or resigned on the server
     return ok;
 }
 
@@ -2934,6 +3170,13 @@ void MainWindow::updateView()
                          .arg(side == 0 ? m_benchmark->currentWhite() : m_benchmark->currentBlack());
         m_engineTitle->setText(title);
         m_engineOutput->setText(m_gm->engineLine());
+    } else if (m_gm->settings().online) {
+        const GameSettings &gs = m_gm->settings();
+        QString title = tr("Online game against %1").arg(gs.remoteColor == White ? gs.onlineWhite : gs.onlineBlack);
+        if (gs.hasEngine())
+            title += QLatin1Char('\n') + tr("Engine: %1").arg(m_gm->engineDisplayName(m_gm->engine()));
+        m_engineTitle->setText(title);
+        m_engineOutput->setText(gs.hasEngine() ? m_gm->engineLine() : QString());
     } else if (m_gm->settings().hasEngine() && !m_gm->settings().opponentName.isEmpty()) {
         const GameSettings &gs = m_gm->settings();
         QString title = gs.opponentElo > 0
@@ -2970,9 +3213,11 @@ void MainWindow::updateView()
     const bool atStart = m_game.currentNode() == Game::RootNode;
     const bool atEnd = m_game.isAtLineEnd();
     m_takeBackAction->setEnabled(!m_watching && !atStart && atEnd && !(m_gm->settings().engineVsEngine() && m_gm->isPlayingMode())
-                                 && !ratedGameActive());
+                                 && !ratedGameActive() && !m_gm->settings().online);
     m_moveNowAction->setEnabled(m_gm->anyEngineThinking());
-    m_resignAction->setEnabled(!m_watching && !m_gm->settings().engineVsEngine() && !m_gm->isGameOver() && m_game.plyCount() > 0 && m_game.currentNode() == m_gm->mainLineEnd());
+    m_resignAction->setEnabled(m_online->inGame()
+                               || (!m_watching && !m_gm->settings().engineVsEngine() && !m_gm->isGameOver()
+                                   && m_game.plyCount() > 0 && m_game.currentNode() == m_gm->mainLineEnd()));
     m_startAction->setEnabled(!atStart);
     m_backAction->setEnabled(!atStart);
     m_forwardAction->setEnabled(!atEnd);

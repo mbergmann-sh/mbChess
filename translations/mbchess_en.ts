@@ -1218,6 +1218,125 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
     </message>
 </context>
 <context>
+    <name>ChallengeDialog</name>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="94"/>
+        <source>Challenge a player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="100"/>
+        <source>%1 (%2 Elo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="109"/>
+        <source>A &amp;game (not rated)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="110"/>
+        <source>A &amp;rated game: the mbChess ratings of both players change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="111"/>
+        <source>A &amp;match over</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="115"/>
+        <source> games</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="116"/>
+        <source>ra&amp;ted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="125"/>
+        <source>What is played</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="132"/>
+        <source>White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="133"/>
+        <source>Black</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="134"/>
+        <source>Random</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="142"/>
+        <source>&amp;Challenger:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="143"/>
+        <source>&amp;Opponent:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="144"/>
+        <source>Colour of the &amp;challenger (first game):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="145"/>
+        <source>&amp;Time control:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="148"/>
+        <source>&amp;Start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="174"/>
+        <location filename="../src/app/eventsdialog.cpp" line="196"/>
+        <source>Choose two different players.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="179"/>
+        <source>%1 has %2 Elo, %3 has %4 Elo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="186"/>
+        <source>Expected score of the challenger: %1 %. Both ratings change after each game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="187"/>
+        <source>Both play on this board (or a DGT board); the result can also be entered by hand under Play &gt; Matches and tournaments.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="215"/>
+        <source>Match %1 – %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="216"/>
+        <source>Rated game %1 – %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="217"/>
+        <source>Game %1 – %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DgtDialog</name>
     <message>
         <location filename="../src/app/dgtdialog.cpp" line="58"/>
@@ -1454,6 +1573,281 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
     </message>
 </context>
 <context>
+    <name>EventsDialog</name>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="79"/>
+        <source>Players</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="80"/>
+        <source>Games between players need at least two players. Add players now (File &gt; Players and business card)?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="350"/>
+        <source>Matches and tournaments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="355"/>
+        <source>&amp;Challenge...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="356"/>
+        <source>New &amp;tournament...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="357"/>
+        <source>&amp;Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="385"/>
+        <source>&amp;Play this game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="387"/>
+        <source>&amp;Enter result...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="388"/>
+        <source>For a game played on a wooden board</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="389"/>
+        <source>&amp;Open games</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="390"/>
+        <source>The finished games of this event as a game database</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="397"/>
+        <source>Games:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="411"/>
+        <source>&amp;Players...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="475"/>
+        <source>No matches or tournaments yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="476"/>
+        <source>&quot;Challenge...&quot; starts a game or a match between two players, &quot;New tournament...&quot; a round robin or a Swiss tournament.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="484"/>
+        <source>%1 · %2 · %3 · %4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="486"/>
+        <source>rated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="486"/>
+        <source>not rated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="493"/>
+        <location filename="../src/app/eventsdialog.cpp" line="510"/>
+        <source>Rank</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="493"/>
+        <location filename="../src/app/eventsdialog.cpp" line="510"/>
+        <source>Player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="496"/>
+        <location filename="../src/app/eventsdialog.cpp" line="510"/>
+        <source>Points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="496"/>
+        <location filename="../src/app/eventsdialog.cpp" line="512"/>
+        <source>SB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="510"/>
+        <source>Games</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="512"/>
+        <source>Buchholz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="513"/>
+        <source>mbChess Elo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="536"/>
+        <source>Game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="536"/>
+        <source>Round</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="536"/>
+        <source>Board</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="537"/>
+        <source>White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="537"/>
+        <source>Black</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="537"/>
+        <source>Result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="545"/>
+        <source>(bye)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="546"/>
+        <source>1 point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="548"/>
+        <source>(by hand)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="558"/>
+        <source>Round %1 is paired when round %2 is complete.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="601"/>
+        <source>1-0 (%1 wins)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="601"/>
+        <source>½-½ (draw)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="601"/>
+        <source>0-1 (%1 wins)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="603"/>
+        <source>Enter result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="603"/>
+        <source>%1 – %2:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="631"/>
+        <source>New tournament</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="632"/>
+        <source>A tournament needs at least three players. Add players now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="651"/>
+        <source>Delete &quot;%1&quot; with its games? Ratings and statistics stay as they are.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FicsLoginDialog</name>
+    <message>
+        <location filename="../src/app/online.cpp" line="620"/>
+        <source>FICS - Free Internet Chess Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="623"/>
+        <source>FICS is a free chess server with players from all over the world. Guests play unrated games; with a free account (www.freechess.org) your games are rated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="633"/>
+        <source>Log in as &amp;guest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="638"/>
+        <source>&amp;Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="640"/>
+        <source>&amp;Password:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="642"/>
+        <source>&amp;Server:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="643"/>
+        <source>P&amp;ort:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="648"/>
+        <source>The password is not stored. Engines must not help you on FICS: in online games mbChess switches the analysis and the tutor off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="653"/>
+        <source>&amp;Connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="673"/>
+        <source>Please enter name and password, or log in as guest.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>GameListModel</name>
     <message>
         <location filename="../src/app/gamelistwidget.cpp" line="122"/>
@@ -1554,106 +1948,106 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
 <context>
     <name>GameManager</name>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="138"/>
+        <location filename="../src/app/gamemanager.cpp" line="139"/>
         <source>Checkmate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="139"/>
+        <location filename="../src/app/gamemanager.cpp" line="140"/>
         <source>Stalemate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="140"/>
+        <location filename="../src/app/gamemanager.cpp" line="141"/>
         <source>Draw: insufficient material.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="141"/>
+        <location filename="../src/app/gamemanager.cpp" line="142"/>
         <source>Draw: fifty-move rule.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="142"/>
+        <location filename="../src/app/gamemanager.cpp" line="143"/>
         <source>Draw: threefold repetition.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="213"/>
+        <location filename="../src/app/gamemanager.cpp" line="226"/>
         <source>Drawn by lot: you play White.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="214"/>
+        <location filename="../src/app/gamemanager.cpp" line="227"/>
         <source>Drawn by lot: you play Black.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="231"/>
+        <location filename="../src/app/gamemanager.cpp" line="245"/>
         <source>Game loaded.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="274"/>
+        <location filename="../src/app/gamemanager.cpp" line="290"/>
         <source>Player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="290"/>
-        <location filename="../src/app/gamemanager.cpp" line="340"/>
-        <location filename="../src/app/gamemanager.cpp" line="413"/>
+        <location filename="../src/app/gamemanager.cpp" line="315"/>
+        <location filename="../src/app/gamemanager.cpp" line="379"/>
+        <location filename="../src/app/gamemanager.cpp" line="482"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="292"/>
-        <location filename="../src/app/gamemanager.cpp" line="340"/>
-        <location filename="../src/app/gamemanager.cpp" line="413"/>
+        <location filename="../src/app/gamemanager.cpp" line="317"/>
+        <location filename="../src/app/gamemanager.cpp" line="379"/>
+        <location filename="../src/app/gamemanager.cpp" line="482"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="340"/>
+        <location filename="../src/app/gamemanager.cpp" line="379"/>
         <source>%1 lost on time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="413"/>
+        <location filename="../src/app/gamemanager.cpp" line="482"/>
         <source>%1 resigns.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="689"/>
+        <location filename="../src/app/gamemanager.cpp" line="758"/>
         <source>The engine sent an illegal move: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="719"/>
+        <location filename="../src/app/gamemanager.cpp" line="788"/>
         <source>Depth %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="733"/>
+        <location filename="../src/app/gamemanager.cpp" line="802"/>
         <source>%1 kN/s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="779"/>
+        <location filename="../src/app/gamemanager.cpp" line="848"/>
         <source>Opening book %1 could not be read: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="826"/>
+        <location filename="../src/app/gamemanager.cpp" line="895"/>
         <source>reading games...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="842"/>
+        <location filename="../src/app/gamemanager.cpp" line="911"/>
         <source>reading games... %1 %</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="864"/>
+        <location filename="../src/app/gamemanager.cpp" line="933"/>
         <source>Chessbook ready: %n game(s) read.</source>
         <translation type="unfinished">
             <numerusform>Chessbook ready: %n game read.</numerusform>
@@ -1661,7 +2055,7 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="889"/>
+        <location filename="../src/app/gamemanager.cpp" line="958"/>
         <source>chessbook: %n game(s), %1 %</source>
         <translation type="unfinished">
             <numerusform>chessbook: %n game, %1 %</numerusform>
@@ -1669,8 +2063,197 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
         </translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="896"/>
+        <location filename="../src/app/gamemanager.cpp" line="965"/>
         <source>Book move: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LanHostDialog</name>
+    <message>
+        <location filename="../src/app/online.cpp" line="754"/>
+        <source>Offer a game (own server)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="757"/>
+        <source>&lt;p&gt;mbChess waits for another mbChess to join. &lt;b&gt;In the same WLAN&lt;/b&gt; the other mbChess finds the game by itself (menu Online &amp;gt; Join a game). &lt;b&gt;Over the internet&lt;/b&gt; your router must forward the port (TCP) to this computer; your opponent then enters the public address of your router.&lt;/p&gt;&lt;p&gt;A human or an engine can play on each side. The join code is shown in the panel Online; send it with the invitation (menu Online &amp;gt; Invite by email).&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="768"/>
+        <source>Your &amp;name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="771"/>
+        <source>random</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="772"/>
+        <source>White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="773"/>
+        <source>Black</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="775"/>
+        <source>&amp;Colour here:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="784"/>
+        <source>minutes +</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="786"/>
+        <source>seconds per move (0 + 0: no clock)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="788"/>
+        <source>&amp;Time:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="794"/>
+        <source>P&amp;ort:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="797"/>
+        <source>&amp;Offer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="807"/>
+        <source>Please enter your name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LanJoinDialog</name>
+    <message>
+        <location filename="../src/app/online.cpp" line="829"/>
+        <source>Join a game of another mbChess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="840"/>
+        <source>e.g. 192.168.1.20 or the address from the invitation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="846"/>
+        <source>from the invitation or the other screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="853"/>
+        <source>&amp;Address:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="854"/>
+        <source>P&amp;ort:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="855"/>
+        <source>&amp;Join code:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="856"/>
+        <source>Your &amp;name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="860"/>
+        <source>&amp;Join</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="876"/>
+        <source>Games in the WLAN cannot be found (%1). Enter address, port and join code.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="888"/>
+        <source>%1 (engine of %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="889"/>
+        <source>you play Black</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="890"/>
+        <source>you play White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="891"/>
+        <source>colours by lot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="892"/>
+        <source>%1, %2, time %3 - %4:%5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="894"/>
+        <source> (playing)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="902"/>
+        <source>Looking for games in the WLAN ... (none found yet). Over the internet: enter address, port and join code from the invitation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="904"/>
+        <source>Games in the WLAN (click one, then enter the join code):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="910"/>
+        <source>Please enter address, join code and your name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LanPlayerWidget</name>
+    <message>
+        <location filename="../src/app/online.cpp" line="696"/>
+        <source>I play myself (board or DGT board)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="699"/>
+        <source>Engine: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="713"/>
+        <source>S&amp;trength:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="715"/>
+        <source>T&amp;hreads:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="717"/>
+        <source>&amp;Plays here:</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1684,1007 +2267,1148 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
     </message>
 </context>
 <context>
+    <name>LichessLoginDialog</name>
+    <message>
+        <location filename="../src/app/online.cpp" line="565"/>
+        <source>Lichess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="568"/>
+        <source>&lt;p&gt;Lichess (lichess.org) is a free chess server. mbChess plays there through the &lt;b&gt;Board API&lt;/b&gt;: you play the moves yourself, on the board in mbChess or on the DGT board. Engines must not help you (Lichess&apos; fair play rules).&lt;/p&gt;&lt;p&gt;mbChess needs a &lt;b&gt;personal access token&lt;/b&gt; of your Lichess account with the rights &quot;Play games with the board API&quot; and &quot;Create, accept, decline challenges&quot;. The button opens the Lichess page that creates it; copy the token into the field below.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="578"/>
+        <source>Create a &amp;token on lichess.org...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="585"/>
+        <source>&amp;Token:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="586"/>
+        <source>&amp;Remember the token on this computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="591"/>
+        <source>&amp;Connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="601"/>
+        <source>Please enter the token of your Lichess account.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="803"/>
+        <location filename="../src/app/mainwindow.cpp" line="845"/>
         <source>mbChess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="804"/>
+        <location filename="../src/app/mainwindow.cpp" line="846"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="825"/>
+        <location filename="../src/app/mainwindow.cpp" line="873"/>
         <source>&amp;Copy FEN</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="196"/>
-        <location filename="../src/app/mainwindow.cpp" line="826"/>
+        <location filename="../src/app/mainwindow.cpp" line="204"/>
+        <location filename="../src/app/mainwindow.cpp" line="874"/>
         <source>&amp;Quit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="867"/>
+        <location filename="../src/app/mainwindow.cpp" line="917"/>
         <source>&amp;Board</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="864"/>
+        <location filename="../src/app/mainwindow.cpp" line="914"/>
         <source>&amp;Take back move</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="806"/>
+        <location filename="../src/app/mainwindow.cpp" line="848"/>
         <source>&amp;New game...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="822"/>
+        <location filename="../src/app/mainwindow.cpp" line="870"/>
         <source>&amp;Open game (PGN)...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="823"/>
+        <location filename="../src/app/mainwindow.cpp" line="871"/>
         <source>&amp;Save game as PGN...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="824"/>
+        <location filename="../src/app/mainwindow.cpp" line="872"/>
         <source>Set position from &amp;FEN...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="841"/>
+        <location filename="../src/app/mainwindow.cpp" line="889"/>
         <source>&amp;Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="865"/>
+        <location filename="../src/app/mainwindow.cpp" line="915"/>
         <source>&amp;Move now!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="866"/>
+        <location filename="../src/app/mainwindow.cpp" line="916"/>
         <source>&amp;Resign</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="868"/>
+        <location filename="../src/app/mainwindow.cpp" line="918"/>
         <source>&amp;Flip board</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="869"/>
+        <location filename="../src/app/mainwindow.cpp" line="919"/>
         <source>Show &amp;coordinates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="884"/>
+        <location filename="../src/app/mainwindow.cpp" line="934"/>
         <source>Window &amp;theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="889"/>
+        <location filename="../src/app/mainwindow.cpp" line="939"/>
         <source>System</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="892"/>
+        <location filename="../src/app/mainwindow.cpp" line="942"/>
         <source>&amp;Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="893"/>
+        <location filename="../src/app/mainwindow.cpp" line="943"/>
         <source>&amp;Help</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="894"/>
+        <location filename="../src/app/mainwindow.cpp" line="944"/>
         <source>&amp;About mbChess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="896"/>
+        <location filename="../src/app/mainwindow.cpp" line="946"/>
         <source>About &amp;Qt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="897"/>
+        <location filename="../src/app/mainwindow.cpp" line="947"/>
         <source>e.g. e4, Nf3, O-O or g1f3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="898"/>
+        <location filename="../src/app/mainwindow.cpp" line="948"/>
         <source>Move with the mouse (click the piece, then the target square, or drag it), or type a move in algebraic or UCI notation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="900"/>
+        <location filename="../src/app/mainwindow.cpp" line="950"/>
         <source>&amp;Move</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2785"/>
+        <location filename="../src/app/mainwindow.cpp" line="3021"/>
         <source>%1 kN/s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="877"/>
-        <location filename="../src/app/mainwindow.cpp" line="1030"/>
+        <location filename="../src/app/mainwindow.cpp" line="927"/>
+        <location filename="../src/app/mainwindow.cpp" line="1094"/>
         <source>Engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="142"/>
+        <location filename="../src/app/mainwindow.cpp" line="150"/>
         <source>DGT board connected on %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1965"/>
-        <location filename="../src/app/mainwindow.cpp" line="2078"/>
-        <location filename="../src/app/mainwindow.cpp" line="2241"/>
-        <location filename="../src/app/mainwindow.cpp" line="2245"/>
+        <location filename="../src/app/mainwindow.cpp" line="2201"/>
+        <location filename="../src/app/mainwindow.cpp" line="2314"/>
+        <location filename="../src/app/mainwindow.cpp" line="2477"/>
+        <location filename="../src/app/mainwindow.cpp" line="2481"/>
         <source>DGT board</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2079"/>
+        <location filename="../src/app/mainwindow.cpp" line="2315"/>
         <source>No DGT board was found. Is it connected and switched on?
 
 Open the DGT board settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="183"/>
+        <location filename="../src/app/mainwindow.cpp" line="191"/>
         <source>&lt;p&gt;A game is running. If you quit now, it is ended (save it first with File &gt; Save game as PGN if you want to keep it).&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="105"/>
+        <location filename="../src/app/mainwindow.cpp" line="112"/>
         <source>Window, board styles and piece sets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="125"/>
+        <location filename="../src/app/mainwindow.cpp" line="132"/>
         <source>Engines, opening book and chessbooks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="133"/>
+        <location filename="../src/app/mainwindow.cpp" line="140"/>
         <source>Texts and window layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="150"/>
+        <location filename="../src/app/mainwindow.cpp" line="158"/>
         <source>mbChess connects again as soon as the board answers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="186"/>
+        <location filename="../src/app/mainwindow.cpp" line="194"/>
         <source>&lt;p&gt;Your game may contain unsaved data: moves, variations or comments that are not saved in a PGN file yet. After quitting they cannot be saved any more.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="189"/>
+        <location filename="../src/app/mainwindow.cpp" line="197"/>
         <source>&lt;p&gt;The engine benchmark is still running (game %1 of %2). It is &lt;b&gt;cancelled&lt;/b&gt; now; the results are lost unless you save the games in the results window first.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="193"/>
+        <location filename="../src/app/mainwindow.cpp" line="201"/>
         <source>&lt;p&gt;Quit mbChess anyway?&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="194"/>
+        <location filename="../src/app/mainwindow.cpp" line="202"/>
         <source>Quit mbChess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="195"/>
-        <location filename="../src/app/mainwindow.cpp" line="1570"/>
+        <location filename="../src/app/mainwindow.cpp" line="203"/>
+        <location filename="../src/app/mainwindow.cpp" line="1804"/>
         <source>&amp;Save game...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="197"/>
-        <location filename="../src/app/mainwindow.cpp" line="1572"/>
+        <location filename="../src/app/mainwindow.cpp" line="205"/>
+        <location filename="../src/app/mainwindow.cpp" line="1806"/>
         <source>&amp;Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="290"/>
+        <location filename="../src/app/mainwindow.cpp" line="302"/>
         <source>Tutor: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="376"/>
-        <location filename="../src/app/mainwindow.cpp" line="2717"/>
+        <location filename="../src/app/mainwindow.cpp" line="401"/>
+        <location filename="../src/app/mainwindow.cpp" line="2953"/>
         <source>Engine analysis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="531"/>
+        <location filename="../src/app/mainwindow.cpp" line="561"/>
         <source>Benchmark cancelled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="619"/>
-        <location filename="../src/app/mainwindow.cpp" line="1077"/>
-        <location filename="../src/app/mainwindow.cpp" line="1742"/>
-        <location filename="../src/app/mainwindow.cpp" line="1757"/>
-        <location filename="../src/app/mainwindow.cpp" line="1793"/>
-        <location filename="../src/app/mainwindow.cpp" line="1844"/>
-        <location filename="../src/app/mainwindow.cpp" line="1859"/>
+        <location filename="../src/app/mainwindow.cpp" line="649"/>
+        <location filename="../src/app/mainwindow.cpp" line="1141"/>
+        <location filename="../src/app/mainwindow.cpp" line="1198"/>
+        <location filename="../src/app/mainwindow.cpp" line="1236"/>
+        <location filename="../src/app/mainwindow.cpp" line="1978"/>
+        <location filename="../src/app/mainwindow.cpp" line="1993"/>
+        <location filename="../src/app/mainwindow.cpp" line="2029"/>
+        <location filename="../src/app/mainwindow.cpp" line="2080"/>
+        <location filename="../src/app/mainwindow.cpp" line="2095"/>
         <source>Not possible while the benchmark runs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="622"/>
-        <location filename="../src/app/mainwindow.cpp" line="1435"/>
-        <location filename="../src/app/mainwindow.cpp" line="1507"/>
+        <location filename="../src/app/mainwindow.cpp" line="652"/>
+        <location filename="../src/app/mainwindow.cpp" line="1669"/>
+        <location filename="../src/app/mainwindow.cpp" line="1741"/>
         <source>Opening another game ends this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="795"/>
+        <location filename="../src/app/mainwindow.cpp" line="837"/>
         <source>Move sounds are on (click to switch off)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="796"/>
+        <location filename="../src/app/mainwindow.cpp" line="838"/>
         <source>Move sounds are off (click to switch on)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="797"/>
+        <location filename="../src/app/mainwindow.cpp" line="839"/>
         <source>Moves are announced (click to switch off)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="798"/>
+        <location filename="../src/app/mainwindow.cpp" line="840"/>
         <source>Moves are not announced (click to switch on)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="805"/>
+        <location filename="../src/app/mainwindow.cpp" line="847"/>
         <source>&amp;Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="807"/>
+        <location filename="../src/app/mainwindow.cpp" line="849"/>
         <source>&amp;Beginners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="808"/>
+        <location filename="../src/app/mainwindow.cpp" line="850"/>
         <source>Against the &amp;computer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="809"/>
+        <location filename="../src/app/mainwindow.cpp" line="851"/>
         <source>Opponents with c&amp;haracter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="810"/>
+        <location filename="../src/app/mainwindow.cpp" line="852"/>
         <source>&amp;Engine against engine...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="811"/>
+        <location filename="../src/app/mainwindow.cpp" line="853"/>
         <source>Game with &amp;tutor...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="812"/>
+        <location filename="../src/app/mainwindow.cpp" line="854"/>
         <source>T&amp;utor helps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="813"/>
+        <location filename="../src/app/mainwindow.cpp" line="855"/>
         <source>&amp;Rated game...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="814"/>
-        <source>In games against the computer the tutor looks at each of your moves and speaks up before a bad one is played</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="816"/>
-        <source>Tutor speaks &amp;up at</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="817"/>
-        <source>&amp;Inaccuracies</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="818"/>
-        <source>&amp;Mistakes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="819"/>
-        <source>&amp;Blunders only</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="827"/>
-        <source>&amp;Benchmarks</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="828"/>
-        <source>&amp;Engine tournament...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="829"/>
-        <source>&amp;Cancel benchmark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="830"/>
-        <source>Show &amp;results</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="831"/>
-        <source>&amp;Follow the games on the board</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="832"/>
-        <source>Benchmark:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="833"/>
-        <source>Status:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="836"/>
-        <source>Chessbook:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="837"/>
-        <source>Opening:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="838"/>
-        <source>DGT:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="839"/>
-        <source>Cancel the benchmark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="842"/>
-        <source>&amp;Training</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="843"/>
-        <source>Find the &amp;mate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="844"/>
-        <source>&amp;Endgames</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="845"/>
-        <source>&amp;Tactics</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="846"/>
-        <source>&amp;Openings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="847"/>
-        <source>Master &amp;games...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="848"/>
-        <source>&amp;Hold out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="849"/>
-        <source>&amp;Board and memory</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="850"/>
-        <location filename="../src/app/mainwindow.cpp" line="1745"/>
-        <location filename="../src/app/mainwindow.cpp" line="1760"/>
-        <location filename="../src/app/mainwindow.cpp" line="1772"/>
-        <location filename="../src/app/mainwindow.cpp" line="1796"/>
-        <location filename="../src/app/mainwindow.cpp" line="1847"/>
-        <location filename="../src/app/mainwindow.cpp" line="1862"/>
-        <location filename="../src/app/mainwindow.cpp" line="1875"/>
-        <source>Training</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="853"/>
-        <source>&amp;Engines</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/app/mainwindow.cpp" line="856"/>
-        <source>Engine &amp;analysis</source>
+        <source>C&amp;hallenge a player...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="857"/>
-        <source>Engine analysis: an engine searches the position on the board (Alt+F2)</source>
+        <source>A game, a rated game or a match between two players of this computer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="858"/>
-        <source>Analysis en&amp;gine</source>
+        <source>Matches and t&amp;ournaments...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="859"/>
-        <source>Analysis &amp;lines</source>
+        <source>&amp;Players and business card...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="860"/>
-        <source>Mate &amp;search...</source>
+        <source>Player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="861"/>
-        <source>Mate search: an engine looks for a mate in the position on the board (Ctrl+M)</source>
+        <source>Click to change the player (File &gt; Players and business card)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="862"/>
-        <source>Set &amp;up position...</source>
+        <source>In games against the computer the tutor looks at each of your moves and speaks up before a bad one is played</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="863"/>
-        <source>Set up a position with the board editor (Ctrl+E)</source>
+        <location filename="../src/app/mainwindow.cpp" line="864"/>
+        <source>Tutor speaks &amp;up at</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="871"/>
-        <source>Go to the &amp;start</source>
+        <location filename="../src/app/mainwindow.cpp" line="865"/>
+        <source>&amp;Inaccuracies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="872"/>
-        <source>Move &amp;back</source>
+        <location filename="../src/app/mainwindow.cpp" line="866"/>
+        <source>&amp;Mistakes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="873"/>
-        <source>Move &amp;forward</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="874"/>
-        <source>Go to the &amp;end</source>
+        <location filename="../src/app/mainwindow.cpp" line="867"/>
+        <source>&amp;Blunders only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="875"/>
-        <source>&amp;View</source>
+        <source>&amp;Benchmarks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="876"/>
-        <source>Clock</source>
+        <source>&amp;Engine tournament...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="877"/>
+        <source>&amp;Cancel benchmark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="878"/>
-        <source>Notation</source>
+        <source>Show &amp;results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="879"/>
-        <source>Evaluation</source>
+        <source>&amp;Follow the games on the board</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="880"/>
-        <source>Games</source>
+        <source>Benchmark:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="881"/>
-        <source>P&amp;revious game</source>
+        <source>Status:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="882"/>
-        <source>Ne&amp;xt game</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/mainwindow.cpp" line="883"/>
-        <source>&amp;Reset window layout</source>
+        <location filename="../src/app/mainwindow.cpp" line="884"/>
+        <source>Chessbook:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="885"/>
-        <source>Show the &amp;start screen</source>
+        <source>Opening:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="886"/>
-        <source>The start screen with the progress of loading, when mbChess starts</source>
+        <source>DGT:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="889"/>
-        <source>Dark design</source>
+        <location filename="../src/app/mainwindow.cpp" line="887"/>
+        <source>Cancel the benchmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="890"/>
+        <source>&amp;Training</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="891"/>
-        <source>Toolbar</source>
+        <source>Find the &amp;mate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="892"/>
+        <source>&amp;Endgames</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="893"/>
+        <source>&amp;Tactics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="894"/>
+        <source>&amp;Openings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="895"/>
+        <source>Master &amp;games...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="896"/>
+        <source>&amp;Hold out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="897"/>
+        <source>&amp;Board and memory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="898"/>
+        <location filename="../src/app/mainwindow.cpp" line="1981"/>
+        <location filename="../src/app/mainwindow.cpp" line="1996"/>
+        <location filename="../src/app/mainwindow.cpp" line="2008"/>
+        <location filename="../src/app/mainwindow.cpp" line="2032"/>
+        <location filename="../src/app/mainwindow.cpp" line="2083"/>
+        <location filename="../src/app/mainwindow.cpp" line="2098"/>
+        <location filename="../src/app/mainwindow.cpp" line="2111"/>
+        <source>Training</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="900"/>
+        <source>Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="903"/>
+        <source>&amp;Engines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="906"/>
+        <source>Engine &amp;analysis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="907"/>
+        <source>Engine analysis: an engine searches the position on the board (Alt+F2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="908"/>
+        <source>Analysis en&amp;gine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="909"/>
+        <source>Analysis &amp;lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="910"/>
+        <source>Mate &amp;search...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="911"/>
+        <source>Mate search: an engine looks for a mate in the position on the board (Ctrl+M)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="912"/>
+        <source>Set &amp;up position...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="913"/>
+        <source>Set up a position with the board editor (Ctrl+E)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="921"/>
+        <source>Go to the &amp;start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="922"/>
+        <source>Move &amp;back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="923"/>
+        <source>Move &amp;forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="924"/>
+        <source>Go to the &amp;end</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="925"/>
+        <source>&amp;View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="926"/>
+        <source>Clock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="928"/>
+        <source>Notation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="929"/>
+        <source>Evaluation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="930"/>
+        <source>Games</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="931"/>
+        <source>P&amp;revious game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="932"/>
+        <source>Ne&amp;xt game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="933"/>
+        <source>&amp;Reset window layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="935"/>
+        <source>Show the &amp;start screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="936"/>
+        <source>The start screen with the progress of loading, when mbChess starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="939"/>
+        <source>Dark design</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="941"/>
+        <source>Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="945"/>
         <source>&amp;Manual</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="962"/>
-        <location filename="../src/app/mainwindow.cpp" line="965"/>
-        <location filename="../src/app/mainwindow.cpp" line="974"/>
+        <location filename="../src/app/mainwindow.cpp" line="1016"/>
+        <location filename="../src/app/mainwindow.cpp" line="1019"/>
+        <location filename="../src/app/mainwindow.cpp" line="1028"/>
         <source>New game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="965"/>
-        <location filename="../src/app/mainwindow.cpp" line="974"/>
-        <location filename="../src/app/mainwindow.cpp" line="1083"/>
+        <location filename="../src/app/mainwindow.cpp" line="1019"/>
+        <location filename="../src/app/mainwindow.cpp" line="1028"/>
+        <location filename="../src/app/mainwindow.cpp" line="1147"/>
+        <location filename="../src/app/mainwindow.cpp" line="1246"/>
         <source>A new game ends this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="969"/>
+        <location filename="../src/app/mainwindow.cpp" line="1023"/>
         <source>New game against &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1082"/>
-        <location filename="../src/app/mainwindow.cpp" line="1083"/>
-        <location filename="../src/app/mainwindow.cpp" line="1102"/>
+        <location filename="../src/app/mainwindow.cpp" line="1146"/>
+        <location filename="../src/app/mainwindow.cpp" line="1147"/>
+        <location filename="../src/app/mainwindow.cpp" line="1336"/>
         <source>Rated game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1093"/>
+        <location filename="../src/app/mainwindow.cpp" line="1157"/>
         <source>Rated game against %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1116"/>
+        <location filename="../src/app/mainwindow.cpp" line="1176"/>
+        <source>Players and business card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1177"/>
+        <source>The player can be changed when the running rated game is over. The changes of the cards are stored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1202"/>
+        <source>Challenge a player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1203"/>
+        <source>A challenge needs a second player. Add players now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1273"/>
+        <source>%1: %2 (White) against %3 (Black).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1293"/>
+        <source>&lt;p&gt;&lt;b&gt;%1 – %2: %3&lt;/b&gt;&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1296"/>
+        <source>&lt;p&gt;mbChess ratings: %1 %2 → %3, %4 %5 → %6&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1307"/>
+        <source>%1. %2: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1308"/>
+        <source>&lt;p&gt;%1 (%2):&lt;br&gt;%3&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1316"/>
+        <source>&lt;p&gt;Next game: %1 – %2&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1320"/>
+        <source>Matches and tournaments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1321"/>
+        <source>&amp;Next game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1322"/>
+        <source>&amp;Table...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1350"/>
         <source>The tutor looks at your move ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1162"/>
+        <location filename="../src/app/mainwindow.cpp" line="1396"/>
         <source>Think again: it is still your move.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1214"/>
+        <location filename="../src/app/mainwindow.cpp" line="1448"/>
         <source>Comment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1214"/>
+        <location filename="../src/app/mainwindow.cpp" line="1448"/>
         <source>Comment after %1:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1391"/>
+        <location filename="../src/app/mainwindow.cpp" line="1625"/>
         <source>Classic (cburnett)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1393"/>
+        <location filename="../src/app/mainwindow.cpp" line="1627"/>
         <source>Crystal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1393"/>
+        <location filename="../src/app/mainwindow.cpp" line="1627"/>
         <source>AmiChess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1394"/>
+        <location filename="../src/app/mainwindow.cpp" line="1628"/>
         <source>Fire</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1394"/>
+        <location filename="../src/app/mainwindow.cpp" line="1628"/>
         <source>Ice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1395"/>
+        <location filename="../src/app/mainwindow.cpp" line="1629"/>
         <source>Marble, brown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1395"/>
+        <location filename="../src/app/mainwindow.cpp" line="1629"/>
         <source>Marble, grey</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1396"/>
+        <location filename="../src/app/mainwindow.cpp" line="1630"/>
         <source>Metal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1396"/>
+        <location filename="../src/app/mainwindow.cpp" line="1630"/>
         <source>Plasma</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1397"/>
+        <location filename="../src/app/mainwindow.cpp" line="1631"/>
         <source>Redwood</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1397"/>
+        <location filename="../src/app/mainwindow.cpp" line="1631"/>
         <source>Water</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1398"/>
+        <location filename="../src/app/mainwindow.cpp" line="1632"/>
         <source>Wood, light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1398"/>
+        <location filename="../src/app/mainwindow.cpp" line="1632"/>
         <source>Wood, parquet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1408"/>
+        <location filename="../src/app/mainwindow.cpp" line="1642"/>
         <source>Board &amp;style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1409"/>
+        <location filename="../src/app/mainwindow.cpp" line="1643"/>
         <source>&amp;Pieces</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1410"/>
+        <location filename="../src/app/mainwindow.cpp" line="1644"/>
         <source>Move &amp;sounds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1411"/>
+        <location filename="../src/app/mainwindow.cpp" line="1645"/>
         <source>&amp;Announce moves</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1412"/>
+        <location filename="../src/app/mainwindow.cpp" line="1646"/>
         <source>&amp;Voice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1413"/>
+        <location filename="../src/app/mainwindow.cpp" line="1647"/>
         <source>Use the &amp;DGT board</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1414"/>
+        <location filename="../src/app/mainwindow.cpp" line="1648"/>
         <source>Take the position from the DG&amp;T board...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1415"/>
+        <location filename="../src/app/mainwindow.cpp" line="1649"/>
         <source>DGT boa&amp;rd settings...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1418"/>
+        <location filename="../src/app/mainwindow.cpp" line="1652"/>
         <source>Automatic (program language)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1418"/>
+        <location filename="../src/app/mainwindow.cpp" line="1652"/>
         <source>German (Thorsten)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1419"/>
+        <location filename="../src/app/mainwindow.cpp" line="1653"/>
         <source>English (LibriTTS)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1419"/>
+        <location filename="../src/app/mainwindow.cpp" line="1653"/>
         <source>English (AmiChess original)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="614"/>
-        <location filename="../src/app/mainwindow.cpp" line="622"/>
-        <location filename="../src/app/mainwindow.cpp" line="1435"/>
-        <location filename="../src/app/mainwindow.cpp" line="1438"/>
-        <location filename="../src/app/mainwindow.cpp" line="1451"/>
-        <location filename="../src/app/mainwindow.cpp" line="1464"/>
-        <location filename="../src/app/mainwindow.cpp" line="1485"/>
-        <location filename="../src/app/mainwindow.cpp" line="1501"/>
-        <location filename="../src/app/mainwindow.cpp" line="1507"/>
+        <location filename="../src/app/mainwindow.cpp" line="644"/>
+        <location filename="../src/app/mainwindow.cpp" line="652"/>
+        <location filename="../src/app/mainwindow.cpp" line="1669"/>
+        <location filename="../src/app/mainwindow.cpp" line="1672"/>
+        <location filename="../src/app/mainwindow.cpp" line="1685"/>
+        <location filename="../src/app/mainwindow.cpp" line="1698"/>
+        <location filename="../src/app/mainwindow.cpp" line="1719"/>
+        <location filename="../src/app/mainwindow.cpp" line="1735"/>
+        <location filename="../src/app/mainwindow.cpp" line="1741"/>
         <source>Open game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1440"/>
+        <location filename="../src/app/mainwindow.cpp" line="1674"/>
         <source>PGN files (*.pgn);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="614"/>
-        <location filename="../src/app/mainwindow.cpp" line="1451"/>
+        <location filename="../src/app/mainwindow.cpp" line="644"/>
+        <location filename="../src/app/mainwindow.cpp" line="1685"/>
         <source>The file could not be opened:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="148"/>
-        <location filename="../src/app/mainwindow.cpp" line="2068"/>
+        <location filename="../src/app/mainwindow.cpp" line="156"/>
+        <location filename="../src/app/mainwindow.cpp" line="2304"/>
         <source>not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="155"/>
+        <location filename="../src/app/mainwindow.cpp" line="163"/>
         <source>checking %1 ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="532"/>
+        <location filename="../src/app/mainwindow.cpp" line="562"/>
         <source>Benchmark finished: the results are in File &gt; Benchmarks &gt; Show results.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="835"/>
-        <location filename="../src/app/mainwindow.cpp" line="2173"/>
+        <location filename="../src/app/mainwindow.cpp" line="883"/>
+        <location filename="../src/app/mainwindow.cpp" line="2409"/>
         <source>Ready</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="854"/>
+        <location filename="../src/app/mainwindow.cpp" line="904"/>
         <source>Manage e&amp;ngines...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="855"/>
+        <location filename="../src/app/mainwindow.cpp" line="905"/>
         <source>&amp;Endgame tablebases...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1464"/>
+        <location filename="../src/app/mainwindow.cpp" line="1698"/>
         <source>The file contains no games.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1498"/>
+        <location filename="../src/app/mainwindow.cpp" line="1732"/>
         <source>Loaded &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1501"/>
+        <location filename="../src/app/mainwindow.cpp" line="1735"/>
         <source>Some moves could not be read:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1526"/>
-        <location filename="../src/app/mainwindow.cpp" line="1536"/>
+        <location filename="../src/app/mainwindow.cpp" line="1760"/>
+        <location filename="../src/app/mainwindow.cpp" line="1770"/>
         <source>Save game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1527"/>
+        <location filename="../src/app/mainwindow.cpp" line="1761"/>
         <source>PGN files (*.pgn)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1536"/>
+        <location filename="../src/app/mainwindow.cpp" line="1770"/>
         <source>The game could not be saved:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1540"/>
+        <location filename="../src/app/mainwindow.cpp" line="1774"/>
         <source>Game saved to &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1564"/>
+        <location filename="../src/app/mainwindow.cpp" line="1798"/>
         <source>&lt;p&gt;It is a rated game: it then counts as lost.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1571"/>
+        <location filename="../src/app/mainwindow.cpp" line="1805"/>
         <source>&amp;Continue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1571"/>
+        <location filename="../src/app/mainwindow.cpp" line="1805"/>
         <source>&amp;Discard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1572"/>
+        <location filename="../src/app/mainwindow.cpp" line="1806"/>
         <source>&amp;Back to the game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1596"/>
-        <location filename="../src/app/mainwindow.cpp" line="2250"/>
+        <location filename="../src/app/mainwindow.cpp" line="1832"/>
+        <location filename="../src/app/mainwindow.cpp" line="2486"/>
         <source>Set up position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1597"/>
+        <location filename="../src/app/mainwindow.cpp" line="1833"/>
         <source>If you apply a new position in the board editor, the game is ended. With &quot;Discard&quot; it goes on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1605"/>
+        <location filename="../src/app/mainwindow.cpp" line="1841"/>
         <source>Position set up. Play it with Play &gt; New game, or look for a mate with Training &gt; Mate search.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1611"/>
+        <location filename="../src/app/mainwindow.cpp" line="1847"/>
         <source>Mate search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1612"/>
+        <location filename="../src/app/mainwindow.cpp" line="1848"/>
         <source>Help from an engine ends the game: the board becomes an analysis board.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1637"/>
+        <location filename="../src/app/mainwindow.cpp" line="1873"/>
         <source>The solution was added to the game (step through it with the right arrow key).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1652"/>
-        <location filename="../src/app/mainwindow.cpp" line="1696"/>
+        <location filename="../src/app/mainwindow.cpp" line="1888"/>
+        <location filename="../src/app/mainwindow.cpp" line="1932"/>
         <source>&amp;Reset progress...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1653"/>
+        <location filename="../src/app/mainwindow.cpp" line="1889"/>
         <source>Find the mate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1654"/>
+        <location filename="../src/app/mainwindow.cpp" line="1890"/>
         <source>Mark all puzzles as unsolved and start again with the easiest ones?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1673"/>
+        <location filename="../src/app/mainwindow.cpp" line="1909"/>
         <source>&amp;Reset results...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1674"/>
+        <location filename="../src/app/mainwindow.cpp" line="1910"/>
         <source>Board and memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1674"/>
+        <location filename="../src/app/mainwindow.cpp" line="1910"/>
         <source>Forget all best times and results?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1697"/>
+        <location filename="../src/app/mainwindow.cpp" line="1933"/>
         <source>Tactics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1698"/>
+        <location filename="../src/app/mainwindow.cpp" line="1934"/>
         <source>Mark all tactics puzzles as unsolved and start again with the easiest ones?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1707"/>
+        <location filename="../src/app/mainwindow.cpp" line="1943"/>
         <source>Repertoire</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1718"/>
+        <location filename="../src/app/mainwindow.cpp" line="1954"/>
         <source>as White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1718"/>
+        <location filename="../src/app/mainwindow.cpp" line="1954"/>
         <source>as Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1721"/>
+        <location filename="../src/app/mainwindow.cpp" line="1957"/>
         <source>Own repertoires (folder)...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1725"/>
+        <location filename="../src/app/mainwindow.cpp" line="1961"/>
         <source>Openings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1725"/>
+        <location filename="../src/app/mainwindow.cpp" line="1961"/>
         <source>Put PGN files with your repertoire (variations allowed) into the folder %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1729"/>
+        <location filename="../src/app/mainwindow.cpp" line="1965"/>
         <source>PGN files with variations in this folder appear here. The tag [Repertoire &quot;White&quot;] or [Repertoire &quot;Black&quot;] says which side it is for.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1731"/>
+        <location filename="../src/app/mainwindow.cpp" line="1967"/>
         <source>Opening book</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1733"/>
+        <location filename="../src/app/mainwindow.cpp" line="1969"/>
         <source>Book moves as &amp;White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1734"/>
+        <location filename="../src/app/mainwindow.cpp" line="1970"/>
         <source>Book moves as &amp;Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1745"/>
-        <location filename="../src/app/mainwindow.cpp" line="1760"/>
-        <location filename="../src/app/mainwindow.cpp" line="1796"/>
-        <location filename="../src/app/mainwindow.cpp" line="1847"/>
-        <location filename="../src/app/mainwindow.cpp" line="1862"/>
-        <location filename="../src/app/mainwindow.cpp" line="1875"/>
+        <location filename="../src/app/mainwindow.cpp" line="1981"/>
+        <location filename="../src/app/mainwindow.cpp" line="1996"/>
+        <location filename="../src/app/mainwindow.cpp" line="2032"/>
+        <location filename="../src/app/mainwindow.cpp" line="2083"/>
+        <location filename="../src/app/mainwindow.cpp" line="2098"/>
+        <location filename="../src/app/mainwindow.cpp" line="2111"/>
         <source>A training task ends this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1811"/>
+        <location filename="../src/app/mainwindow.cpp" line="2047"/>
         <source>Play as &amp;White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1811"/>
+        <location filename="../src/app/mainwindow.cpp" line="2047"/>
         <source>Play as &amp;Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1812"/>
+        <location filename="../src/app/mainwindow.cpp" line="2048"/>
         <source>%1 (record: %n move(s))</source>
         <translation>
             <numerusform>%1 (record: %n move)</numerusform>
@@ -2692,12 +3416,12 @@ Open the DGT board settings?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1815"/>
+        <location filename="../src/app/mainwindow.cpp" line="2051"/>
         <source>The game ends below</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1818"/>
+        <location filename="../src/app/mainwindow.cpp" line="2054"/>
         <source>-%n pawn(s)</source>
         <translation>
             <numerusform>−%n pawn</numerusform>
@@ -2705,12 +3429,12 @@ Open the DGT board settings?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1824"/>
+        <location filename="../src/app/mainwindow.cpp" line="2060"/>
         <source>Engine time per move</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1828"/>
+        <location filename="../src/app/mainwindow.cpp" line="2064"/>
         <source>%n second(s)</source>
         <translation>
             <numerusform>%n second</numerusform>
@@ -2718,268 +3442,268 @@ Open the DGT board settings?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1835"/>
+        <location filename="../src/app/mainwindow.cpp" line="2071"/>
         <source>&amp;Reset records...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1836"/>
+        <location filename="../src/app/mainwindow.cpp" line="2072"/>
         <source>Hold out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1836"/>
+        <location filename="../src/app/mainwindow.cpp" line="2072"/>
         <source>Forget all records?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1934"/>
+        <location filename="../src/app/mainwindow.cpp" line="2170"/>
         <source>DGT board on (Ctrl+D): moves on the board are played here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1935"/>
+        <location filename="../src/app/mainwindow.cpp" line="2171"/>
         <source>No DGT board connected: mbChess uses it as soon as it is plugged in or switched on (Ctrl+D: search now)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1937"/>
+        <location filename="../src/app/mainwindow.cpp" line="2173"/>
         <source>DGT board off (Ctrl+D)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1966"/>
+        <location filename="../src/app/mainwindow.cpp" line="2202"/>
         <source>This mbChess was built without Qt Serial Port, so it cannot talk to a DGT board. Add &quot;Qt Serial Port&quot; to the Qt kit with the Qt Maintenance Tool and build mbChess again (qmake, then build).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2020"/>
-        <location filename="../src/app/mainwindow.cpp" line="2074"/>
+        <location filename="../src/app/mainwindow.cpp" line="2256"/>
+        <location filename="../src/app/mainwindow.cpp" line="2310"/>
         <source>no board found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2021"/>
+        <location filename="../src/app/mainwindow.cpp" line="2257"/>
         <source>No serial port found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2164"/>
+        <location filename="../src/app/mainwindow.cpp" line="2400"/>
         <source>paused while the benchmark runs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2166"/>
+        <location filename="../src/app/mainwindow.cpp" line="2402"/>
         <source>paused: engine against engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2200"/>
+        <location filename="../src/app/mainwindow.cpp" line="2436"/>
         <source>DGT board on %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2202"/>
+        <location filename="../src/app/mainwindow.cpp" line="2438"/>
         <source>Version %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2204"/>
+        <location filename="../src/app/mainwindow.cpp" line="2440"/>
         <source>Black at the connector side</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2209"/>
+        <location filename="../src/app/mainwindow.cpp" line="2445"/>
         <source>Moves on the board are ignored until the run is over.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2216"/>
+        <location filename="../src/app/mainwindow.cpp" line="2452"/>
         <source>✓ matches the game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2217"/>
+        <location filename="../src/app/mainwindow.cpp" line="2453"/>
         <source>The board matches the game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2228"/>
+        <location filename="../src/app/mainwindow.cpp" line="2464"/>
         <source>Board: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2241"/>
+        <location filename="../src/app/mainwindow.cpp" line="2477"/>
         <source>No DGT board is connected (Board &gt; Use the DGT board).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2246"/>
+        <location filename="../src/app/mainwindow.cpp" line="2482"/>
         <source>The DGT board is paused while a benchmark or an engine-against-engine game runs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2251"/>
+        <location filename="../src/app/mainwindow.cpp" line="2487"/>
         <source>If you apply the position of the DGT board, the game is ended. With &quot;Discard&quot; it goes on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2271"/>
-        <location filename="../src/app/mainwindow.cpp" line="2274"/>
+        <location filename="../src/app/mainwindow.cpp" line="2507"/>
+        <location filename="../src/app/mainwindow.cpp" line="2510"/>
         <source>Set position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2271"/>
+        <location filename="../src/app/mainwindow.cpp" line="2507"/>
         <source>A new position from a FEN ends the game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2274"/>
+        <location filename="../src/app/mainwindow.cpp" line="2510"/>
         <source>FEN:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2280"/>
+        <location filename="../src/app/mainwindow.cpp" line="2516"/>
         <source>Invalid FEN</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2280"/>
+        <location filename="../src/app/mainwindow.cpp" line="2516"/>
         <source>The FEN could not be read:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2286"/>
+        <location filename="../src/app/mainwindow.cpp" line="2522"/>
         <source>FEN copied to the clipboard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2296"/>
+        <location filename="../src/app/mainwindow.cpp" line="2532"/>
         <source>The game is over.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2298"/>
+        <location filename="../src/app/mainwindow.cpp" line="2534"/>
         <source>Go to the end of the game to make a move.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2300"/>
+        <location filename="../src/app/mainwindow.cpp" line="2536"/>
         <source>Please wait, the engine is to move.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2313"/>
+        <location filename="../src/app/mainwindow.cpp" line="2549"/>
         <source>&quot;%1&quot; is not a legal move here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2370"/>
-        <location filename="../src/app/mainwindow.cpp" line="2383"/>
+        <location filename="../src/app/mainwindow.cpp" line="2606"/>
+        <location filename="../src/app/mainwindow.cpp" line="2619"/>
         <source>Manual</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2371"/>
+        <location filename="../src/app/mainwindow.cpp" line="2607"/>
         <source>The manual was not found. It belongs in the folder &quot;%1&quot; next to the program.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2384"/>
+        <location filename="../src/app/mainwindow.cpp" line="2620"/>
         <source>No program to show &quot;%1&quot; was found. Please install a PDF viewer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2391"/>
+        <location filename="../src/app/mainwindow.cpp" line="2627"/>
         <source>About mbChess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2417"/>
+        <location filename="../src/app/mainwindow.cpp" line="2653"/>
         <source>%1 &quot;%2&quot;</source>
         <comment>version number and version name</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2467"/>
+        <location filename="../src/app/mainwindow.cpp" line="2703"/>
         <source>%1 vs. %2  (%3/%4)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2471"/>
+        <location filename="../src/app/mainwindow.cpp" line="2707"/>
         <source>Game %1 of %2: %3 against %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2477"/>
+        <location filename="../src/app/mainwindow.cpp" line="2713"/>
         <source>about %1 left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2478"/>
+        <location filename="../src/app/mainwindow.cpp" line="2714"/>
         <source>Expected end: about %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2489"/>
-        <location filename="../src/app/mainwindow.cpp" line="2499"/>
-        <location filename="../src/app/mainwindow.cpp" line="2505"/>
-        <location filename="../src/app/mainwindow.cpp" line="2531"/>
-        <location filename="../src/app/mainwindow.cpp" line="2561"/>
-        <location filename="../src/app/mainwindow.cpp" line="2644"/>
+        <location filename="../src/app/mainwindow.cpp" line="2725"/>
+        <location filename="../src/app/mainwindow.cpp" line="2735"/>
+        <location filename="../src/app/mainwindow.cpp" line="2741"/>
+        <location filename="../src/app/mainwindow.cpp" line="2767"/>
+        <location filename="../src/app/mainwindow.cpp" line="2797"/>
+        <location filename="../src/app/mainwindow.cpp" line="2880"/>
         <source>Engine benchmark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2490"/>
+        <location filename="../src/app/mainwindow.cpp" line="2726"/>
         <source>The benchmark needs at least two engines (menu Engines &gt; Manage engines).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2500"/>
-        <location filename="../src/app/mainwindow.cpp" line="2532"/>
+        <location filename="../src/app/mainwindow.cpp" line="2736"/>
+        <location filename="../src/app/mainwindow.cpp" line="2768"/>
         <source>If you follow the benchmark on the board, this game is &lt;b&gt;ended&lt;/b&gt;: the board shows the benchmark games from the initial position.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2645"/>
+        <location filename="../src/app/mainwindow.cpp" line="2881"/>
         <source>Cancel the running benchmark? The games played so far are kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2710"/>
+        <location filename="../src/app/mainwindow.cpp" line="2946"/>
         <source>No engine analysis while you follow the benchmark.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2711"/>
+        <location filename="../src/app/mainwindow.cpp" line="2947"/>
         <source>No engine analysis during a game: resign or finish it first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2717"/>
+        <location filename="../src/app/mainwindow.cpp" line="2953"/>
         <source>There is no engine (menu Engines &gt; Manage engines).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2747"/>
+        <location filename="../src/app/mainwindow.cpp" line="2983"/>
         <source>No moves possible in this position.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2747"/>
+        <location filename="../src/app/mainwindow.cpp" line="2983"/>
         <source>Analysing...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2771"/>
+        <location filename="../src/app/mainwindow.cpp" line="3007"/>
         <source>depth %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2780"/>
+        <location filename="../src/app/mainwindow.cpp" line="3016"/>
         <source>Analysis: %1 (%n line(s))</source>
         <translation>
             <numerusform>Analysis: %1 (%n line)</numerusform>
@@ -2987,83 +3711,89 @@ Open the DGT board settings?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2783"/>
+        <location filename="../src/app/mainwindow.cpp" line="3019"/>
         <source>- this engine shows only one line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2809"/>
+        <location filename="../src/app/mainwindow.cpp" line="3045"/>
         <source>Endgame tablebases take effect with the next game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2818"/>
+        <location filename="../src/app/mainwindow.cpp" line="3054"/>
         <source>Changed engine settings take effect with the next game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2859"/>
+        <location filename="../src/app/mainwindow.cpp" line="3095"/>
         <source>No game yet: &lt;a href=&quot;new&quot;&gt;start a new game&lt;/a&gt; (%1) or open one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2869"/>
+        <location filename="../src/app/mainwindow.cpp" line="3105"/>
         <source>Set opening: %1 (%2 moves, set up at once).</source>
         <extracomment>%1 = opening name, %2 = number of moves; the benchmark sets these moves up at once</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2882"/>
+        <location filename="../src/app/mainwindow.cpp" line="3118"/>
         <source>The engine is thinking...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2743"/>
-        <location filename="../src/app/mainwindow.cpp" line="2884"/>
+        <location filename="../src/app/mainwindow.cpp" line="2979"/>
+        <location filename="../src/app/mainwindow.cpp" line="3120"/>
         <source>Starting the engine...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2886"/>
+        <location filename="../src/app/mainwindow.cpp" line="3122"/>
         <source>The engine thinks on your time (ponder).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2888"/>
+        <location filename="../src/app/mainwindow.cpp" line="3124"/>
         <source>You are looking at an earlier move (End key: back to the game).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2894"/>
+        <location filename="../src/app/mainwindow.cpp" line="3130"/>
         <source>Tablebase: %1.</source>
         <extracomment>%1 = &quot;White mates in 5 moves&quot;, &quot;Draw&quot; ...</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2933"/>
-        <location filename="../src/app/mainwindow.cpp" line="2945"/>
-        <location filename="../src/app/mainwindow.cpp" line="2950"/>
-        <location filename="../src/app/mainwindow.cpp" line="2951"/>
+        <location filename="../src/app/mainwindow.cpp" line="3169"/>
+        <location filename="../src/app/mainwindow.cpp" line="3177"/>
+        <location filename="../src/app/mainwindow.cpp" line="3188"/>
+        <location filename="../src/app/mainwindow.cpp" line="3193"/>
+        <location filename="../src/app/mainwindow.cpp" line="3194"/>
         <source>Engine: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2940"/>
+        <location filename="../src/app/mainwindow.cpp" line="3175"/>
+        <source>Online game against %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="3183"/>
         <source>Opponent: %1 (about %2 Elo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2941"/>
+        <location filename="../src/app/mainwindow.cpp" line="3184"/>
         <source>Opponent: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2943"/>
+        <location filename="../src/app/mainwindow.cpp" line="3186"/>
         <source>Built-in player, no engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2954"/>
+        <location filename="../src/app/mainwindow.cpp" line="3197"/>
         <source>%n core(s)</source>
         <translation>
             <numerusform>%n core</numerusform>
@@ -3071,95 +3801,95 @@ Open the DGT board settings?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2958"/>
+        <location filename="../src/app/mainwindow.cpp" line="3201"/>
         <source>No game started yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2961"/>
+        <location filename="../src/app/mainwindow.cpp" line="3204"/>
         <source>No engine (human against human)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2560"/>
-        <location filename="../src/app/mainwindow.cpp" line="2879"/>
+        <location filename="../src/app/mainwindow.cpp" line="2796"/>
+        <location filename="../src/app/mainwindow.cpp" line="3115"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2560"/>
-        <location filename="../src/app/mainwindow.cpp" line="2879"/>
+        <location filename="../src/app/mainwindow.cpp" line="2796"/>
+        <location filename="../src/app/mainwindow.cpp" line="3115"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1385"/>
+        <location filename="../src/app/mainwindow.cpp" line="1619"/>
         <source>Grey (mbChess)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1387"/>
+        <location filename="../src/app/mainwindow.cpp" line="1621"/>
         <source>mbChess (classic)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1389"/>
+        <location filename="../src/app/mainwindow.cpp" line="1623"/>
         <source>Wooden discs (mbChess)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1454"/>
+        <location filename="../src/app/mainwindow.cpp" line="1688"/>
         <source>Reading &quot;%1&quot;...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1485"/>
+        <location filename="../src/app/mainwindow.cpp" line="1719"/>
         <source>The game could not be read:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1497"/>
+        <location filename="../src/app/mainwindow.cpp" line="1731"/>
         <source>Game %1 of %2 from &quot;%3&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1563"/>
+        <location filename="../src/app/mainwindow.cpp" line="1797"/>
         <source>&lt;p&gt;A game is running.&lt;/p&gt;&lt;p&gt;%1&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1565"/>
+        <location filename="../src/app/mainwindow.cpp" line="1799"/>
         <source>&lt;p&gt;Your game may contain unsaved data: moves, variations or comments that are not saved in a PGN file yet. If you go on, they are lost.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1568"/>
+        <location filename="../src/app/mainwindow.cpp" line="1802"/>
         <source>&lt;p&gt;Save it first with File &gt; Save game as PGN if you want to keep it.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2041"/>
+        <location filename="../src/app/mainwindow.cpp" line="2277"/>
         <source>looking for the board ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2063"/>
+        <location filename="../src/app/mainwindow.cpp" line="2299"/>
         <source>connecting to %1 ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2075"/>
+        <location filename="../src/app/mainwindow.cpp" line="2311"/>
         <source>mbChess connects as soon as the board is plugged in or switched on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2222"/>
+        <location filename="../src/app/mainwindow.cpp" line="2458"/>
         <source>please play %1 on the board</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2227"/>
+        <location filename="../src/app/mainwindow.cpp" line="2463"/>
         <source>the board differs on %n square(s)</source>
         <translation>
             <numerusform>the board differs on %n square</numerusform>
@@ -3167,47 +3897,47 @@ Open the DGT board settings?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2233"/>
+        <location filename="../src/app/mainwindow.cpp" line="2469"/>
         <source>not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2411"/>
+        <location filename="../src/app/mainwindow.cpp" line="2647"/>
         <source>&lt;h3&gt;mbChess %1&lt;/h3&gt;&lt;p&gt;A chess program for Windows, Linux, macOS and Android.&lt;/p&gt;&lt;p&gt;&amp;copy; Michael Bergmann 2026&lt;/p&gt;&lt;p&gt;Licensed under the GNU General Public License, version 3 or later.&lt;/p&gt;&lt;p&gt;Chess pieces: &quot;cburnett&quot; by Colin M.L. Burnett (GPL-2.0-or-later).&lt;/p&gt;&lt;p&gt;Built with Qt %2.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2506"/>
+        <location filename="../src/app/mainwindow.cpp" line="2742"/>
         <source>&lt;p&gt;The benchmark plays %1 games and can take a long time: up to about &lt;b&gt;%2&lt;/b&gt; (finished about %3).&lt;/p&gt;&lt;p&gt;The engines use the computer heavily meanwhile. You follow the progress in the status bar and can cancel the benchmark at any time (menu File &gt; Benchmarks or the button next to the progress bar).&lt;/p&gt;&lt;p&gt;&lt;b&gt;While the benchmark runs&lt;/b&gt; you cannot start a new game, open games, set up a position, paste a FEN, search for mates, take the position from the DGT board or manage the engines. These menu items are greyed out until the benchmark is finished or cancelled. The DGT board pauses meanwhile.&lt;/p&gt;&lt;p&gt;Start the benchmark now?&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2601"/>
+        <location filename="../src/app/mainwindow.cpp" line="2837"/>
         <source>Benchmark game %1 of %2: %3 against %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2633"/>
+        <location filename="../src/app/mainwindow.cpp" line="2869"/>
         <source>%1 against %2: %3 (%4)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2866"/>
+        <location filename="../src/app/mainwindow.cpp" line="3102"/>
         <source>Starting the engines...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2872"/>
+        <location filename="../src/app/mainwindow.cpp" line="3108"/>
         <source>You are watching: moves are not possible (menu File &gt; Benchmarks).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2880"/>
+        <location filename="../src/app/mainwindow.cpp" line="3116"/>
         <source>%1 to move, in check.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2880"/>
+        <location filename="../src/app/mainwindow.cpp" line="3116"/>
         <source>%1 to move.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3677,299 +4407,299 @@ Open the DGT board settings?</source>
 <context>
     <name>NewGameDialog</name>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="45"/>
+        <location filename="../src/app/newgamedialog.cpp" line="46"/>
         <source>Beginner (about 1350 Elo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="46"/>
+        <location filename="../src/app/newgamedialog.cpp" line="47"/>
         <source>Casual player (about 1600 Elo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="47"/>
+        <location filename="../src/app/newgamedialog.cpp" line="48"/>
         <source>Club player (about 1900 Elo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="48"/>
+        <location filename="../src/app/newgamedialog.cpp" line="49"/>
         <source>Expert (about 2200 Elo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="49"/>
+        <location filename="../src/app/newgamedialog.cpp" line="50"/>
         <source>Master (about 2500 Elo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="50"/>
+        <location filename="../src/app/newgamedialog.cpp" line="51"/>
         <source>Full strength</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="138"/>
+        <location filename="../src/app/newgamedialog.cpp" line="143"/>
         <source>New game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="157"/>
-        <source>Player</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/newgamedialog.cpp" line="158"/>
-        <source>Your &amp;name:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/newgamedialog.cpp" line="162"/>
+        <location filename="../src/app/newgamedialog.cpp" line="175"/>
         <source>&amp;Other engine...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="313"/>
+        <location filename="../src/app/newgamedialog.cpp" line="326"/>
         <source>Engine boo&amp;k:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="408"/>
+        <location filename="../src/app/newgamedialog.cpp" line="421"/>
         <source>No engine found in the folder &quot;%1&quot;. Build the engines or choose one with &quot;Other engine&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="388"/>
+        <location filename="../src/app/newgamedialog.cpp" line="401"/>
         <source>&amp;Engine:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="142"/>
+        <location filename="../src/app/newgamedialog.cpp" line="147"/>
         <source>Engine (computer)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="143"/>
+        <location filename="../src/app/newgamedialog.cpp" line="148"/>
         <source>Human (both sides on this board)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="144"/>
+        <location filename="../src/app/newgamedialog.cpp" line="149"/>
         <source>Engine against engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="147"/>
+        <location filename="../src/app/newgamedialog.cpp" line="152"/>
         <source>&amp;Opponent:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="150"/>
+        <location filename="../src/app/newgamedialog.cpp" line="155"/>
         <source>White (you move first)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="151"/>
+        <location filename="../src/app/newgamedialog.cpp" line="156"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="152"/>
+        <location filename="../src/app/newgamedialog.cpp" line="157"/>
         <source>Random</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="154"/>
+        <location filename="../src/app/newgamedialog.cpp" line="159"/>
         <source>&amp;Your colour:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="163"/>
+        <location filename="../src/app/newgamedialog.cpp" line="165"/>
+        <source>Players are managed under File &gt; Players and business card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/newgamedialog.cpp" line="166"/>
+        <source>&amp;Player:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/newgamedialog.cpp" line="176"/>
         <source>Mana&amp;ge...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="164"/>
+        <location filename="../src/app/newgamedialog.cpp" line="177"/>
         <source>Engine list, names and engine options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="192"/>
+        <location filename="../src/app/newgamedialog.cpp" line="205"/>
         <source>Engine (&amp;Black):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="206"/>
+        <location filename="../src/app/newgamedialog.cpp" line="219"/>
         <source>&amp;Strength:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="211"/>
+        <location filename="../src/app/newgamedialog.cpp" line="224"/>
         <source> of %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="212"/>
+        <location filename="../src/app/newgamedialog.cpp" line="225"/>
         <source>CPU &amp;cores:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="219"/>
+        <location filename="../src/app/newgamedialog.cpp" line="232"/>
         <source>&amp;Hash table:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="230"/>
+        <location filename="../src/app/newgamedialog.cpp" line="243"/>
         <source>&amp;Time control:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="232"/>
+        <location filename="../src/app/newgamedialog.cpp" line="245"/>
         <source>Engine thinks on your time (&amp;ponder), if it can</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="234"/>
+        <location filename="../src/app/newgamedialog.cpp" line="247"/>
         <source>While you think, the engine already searches its answer to the move it expects from you. This makes it stronger. Only at full strength and only for engines that offer it (e.g. Stockfish, Texel, Arasan).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="239"/>
+        <location filename="../src/app/newgamedialog.cpp" line="252"/>
         <source>Always promote to &amp;queen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="242"/>
+        <location filename="../src/app/newgamedialog.cpp" line="255"/>
         <source>Play from the position on the boa&amp;rd</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="243"/>
+        <location filename="../src/app/newgamedialog.cpp" line="256"/>
         <source>Off: the game starts from the initial position.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="248"/>
+        <location filename="../src/app/newgamedialog.cpp" line="261"/>
         <source>Opening book and chessbooks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="267"/>
+        <location filename="../src/app/newgamedialog.cpp" line="280"/>
         <source>Engine also plays from &amp;game databases (chessbooks)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="272"/>
+        <location filename="../src/app/newgamedialog.cpp" line="285"/>
         <source>all databases in the folder &quot;Chessbooks&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="280"/>
+        <location filename="../src/app/newgamedialog.cpp" line="293"/>
         <source>&amp;Chessbook (PGN):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="285"/>
+        <location filename="../src/app/newgamedialog.cpp" line="298"/>
         <source>Moves that scored well in the games of the database are played. Opening books belong in the folder &quot;%1&quot;, databases in &quot;%2&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="307"/>
+        <location filename="../src/app/newgamedialog.cpp" line="320"/>
         <source>Choose an opening book</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="308"/>
-        <location filename="../src/app/newgamedialog.cpp" line="356"/>
+        <location filename="../src/app/newgamedialog.cpp" line="321"/>
+        <location filename="../src/app/newgamedialog.cpp" line="369"/>
         <source>Opening books (*.bin);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="347"/>
+        <location filename="../src/app/newgamedialog.cpp" line="360"/>
         <source>Other file...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="357"/>
+        <location filename="../src/app/newgamedialog.cpp" line="370"/>
         <source>Game databases (*.pgn);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="358"/>
+        <location filename="../src/app/newgamedialog.cpp" line="371"/>
         <source>Choose a file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="388"/>
+        <location filename="../src/app/newgamedialog.cpp" line="401"/>
         <source>Engine (&amp;White):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="471"/>
+        <location filename="../src/app/newgamedialog.cpp" line="484"/>
         <source>Opening book</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="250"/>
+        <location filename="../src/app/newgamedialog.cpp" line="263"/>
         <source>Engine plays from the &amp;opening book</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="255"/>
+        <location filename="../src/app/newgamedialog.cpp" line="268"/>
         <source>built-in book (mbChess)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="300"/>
+        <location filename="../src/app/newgamedialog.cpp" line="313"/>
         <source>Choose...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="263"/>
+        <location filename="../src/app/newgamedialog.cpp" line="276"/>
         <source>&amp;Book (PolyGlot):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="259"/>
-        <location filename="../src/app/newgamedialog.cpp" line="276"/>
+        <location filename="../src/app/newgamedialog.cpp" line="272"/>
+        <location filename="../src/app/newgamedialog.cpp" line="289"/>
         <source>up to move </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="294"/>
+        <location filename="../src/app/newgamedialog.cpp" line="307"/>
         <source>Let the engine use its o&amp;wn book, if it has one</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="298"/>
+        <location filename="../src/app/newgamedialog.cpp" line="311"/>
         <source>engine default (PolyGlot engines: mbChess book)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="321"/>
+        <location filename="../src/app/newgamedialog.cpp" line="334"/>
         <source>&amp;Start game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="411"/>
+        <location filename="../src/app/newgamedialog.cpp" line="424"/>
         <source>This file does not exist or is not executable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="445"/>
+        <location filename="../src/app/newgamedialog.cpp" line="458"/>
         <source>Choose a UCI engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="466"/>
+        <location filename="../src/app/newgamedialog.cpp" line="479"/>
         <source>No engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="466"/>
+        <location filename="../src/app/newgamedialog.cpp" line="479"/>
         <source>Please choose an executable UCI engine first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="471"/>
+        <location filename="../src/app/newgamedialog.cpp" line="484"/>
         <source>The book file &quot;%1&quot; does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3993,93 +4723,810 @@ Open the DGT board settings?</source>
     </message>
 </context>
 <context>
-    <name>RatedGameDialog</name>
+    <name>OnlineController</name>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="120"/>
-        <source>No engine was found. Engines &gt; Manage engines adds one.</source>
+        <location filename="../src/app/online.cpp" line="77"/>
+        <source>Draw offered.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="196"/>
-        <source>won</source>
+        <location filename="../src/app/online.cpp" line="92"/>
+        <source>Rematch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="197"/>
-        <source>draw</source>
+        <location filename="../src/app/online.cpp" line="92"/>
+        <source>A new game ends this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="198"/>
-        <source>lost</source>
+        <location filename="../src/app/online.cpp" line="101"/>
+        <source>Look for a game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="225"/>
-        <location filename="../src/app/ratedgame.cpp" line="269"/>
-        <location filename="../src/app/ratedgame.cpp" line="325"/>
-        <source>Rated game</source>
+        <location filename="../src/app/online.cpp" line="101"/>
+        <source>A game found online ends this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="234"/>
-        <source>You play against an engine held to your rating. The result changes the rating (Elo formula; in the first 20 games by up to 40 points, then by up to 20). Taking back moves and the tutor are off; a game left unfinished counts as lost.</source>
+        <location filename="../src/app/online.cpp" line="134"/>
+        <source>&amp;Online</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="243"/>
-        <location filename="../src/app/ratedgame.cpp" line="303"/>
+        <location filename="../src/app/online.cpp" line="135"/>
+        <source>&amp;FICS (Free Internet Chess Server)...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="136"/>
+        <source>&amp;Lichess (lichess.org)...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="137"/>
+        <source>&amp;Offer a game (own server)...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="138"/>
+        <source>&amp;Join a game of another mbChess...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="139"/>
+        <source>&amp;Invite by email...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="140"/>
+        <source>Show the &amp;online panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="141"/>
+        <source>&amp;Disconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="170"/>
+        <source>Resign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="170"/>
+        <source>Resign this game against %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="216"/>
+        <source>Your opponent offers a draw (panel Online).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="228"/>
+        <source>Challenge from %1 (panel Online).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="239"/>
+        <source>Disconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="240"/>
+        <source>A game is running. Disconnecting ends it (it is lost or aborted). Disconnect anyway?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="257"/>
+        <source>The online game against %1 starts, your game on the board ends.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="310"/>
+        <source>Online game against %1: you play %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="312"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="244"/>
-        <location filename="../src/app/ratedgame.cpp" line="303"/>
+        <location filename="../src/app/online.cpp" line="312"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="245"/>
-        <source>Random</source>
+        <location filename="../src/app/online.cpp" line="375"/>
+        <source>Game over: %1 %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="400"/>
+        <source>FICS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="400"/>
+        <source>Connecting to FICS ends the online game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="412"/>
+        <source>Lichess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="412"/>
+        <source>Connecting to Lichess ends the online game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="427"/>
+        <location filename="../src/app/online.cpp" line="444"/>
+        <source>Offer a game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="427"/>
+        <source>Offering a game ends the online game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="450"/>
+        <source>Waiting for an opponent: join code %1 (panel Online).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="458"/>
+        <source>Join a game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="458"/>
+        <source>Joining a game ends the online game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="475"/>
+        <location filename="../src/app/online.cpp" line="501"/>
+        <location filename="../src/app/online.cpp" line="508"/>
+        <location filename="../src/app/online.cpp" line="513"/>
+        <location filename="../src/app/online.cpp" line="553"/>
+        <source>Invite by email</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="476"/>
+        <source>Address your opponent connects to:
+in the same WLAN this computer&apos;s address,
+over the internet the public address of your router
+(the router must forward port %1 to this computer).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="485"/>
+        <source>Invitation to a game of chess with mbChess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="486"/>
+        <source>Hello,
+
+let&apos;s play a game of chess, %1 against you, mbChess against mbChess.
+
+1. Start mbChess and choose menu Online &gt; Join a game of another mbChess.
+2. Enter address %2, port %3 and the join code %4.
+
+In the same WLAN mbChess also finds my game in the list by itself.
+
+mbChess, the free chess program for Windows, Linux and macOS: %5
+
+See you on the board!
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="502"/>
+        <source>First connect or offer a game (menu Online), then the invitation can say where to find you.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="509"/>
+        <source>You have joined a game; only the mbChess that offers it can invite.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="554"/>
+        <source>No mail program could be opened. The invitation is in the clipboard:
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="514"/>
+        <source>Email address of your opponent (one person):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="527"/>
+        <source>Invitation to a game of chess on FICS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="528"/>
+        <source>Hello,
+
+let&apos;s play a game of chess on FICS, the Free Internet Chess Server. I am logged in as &quot;%1&quot;.
+
+1. Log in on www.freechess.org (as a guest is fine), with mbChess (menu Online &gt; FICS) or another chess program, server freechess.org, port 5000.
+2. Type this command:  match %1 %2 %3
+
+mbChess, the free chess program for Windows, Linux and macOS: %4
+
+See you on the board!
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="537"/>
+        <source>Invitation to a game of chess on Lichess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="538"/>
+        <source>Hello,
+
+let&apos;s play a game of chess on Lichess. My name there is &quot;%1&quot;.
+
+Open this link, log in (a Lichess account is free) and send me the challenge:
+%2
+
+Or, with mbChess: menu Online &gt; Lichess, opponent &quot;%1&quot;, Look for a game.
+
+mbChess, the free chess program for Windows, Linux and macOS: %3
+
+See you on the board!
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="557"/>
+        <source>The invitation is in your mail program, ready to send.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OnlinePanel</name>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="184"/>
+        <source>&amp;Accept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="185"/>
+        <source>Decline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="186"/>
+        <source>Offer &amp;draw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="187"/>
+        <source>Resign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="188"/>
+        <source>Abort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="189"/>
+        <source>Ends the game without a result (only possible in the first moves)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="190"/>
+        <source>Re&amp;match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="191"/>
+        <source>Invite by &amp;email...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="192"/>
+        <source>Opens your mail program with an invitation to a game, for one opponent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="193"/>
+        <source>Dis&amp;connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="194"/>
+        <source>Look for a game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="195"/>
+        <source>Minutes:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="196"/>
+        <source>+ seconds:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="197"/>
+        <source>rated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="198"/>
+        <source>Colour:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="199"/>
+        <source>random</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="200"/>
+        <source>White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="201"/>
+        <source>Black</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="202"/>
+        <source>Opponent:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="284"/>
+        <source>empty: anyone (seek), else challenge this player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="203"/>
+        <source>&amp;Look for a game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="204"/>
+        <source>Stop looking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="205"/>
+        <source>Open seeks and challenges (double-click to play):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="206"/>
+        <source>&amp;Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="207"/>
+        <source>Decline challenge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="208"/>
+        <source>Send</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="221"/>
+        <source>Not connected. Menu Online: FICS, Lichess or a game with another mbChess.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="224"/>
+        <source>%1: not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="225"/>
+        <source>%1: connecting ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="226"/>
+        <source>%1: logging in ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="228"/>
+        <source>%1: connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="229"/>
+        <source>%1: connected as %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="231"/>
+        <source>Looking for an opponent ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="236"/>
+        <source>%1: game running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="246"/>
+        <source>%1 against %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="250"/>
+        <source>, rated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="250"/>
+        <source>, unrated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="251"/>
+        <source>You play White.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="251"/>
+        <source>You play Black.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="280"/>
+        <source>FICS command, e.g. &quot;say hello&quot; or &quot;finger&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="281"/>
+        <source>Message to the opponent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="283"/>
+        <source>empty: anyone (seek), else challenge this Lichess player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="293"/>
+        <source>Challenge: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="349"/>
+        <source>Your opponent offers a draw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PlayerDialog</name>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="37"/>
+        <source>Players and business card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="46"/>
+        <location filename="../src/app/playerdialog.cpp" line="48"/>
+        <source>Good evening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="46"/>
+        <source>Good morning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="47"/>
+        <source>Hello</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="51"/>
+        <source>Who is playing?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="52"/>
+        <source>Welcome to mbChess! Who is playing?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="53"/>
+        <source>%1, %2!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="57"/>
+        <source>&amp;New player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="58"/>
+        <source>&amp;Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="60"/>
+        <source>&amp;Player:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="73"/>
+        <source>Click to choose a photo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="75"/>
+        <source>P&amp;hoto...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="76"/>
+        <source>mbChess picture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="77"/>
+        <source>No own photo: mbChess&apos; picture with the initials</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="92"/>
+        <source>Goes into the PGN tag &quot;Site&quot; of your games</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="95"/>
+        <source>for invitations to online games</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="100"/>
+        <source>none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="101"/>
+        <source>Your rating in a federation (Elo or DWZ), as PGN tag WhiteElo/BlackElo. The mbChess rating of the rated games is shown below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="105"/>
+        <source>&amp;Salutation:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="106"/>
+        <source>&amp;First name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="107"/>
+        <source>&amp;Last name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="108"/>
+        <source>&amp;Town:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="109"/>
+        <source>Clu&amp;b:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="110"/>
+        <source>&amp;E-mail:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="111"/>
+        <source>Co&amp;mputer:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="112"/>
+        <source>Elo/&amp;DWZ:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="114"/>
+        <source>Business card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="121"/>
+        <source>Playing strength</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="133"/>
+        <source>&amp;Apply these presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="134"/>
+        <source>Sets tutor and strength of the opponent for this player now. They can be changed later as usual.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="142"/>
+        <source>Statistic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="151"/>
+        <source>Don&apos;t show at s&amp;tart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="154"/>
+        <source>Ab&amp;out mbChess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/app/playerdialog.cpp" line="244"/>
+        <source>mbChess rating: &lt;b&gt;%1&lt;/b&gt; Elo (%n rated game(s))</source>
+        <translation>
+            <numerusform>mbChess rating: &lt;b&gt;%1&lt;/b&gt; Elo (%n rated game)</numerusform>
+            <numerusform>mbChess rating: &lt;b&gt;%1&lt;/b&gt; Elo (%n rated games)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="245"/>
+        <source>Against the computer: %1&lt;br&gt;Against other players: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="249"/>
+        <source>mbChess rating: &lt;b&gt;%1&lt;/b&gt; Elo (no rated games yet)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="251"/>
+        <source>A new player: the statistic starts with the first game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="326"/>
+        <source>Delete &quot;%1&quot; with the rating and the statistic?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="345"/>
+        <source>Photo of the player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="346"/>
+        <source>Pictures (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="351"/>
+        <source>&quot;%1&quot; is not a picture mbChess can read.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/playerdialog.cpp" line="378"/>
+        <source>&quot;%1&quot; is not an e-mail address.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RatedGameDialog</name>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="154"/>
+        <source>No engine was found. Engines &gt; Manage engines adds one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/ratedgame.cpp" line="258"/>
-        <source>&amp;Colour:</source>
+        <source>won</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/ratedgame.cpp" line="259"/>
+        <source>draw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="260"/>
+        <source>lost</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="287"/>
+        <location filename="../src/app/ratedgame.cpp" line="331"/>
+        <location filename="../src/app/ratedgame.cpp" line="386"/>
+        <source>Rated game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="296"/>
+        <source>You play against an engine held to your rating. The result changes the rating (Elo formula; in the first 20 games by up to 40 points, then by up to 20). Taking back moves and the tutor are off; a game left unfinished counts as lost.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="305"/>
+        <location filename="../src/app/ratedgame.cpp" line="364"/>
+        <source>White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="306"/>
+        <location filename="../src/app/ratedgame.cpp" line="364"/>
+        <source>Black</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="307"/>
+        <source>Random</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="320"/>
+        <source>&amp;Colour:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ratedgame.cpp" line="321"/>
         <source>&amp;Time control:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="262"/>
+        <location filename="../src/app/ratedgame.cpp" line="324"/>
         <source>&amp;Start the game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="263"/>
+        <location filename="../src/app/ratedgame.cpp" line="325"/>
         <source>&amp;Reset rating...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="270"/>
+        <location filename="../src/app/ratedgame.cpp" line="332"/>
         <source>Start again with %1 Elo and forget all rated games?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="291"/>
-        <source>Your rating: %1 Elo</source>
+        <location filename="../src/app/ratedgame.cpp" line="352"/>
+        <source>%1: %2 Elo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="293"/>
+        <location filename="../src/app/ratedgame.cpp" line="354"/>
         <source>No rated games yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/ratedgame.cpp" line="294"/>
+        <location filename="../src/app/ratedgame.cpp" line="355"/>
         <source>%n rated game(s): %1 won, %2 drawn, %3 lost</source>
         <translation>
             <numerusform>%n rated game: %1 won, %2 drawn, %3 lost</numerusform>
@@ -4087,37 +5534,37 @@ Open the DGT board settings?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="302"/>
+        <location filename="../src/app/ratedgame.cpp" line="363"/>
         <source>%1  %2 against %3: %4, %5 → %6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="307"/>
+        <location filename="../src/app/ratedgame.cpp" line="368"/>
         <source>(not finished)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="334"/>
+        <location filename="../src/app/ratedgame.cpp" line="395"/>
         <source>The rated game against %1 was not finished: it counts as lost.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="335"/>
+        <location filename="../src/app/ratedgame.cpp" line="396"/>
         <source>You won the rated game against %1!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="336"/>
+        <location filename="../src/app/ratedgame.cpp" line="397"/>
         <source>The rated game against %1 is drawn.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="337"/>
+        <location filename="../src/app/ratedgame.cpp" line="398"/>
         <source>You lost the rated game against %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ratedgame.cpp" line="339"/>
+        <location filename="../src/app/ratedgame.cpp" line="400"/>
         <source>Your rating: %1 → %2 (%3)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4327,6 +5774,99 @@ Open the DGT board settings?</source>
     <message>
         <location filename="../src/app/chessclock.cpp" line="30"/>
         <source> + %1 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TournamentDialog</name>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="228"/>
+        <source>New tournament</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="232"/>
+        <source>Tournament of %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="234"/>
+        <source>Round robin (everyone plays everyone once)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="235"/>
+        <source>Double round robin (twice, with colours swapped)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="236"/>
+        <source>Swiss system</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="241"/>
+        <source>&amp;Rounds:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="245"/>
+        <source>%1 (%2 Elo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="252"/>
+        <source>R&amp;ated: the games change the mbChess ratings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="258"/>
+        <source>&amp;Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="259"/>
+        <source>&amp;System:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="261"/>
+        <source>&amp;Time control:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="265"/>
+        <source>&amp;Create tournament</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="273"/>
+        <source>&amp;Participants:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="302"/>
+        <source>A tournament needs at least three players (two play a match: Play &gt; Challenge a player).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="308"/>
+        <source>%1 players: at most %2 rounds without repeated games, %3 rounds are usual. Each round is paired when the one before is complete (by points, then rating); with an odd number one player gets a bye (one point).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="317"/>
+        <source>%1 players: %2 rounds, %3 games.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="318"/>
+        <source>With an odd number one player is free in each round.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/eventsdialog.cpp" line="327"/>
+        <source>A tournament needs at least three players.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5343,24 +6883,82 @@ Open the DGT board settings?</source>
     </message>
 </context>
 <context>
+    <name>events</name>
+    <message>
+        <location filename="../src/app/events.cpp" line="381"/>
+        <source>(deleted)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="387"/>
+        <source>Game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="388"/>
+        <source>Match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="389"/>
+        <source>Round robin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="390"/>
+        <source>Swiss system</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="398"/>
+        <source>finished</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="401"/>
+        <source>not played yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="403"/>
+        <source>game %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="405"/>
+        <source>round %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="423"/>
+        <source>no clock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/events.cpp" line="424"/>
+        <source>%1 min + %2 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>main</name>
     <message>
-        <location filename="../src/app/main.cpp" line="61"/>
+        <location filename="../src/app/main.cpp" line="63"/>
         <source>Settings and language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/main.cpp" line="71"/>
+        <location filename="../src/app/main.cpp" line="75"/>
         <source>Looking for a DGT board ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/main.cpp" line="78"/>
+        <location filename="../src/app/main.cpp" line="82"/>
         <source>Opening the game file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/main.cpp" line="81"/>
+        <location filename="../src/app/main.cpp" line="85"/>
         <source>Ready</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5408,6 +7006,404 @@ Open the DGT board settings?</source>
     <message>
         <location filename="../src/libs/engine/xboard.cpp" line="448"/>
         <source>The engine played an illegal move: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>mbc::net::FicsClient</name>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="152"/>
+        <source>Connected to %1, logging in ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="157"/>
+        <source>Connection to FICS lost.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="159"/>
+        <source>Disconnected from FICS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="189"/>
+        <source>Connecting to %1:%2 ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="197"/>
+        <source>FICS: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="249"/>
+        <source>FICS asks for a password for &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="277"/>
+        <source>FICS: wrong password.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="281"/>
+        <source>FICS did not accept the name &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="381"/>
+        <source>Logged in as %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="466"/>
+        <source>The game on the server does not fit the moves here any more: starting from the server&apos;s position.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/fics.cpp" line="528"/>
+        <source>Challenge sent to %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>mbc::net::LanSession</name>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="48"/>
+        <source>No answer from %1 any more.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="48"/>
+        <source>the other mbChess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="93"/>
+        <source>Waiting for an opponent. Address %1, port %2, join code %3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="94"/>
+        <source>(none)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="99"/>
+        <location filename="../src/libs/net/lan.cpp" line="287"/>
+        <source>Connected with %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="113"/>
+        <source>Port %1 cannot be opened: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="179"/>
+        <source>%1 has left.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="179"/>
+        <source>The other mbChess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="209"/>
+        <source>Connection to %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="214"/>
+        <source>Connecting to %1:%2 ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="263"/>
+        <source>Someone tried to join with a wrong join code (%1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="276"/>
+        <source>%1 has joined (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="293"/>
+        <source>The join code is wrong.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="294"/>
+        <source>The other mbChess is already playing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="295"/>
+        <source>The other mbChess is too old or too new for this one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="296"/>
+        <source>The other mbChess refused the connection.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="324"/>
+        <source>%1 would like a rematch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="353"/>
+        <location filename="../src/libs/net/lan.cpp" line="465"/>
+        <source>Draw agreed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="359"/>
+        <source>%1 declines the draw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="362"/>
+        <location filename="../src/libs/net/lan.cpp" line="448"/>
+        <source>White resigns.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="362"/>
+        <location filename="../src/libs/net/lan.cpp" line="448"/>
+        <source>Black resigns.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="364"/>
+        <source>Game aborted by %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="366"/>
+        <location filename="../src/libs/net/lan.cpp" line="486"/>
+        <location filename="../src/libs/net/lan.cpp" line="494"/>
+        <source>White lost on time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="366"/>
+        <location filename="../src/libs/net/lan.cpp" line="486"/>
+        <location filename="../src/libs/net/lan.cpp" line="494"/>
+        <source>Black lost on time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="456"/>
+        <source>Game aborted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="507"/>
+        <source>Rematch requested; waiting for %1 ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lan.cpp" line="563"/>
+        <source>Disconnected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>mbc::net::LichessClient</name>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="55"/>
+        <source>Checkmate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="57"/>
+        <source>Black resigns.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="57"/>
+        <source>White resigns.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="58"/>
+        <source>Stalemate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="59"/>
+        <source>The opponent left the game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="60"/>
+        <source>Draw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="62"/>
+        <source>Black lost on time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="63"/>
+        <source>White lost on time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="64"/>
+        <source>Time is up.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="65"/>
+        <source>Game aborted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="66"/>
+        <source>The game did not start in time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="67"/>
+        <source>Game ended by Lichess (fair play).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="68"/>
+        <source>Game over (%1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="74"/>
+        <source>Lichess AI level %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="147"/>
+        <source>Lichess did not accept the token (wrong, expired or without the right scopes).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="149"/>
+        <source>Lichess: too many requests, please wait a minute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="152"/>
+        <source>Lichess: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="177"/>
+        <source>Connecting to %1 ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="191"/>
+        <source>Logged in as %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="212"/>
+        <source>Connection to Lichess lost.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="214"/>
+        <location filename="../src/libs/net/lichess.cpp" line="539"/>
+        <location filename="../src/libs/net/lichess.cpp" line="541"/>
+        <source>Disconnected from Lichess.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="229"/>
+        <source>Another game of yours is running on Lichess (%1); mbChess plays one game at a time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/libs/net/lichess.cpp" line="248"/>
+        <source>correspondence, %n day(s) per move</source>
+        <translation>
+            <numerusform>correspondence, %n day per move</numerusform>
+            <numerusform>correspondence, %n days per move</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="262"/>
+        <source>Challenge: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="270"/>
+        <source>%1 declined the challenge.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="315"/>
+        <source>The connection to the game was lost.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/libs/net/lichess.cpp" line="358"/>
+        <source>Your opponent left the game. You can claim the win in %n second(s) (Lichess, button on the website).</source>
+        <translation>
+            <numerusform>Your opponent left the game. You can claim the win in %n second (Lichess, button on the website).</numerusform>
+            <numerusform>Your opponent left the game. You can claim the win in %n seconds (Lichess, button on the website).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="360"/>
+        <source>Your opponent left the game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="363"/>
+        <source>Your opponent is back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="457"/>
+        <source>Looking for an opponent: %1+%2 ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="491"/>
+        <source>Challenge sent to %1; waiting for the answer ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="524"/>
+        <source>Messages go to the opponent of a running game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>mbc::net::Session</name>
+    <message>
+        <location filename="../src/libs/net/session.cpp" line="18"/>
+        <source> rated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/session.cpp" line="19"/>
+        <source> unrated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/session.cpp" line="21"/>
+        <source>, plays White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/session.cpp" line="23"/>
+        <source>, plays Black</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5592,6 +7588,88 @@ Open the DGT board settings?</source>
         <location filename="../src/app/opponents.cpp" line="148"/>
         <source>(instead of %1, which is missing)</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>players</name>
+    <message>
+        <location filename="../src/app/players.cpp" line="106"/>
+        <location filename="../src/app/players.cpp" line="115"/>
+        <source>Player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="123"/>
+        <source>Mr %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="125"/>
+        <source>Ms %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="319"/>
+        <source>The picture could not be stored in &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="425"/>
+        <source>Beginner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="426"/>
+        <source>Casual player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="427"/>
+        <source>Club player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="436"/>
+        <source>The tutor is on and speaks up from an inaccuracy on; opponents of &quot;New game&quot; play at about 1000 Elo; rated games start at 800.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="439"/>
+        <source>The tutor is on and speaks up from a mistake on; opponents play at about 1500 Elo; rated games start at 1200.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="442"/>
+        <source>The tutor is off (it only speaks up at blunders when switched on); opponents play at about 2000 Elo; rated games start at 1600.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="451"/>
+        <source>(none)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="452"/>
+        <source>Mr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="453"/>
+        <source>Ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/players.cpp" line="518"/>
+        <source>no games yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/app/players.cpp" line="519"/>
+        <source>%n game(s): %1 won, %2 drawn, %3 lost</source>
+        <translation>
+            <numerusform>%n game: %1 won, %2 drawn, %3 lost</numerusform>
+            <numerusform>%n games: %1 won, %2 drawn, %3 lost</numerusform>
+        </translation>
     </message>
 </context>
 <context>

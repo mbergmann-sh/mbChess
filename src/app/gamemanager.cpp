@@ -96,7 +96,7 @@ void GameManager::setGameOver(bool over, const QString &reason)
 
 bool GameManager::isPlayingMode() const
 {
-    return m_settings.hasEngine() || m_clock->timeControl().enabled();
+    return m_settings.online || m_settings.hasEngine() || m_clock->timeControl().enabled();
 }
 
 bool GameManager::isEngineTurn() const
@@ -115,7 +115,8 @@ bool GameManager::humanMayMove() const
     if (isPlayingMode()) {
         if (m_gameOver || !m_game.isAtLineEnd())
             return false;
-        return !m_settings.isEngineSide(m_game.position().sideToMove());
+        const Color side = m_game.position().sideToMove();
+        return !m_settings.isEngineSide(side) && !m_settings.isRemoteSide(side);
     }
     // Analysis: anywhere, except at the end of a finished game.
     return !(m_gameOver && m_game.currentNode() == mainLineEnd());
@@ -177,6 +178,18 @@ void GameManager::startGame(const GameSettings &settings, const Position &start)
     m_game.setTag(QStringLiteral("Round"), QStringLiteral("-"));
     if (settings.timeControl.enabled())
         m_game.setTag(QStringLiteral("TimeControl"), settings.timeControl.pgnTag());
+    for (auto it = settings.extraTags.constBegin(); it != settings.extraTags.constEnd(); ++it)
+        m_game.setTag(it.key(), it.value());
+    if (settings.online) {
+        if (!settings.onlineEvent.isEmpty())
+            m_game.setTag(QStringLiteral("Event"), settings.onlineEvent);
+        if (!settings.onlineSite.isEmpty())
+            m_game.setTag(QStringLiteral("Site"), settings.onlineSite);
+        if (settings.onlineWhiteElo > 0)
+            m_game.setTag(QStringLiteral("WhiteElo"), QString::number(settings.onlineWhiteElo));
+        if (settings.onlineBlackElo > 0)
+            m_game.setTag(QStringLiteral("BlackElo"), QString::number(settings.onlineBlackElo));
+    }
     m_gameOver = false;
     m_endReason.clear();
     m_engineLine.clear();
@@ -219,6 +232,7 @@ void GameManager::loadGame(const Game &game)
 {
     GameSettings hvh = m_settings;
     hvh.mode = GameSettings::HumanVsHuman;
+    hvh.online = false;
     hvh.builtinPlayer = GameSettings::NoBuiltin;
     hvh.opponentName.clear();
     hvh.engineOptions.clear();
@@ -237,6 +251,7 @@ void GameManager::usePosition(const Position &pos)
 {
     GameSettings hvh = m_settings;
     hvh.mode = GameSettings::HumanVsHuman;
+    hvh.online = false;
     hvh.builtinPlayer = GameSettings::NoBuiltin;
     hvh.opponentName.clear();
     hvh.engineOptions.clear();
@@ -252,6 +267,7 @@ void GameManager::stopPlaying()
     m_clock->stop();
     m_searchNode = -1;
     m_settings.mode = GameSettings::HumanVsHuman; // afterwards the game can be analysed
+    m_settings.online = false;
     m_settings.timeControl = TimeControl();
     m_waitingForGame = false;
 }
@@ -282,10 +298,19 @@ void GameManager::updatePlayerNames()
             : QStringLiteral("%1 (%2)").arg(opponent, engineDisplayName(m_engine));
     }
     QString white, black;
+    if (m_settings.online) {
+        // names from the server; the local engine is named in the engine panel
+        white = m_settings.onlineWhite;
+        black = m_settings.onlineBlack;
+        m_game.setTag(QStringLiteral("White"), white);
+        m_game.setTag(QStringLiteral("Black"), black);
+        emit playerNamesChanged(white, black);
+        return;
+    }
     switch (m_settings.mode) {
     case GameSettings::HumanVsHuman:
-        white = m_game.tag(QStringLiteral("White"));
-        black = m_game.tag(QStringLiteral("Black"));
+        white = m_settings.whiteName.isEmpty() ? m_game.tag(QStringLiteral("White")) : m_settings.whiteName;
+        black = m_settings.blackName.isEmpty() ? m_game.tag(QStringLiteral("Black")) : m_settings.blackName;
         if (white.isEmpty() || white == QLatin1String("?"))
             white = tr("White");
         if (black.isEmpty() || black == QLatin1String("?"))
@@ -305,8 +330,18 @@ void GameManager::updatePlayerNames()
         break;
     }
     if (m_settings.hasEngine()) {
-        m_game.setTag(QStringLiteral("White"), m_settings.mode == GameSettings::HumanBlackVsEngine ? opponentTag : white);
-        m_game.setTag(QStringLiteral("Black"), m_settings.mode == GameSettings::HumanWhiteVsEngine ? opponentTag : black);
+        // the player as "Last name, First name" (PGN), the engine with its name
+        const QString playerTag = m_settings.playerTag.isEmpty() ? player : m_settings.playerTag;
+        const bool humanWhite = m_settings.mode == GameSettings::HumanWhiteVsEngine;
+        const bool humanBlack = m_settings.mode == GameSettings::HumanBlackVsEngine;
+        m_game.setTag(QStringLiteral("White"), humanBlack ? opponentTag : humanWhite ? playerTag : white);
+        m_game.setTag(QStringLiteral("Black"), humanWhite ? opponentTag : humanBlack ? playerTag : black);
+        if ((humanWhite || humanBlack) && m_settings.playerElo > 0)
+            m_game.setTag(humanWhite ? QStringLiteral("WhiteElo") : QStringLiteral("BlackElo"),
+                          QString::number(m_settings.playerElo));
+        if ((humanWhite || humanBlack) && m_settings.opponentElo > 0 && m_settings.builtinPlayer == GameSettings::NoBuiltin)
+            m_game.setTag(humanWhite ? QStringLiteral("BlackElo") : QStringLiteral("WhiteElo"),
+                          QString::number(m_settings.opponentElo));
     }
     emit playerNamesChanged(white, black);
 }
@@ -336,6 +371,10 @@ void GameManager::onFlagFell(Color side)
 {
     if (m_gameOver || m_suspended) // the benchmark decides time forfeits itself
         return;
+    if (m_settings.online) { // the server decides
+        emit onlineFlagFell(side);
+        return;
+    }
     endGame(side == White ? Result::BlackWins : Result::WhiteWins,
             tr("%1 lost on time.").arg(side == White ? tr("White") : tr("Black")));
 }
@@ -350,6 +389,30 @@ void GameManager::applyMove(Move move)
     afterMove();
 }
 
+bool GameManager::applyRemoteMove(Move move)
+{
+    if (m_game.currentNode() != mainLineEnd())
+        m_game.goToNode(mainLineEnd());
+    m_applyingRemote = true;
+    const bool ok = m_game.addMove(move);
+    if (ok)
+        afterMove();
+    m_applyingRemote = false;
+    return ok;
+}
+
+void GameManager::syncClock(qint64 whiteMs, qint64 blackMs, bool running)
+{
+    if (!m_clock->timeControl().enabled() || m_gameOver)
+        return;
+    if (m_clock->isRunning())
+        m_clock->stop(); // otherwise the time since the last start would be taken off the new values
+    m_clock->setRemaining(White, whiteMs);
+    m_clock->setRemaining(Black, blackMs);
+    if (running)
+        m_clock->start(m_game.nodePosition(mainLineEnd()).sideToMove());
+}
+
 void GameManager::afterMove()
 {
     emit movePlayed(m_game.nodeSan(m_game.currentNode()));
@@ -358,6 +421,12 @@ void GameManager::afterMove()
             m_clock->start(m_game.position().sideToMove()); // clock starts after the first move
         else
             m_clock->switchSide();
+    }
+    if (m_settings.online && !m_applyingRemote) {
+        // after the clock switch: the clock shows the times after the move (mbChess opponents get them)
+        const Color mover = ~m_game.position().sideToMove();
+        if (mover != m_settings.remoteColor)
+            emit localMoveMade(toUci(m_game.nodeMove(m_game.currentNode())));
     }
     checkGameEnd();
     emit changed();
@@ -374,8 +443,8 @@ void GameManager::takeBack()
         emit changed();
         return;
     }
-    if (m_settings.engineVsEngine())
-        return; // nothing to take back for a human
+    if (m_settings.engineVsEngine() || m_settings.online)
+        return; // nothing to take back for a human / the server decides
     m_engine->stop(true);
     m_searchNode = -1;
     m_ponderNode = -1;
@@ -404,8 +473,8 @@ void GameManager::moveNow()
 
 void GameManager::resign()
 {
-    if (m_gameOver || m_game.currentNode() != mainLineEnd())
-        return;
+    if (m_gameOver || m_game.currentNode() != mainLineEnd() || m_settings.online)
+        return; // online: the window sends it to the server
     Color loser = m_game.position().sideToMove();
     if (m_settings.hasEngine() && !m_settings.engineVsEngine())
         loser = ~m_settings.engineColor();

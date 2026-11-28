@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "newgamedialog.h"
+#include "players.h"
 #include "enginedialog.h"
 #include "enginemanager.h"
 
@@ -80,7 +81,12 @@ GameSettings GameSettings::load()
     g.mode = Mode(qBound(0, s.value(QStringLiteral("game/mode"), int(HumanWhiteVsEngine)).toInt(), 3));
     g.colorChoice = ColorChoice(qBound(0, s.value(QStringLiteral("game/color"),
                                                   int(g.mode == HumanBlackVsEngine ? PlayBlack : PlayWhite)).toInt(), 2));
-    g.playerName = s.value(QStringLiteral("game/playerName")).toString();
+    const players::Profile player = players::active();
+    g.playerName = player.displayName();
+    g.playerTag = player.pgnName();
+    g.playerElo = player.officialElo;
+    if (!player.city.isEmpty())
+        g.extraTags.insert(QStringLiteral("Site"), player.city);
     g.enginePath = s.value(QStringLiteral("engine/path")).toString();
     if (g.enginePath.isEmpty() || !QFileInfo(g.enginePath).isExecutable())
         g.enginePath = detectEngine();
@@ -110,7 +116,6 @@ void GameSettings::save() const
     QSettings s;
     s.setValue(QStringLiteral("game/mode"), int(mode));
     s.setValue(QStringLiteral("game/color"), int(colorChoice));
-    s.setValue(QStringLiteral("game/playerName"), playerName);
     s.setValue(QStringLiteral("engine/path"), enginePath);
     s.setValue(QStringLiteral("engine/path2"), engine2Path);
     s.setValue(QStringLiteral("engine/elo"), strengthElo);
@@ -153,9 +158,17 @@ NewGameDialog::NewGameDialog(const GameSettings &settings, QWidget *parent)
     m_color->setCurrentIndex(int(settings.colorChoice));
     form->addRow(tr("&Your colour:"), m_color);
 
-    m_name = new QLineEdit(settings.playerName, this);
-    m_name->setPlaceholderText(tr("Player"));
-    form->addRow(tr("Your &name:"), m_name);
+    m_player = new QComboBox(this);
+    for (const players::Profile &p : players::all())
+        m_player->addItem(p.displayName(), p.id);
+    m_player->setCurrentIndex(qMax(0, m_player->findData(players::activeId())));
+    m_player->setToolTip(tr("Players are managed under File > Players and business card"));
+    form->addRow(tr("&Player:"), m_player);
+    connect(this, &QDialog::accepted, this, [this] {
+        const QString id = m_player->currentData().toString();
+        if (id != players::activeId())
+            players::setActive(id);
+    });
 
     m_engine = new QComboBox(this);
     fillEngines(settings.enginePath);
@@ -389,7 +402,7 @@ void NewGameDialog::updateEnabled()
     m_engine2->setVisible(eve);
     m_engine2Label->setVisible(eve);
     m_color->setEnabled(engine && !eve);
-    m_name->setEnabled(!eve);
+    m_player->setEnabled(!eve);
     for (QWidget *w : std::initializer_list<QWidget *>{ m_engine, m_browse, m_strength, m_threads, m_hash,
                                                         m_engineHint, m_useBook, m_useChessbook, m_ownBook, m_chessbookHint })
         w->setEnabled(engine);
@@ -490,7 +503,12 @@ GameSettings NewGameDialog::settings() const
             white = QRandomGenerator::global()->bounded(2) == 0;
         g.mode = white ? GameSettings::HumanWhiteVsEngine : GameSettings::HumanBlackVsEngine;
     }
-    g.playerName = m_name->text().trimmed();
+    const players::Profile player = players::get(m_player->currentData().toString());
+    g.playerName = player.displayName();
+    g.playerTag = player.pgnName();
+    g.playerElo = player.officialElo;
+    if (!player.city.isEmpty())
+        g.extraTags.insert(QStringLiteral("Site"), player.city);
     g.enginePath = m_engine->currentData().toString();
     g.engine2Path = m_engine2->currentData().toString();
     if (g.engine2Path.isEmpty())

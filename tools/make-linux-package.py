@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # mbChess - packs a Linux build (bin/ of the build folder) into
-# install/output/mbChess-<version>-linux-x86_64.tar.gz for the beta testers.
+# install/output/mbChess-<version>-<system>-x86_64.tar.gz for the beta testers
+# (<system> from /etc/os-release, e.g. debian13, ubuntu24.04).
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Usage:
@@ -24,7 +25,7 @@ LINUX_README = """mbChess {version} für Linux (Beta)
 ================================
 
 Entpacken und starten:
-    tar xzf mbChess-{version}-linux-x86_64.tar.gz
+    tar xzf mbChess-{version}-*-x86_64.tar.gz
     cd mbChess-{version}
     ./mbchess
 
@@ -60,12 +61,33 @@ def version():
     return m.group(1)
 
 
+def distro_tag():
+    """Short name of the system the build runs on, from /etc/os-release:
+    "debian13", "ubuntu24.04", "linuxmint22"; Debian testing/sid without a number: the
+    code name ("debianforky"). Empty when unknown. Only [a-z0-9.] (valid in a Debian
+    version and in file names)."""
+    info = {}
+    try:
+        for line in Path("/etc/os-release").read_text(encoding="utf-8").splitlines():
+            if "=" in line:
+                k, v = line.split("=", 1)
+                info[k.strip()] = v.strip().strip('"').strip("'")
+    except OSError:
+        return ""
+    ident = info.get("ID", "")
+    release = info.get("VERSION_ID") or info.get("VERSION_CODENAME", "")
+    tag = re.sub(r"[^a-z0-9.]", "", (ident + release).lower())
+    return tag if ident else ""
+
+
 def pack(ver, build_dir, out_dir):
     bin_dir = Path(build_dir) / "bin"
     if not (bin_dir / "mbchess").is_file():
         sys.exit(f"mbChess-Linux-Paket: {bin_dir / 'mbchess'} not found. Build mbChess first.")
     out_dir.mkdir(parents=True, exist_ok=True)
-    name = f"mbChess-{ver}-linux-x86_64.tar.gz"
+    # built against this system's Qt: the name says which (mbChess-0.1.34-ubuntu24.04-x86_64.tar.gz)
+    tag = distro_tag() or "linux"
+    name = f"mbChess-{ver}-{tag}-x86_64.tar.gz"
     top = f"mbChess-{ver}"
     tmp = out_dir / (name + ".part")
 
@@ -99,7 +121,7 @@ def pack(ver, build_dir, out_dir):
                 add_text(tar, f"{folder}/LIESMICH.txt", text)
         add_text(tar, "LIESMICH-LINUX.txt", LINUX_README.format(version=ver))
     tmp.replace(out_dir / name)
-    say(f"{out_dir / name}")
+    say(f"{(out_dir / name).resolve()}")
     say("upload it into builds/linux/ of the beta download website")
 
 

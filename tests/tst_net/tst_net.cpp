@@ -1,0 +1,323 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Tests of the net library: FICS lines and a whole FICS game against a fake server.
+#include <chesscore/notation.h>
+#include <net/fics.h>
+#include <net/lan.h>
+#include <net/lichess.h>
+
+#include <QJsonObject>
+
+#include <QSignalSpy>
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <QtTest>
+
+// Qt 5 needs this for QSignalSpy::value<Result>() (Qt 6 registers it by itself)
+Q_DECLARE_METATYPE(mbc::Result)
+
+using namespace mbc;
+using namespace mbc::net;
+
+namespace {
+const char *const kStart12 =
+    "<12> rnbqkbnr pppppppp -------- -------- -------- -------- PPPPPPPP RNBQKBNR W -1 1 1 1 1 0 7 GuestTEST GuestB 1 5 3 39 39 "
+    "300000 300000 1 none (0:00.000) none 0 0 0";
+const char *const kAfterE4 =
+    "<12> rnbqkbnr pppppppp -------- -------- ----P--- -------- PPPP-PPP RNBQKBNR B 4 1 1 1 1 0 7 GuestTEST GuestB -1 5 3 39 39 "
+    "300000 300000 1 P/e2-e4 (0:00.000) e4 0 1 0";
+const char *const kAfterE5 =
+    "<12> rnbqkbnr pppp-ppp -------- ----p--- ----P--- -------- PPPP-PPP RNBQKBNR W 4 1 1 1 1 0 7 GuestTEST GuestB 1 5 3 39 39 "
+    "301000 298500 2 P/e7-e5 (0:01.500) e5 0 1 0";
+
+// The server's side of a FICS connection
+class FakeFics : public QObject
+{
+public:
+    QTcpServer server;
+    QTcpSocket *client = nullptr;
+    QStringList received;
+    FakeFics()
+    {
+        server.listen(QHostAddress::LocalHost);
+        connect(&server, &QTcpServer::newConnection, this, [this] {
+            client = server.nextPendingConnection();
+            connect(client, &QTcpSocket::readyRead, this, [this] {
+                while (client->canReadLine())
+                    received << QString::fromLatin1(client->readLine()).trimmed();
+            });
+            // telnet "will echo" before the prompt, as FICS does it
+            client->write("\xff\xfb\x01Welcome to the fake FICS\n\rlogin: ");
+        });
+    }
+    void send(const QByteArray &text) { client->write(text + "\n\r"); }
+    bool waitFor(const QString &line, int ms = 3000)
+    {
+        QElapsedTimer t;
+        t.start();
+        while (t.elapsed() < ms) {
+            if (received.contains(line))
+                return true;
+            QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+        }
+        return received.contains(line);
+    }
+};
+} // namespace
+
+class TestNet : public QObject
+{
+    Q_OBJECT
+private slots:
+    void style12();
+    void style12EnPassantAndCastling();
+    void seekInfo();
+    void moveBetween();
+    void ficsGame();
+    void ndjson();
+    void lichessResults();
+    void lanGame();
+    void lanWrongCode();
+};
+
+void TestNet::style12()
+{
+    Style12 s;
+    QVERIFY(parseStyle12(QLatin1String(kAfterE4), &s));
+    QCOMPARE(s.gameNumber, 7);
+    QCOMPARE(s.white, QStringLiteral("GuestTEST"));
+    QCOMPARE(s.relation, -1);
+    QCOMPARE(s.initialMinutes, 5);
+    QCOMPARE(s.incrementSec, 3);
+    QCOMPARE(s.whiteMs, 300000);
+    QCOMPARE(s.position.toFen(), QStringLiteral("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"));
+    QCOMPARE(s.prettyMove, QStringLiteral("e4"));
+    QVERIFY(!parseStyle12(QStringLiteral("<12> nonsense"), &s));
+}
+
+void TestNet::style12EnPassantAndCastling()
+{
+    // White may take e.p. on d6; only Black's king side castling is left
+    Style12 s;
+    QVERIFY(parseStyle12(QStringLiteral("<12> r---k--r ppp--ppp -------- ---pP--- -------- -------- PPPP-PPP R---K--R W 3 0 0 1 0 0 9 a b 1 5 0 30 30 "
+                                        "1000 1000 10 P/d7-d5 (0:00) d5 0 1 0"),
+                         &s));
+    QCOMPARE(s.position.toFen(), QStringLiteral("r3k2r/ppp2ppp/8/3pP3/8/8/PPPP1PPP/R3K2R w k d6 0 10"));
+}
+
+void TestNet::seekInfo()
+{
+    Offer o;
+    QVERIFY(parseSeekInfo(QStringLiteral("<s> 8 w=visar ti=02 rt=2194  t=4 i=2 r=r tp=blitz c=W rr=0-9999 a=t f=f"), &o));
+    QCOMPARE(o.id, QStringLiteral("8"));
+    QCOMPARE(o.player, QStringLiteral("visar"));
+    QCOMPARE(o.rating, 2194);
+    QCOMPARE(o.baseMs, 240000);
+    QCOMPARE(o.incrementMs, 2000);
+    QVERIFY(o.rated);
+    QCOMPARE(o.color, QStringLiteral("white"));
+    QVERIFY(parseSeekInfo(QStringLiteral("<s> 9 w=GuestX ti=01 rt=0P t=15 i=0 r=u tp=standard c=? rr=0-9999 a=t f=f"), &o));
+    QVERIFY(!o.rated);
+    QVERIFY(o.color.isEmpty());
+    QVERIFY(!parseSeekInfo(QStringLiteral("<s> 10 w=x ti=00 rt=1500 t=3 i=0 r=r tp=suicide c=? rr=0-9999 a=t f=f"), &o));
+}
+
+void TestNet::moveBetween()
+{
+    Position a = Position::startPosition();
+    Position b;
+    QVERIFY(b.setFromFen(QStringLiteral("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1")));
+    QCOMPARE(toUci(net::moveBetween(a, b)), QStringLiteral("e2e4"));
+    QVERIFY(net::moveBetween(b, a).isNull());
+    QCOMPARE(toUci(parseUciLenient(Position::startPosition(), QStringLiteral("e2e4"))), QStringLiteral("e2e4"));
+    Position c;
+    QVERIFY(c.setFromFen(QStringLiteral("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")));
+    QCOMPARE(toUci(parseUciLenient(c, QStringLiteral("e1h1"))), QStringLiteral("e1g1"));
+}
+
+void TestNet::ficsGame()
+{
+    FakeFics fake;
+    FicsClient fics;
+    qRegisterMetaType<mbc::Result>(); // Qt 5: for the spy of gameEnded
+    QSignalSpy started(&fics, &Session::gameStarted);
+    QSignalSpy moves(&fics, &Session::movesChanged);
+    QSignalSpy ended(&fics, &Session::gameEnded);
+    QSignalSpy clocks(&fics, &Session::clocksChanged);
+    QSignalSpy offers(&fics, &Session::offersChanged);
+    fics.connectToServer(QStringLiteral("127.0.0.1"), fake.server.serverPort(), QString(), QString());
+    QVERIFY(fake.waitFor(QStringLiteral("guest")));
+    fake.client->write("Press return to enter the server as \"GuestTEST\":");
+    QVERIFY(fake.waitFor(QString()));
+    fake.send("**** Starting FICS session as GuestTEST(U) ****");
+    QVERIFY(fake.waitFor(QStringLiteral("set style 12")));
+    QTRY_COMPARE(fics.state(), Session::State::Online);
+    QCOMPARE(fics.userName(), QStringLiteral("GuestTEST"));
+    QVERIFY(fake.received.contains(QStringLiteral("iset seekinfo 1")));
+
+    // seeks and a challenge
+    fake.send("fics% <s> 12 w=Somebody ti=00 rt=1650 t=5 i=0 r=u tp=blitz c=? rr=0-9999 a=t f=f");
+    fake.send("<s> 13 w=Other ti=00 rt=1700 t=2 i=12 r=u tp=wild/fr c=? rr=0-9999 a=t f=f");
+    QTRY_COMPARE(fics.offers().size(), 1);
+    fake.send("<sr> 12");
+    QTRY_COMPARE(fics.offers().size(), 0);
+    fake.send("Challenge: GuestB (----) GuestTEST (----) unrated blitz 5 3.");
+    QTRY_COMPARE(fics.offers().size(), 1);
+    QVERIFY(fics.offers().at(0).challenge);
+    fics.acceptOffer(QStringLiteral("GuestB"));
+    QVERIFY(fake.waitFor(QStringLiteral("accept GuestB")));
+
+    // the game
+    fake.send("Creating: GuestTEST (++++) GuestB (++++) unrated blitz 5 3");
+    fake.send("{Game 7 (GuestTEST vs. GuestB) Creating unrated blitz match.}");
+    fake.send(kStart12);
+    QTRY_COMPARE(started.count(), 1);
+    const GameStart g = started.at(0).at(0).value<GameStart>();
+    QCOMPARE(g.localColor, White);
+    QCOMPARE(g.black, QStringLiteral("GuestB"));
+    QCOMPARE(g.baseMs, 300000);
+    QCOMPARE(g.incrementMs, 3000);
+    QVERIFY(g.startFen.isEmpty());
+    QVERIFY(fics.inGame());
+    QVERIFY(fics.offers().isEmpty());
+
+    fics.sendMove(QStringLiteral("e2e4"));
+    QVERIFY(fake.waitFor(QStringLiteral("e4")));
+    QCOMPARE(fics.moves(), QStringList{ QStringLiteral("e2e4") });
+    fake.send(kAfterE4); // the server confirms
+    fake.send(kAfterE5); // and the opponent answers
+    QTRY_COMPARE(fics.moves(), (QStringList{ QStringLiteral("e2e4"), QStringLiteral("e7e5") }));
+    QTRY_VERIFY(!clocks.isEmpty());
+    QCOMPARE(clocks.last().at(0).toLongLong(), 301000);
+    QCOMPARE(clocks.last().at(1).toLongLong(), 298500);
+
+    // an illegal move is taken back
+    fics.sendMove(QStringLiteral("g1f3"));
+    QVERIFY(fake.waitFor(QStringLiteral("Nf3")));
+    QCOMPARE(fics.moves().size(), 3);
+    fake.send("Illegal move (Nf3).");
+    QTRY_COMPARE(fics.moves().size(), 2);
+
+    // a take back by the server (back to the start position)
+    fake.send(kStart12);
+    QTRY_COMPARE(fics.moves().size(), 0);
+
+    QSignalSpy draw(&fics, &Session::drawOffered);
+    fake.send("GuestB offers you a draw.");
+    QTRY_COMPARE(draw.count(), 1);
+    fics.resign();
+    QVERIFY(fake.waitFor(QStringLiteral("resign")));
+    fake.send("{Game 7 (GuestTEST vs. GuestB) GuestTEST resigns} 0-1");
+    QTRY_COMPARE(ended.count(), 1);
+    QCOMPARE(ended.at(0).at(0).value<Result>(), Result::BlackWins);
+    QVERIFY(!fics.inGame());
+    QVERIFY(fics.canRematch());
+}
+
+void TestNet::ndjson()
+{
+    NdjsonReader r;
+    QVERIFY(r.feed("{\"type\":\"gameSta").isEmpty());
+    const QVector<QJsonObject> a = r.feed("rt\",\"n\":1}\n\n\n{\"type\":\"x\"}\n{\"half");
+    QCOMPARE(a.size(), 2);
+    QCOMPARE(a.at(0).value(QLatin1String("type")).toString(), QStringLiteral("gameStart"));
+    QCOMPARE(a.at(0).value(QLatin1String("n")).toInt(), 1);
+    QCOMPARE(a.at(1).value(QLatin1String("type")).toString(), QStringLiteral("x"));
+    QCOMPARE(r.feed("\":true}\n").size(), 1);
+}
+
+void TestNet::lichessResults()
+{
+    QCOMPARE(lichessResult(QStringLiteral("mate"), QStringLiteral("white")), Result::WhiteWins);
+    QCOMPARE(lichessResult(QStringLiteral("resign"), QStringLiteral("black")), Result::BlackWins);
+    QCOMPARE(lichessResult(QStringLiteral("draw"), QString()), Result::Draw);
+    QCOMPARE(lichessResult(QStringLiteral("stalemate"), QString()), Result::Draw);
+    QCOMPARE(lichessResult(QStringLiteral("aborted"), QString()), Result::Unknown);
+    QCOMPARE(lichessResult(QStringLiteral("outoftime"), QString()), Result::Draw);
+}
+
+void TestNet::lanGame()
+{
+    qRegisterMetaType<mbc::Result>();
+    using namespace mbc::net;
+    LanSession host, guest;
+    LanOffer offer;
+    offer.name = QStringLiteral("Micha");
+    offer.hostColor = QStringLiteral("white");
+    offer.minutes = 5;
+    offer.incrementSec = 2;
+    QString error;
+    QVERIFY2(host.startHost(0, offer, &error), qPrintable(error));
+    QVERIFY(host.port() > 0);
+    QCOMPARE(host.joinCode().size(), 5);
+    QSignalSpy hostStart(&host, &Session::gameStarted), guestStart(&guest, &Session::gameStarted);
+    guest.join(QStringLiteral("127.0.0.1"), host.port(), host.joinCode().toLower(), QStringLiteral("Anna"),
+               QStringLiteral("Stockfish"));
+    QTRY_COMPARE(guestStart.count(), 1);
+    QCOMPARE(hostStart.count(), 1);
+    const GameStart g = guestStart.at(0).at(0).value<GameStart>();
+    QCOMPARE(g.localColor, mbc::Black);
+    QCOMPARE(g.white, QStringLiteral("Micha"));
+    QCOMPARE(g.black, QStringLiteral("Stockfish (Anna)"));
+    QCOMPARE(g.baseMs, qint64(300000));
+    QCOMPARE(g.incrementMs, qint64(2000));
+    QVERIFY(host.inGame() && guest.inGame());
+
+    // moves with clocks
+    QSignalSpy guestClocks(&guest, &Session::clocksChanged);
+    host.setClocks(301000, 300000);
+    host.sendMove(QStringLiteral("e2e4"));
+    QTRY_COMPARE(guest.moves(), QStringList{ QStringLiteral("e2e4") });
+    QTRY_VERIFY(!guestClocks.isEmpty());
+    QCOMPARE(guestClocks.last().at(0).toLongLong(), qint64(301000));
+    guest.sendMove(QStringLiteral("e7e5"));
+    QTRY_COMPARE(host.moves().size(), 2);
+
+    // draw offered and declined, then accepted
+    QSignalSpy hostDraw(&host, &Session::drawOffered);
+    guest.offerDraw();
+    QTRY_COMPARE(hostDraw.count(), 1);
+    host.declineDraw();
+    QSignalSpy guestEnd(&guest, &Session::gameEnded), hostEnd(&host, &Session::gameEnded);
+    guest.offerDraw();
+    QTRY_COMPARE(hostDraw.count(), 2);
+    host.offerDraw(); // = accept
+    QTRY_COMPARE(guestEnd.count(), 1);
+    QCOMPARE(guestEnd.at(0).at(0).value<mbc::Result>(), mbc::Result::Draw);
+    QCOMPARE(hostEnd.count(), 1);
+
+    // rematch: colours swap
+    QVERIFY(host.canRematch());
+    guest.rematch();
+    host.rematch();
+    QTRY_COMPARE(guestStart.count(), 2);
+    QCOMPARE(guestStart.at(1).at(0).value<GameStart>().localColor, mbc::White);
+    QTRY_VERIFY(host.inGame());
+
+    // resign
+    guest.resign();
+    QTRY_COMPARE(hostEnd.count(), 2);
+    QCOMPARE(hostEnd.at(1).at(0).value<mbc::Result>(), mbc::Result::BlackWins); // the guest had White
+
+    // the guest leaves: the host waits for the next one
+    guest.disconnectFromServer();
+    QTRY_VERIFY(!host.hasPeer());
+    QCOMPARE(host.state(), Session::State::Online);
+}
+
+void TestNet::lanWrongCode()
+{
+    using namespace mbc::net;
+    LanSession host, guest;
+    LanOffer offer;
+    offer.name = QStringLiteral("Micha");
+    QVERIFY(host.startHost(0, offer));
+    QSignalSpy errors(&guest, &Session::errorOccurred);
+    guest.join(QStringLiteral("127.0.0.1"), host.port(), QStringLiteral("WRONG"), QStringLiteral("Anna"), QString());
+    QTRY_COMPARE(errors.count(), 1);
+    QVERIFY(errors.at(0).at(0).toString().contains(QStringLiteral("code")));
+    QTRY_COMPARE(guest.state(), Session::State::Disconnected);
+    QVERIFY(!host.inGame());
+}
+
+QTEST_GUILESS_MAIN(TestNet)
+#include "tst_net.moc"

@@ -209,14 +209,14 @@ als letzter Build-Schritt: `qmake CONFIG+=installer`. Einzelheiten in
 ### Debian-Paket (Linux)
 
 Unter Linux baut `qmake6 CONFIG+=installer` (bzw. `make` danach) neben dem `.tar.gz` auch ein
-Debian-Paket `install/output/mbchess_<Version>_amd64.deb` (Skript `tools/make-deb.py`, braucht
+Debian-Paket `install/output/mbchess_<Version>~<System>_amd64.deb` im **Quellordner** (nicht im Build-Ordner), z. B. `mbchess_0.1.34~debian13_amd64.deb` oder `mbchess_0.1.34~ubuntu24.04_amd64.deb`; das System liest das Skript aus `/etc/os-release`, `--no-distro` lässt es weg (Skript `tools/make-deb.py`, braucht
 `dpkg-deb`; mit `dpkg-dev` werden die Abhängigkeiten aus den Programmen ermittelt, fehlt es,
 bietet das Skript `tools/install-build-deps.sh` an). Wer das Paket installiert, braucht nichts
 davon: `apt` installiert alle Bibliotheken, die mbChess braucht, selbst mit. Von Hand:
 
 ```
 python3 tools/make-deb.py --build-dir <Build-Ordner>       # --install-deps: vorher Pakete prüfen
-sudo apt install ./install/output/mbchess_<Version>_amd64.deb
+sudo apt install ./install/output/mbchess_<Version>~<System>_amd64.deb
 ```
 
 Das Paket installiert nach `/opt/mbChess` (Programm, Engines ohne Crafty, Sprachaufnahme,
@@ -228,7 +228,7 @@ Handbücher, Datenordner für alle beschreibbar), legt `mbchess` und `mbchess-vo
 `website/` enthält die Downloadseite für Beta-Tester (PHP, mit Download-Zähler). Sie wird
 einmal hochgeladen, danach kommen neue Builds von Hand in `builds/windows/` bzw.
 `builds/linux/`. Unter Linux packt `qmake CONFIG+=installer` den Build als
-`install/output/mbChess-<Version>-linux-x86_64.tar.gz`. Einzelheiten in
+`install/output/mbChess-<Version>-<System>-x86_64.tar.gz`. Einzelheiten in
 [website/README.md](website/README.md).
 
 ## Aufbau

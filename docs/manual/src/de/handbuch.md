@@ -64,9 +64,10 @@ die „mbChess-Hilfe“.
 ## Linux und macOS
 
 Für Debian, Ubuntu und davon abgeleitete Systeme gibt es auf der Download-Seite ein
-Debian-Paket (`mbchess_<Version>_amd64.deb`). Installieren Sie es im Terminal mit
+Debian-Paket für Ihr System, z. B. `mbchess_<Version>~debian13_amd64.deb` für Debian 13 oder
+`mbchess_<Version>~ubuntu24.04_amd64.deb` für Ubuntu 24.04. Installieren Sie es im Terminal mit
 
-    sudo apt install ./mbchess_<Version>_amd64.deb
+    sudo apt install ./mbchess_<Version>~debian13_amd64.deb
 
 `apt` holt dabei die nötigen Qt-6-Bibliotheken gleich mit (Debian 12 und neuer, Ubuntu 24.04
 und neuer). Das Programm liegt danach mit den Engines, der Sprachaufnahme, den Handbüchern
@@ -127,6 +128,7 @@ Anordnung speichert mbChess selbst.
 | **Uhr** | Namen der Spieler und die Bedenkzeit; die Seite am Zug ist hervorgehoben |
 | **Engine** | was die Engine gerade rechnet: Tiefe, Bewertung, Hauptvariante, Geschwindigkeit |
 | **Training** | Aufgabe, Hinweise und Knöpfe einer Trainingsaufgabe (als Karteireiter neben „Engine“) |
+| **Online** | Verbindung, Gesuche, Meldungen und Knöpfe einer Fernpartie (als Karteireiter neben „Engine“) |
 | **Notation** | die Züge der Partie mit Varianten und Kommentaren, darunter die Zugeingabe |
 | **Bewertung** | der Bewertungsgraph der Partie |
 | **Partien** | die Partienliste einer geöffneten Datenbank |
@@ -135,9 +137,10 @@ Anordnung speichert mbChess selbst.
 
 | Menü | Inhalt |
 | --- | --- |
-| **Datei** | Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
-| **Spielen** | Neue Partie, fertige Gegner, Engine gegen Engine, Partie mit Tutor, Wertungspartie |
+| **Datei** | Spieler und Visitenkarte, Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
+| **Spielen** | Neue Partie, fertige Gegner, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere |
 | **Training** | Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Mattsuche |
+| **Online** | Fernpartien auf FICS, Lichess und gegen ein anderes mbChess (eigener Server, WLAN oder Internet), Einladung per E-Mail, Online-Fenster, Verbindung trennen |
 | **Partie** | Zug zurücknehmen, Sofort ziehen, Aufgeben, durch die Partie blättern, Stellung aufbauen |
 | **Engines** | Engine-Analyse, Analyse-Engine und -Zeilen, Engines verwalten, Endspiel-Datenbanken |
 | **Brett** | Brett drehen, Koordinaten, Brettoptik, Figuren, Klänge, Stimme, DGT-Brett |
@@ -155,6 +158,8 @@ Die Statusleiste am unteren Rand ist in Abschnitte geteilt:
 - **Eröffnung:** der ECO-Code und der Name der Eröffnung, bei deutscher Oberfläche mit
   deutschem Namen. Der Tooltip zeigt den internationalen Namen.
 - **Benchmark:** Fortschritt eines laufenden Engine-Benchmarks mit Knopf zum Abbrechen.
+- **Spieler:** der Name des aktiven Spielers. Ein Klick darauf öffnet „Spieler und
+  Visitenkarte“.
 - **DGT:** der Zustand des DGT-Bretts, etwa „✓ stimmt mit der Partie überein“ oder „bitte Sf6
   auf dem Brett ziehen“.
 
@@ -181,7 +186,7 @@ mit den fertigen Gegnern im selben Menü (Kapitel „Das Menü Spielen“).
 | --- | --- |
 | **Gegner** | Engine (Computer), Mensch (beide Seiten an diesem Brett) oder Engine gegen Engine |
 | **Ihre Farbe** | Weiß, Schwarz oder Zufall |
-| **Ihr Name** | erscheint an der Uhr und in der gespeicherten PGN |
+| **Spieler** | wer spielt: einer der Spieler aus „Spieler und Visitenkarte“. Sein Name erscheint an der Uhr und in der gespeicherten PGN; der gewählte Spieler wird zum aktiven Spieler |
 | **Engine** | der Gegner. „Andere Engine…“ wählt eine Programmdatei, „Verwalten…“ öffnet die Engine-Verwaltung |
 | **Spielstärke** | von „Anfänger (etwa 1350 Elo)“ bis „Volle Spielstärke“ |
 | **CPU-Kerne**, **Hash-Tabelle** | Rechenleistung und Speicher der Engine |
@@ -230,7 +235,7 @@ fragen vorher nach.
 # Das Menü Spielen
 
 Das Menü **Spielen** bietet neben „Neue Partie“ fertige Gegner, mit denen eine Partie mit einem
-Klick beginnt. Farbe, Bedenkzeit, Ihr Name, Kerne, Hash und Bücher übernimmt mbChess aus den
+Klick beginnt. Farbe, Bedenkzeit, Kerne, Hash und Bücher übernimmt mbChess aus den
 letzten Einstellungen von „Neue Partie“. Der Tooltip jedes Gegners beschreibt seine Spielweise
 und nennt die Engine, die ihn spielt. Fehlt diese Engine, nimmt mbChess eine passende andere;
 gibt es gar keine, ist der Gegner ausgegraut.
@@ -334,7 +339,9 @@ Wertungspartien. Wählen Sie Farbe und Bedenkzeit und klicken Sie **Partie start
 
 ![Der Dialog „Wertungspartie“](images/rated.png)
 
-- Sie beginnen mit **1200 Elo**. Ihr Gegner ist eine Engine (bevorzugt Texel), die genau auf
+- Jeder Spieler hat seine eigene Wertung (Kapitel „Spieler und Visitenkarte“). Sie beginnen
+  je nach Spielstärke der Visitenkarte mit **800** (Einsteiger), **1200** (Freizeitspieler)
+  oder **1600 Elo** (Vereinsspieler). Ihr Gegner ist eine Engine (bevorzugt Texel), die genau auf
   Ihre aktuelle Wertung eingestellt ist.
 - Nach der Partie ändert sich die Wertung nach der Elo-Formel: in den ersten 20 Partien um bis
   zu 40 Punkte, danach um bis zu 20.
@@ -343,7 +350,108 @@ Wertungspartien. Wählen Sie Farbe und Bedenkzeit und klicken Sie **Partie start
 - Eine nicht beendete Partie (etwa durch eine neue Partie oder das Beenden des Programms)
   zählt als verloren.
 
-**Wertung zurücksetzen …** beginnt wieder mit 1200 Elo und vergisst alle Wertungspartien.
+**Wertung zurücksetzen …** beginnt wieder mit der Startwertung und vergisst alle
+Wertungspartien des aktiven Spielers.
+
+Wertungspartien zwischen zwei Spielern an einem Brett stehen im Abschnitt „Spieler
+herausfordern“.
+
+## Spieler herausfordern
+
+**Spielen → Spieler herausfordern …** startet eine Partie zwischen zwei Spielern dieses
+Computers. Beide spielen am Bildschirmbrett oder an einem DGT-Brett; ohne Engine.
+
+![Spieler herausfordern](images/challenge.png)
+
+- **Herausforderer** und **Gegner**: zwei Spieler aus „Spieler und Visitenkarte“ (Datei-Menü).
+  Gibt es nur einen, bietet mbChess an, weitere anzulegen.
+- **Farbe des Herausforderers**: Weiß, Schwarz oder Zufall (im Match für die erste Partie,
+  danach wechseln die Farben).
+- **Bedenkzeit**: von 5 min + 3 s bis 60 min + 30 s oder ohne Uhr.
+- **Eine Partie (ungewertet)**: zählt nur in der Statistik der Spieler.
+- **Eine Wertungspartie**: die mbChess-Wertungszahlen **beider** Spieler ändern sich nach der
+  Elo-Formel (wie bei der Wertungspartie gegen den Computer). Der Dialog zeigt vorher die
+  erwartete Punktausbeute.
+- **Ein Match über** 2 bis 40 Partien, wahlweise gewertet.
+
+Nach jeder Partie zeigt mbChess das Ergebnis, bei Wertungspartien die neuen Wertungszahlen
+und im Match den Stand; **Nächste Partie** setzt das Match fort, **Tabelle …** öffnet „Matches
+und Turniere“. In der PGN stehen die Spieler als „Nachname, Vorname“, dazu Turniername
+(Event), Runde und der Ort des Weißspielers (Site). Eine abgebrochene Partie (etwa durch eine
+neue Partie) zählt nicht; sie kann später gespielt werden.
+
+## Matches und Turniere
+
+**Spielen → Matches und Turniere …** zeigt alle Herausforderungen, Matches und Turniere: links
+die Liste, rechts Tabelle und Partien des gewählten Eintrags.
+
+![Ein Rundenturnier mit Kreuztabelle](images/roundrobin.png)
+
+- **Herausfordern …** legt eine Partie, Wertungspartie oder ein Match an (wie oben).
+- **Neues Turnier …** legt ein Turnier an: Name, System, Bedenkzeit, gewertet oder nicht und
+  die Teilnehmer (mindestens drei).
+- **Diese Partie spielen** startet die gewählte Partie auf dem Brett (auch per Doppelklick).
+- **Ergebnis eintragen …** trägt das Ergebnis einer Partie ein, die am Holzbrett gespielt
+  wurde; die Partie ist dann mit „(von Hand)“ markiert.
+- **Partien öffnen** öffnet die gespielten Partien des Eintrags als Partiedatenbank.
+- **Löschen** entfernt den Eintrag mit seinen Partien; Wertungszahlen und Statistik bleiben.
+- **Spieler …** öffnet „Spieler und Visitenkarte“.
+
+**Rundenturnier:** jeder spielt gegen jeden, einfach oder doppelt (Hin- und Rückrunde mit
+getauschten Farben). Die Paarungen stehen von Anfang an fest (Berger-Tabellen); bei ungerader
+Teilnehmerzahl ist in jeder Runde einer spielfrei. Die **Kreuztabelle** zeigt jedes Ergebnis
+(1, ½, 0; · für noch offen), die Punkte und die Sonneborn-Berger-Wertung (SB) als erste
+Feinwertung.
+
+**Schweizer System:** eine feste Zahl von Runden (höchstens so viele, dass niemand zweimal
+gegen denselben spielen muss). Die erste Runde wird nach der mbChess-Wertung ausgelost, jede
+weitere, sobald die vorige fertig ist: nach Punkten, innerhalb einer Punktgruppe die obere
+Hälfte gegen die untere, ohne Wiederholung, Weiß an den, der seltener Weiß hatte. Bei
+ungerader Teilnehmerzahl ist der Letzte ohne Freilos spielfrei und bekommt einen Punkt. Die
+Tabelle ordnet nach Punkten, dann **Buchholz** (Summe der Punkte der Gegner) und
+Sonneborn-Berger.
+
+![Ein Turnier nach Schweizer System](images/swiss.png)
+
+Matches und Turniere werden laufend gespeichert und können über mehrere Abende gespielt
+werden.
+
+# Spieler und Visitenkarte
+
+Auf einem Computer können mehrere Personen mit mbChess spielen. Jede bekommt eine
+**Visitenkarte** mit eigener Wertung, Statistik und eigenen Einstellungen. **Datei → Spieler und
+Visitenkarte …** (Strg+Umschalt+P) oder ein Klick auf „Spieler“ in der Statusleiste öffnet
+sie; beim Programmstart erscheint sie ebenfalls und begrüßt den aktiven Spieler.
+
+![Spieler und Visitenkarte](images/players.png)
+
+- **Spieler**: die Liste aller Spieler. **Neuer Spieler** legt einen an, **Löschen** entfernt
+  den gezeigten mit Wertung und Statistik (der letzte bleibt). Mit **OK** wird der gezeigte
+  Spieler zum aktiven Spieler.
+- **Visitenkarte**: Anrede, Vorname, Nachname, Ort, Verein, E-Mail (für Einladungen zu
+  Fernpartien), Computer und eine Wertungszahl des Verbands (Elo/DWZ). Der Name erscheint an
+  der Uhr und als „Nachname, Vorname“ in der PGN, der Ort als „Site“, die Verbandswertung als
+  WhiteElo/BlackElo.
+- **Foto …** (oder ein Klick auf das Bild) wählt ein eigenes Foto; mbChess schneidet es
+  quadratisch zu und speichert eine Kopie. **mbChess-Bild** nimmt wieder das Bild von mbChess
+  mit den Initialen.
+- **Spielstärke**: Einsteiger, Freizeitspieler oder Vereinsspieler. Mit **Diese
+  Voreinstellungen übernehmen** stellt mbChess für den Spieler ein:
+
+| Spielstärke | Tutor | Gegner bei „Neue Partie“ | Start-Wertung |
+| --- | --- | --- | --- |
+| Einsteiger | an, schon bei Ungenauigkeiten | etwa 1000 Elo | 800 |
+| Freizeitspieler | an, bei Fehlern | etwa 1500 Elo | 1200 |
+| Vereinsspieler | aus (eingeschaltet nur bei groben Fehlern) | etwa 2000 Elo | 1600 |
+
+- **Statistik**: die mbChess-Wertung mit der Zahl der Wertungspartien und die Bilanz gegen
+  den Computer und gegen andere Spieler.
+- **Beim Start nicht zeigen**: die Visitenkarte erscheint nicht mehr beim Programmstart.
+- **Impressum** zeigt „Über mbChess“, **Hilfe** dieses Handbuch.
+
+Tutor, Tutor-Stufe, Spielstärke und Bedenkzeit von „Neue Partie“ merkt sich mbChess für jeden
+Spieler; beim Wechsel des Spielers gelten seine Einstellungen. Während einer laufenden
+Wertungspartie lässt sich der Spieler nicht wechseln.
 
 # Das Menü Training
 
@@ -524,6 +632,142 @@ Weitere Aufgaben legen Sie in den Ordner `Training` neben dem Programm:
   zuerst zieht; bei Taktik als sechste Spalte die Themen, etwa `fork pin`).
 - Oder eine CSV-Datei aus der Aufgabendatenbank von lichess.org (`lichess_db_puzzle.csv` oder
   ein Ausschnitt davon); mbChess sortiert die Aufgaben selbst ein.
+
+# Das Menü Online
+
+Im Menü **Online** spielen Sie Fernpartien gegen Menschen an anderen Rechnern: auf FICS, auf
+Lichess oder direkt gegen ein anderes mbChess. Das Brett, das
+DGT-Brett, die Notation und die Uhr arbeiten dabei wie in jeder anderen Partie: Sie ziehen auf
+dem Brett (mit der Maus, über die Zugeingabe oder auf dem DGT-Brett), mbChess schickt den Zug an
+den Server und zeigt den Zug des Gegners, sobald er kommt. Die Uhr stellt mbChess nach jeder
+Meldung des Servers; was der Server sagt, gilt.
+
+Damit niemand mit fremder Hilfe spielt, schaltet mbChess in Fernpartien die Engine-Analyse und
+den Tutor ab, und Züge lassen sich nicht zurücknehmen. Nach dem Ende der Partie ist die Analyse
+wieder möglich, und die Partie lässt sich wie jede andere als PGN speichern (mit den Namen,
+Wertungen und dem Server in den Kopfzeilen).
+
+## Das Fenster Online
+
+Beim Verbinden öffnet sich das Fenster **Online** (als Karteireiter neben „Engine“; wieder
+zu öffnen mit **Online → Online-Fenster zeigen**). Es zeigt:
+
+- oben den Zustand der Verbindung, etwa „FICS: verbunden als GuestABCD“, und während einer
+  Partie die Spieler, die Bedenkzeit und Ihre Farbe,
+- die Knöpfe **Remis anbieten**, **Aufgeben**, **Abbrechen** (beendet die Partie ohne Ergebnis,
+  nur in den ersten Zügen), **Revanche**, **Per E-Mail einladen…** und **Trennen**.
+  Bietet der Gegner Remis an, erscheint darüber eine Zeile mit **Annehmen** und **Ablehnen**,
+- **Partie suchen**: Minuten und Sekunden pro Zug, Farbe, gewertet oder nicht und auf Wunsch
+  ein bestimmter Gegner. Ohne Gegner geht ein offenes Gesuch an alle, mit Gegner eine
+  Herausforderung an diesen Spieler. **Suche beenden** zieht beides zurück,
+- die **offenen Gesuche und Herausforderungen** anderer Spieler. Ein Doppelklick (oder
+  **Spielen**) nimmt ein Gesuch an; eine Herausforderung an Sie steht fett darin und lässt sich
+  auch ablehnen,
+- darunter die Meldungen des Servers und die Nachrichten der Gegner. In der Zeile darunter
+  schreiben Sie dem Gegner (bei FICS: beliebige FICS-Befehle).
+
+**Partie → Aufgeben** und das Aufgeben-Symbol der Werkzeugleiste schicken die Aufgabe an den
+Server. Beginnen Sie während einer Fernpartie eine andere Partie, öffnen eine Datei oder beenden
+mbChess, fragt mbChess vorher; die Fernpartie wird dann abgebrochen (vor dem zweiten Zug) oder
+aufgegeben.
+
+![Eine Partie auf FICS](images/online.png)
+
+## FICS
+
+**Online → FICS (Free Internet Chess Server)…** verbindet mit FICS (`freechess.org`,
+Port 5000), einem freien Schachserver mit Spielern aus aller Welt. Als **Gast** spielen Sie
+sofort, aber nur ungewertete Partien; mit einem kostenlosen Konto von www.freechess.org werden
+Ihre Partien gewertet. Name, Server und Port merkt sich mbChess, das Passwort nicht.
+
+Nach der Anmeldung zeigt das Fenster Online die offenen Gesuche für normales Schach (Blitz,
+Lightning, Standard; Varianten wie Crazyhouse oder Suicide blendet mbChess aus). Nehmen Sie
+eines an oder suchen Sie selbst eine Partie. Läuft Ihre Zeit ab, wertet FICS das selbst; läuft
+die des Gegners ab, fordert mbChess den Sieg ein („flag“).
+
+In die Eingabezeile können Sie jeden FICS-Befehl schreiben, etwa `say Viel Glück!` (an den
+Gegner), `tell Name Text`, `finger Name` (Angaben zu einem Spieler) oder `who` (wer ist da).
+`help` zeigt die Hilfe von FICS.
+
+## Lichess
+
+**Online → Lichess (lichess.org)…** verbindet mit Lichess, dem großen freien Schachserver.
+mbChess spielt dort über die **Board-API** von Lichess: Sie ziehen selbst, auf dem Brett in
+mbChess oder auf dem DGT-Brett. Engines dürfen Ihnen auf Lichess nicht helfen; Partien einer
+Engine (Bot-Konten) bietet mbChess deshalb nicht an.
+
+Lichess verlangt ein Konto (kostenlos) und einen **persönlichen Zugangs-Token**. So erhalten Sie
+ihn:
+
+1. Im Anmeldefenster **Token auf lichess.org erstellen…** anklicken. Die Seite von Lichess öffnet
+   sich mit den Rechten, die mbChess braucht („Play games with the board API“ und „Create, accept,
+   decline challenges“), schon angekreuzt.
+2. Bei Lichess anmelden, unten **Erstellen** klicken und den Token (beginnt mit `lip_`) kopieren.
+3. Den Token in das Feld **Token** einfügen und **Verbinden** klicken.
+
+Mit **Token auf diesem Rechner merken** speichert mbChess den Token in seinen Einstellungen; sonst
+fragt es beim nächsten Mal wieder. Einen Token, den Sie nicht mehr brauchen, löschen Sie auf
+lichess.org unter Einstellungen → API-Zugriffstoken.
+
+Nach der Anmeldung suchen Sie im Fenster Online eine Partie: ohne Gegner ein offenes Gesuch an
+alle (es bleibt bestehen, bis ein Gegner gefunden ist oder Sie **Suche beenden** klicken), mit dem
+Namen eines Lichess-Spielers eine Herausforderung an ihn. Herausforderungen an Sie erscheinen
+fett in der Liste; ein Doppelklick nimmt sie an. Läuft beim Verbinden schon eine Partie Ihres
+Kontos (etwa im Browser begonnen), übernimmt mbChess sie mit allen Zügen. Uhr, Remis, Aufgabe und
+Zeitüberschreitung entscheidet Lichess. In die Eingabezeile schreiben Sie dem Gegner (Chat der
+Partie). **Revanche** fordert den letzten Gegner mit vertauschten Farben erneut heraus.
+
+![Eine Partie auf Lichess](images/lichess.png)
+
+## Gegen ein anderes mbChess (eigener Server)
+
+Zwei mbChess spielen auch direkt miteinander, ohne Schachserver: im selben **WLAN** (oder
+Netzwerk) oder über das **Internet**. Ein mbChess bietet die Partie an, das andere tritt bei. Auf
+jeder Seite spielt ein Mensch (am Brett oder am DGT-Brett) oder eine Engine; so lassen sich auch
+zwei Engines auf zwei Rechnern gegeneinander antreten.
+
+**Partie anbieten.** **Online → Partie anbieten (eigener Server)…** fragt nach Ihrem Namen (aus
+dem aktiven Spieler, siehe Spielerverwaltung), wer hier spielt (Sie selbst oder eine Engine mit
+Spielstärke und Threads), Ihrer Farbe (Weiß, Schwarz oder Zufall), der Bedenkzeit (Minuten und
+Sekunden pro Zug; 0 + 0 spielt ohne Uhr) und dem Port (Vorgabe 16016). Danach wartet mbChess auf
+einen Gegner. Das Fenster Online zeigt die Adresse dieses Rechners, den Port und einen
+fünfstelligen **Beitrittscode**; nur wer den Code kennt, kann beitreten. Nach einer Partie wartet
+mbChess auf den nächsten Gegner, bis Sie **Trennen** klicken.
+
+![Partie anbieten](images/lan-host.png)
+
+**Partie beitreten.** **Online → Partie eines anderen mbChess beitreten…** listet die Partien,
+die im WLAN angeboten werden. Klicken Sie eine an (Adresse und Port werden übernommen), geben Sie
+den Beitrittscode ein und wählen Sie, wer hier spielt. Über das Internet tragen Sie Adresse und
+Port aus der Einladung selbst ein. Sobald die Verbindung steht, beginnt die Partie.
+
+![Partie beitreten](images/lan-join.png)
+
+**Über das Internet.** Der Router des Anbieters muss den Port (TCP, Vorgabe 16016) an dessen
+Rechner weiterleiten („Portweiterleitung“ oder „Portfreigabe“ in den Einstellungen des Routers);
+der Gegner gibt dann die öffentliche Adresse dieses Routers ein (sie steht in den Einstellungen
+des Routers oder auf Seiten wie „Wie ist meine IP“). Eine Firewall auf dem Rechner muss mbChess
+eingehende Verbindungen erlauben; Windows fragt beim ersten Anbieten danach. Für die Suche im
+WLAN nutzt mbChess zusätzlich UDP-Port 16017.
+
+Während der Partie gehen Züge, Uhrzeiten, Remisangebote, Aufgabe, Revanche (mit vertauschten
+Farben) und Nachrichten direkt zwischen den beiden mbChess hin und her. Matt, Patt und Remis nach
+den Regeln erkennen beide Seiten selbst; bricht die Verbindung ab, endet die Partie ohne Ergebnis.
+
+![Eine Partie gegen ein anderes mbChess](images/lan-game.png)
+
+## Per E-Mail einladen
+
+**Online → Per E-Mail einladen…** (auch im Fenster Online) lädt eine Person zu einer Partie
+gegen Sie ein. mbChess fragt nach ihrer E-Mail-Adresse und öffnet Ihr E-Mail-Programm mit
+einer fertigen Einladung, die Sie nur noch abschicken. Bei FICS steht darin, unter welchem Namen
+Sie angemeldet sind und mit welchem Befehl (`match Ihr-Name Minuten Sekunden`) der Eingeladene
+Sie herausfordert, bei Lichess ein Link, der auf lichess.org „Mit einem Freund spielen“ gegen Sie
+öffnet; bei einer selbst angebotenen Partie (eigener Server) Adresse, Port und Beitrittscode.
+Die Adresse fragt mbChess vorher ab: im WLAN die dieses Rechners, über das Internet die
+öffentliche Ihres Routers. Dazu steht darin, wo es mbChess gibt. Die Bedenkzeit nimmt mbChess
+bei FICS und Lichess aus „Partie suchen“. mbChess verschickt selbst nichts; ohne
+E-Mail-Programm legt es die Einladung in die Zwischenablage und zeigt sie an.
 
 # Partien öffnen und speichern
 
@@ -778,6 +1022,9 @@ dem Brett stehen.
 Wird das Brett aus- oder abgesteckt, meldet mbChess das und verbindet sich wieder, sobald es
 antwortet.
 
+Auch in Fernpartien (Menü **Online**) spielen Sie Ihre Züge auf dem DGT-Brett; den Zug des
+Gegners zeigt die Statusleiste wie den einer Engine.
+
 Während eines Engine-Benchmarks und einer Partie Engine gegen Engine pausiert das Brett: Züge
 darauf werden ignoriert, die Statusleiste zeigt „DGT: pausiert …“. Danach arbeitet es von
 selbst wieder.
@@ -811,6 +1058,7 @@ Notation (K D T L S oder K Q R B N).
 | Taste | Befehl |
 | --- | --- |
 | Strg+N | Spielen → Neue Partie |
+| Strg+Umschalt+P | Datei → Spieler und Visitenkarte |
 | Strg+O | Partie öffnen (PGN) |
 | Strg+S | Partie als PGN speichern |
 | Strg+Q | Beenden |
@@ -849,11 +1097,30 @@ Die Einstellungen speichert mbChess unter Windows in der Registry
 und unter macOS in `~/Library/Preferences/com.mbchess.mbChess.plist`. Dort stehen auch Ihre
 Wertung, die Trainingsfortschritte, Bestzeiten und Rekorde.
 
+Die Fotos der Spieler und die Matches und Turniere (je eine `.json`-Datei mit den Paarungen und
+eine `.pgn`-Datei mit den Partien) liegen in den Programmdaten: unter Windows in
+`%APPDATA%\mbChess\mbChess`, unter Linux in `~/.local/share/mbChess/mbChess`, unter macOS in
+`~/Library/Application Support/mbChess/mbChess` (Unterordner `players` und `events`).
+
 # Hilfe bei Problemen
 
 **Die Engine startet nicht.** Prüfen Sie in **Engines → Engines verwalten**, ob die Engine
 antwortet. Eine Engine muss das UCI-Protokoll sprechen; reine XBoard-Engines werden nicht
 unterstützt.
+
+**Keine Verbindung zu FICS.** mbChess braucht eine ausgehende Verbindung zu `freechess.org`,
+Port 5000. Manche Firmen- und Schulnetze sperren diesen Port; dann hilft nur ein anderes Netz.
+Eine Firewall auf dem Rechner muss mbChess ins Internet lassen.
+
+**Lichess nimmt den Token nicht an.** Der Token muss die Rechte „Play games with the board API“
+und „Create, accept, decline challenges“ haben. Erstellen Sie im Anmeldefenster mit **Token auf
+lichess.org erstellen…** einen neuen.
+
+**Das andere mbChess findet meine Partie nicht.** Im WLAN müssen beide Rechner im selben Netz
+sein; manche Gäste-WLANs trennen die Geräte voneinander. Geben Sie dann Adresse und Port von Hand
+ein. Über das Internet braucht der Router des Anbieters eine Portweiterleitung (TCP 16016), und
+die Firewall muss mbChess eingehende Verbindungen erlauben. „Der Beitrittscode ist falsch“: den
+Code aus dem Fenster Online des Anbieters nehmen; er ändert sich bei jedem Anbieten.
 
 **Ich kann nicht ziehen.** Während einer Partie wird nur am Ende gezogen (Ende-Taste). Ist die
 Engine am Zug, warten Sie oder drücken die Leertaste. Beim Verfolgen eines Benchmarks sind

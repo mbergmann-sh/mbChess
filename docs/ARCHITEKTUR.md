@@ -35,9 +35,42 @@ die beim Programmieren gelten.
 | 1 | Brett-Widget, Mensch gegen Mensch, Mensch gegen Stockfish, Uhr, PGN laden/speichern, DE/EN (**erledigt**) |
 | 2 | Farbwahl, andockbare Fenster, Notation mit Varianten (Zugliste), Bewertungsprofil, PGN-Datenbank (Partienliste), .bin-Bücher und Chessbooks, Engine-Verwaltung (**erledigt**) |
 | 3 | Engines bauen (**erledigt**), Installer Windows (**erledigt**, noch ungetestet), Engine-Analyse (**erledigt**), Engine gegen Engine (**erledigt**), Engine-Benchmark/Turnier (**erledigt**), Brett-Editor und Mattsuche (**erledigt**), .deb, .dmg → Release 0.5 |
-| 4 | DGT-Brett (**USB/Bluetooth Classic erledigt**, Android offen), FICS, WLAN |
+| 4 | DGT-Brett (**USB/Bluetooth Classic erledigt**, Android offen), FICS (**erledigt**), Lichess (**erledigt**), WLAN/Internet gegen anderes mbChess (**erledigt**) |
 | 5 | Training und Grundkurs → Release 1.0 |
 | 6 | Android (Lenovo TB125FU, moto g67) |
+
+## Fernpartien (Menü Online)
+
+Bibliothek `src/libs/net` (`QT = core network`): `mbc::net::Session` ist die gemeinsame
+Schnittstelle (Zustand, `GameStart`, Züge als ganze UCI-Liste `movesChanged`, `clocksChanged`,
+`gameEnded`, Gesuche/Herausforderungen `Offer`, Remis, Konsole). `FicsClient` spricht Telnet mit
+FICS (Gast/Konto, `iset ms/seekinfo/nowrap`, `set style 12`), rechnet aus zwei Style-12-Stellungen
+den Zug (`moveBetween`), erkennt Rücknahmen, schickt eigene Züge als SAN und zählt sie sofort
+(„Illegal move“ nimmt sie zurück). Test: `tests/tst_net` mit einem Fake-Server.
+`LichessClient` nutzt nur die Board-API (Fair Play, keine Bot-API): `QNetworkAccessManager` mit
+persönlichem Token (Scopes `board:play`, `challenge:write`), NDJSON-Streams `/api/stream/event`
+und `/api/board/game/stream/{id}` (`NdjsonReader`), Züge/Remis/Aufgabe/Chat als POST, Gesuch als
+offen gehaltener POST `/api/board/seek`, Herausforderungen `/api/challenge/...`. Abgelehnte Züge
+setzen die Zugliste auf den Stand des Servers zurück. `MBCHESS_LICHESS_URL` lenkt auf einen
+Testserver um.
+`LanSession` (`lan.*`) verbindet zwei mbChess direkt („eigener Server“, kein eigenes
+Serverprogramm): der Anbieter lauscht auf TCP 16016 und meldet sich alle 2 s per UDP-Broadcast
+auf Port 16017 (`LanBrowser` sammelt die Meldungen), der Beitretende schickt `hello` mit
+Beitrittscode. Protokoll: ein JSON-Objekt pro Zeile (`hello/welcome/refused/start/move/draw/
+resign/abort/flag/over/chat/rematch/ping`), Züge mit Halbzugnummer und den Uhrzeiten nach dem
+Zug. Der Anbieter lost die Farben aus (Revanche: vertauscht). Matt/Patt/Remis nach Regeln
+erkennt jede Seite selbst (`gameOverOnBoard`). Spielt hier eine Engine, startet
+`OnlineController` die Partie im Modus Mensch-gegen-Engine mit der Engine auf der eigenen Farbe;
+die menschliche Seite ist dann die entfernte.
+
+In der App besitzt `OnlineController` (`online.*`) Session, Menü und Fenster `OnlinePanel`.
+Beim Partiestart startet er im `GameManager` eine Partie mit `GameSettings::online`: die Seite
+`remoteColor` spielt der Gegner, `humanMayMove()` sperrt sie, `afterMove()` meldet eigene Züge
+über `localMoveMade`, `applyRemoteMove()` fügt die des Gegners ein, `syncClock()` stellt die Uhr
+nach dem Server, Zeitablauf geht als `onlineFlagFell` an die Session. `onMovesChanged` vergleicht
+die Liste des Servers mit der Hauptlinie und baut die Partie bei Abweichung neu auf. Das DGT-Brett
+braucht dafür nichts Eigenes (es zieht über `humanMayMove()`/`onBoardMove()`). Analyse und Tutor
+sind in Fernpartien aus (`isPlayingMode()`), Zugrücknahme ebenso.
 
 ## Spielen und Analysieren
 
@@ -119,6 +152,17 @@ merkt sich `GameManager::gameSerial()`: solange die Nummer gleich ist, gehört d
   an, `finish()` rechnet die Elo-Änderung und schreibt den Verlauf; eine offene Partie wird beim
   nächsten Mal als verloren gewertet. `MainWindow` merkt sich die `gameSerial()` der Partie,
   sperrt Zugrücknahme und Tutor und wertet in `onGameEnded()` bzw. `confirmEndGame()` aus.
+- **Spielerverwaltung** (Datei > Spieler und Visitenkarte, 0.1.37): `players.*` (Namespace
+  `players`: Profile in QSettings `players/<id>/...`, aktiver Spieler, Fotos in
+  `<AppData>/players`, Statistik, Voreinstellungen je Spielstärke, `notifier()->activeChanged()`),
+  Dialog `playerdialog.*`. Die Wertung von `rated` liegt je Spieler unter `players/<id>/rated`;
+  Tutor, Gegnerstärke und Bedenkzeit tauscht `players::setActive()` beim Spielerwechsel.
+  `GameSettings::load()` füllt `playerName`/`playerTag`/`Site` aus dem aktiven Profil.
+- **Matches und Turniere** (Menü Spielen, 0.1.37): `events.*` (Partie, Match, Rundenturnier nach
+  Berger, Schweizer System mit Backtracking ohne Wiederholungen, Tabelle mit Buchholz und
+  Sonneborn-Berger; JSON + PGN in `<AppData>/events`), Dialoge `eventsdialog.*`. Das Fenster
+  startet die Partie als Mensch gegen Mensch mit `GameSettings::whiteName/blackName/extraTags`
+  und trägt das Ergebnis in `onGameEnded` ein (`finishEventGame`).
 
 `tools/puzzletool` (nicht im normalen Build) prüft Aufgabendateien mit dem Matt-Löser;
 `tools/make-mate-puzzles.py` wählt aus der Lichess-Datenbank aus.

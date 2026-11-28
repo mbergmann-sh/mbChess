@@ -22,7 +22,14 @@ struct GameSettings
 
     Mode mode = HumanWhiteVsEngine;
     ColorChoice colorChoice = PlayWhite; // what the player picked; "random" is resolved into mode
-    QString playerName;
+    QString playerName;       // on the clock: the active player of the player management
+    QString playerTag;        // in the PGN: "Last name, First name" (empty: playerName)
+    int playerElo = 0;        // PGN WhiteElo/BlackElo of the player (0: no tag)
+    // Two players at one board (matches and tournaments, events.*): their names on the
+    // clock; the PGN tags come with extraTags.
+    QString whiteName;
+    QString blackName;
+    QMap<QString, QString> extraTags; // set after the standard tags (Event, Site, Round, White, ...)
     QString enginePath;       // the engine; in "engine against engine" the one with White
     QString engine2Path;      // "engine against engine": the engine with Black
     int strengthElo = 1600;   // 0 = full strength
@@ -55,7 +62,17 @@ struct GameSettings
     // Without a clock: the engine's time per move in ms (0: 1.5 s when held down, else 3 s).
     int moveTimeMs = 0;
 
+    // A game over the network (menu Online): the opponent plays elsewhere. The local side
+    // is played by the human (mode HumanVsHuman) or by an engine (mode with the engine on
+    // the local colour). Not stored.
+    bool online = false;
+    mbc::Color remoteColor = mbc::Black;
+    QString onlineWhite, onlineBlack;    // names (with rating) for clock and PGN
+    int onlineWhiteElo = 0, onlineBlackElo = 0;
+    QString onlineEvent, onlineSite;
+
     bool hasEngine() const { return mode != HumanVsHuman; }
+    bool isRemoteSide(mbc::Color c) const { return online && c == remoteColor; }
     bool engineVsEngine() const { return mode == EngineVsEngine; }
     // The engine's colour against a human (not used in "engine against engine").
     mbc::Color engineColor() const { return mode == HumanWhiteVsEngine ? mbc::Black : mbc::White; }
@@ -99,7 +116,7 @@ private:
 
     QComboBox *m_mode;     // opponent: human or engine
     QComboBox *m_color;    // the player's colour against the engine
-    QLineEdit *m_name;
+    QComboBox *m_player;   // the player of the player management (becomes the active one)
     QComboBox *m_engine;
     QLabel *m_engineLabel;
     QComboBox *m_engine2;  // "engine against engine": Black
