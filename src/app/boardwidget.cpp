@@ -17,6 +17,8 @@
 #include <QRadialGradient>
 #include <QRandomGenerator>
 #include <QSvgRenderer>
+#include <QVariantAnimation>
+#include <QTextOption>
 #include <QtMath>
 
 using namespace mbc;
@@ -160,6 +162,7 @@ BoardWidget::~BoardWidget() = default;
 
 void BoardWidget::setPosition(const Position &pos)
 {
+    stopAnimation();
     m_position = pos;
     clearSelection();
     update();
@@ -197,6 +200,207 @@ void BoardWidget::clearMarks()
         return;
     m_marks.clear();
     update();
+}
+
+void BoardWidget::addArrow(int from, int to, const QColor &color, bool dashed)
+{
+    if (from < 0 || from >= 64 || to < 0 || to >= 64 || from == to)
+        return;
+    m_arrows.append({ from, to, color, dashed });
+    update();
+}
+
+void BoardWidget::addRect(int corner1, int corner2, const QColor &color)
+{
+    if (corner1 < 0 || corner1 >= 64 || corner2 < 0 || corner2 >= 64)
+        return;
+    m_blocks.append({ corner1, corner2, color });
+    update();
+}
+
+void BoardWidget::setBubble(int sq, const QString &text)
+{
+    m_bubbleSquare = text.isEmpty() ? NoSquare : sq;
+    m_bubbleText = text;
+    update();
+}
+
+void BoardWidget::clearOverlays()
+{
+    m_arrows.clear();
+    m_blocks.clear();
+    m_bubbleSquare = NoSquare;
+    m_bubbleText.clear();
+    update();
+}
+
+Position BoardWidget::positionAfter(const Position &before, Move move)
+{
+    if (move.isNull())
+        return before;
+    if (before.isLegal(move))
+        return before.after(move);
+    // A lesson picture: carry the piece over, whoever is to move.
+    Position p = before;
+    Piece pc = p.pieceAt(move.from());
+    if (pc == NoPiece)
+        return p;
+    if (move.isPromotion())
+        pc = makePiece(colorOf(pc), move.promotion());
+    p.setPiece(move.to(), pc);
+    p.setPiece(move.from(), NoPiece);
+    p.setEnPassantSquare(NoSquare);
+    return p;
+}
+
+void BoardWidget::animateMove(const Position &before, Move move, int ms)
+{
+    stopAnimation();
+    const Position after = positionAfter(before, move);
+    if (move.isNull() || ms <= 0 || !isVisible()) {
+        m_position = after;
+        clearSelection();
+        update();
+        emit animationFinished();
+        return;
+    }
+    m_slides.clear();
+    m_slides.append({ move.from(), move.to(), before.pieceAt(move.from()) });
+    if (move.isCastling() && before.isLegal(move)) {
+        const int rank = move.from() / 8;
+        if (move.flag() == Move::CastleKingSide)
+            m_slides.append({ rank * 8 + 7, rank * 8 + 5, before.pieceAt(rank * 8 + 7) });
+        else
+            m_slides.append({ rank * 8, rank * 8 + 3, before.pieceAt(rank * 8) });
+    }
+    m_capturedSquare = move.to();
+    m_captured = before.pieceAt(move.to());
+    if (move.isEnPassant()) {
+        m_capturedSquare = move.to() + (colorOf(before.pieceAt(move.from())) == White ? -8 : 8);
+        m_captured = before.pieceAt(m_capturedSquare);
+    }
+    if (move.isCastling())
+        m_captured = NoPiece;
+    m_position = after;
+    clearSelection();
+    m_animProgress = 0.0;
+    m_animation = new QVariantAnimation(this);
+    m_animation->setStartValue(0.0);
+    m_animation->setEndValue(1.0);
+    m_animation->setDuration(ms);
+    m_animation->setEasingCurve(QEasingCurve::InOutQuad);
+    connect(m_animation, &QVariantAnimation::valueChanged, this, [this](const QVariant &v) {
+        m_animProgress = v.toReal();
+        update();
+    });
+    connect(m_animation, &QVariantAnimation::finished, this, [this] {
+        stopAnimation();
+        emit animationFinished();
+    });
+    m_animation->start();
+}
+
+void BoardWidget::stopAnimation()
+{
+    if (!m_animation)
+        return;
+    QVariantAnimation *a = m_animation;
+    m_animation = nullptr;
+    a->disconnect(this);
+    a->stop();
+    a->deleteLater();
+    m_slides.clear();
+    m_captured = NoPiece;
+    m_capturedSquare = NoSquare;
+    m_animProgress = 1.0;
+    update();
+}
+
+void BoardWidget::drawArrow(QPainter &p, const Arrow &a)
+{
+    const QPointF from = squareRect(a.from).center();
+    const QPointF to = squareRect(a.to).center();
+    const int df = qAbs(a.to % 8 - a.from % 8), dr = qAbs(a.to / 8 - a.from / 8);
+    QVector<QPointF> points { from };
+    if (df * dr == 2) {   // knight jump: an L, the long leg first
+        const QPointF to2 = to - from;
+        if (dr > df)
+            points.append(QPointF(from.x(), from.y() + to2.y()));
+        else
+            points.append(QPointF(from.x() + to2.x(), from.y()));
+    }
+    points.append(to);
+    QColor c = a.color;
+    if (c.alpha() == 255)
+        c.setAlpha(200);
+    const qreal w = m_squareSize * 0.14;
+    // shorten the last leg for the head
+    const QPointF last = points.at(points.size() - 2);
+    QLineF leg(last, to);
+    const qreal head = m_squareSize * 0.38;
+    if (leg.length() < 1)
+        return;
+    leg.setLength(leg.length() - head * 0.8);
+    QVector<QPointF> shaft = points;
+    shaft.last() = leg.p2();
+    QPen pen(c, w, a.dashed ? Qt::DashLine : Qt::SolidLine, Qt::FlatCap, Qt::RoundJoin);
+    if (a.dashed)
+        pen.setDashPattern({ 1.2, 0.9 });
+    p.setPen(pen);
+    p.setBrush(Qt::NoBrush);
+    p.drawPolyline(shaft.constData(), int(shaft.size()));
+    // head
+    QLineF dir(last, to);
+    dir.setLength(1);
+    const QPointF u(dir.dx(), dir.dy());
+    const QPointF n(-u.y(), u.x());
+    QPolygonF tri;
+    tri << to << to - u * head + n * head * 0.55 << to - u * head - n * head * 0.55;
+    p.setPen(Qt::NoPen);
+    p.setBrush(c);
+    p.drawPolygon(tri);
+}
+
+void BoardWidget::drawBubble(QPainter &p)
+{
+    if (m_bubbleSquare == NoSquare || m_bubbleText.isEmpty())
+        return;
+    const QRectF sq = squareRect(m_bubbleSquare);
+    QFont f = font();
+    f.setPixelSize(qMax(10, int(m_squareSize * 0.24)));
+    p.setFont(f);
+    const qreal maxW = m_squareSize * 3.6;
+    QRectF text = p.boundingRect(QRectF(0, 0, maxW, 1000), Qt::TextWordWrap | Qt::AlignCenter, m_bubbleText);
+    const qreal pad = m_squareSize * 0.14;
+    QRectF box(0, 0, text.width() + 2 * pad, text.height() + 2 * pad);
+    // above the square if there is room, else below
+    const bool above = sq.top() - box.height() - m_squareSize * 0.3 > m_boardRect.top();
+    box.moveCenter(QPointF(sq.center().x(), 0));
+    if (above)
+        box.moveBottom(sq.top() - m_squareSize * 0.25);
+    else
+        box.moveTop(sq.bottom() + m_squareSize * 0.25);
+    if (box.left() < m_boardRect.left())
+        box.moveLeft(m_boardRect.left() + 2);
+    if (box.right() > m_boardRect.right())
+        box.moveRight(m_boardRect.right() - 2);
+    QPainterPath path;
+    path.addRoundedRect(box, pad, pad);
+    QPolygonF tail;
+    const qreal tx = qBound(box.left() + pad * 2, sq.center().x(), box.right() - pad * 2);
+    if (above)
+        tail << QPointF(tx - pad, box.bottom() - 1) << QPointF(tx + pad, box.bottom() - 1)
+             << QPointF(sq.center().x(), sq.top() + m_squareSize * 0.1);
+    else
+        tail << QPointF(tx - pad, box.top() + 1) << QPointF(tx + pad, box.top() + 1)
+             << QPointF(sq.center().x(), sq.bottom() - m_squareSize * 0.1);
+    path.addPolygon(tail);
+    path.setFillRule(Qt::WindingFill);
+    p.setPen(QPen(QColor(60, 110, 160), qMax<qreal>(1.5, m_squareSize * 0.03)));
+    p.setBrush(QColor(255, 255, 250, 245));
+    p.drawPath(path.simplified());
+    p.setPen(QColor(30, 40, 60));
+    p.drawText(box.adjusted(pad, pad, -pad, -pad), Qt::TextWordWrap | Qt::AlignCenter, m_bubbleText);
 }
 
 void BoardWidget::setLastMove(Move move)
@@ -492,7 +696,7 @@ void BoardWidget::paintEvent(QPaintEvent *)
             const qreal w = qMax<qreal>(3.0, m_squareSize * 0.08);
             p.setBrush(Qt::NoBrush);
             p.setPen(QPen(it->color, w));
-            p.drawRect(r.adjusted(w / 2, w / 2, -w / 2, -w / 2));
+            p.drawRoundedRect(r.adjusted(w / 2, w / 2, -w / 2, -w / 2), w * 1.5, w * 1.5);
         } else {
             p.fillRect(r, it->color);
         }
@@ -517,8 +721,34 @@ void BoardWidget::paintEvent(QPaintEvent *)
         const Piece pc = m_position.pieceAt(sq);
         if (pc == NoPiece || (m_dragging && sq == m_selected) || sq == m_dragSource)
             continue;
+        bool sliding = false;
+        for (const Slide &s : m_slides)
+            sliding = sliding || s.to == sq;
+        if (sliding)
+            continue;
         p.drawPixmap(squareRect(sq).topLeft(), piecePixmap(pc, pieceSize));
     }
+    // Animation: the captured piece stays until the mover arrives, the movers slide
+    if (!m_slides.isEmpty()) {
+        if (m_captured != NoPiece && m_animProgress < 0.85)
+            p.drawPixmap(squareRect(m_capturedSquare).topLeft(), piecePixmap(m_captured, pieceSize));
+        for (const Slide &s : m_slides) {
+            if (s.piece == NoPiece)
+                continue;
+            const QPointF a = squareRect(s.from).topLeft(), b = squareRect(s.to).topLeft();
+            p.drawPixmap(a + (b - a) * m_animProgress, piecePixmap(s.piece, pieceSize));
+        }
+    }
+    // Lesson overlays
+    for (const Block &b : m_blocks) {
+        const QRectF r = squareRect(b.a).united(squareRect(b.b));
+        const qreal w = qMax<qreal>(3.0, m_squareSize * 0.07);
+        p.setBrush(Qt::NoBrush);
+        p.setPen(QPen(b.color, w));
+        p.drawRoundedRect(r.adjusted(w / 2, w / 2, -w / 2, -w / 2), w, w);
+    }
+    for (const Arrow &a : m_arrows)
+        drawArrow(p, a);
 
     // Legal targets of the selected piece
     if (m_selected != NoSquare) {
@@ -556,6 +786,7 @@ void BoardWidget::paintEvent(QPaintEvent *)
         const QPixmap pm = piecePixmap(m_position.pieceAt(m_selected), pieceSize);
         p.drawPixmap(m_dragPos - QPointF(pieceSize / 2.0, pieceSize / 2.0), pm);
     }
+    drawBubble(p);
 }
 
 bool BoardWidget::canMoveFrom(int sq) const

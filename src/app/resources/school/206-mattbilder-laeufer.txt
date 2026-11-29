@@ -1,0 +1,118 @@
+# mbChess Schachschule / chess school - part 2, chapter 6
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: matebishop
+part: 2
+order: 6
+title.de: Mattbilder mit dem Läufer
+title.en: Mating patterns with the bishop
+intro.de: Der Läufer setzt meist mit Hilfe anderer Figuren matt, oft über lange Diagonalen.
+intro.en: The bishop usually mates with the help of other pieces, often along long diagonals.
+summary.de: **Merke:** Läufermatts kommen aus der Ferne. Achte auf offene Diagonalen zum König, besonders wenn ein Bauer davor gezogen hat.
+summary.en: **Remember:** bishop mates come from afar. Watch out for open diagonals to the king, especially when a pawn in front of it has moved.
+
+[lesson]
+title.de: Zwei Läufer
+title.en: Two bishops
+text.de: Zwei Läufer nebeneinander setzen den König in der Ecke matt.
+text.en: Two bishops side by side mate the king in the corner.
+fen: 6rk/6pp/8/8/8/8/1B6/1B4K1 w - - 0 1
+frame: arrow b2g7 red
+caption.de: Der Läufer b2 zielt auf die lange Diagonale.
+caption.en: The bishop on b2 aims along the long diagonal.
+frame: fen 6rk/6p1/7p/8/8/8/1B6/1B4K1 w - - 0 1; arrow b1h7 red
+caption.de: Ein Zug wie h6 öffnet die Diagonale nach h7 ...
+caption.en: A move like h6 opens the diagonal to h7 ...
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Läufer matt.
+task.en: Black to move mates with the bishop.
+fen: 5k2/pp6/2pb2Rp/4B1p1/6P1/2P4P/P5BK/4r3 b - - 4 39
+flip: 1
+mate: 1
+frame: darrow f6e5 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt mit dem Läufer matt.
+task.en: White to move mates with the bishop.
+fen: 8/4B3/p3p3/k1K1P1p1/r6p/8/6PP/8 w - - 0 44
+mate: 1
+frame: darrow b4a4 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Läufer matt.
+task.en: Black to move mates with the bishop.
+fen: r2q2k1/2p2pp1/p1Qpr2p/2b5/2P3P1/1PNbP2P/P2B1P2/2KR3R b - - 2 17
+flip: 1
+mate: 1
+frame: darrow e1c1 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt mit dem Läufer matt.
+task.en: White to move mates with the bishop.
+fen: 2r5/5Q1p/p5pk/1p2Bp1b/5P2/P2q4/1P5K/7R w - - 0 34
+mate: 1
+frame: darrow f3d3 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Läufer matt.
+task.en: Black to move mates with the bishop.
+fen: Bn2k3/p4p2/2p3p1/4b3/4P1n1/2N1Bb2/PP3P1P/R4RK1 b - - 2 18
+flip: 1
+mate: 1
+frame: darrow c1e3 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Läufer matt.
+task.en: Black to move mates with the bishop.
+fen: 6n1/1p5k/p1p4b/4p3/QPPpP3/P2P1B2/1B2PK2/6r1 b - - 3 43
+flip: 1
+mate: 1
+frame: darrow e1f2 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen
+title.en: Mate in two
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: 2kr4/pp1n4/2n5/8/5B2/5Q2/5PPP/5BK1 w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen (lichess)
+title.en: Mate in two (lichess)
+task.de: Schwarz am Zug setzt in zwei Zügen matt.
+task.en: Black to move mates in two moves.
+fen: 1R1Q4/5p1p/p5p1/1p1b4/6P1/P4k1P/1P3b2/5K2 b - - 1 34
+flip: 1
+mate: 2
+frame: darrow g1f1 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen (lichess)
+title.en: Mate in two (lichess)
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: k1r5/p4B1p/8/4Bb2/2p2P2/PP4r1/1K1b2p1/6R1 w - - 0 31
+mate: 2
+frame: darrow b5c4 grey

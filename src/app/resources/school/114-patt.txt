@@ -1,0 +1,99 @@
+# mbChess Schachschule / chess school - part 1, chapter 14
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: stalemate
+part: 1
+order: 14
+title.de: Patt
+title.en: Stalemate
+intro.de: Vorsicht, Falle! Wer viel mehr Material hat, kann den Sieg noch verschenken: Hat der Gegner keinen legalen Zug mehr und steht nicht im Schach, ist er **patt**, und die Partie endet remis.
+intro.en: Careful, trap! Even with much more material you can still throw the win away: if the opponent has no legal move and is not in check, it is **stalemate**, and the game is a draw.
+summary.de: **Merke:** Patt = kein legaler Zug, aber kein Schach. Patt ist Remis. Lass dem gegnerischen König immer ein Feld, bis du mattsetzen kannst.
+summary.en: **Remember:** stalemate = no legal move, but no check. Stalemate is a draw. Always leave the enemy king a square until you can give mate.
+
+[lesson]
+title.de: Patt oder matt
+title.en: Stalemate or mate
+text.de: Weiß ist am Zug und kann mit einem Zug mattsetzen. Aber ein falscher Damenzug verschenkt den Sieg.
+text.en: White is to move and can mate in one. But a wrong queen move throws the win away.
+card.title.de: Kein Zug, kein Schach
+card.title.en: No move, no check
+card.de: Der schwarze König steht **nicht** im Schach, hat aber kein Feld mehr. Schwarz kann nicht ziehen: Patt, remis!
+card.en: The black king is **not** in check but has no square left. Black cannot move: stalemate, draw!
+fen: k7/8/1K6/8/8/8/8/2Q5 w - - 0 1
+frame: move c1c7
+caption.de: Dc7?? sieht stark aus ...
+caption.en: Qc7?? looks strong ...
+frame: mark a7 b7 b8 red; frame a8 orange
+caption.de: ... aber Schwarz hat keinen Zug und steht nicht im Schach. Patt!
+caption.en: ... but Black has no move and is not in check. Stalemate!
+frame: fen k7/8/1K6/8/8/8/8/2Q5 w - - 0 1; move c1c8
+caption.de: Richtig ist Dc8#: Schach, und kein Ausweg.
+caption.en: Correct is Qc8#: check, and no way out.
+frame: arrow c8a8 red
+caption.de: Matt!
+caption.en: Mate!
+
+[exercise]
+type: quiz
+title.de: Welcher Zug ist patt?
+title.en: Which move is stalemate?
+done.de: Richtig: Nach Dc7 hat Schwarz keinen Zug und steht nicht im Schach.
+done.en: Correct: after Qc7 Black has no move and is not in check.
+question.de: Welcher weiße Zug führt zum Patt?
+question.en: Which white move leads to stalemate?
+option.de: Dc8
+option.de: Dc7
+option.de: Db1
+option.en: Qc8
+option.en: Qc7
+option.en: Qb1
+fen: k7/8/1K6/8/8/8/8/2Q5 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Patt oder matt?
+title.en: Stalemate or mate?
+done.de: Nein, das ist Patt: Schwarz steht nicht im Schach und hat keinen Zug.
+done.en: No, it is stalemate: Black is not in check and has no move.
+question.de: Ist das matt?
+question.en: Is this mate?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+answer: 2
+
+[exercise]
+type: mate
+title.de: Lass ihm Luft
+title.en: Give him air
+task.de: Setz matt, aber pass auf: Fast jeder Zug ist hier patt!
+task.en: Give mate, but beware: almost every move here is stalemate!
+hint.de: Der schwarze König hat kein Feld mehr. Gib ihm zuerst eines, dann komm mit dem König heran.
+hint.en: The black king has no square left. Give it one first, then bring your king closer.
+card.title.de: Vorsicht Patt
+card.title.en: Watch out for stalemate
+card.de: Vor dem Matt muss der Gegner noch ziehen können. Hat er keinen Zug, ist es Patt.
+card.en: Before the mate the opponent must still be able to move. If he has no move, it is stalemate.
+fen: k7/2Q5/8/1K6/8/8/8/8 w - - 0 1
+limit: 4
+
+[exercise]
+type: draw
+title.de: Der wilde Turm
+title.en: The mad rook
+task.de: Du hast Schwarz und stehst auf Verlust. Rette dich mit Patt oder Dauerschach! Halte zehn Züge durch.
+task.en: You have Black and are losing. Save yourself with stalemate or perpetual check! Hold out for ten moves.
+hint.de: Dein König kann sich nicht bewegen. Wird der Turm geschlagen, ist es Patt. Gib also immer Schach!
+hint.en: Your king cannot move. If the rook is taken, it is stalemate. So always give check!
+card.title.de: Der wilde Turm
+card.title.en: The mad rook
+card.de: Ein Turm, der unaufhörlich Schach gibt und genommen werden will, heißt **wilder Turm**. Nimmt Weiß ihn, ist Schwarz patt.
+card.en: A rook that keeps giving check and wants to be taken is called a **mad rook**. If White takes it, Black is stalemated.
+fen: 8/8/8/8/8/1Q6/7r/k1K5 b - - 0 1
+flip: 1
+count: 10
+opp: engine
+side: b

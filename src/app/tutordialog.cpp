@@ -2,6 +2,7 @@
 #include "tutordialog.h"
 
 #include "languagemanager.h"
+#include "tactics.h"
 
 #include <chesscore/notation.h>
 
@@ -108,6 +109,10 @@ QString TutorDialog::explanation(const Tutor::Verdict &v, const QString &letters
         } else {
             why = tr("The best answer is: %1").arg(line);
         }
+        // the tactic behind it, with its name (fork, pin, ...)
+        const tactics::Finding motif = tactics::analyseLine(after, v.reply);
+        if (motif.motif != tactics::Motif::None)
+            why += QLatin1Char(' ') + motif.text;
         text += QStringLiteral("<p>") + why + QStringLiteral("</p>");
     }
     // what is better
@@ -118,6 +123,10 @@ QString TutorDialog::explanation(const Tutor::Verdict &v, const QString &letters
         const int sign = side == White ? 1 : -1;
         if (v.before.mate && v.before.value * sign > 0)
             better = tr("You had a mate in %n!", nullptr, v.before.value * sign) + QLatin1Char(' ') + better;
+        const QStringList bestLine = v.bestLine.isEmpty() ? QStringList { toUci(v.best) } : v.bestLine;
+        const tactics::Finding motif = tactics::analyseLine(before, bestLine);
+        if (motif.motif != tactics::Motif::None)
+            better += QLatin1Char(' ') + motif.text;
         text += QStringLiteral("<p>") + better + QStringLiteral("</p>");
     }
     return text;

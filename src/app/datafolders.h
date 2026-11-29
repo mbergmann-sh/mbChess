@@ -3,6 +3,9 @@
 // (PolyGlot .bin), "Chessbooks" for game databases (PGN) the engine learns from and
 // "Syzygy" and "Gaviota" for endgame tablebases (.rtbw/.rtbz, .gtb.cp4), "Training" for
 // more puzzles.
+// macOS: the program folder lies inside the signed, often read-only app bundle, so the
+// data folders are in ~/Library/Application Support/mbChess there (Finder: Go > Go to
+// Folder, ~/Library/Application Support/mbChess).
 #pragma once
 
 #include <QCoreApplication>
@@ -11,30 +14,41 @@
 
 namespace datafolders {
 
+// Folder that holds the data folders: next to the program, on macOS the user's
+// Application Support folder.
+inline QString baseFolder()
+{
+#ifdef Q_OS_MACOS
+    return QDir::homePath() + QStringLiteral("/Library/Application Support/mbChess");
+#else
+    return QCoreApplication::applicationDirPath();
+#endif
+}
+
 inline QString openingsFolder()
 {
-    return QCoreApplication::applicationDirPath() + QStringLiteral("/Openings");
+    return baseFolder() + QStringLiteral("/Openings");
 }
 
 inline QString chessbooksFolder()
 {
-    return QCoreApplication::applicationDirPath() + QStringLiteral("/Chessbooks");
+    return baseFolder() + QStringLiteral("/Chessbooks");
 }
 
 inline QString syzygyFolder()
 {
-    return QCoreApplication::applicationDirPath() + QStringLiteral("/Syzygy");
+    return baseFolder() + QStringLiteral("/Syzygy");
 }
 
 inline QString gaviotaFolder()
 {
-    return QCoreApplication::applicationDirPath() + QStringLiteral("/Gaviota");
+    return baseFolder() + QStringLiteral("/Gaviota");
 }
 
 // More puzzles for Training > Find the mate (mate2*.txt in the mbChess format, Lichess CSV).
 inline QString trainingFolder()
 {
-    return QCoreApplication::applicationDirPath() + QStringLiteral("/Training");
+    return baseFolder() + QStringLiteral("/Training");
 }
 
 // Creates the folders if they are missing (fails silently where the program folder

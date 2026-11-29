@@ -1,0 +1,67 @@
+# mbChess Schachschule / chess school - part 4, chapter 3
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: gladiator
+part: 4
+order: 3
+title.de: Gladiatorenkampf
+title.en: Gladiator fight
+intro.de: Zum Abschluss ein Kräftemessen: deine Dame allein gegen eine Armee von Bauern. Schlag alle Bauern, bevor einer zur Dame wird!
+intro.en: To finish, a trial of strength: your queen alone against an army of pawns. Capture all the pawns before one of them becomes a queen!
+summary.de: **Geschafft!** Du kennst jetzt alle Regeln, die wichtigsten Mattbilder, taktische Motive und Endspiele. Spiel viele Partien, löse Aufgaben im Menü Training und denk an die Regel: Erst schauen, was der Gegner droht, dann ziehen. Viel Spaß beim Schach!
+summary.en: **Well done!** You now know all the rules, the most important mating patterns, tactical motifs and endgames. Play many games, solve puzzles in the Training menu and remember the rule: first look at what your opponent threatens, then move. Have fun playing chess!
+
+[lesson]
+title.de: Die Dame gegen die Bauern
+title.en: The queen against the pawns
+text.de: Die Dame ist stark, aber Bauern, die sich gegenseitig decken, sind schwer zu knacken. Greif von hinten oder von der Seite an und schlag nur ungedeckte Bauern.
+text.en: The queen is strong, but pawns that protect each other are hard to crack. Attack from behind or from the side and capture only unprotected pawns.
+card.title.de: Die Spitze stoppen
+card.title.en: Stop the leader
+card.de: Am gefährlichsten ist der Bauer, der am weitesten vorn ist. Halte ihn immer im Auge.
+card.en: The most dangerous pawn is the one furthest forward. Always keep an eye on it.
+fen: 8/pppp4/8/8/8/8/8/3Q4 w - - 0 1
+frame: move d1d6
+caption.de: Dd6 greift gleich zwei Bauern an.
+caption.en: Qd6 attacks two pawns at once.
+frame: move c7d6
+caption.de: Vorsicht! Ein gedeckter Bauer schlägt zurück. Erst prüfen, dann schlagen.
+caption.en: Careful! A protected pawn takes back. Check first, then capture.
+frame: fen 8/pppp4/8/8/8/8/8/3Q4 w - - 0 1; move d1h5; arrow h5d1 grey
+caption.de: Besser: von der Seite angreifen, z.B. Dh5 und Dh7.
+caption.en: Better: attack from the side, e.g. Qh5 and Qh7.
+
+[exercise]
+type: capture
+title.de: Vier Bauern
+title.en: Four pawns
+task.de: Schlag alle Bauern, bevor einer zur Dame wird.
+task.en: Capture all the pawns before one becomes a queen.
+hint.de: Schlag nur ungedeckte Bauern und stoppe zuerst den vordersten.
+hint.en: Capture only unprotected pawns and stop the leading one first.
+fen: 8/pppp4/8/8/8/8/8/3Q4 w - - 0 1
+opp: engine
+depth: 4
+
+[exercise]
+type: capture
+title.de: Sechs Bauern
+title.en: Six pawns
+task.de: Schlag alle Bauern, bevor einer zur Dame wird.
+task.en: Capture all the pawns before one becomes a queen.
+hint.de: Schlag nur ungedeckte Bauern und stoppe zuerst den vordersten.
+hint.en: Capture only unprotected pawns and stop the leading one first.
+fen: 8/pppppp2/8/8/8/8/8/3Q4 w - - 0 1
+opp: engine
+depth: 4
+
+[exercise]
+type: capture
+title.de: Acht Bauern
+title.en: Eight pawns
+task.de: Schlag alle Bauern, bevor einer zur Dame wird.
+task.en: Capture all the pawns before one becomes a queen.
+hint.de: Schlag nur ungedeckte Bauern und stoppe zuerst den vordersten.
+hint.en: Capture only unprotected pawns and stop the leading one first.
+fen: 8/pppppppp/8/8/8/8/8/3Q4 w - - 0 1
+opp: engine
+depth: 4

@@ -1,0 +1,120 @@
+# mbChess Schachschule / chess school - part 3, chapter 6
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: discoveredattack
+part: 3
+order: 6
+title.de: Der Abzugsangriff
+title.en: The discovered attack
+intro.de: Wie das Abzugsschach, nur dass die hintere Figur nicht den König, sondern eine andere Figur angreift.
+intro.en: Like the discovered check, except that the piece behind attacks not the king but another piece.
+summary.de: **Merke:** Beim **Abzugsangriff** zieht eine Figur mit eigener Drohung weg und gibt einen zweiten Angriff frei. Zwei Drohungen auf einmal kann der Gegner selten abwehren.
+summary.en: **Remember:** in a **discovered attack** a piece moves away with a threat of its own and uncovers a second attack. The opponent can rarely meet two threats at once.
+
+[lesson]
+title.de: Zwei Drohungen
+title.en: Two threats
+text.de: Der Springer verdeckt den Turm. Zieht er mit Schach weg, ist die Dame verloren.
+text.en: The knight covers the rook. If it moves away with check, the queen is lost.
+fen: 4k3/4q3/8/8/4N3/8/8/4R1K1 w - - 0 1
+frame: arrow e1e7 red; frame e4 orange
+caption.de: Turm gegen Dame, nur der Springer steht dazwischen.
+caption.en: Rook against queen, only the knight is in between.
+frame: move e4d6; arrow d6e8 red; arrow e1e7 red
+caption.de: Sd6+: Schach vom Springer und Angriff des Turms auf die Dame.
+caption.en: Nd6+: check from the knight and the rook attacks the queen.
+frame: move e8d8; move e1e7
+caption.de: Der König weicht, Txe7.
+caption.en: The king steps aside, Rxe7.
+
+[exercise]
+type: line
+title.de: Abzugsangriff
+title.en: Discovered attack
+task.de: Gewinne die Dame.
+task.en: Win the queen.
+fen: 4k3/4q3/8/8/4N3/8/8/4R1K1 w - - 0 1
+solution: Nd6+ Kd8 Rxe7
+alt: Nf6+ Nc5 Nc3 Nd2 Ng3 Ng5 Nf2
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: rb3R2/6pk/p6p/2P5/1P6/P6P/5PP1/6K1 b - - 2 32
+flip: 1
+solution: Bh2+ Kxh2 Rxf8
+frame: darrow f7f8 grey
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/2p2k2/1pP5/pP2p1p1/P4pP1/5P1b/3rBR1P/7K w - - 0 35
+solution: Bc4+ Kf6 Rxd2
+frame: darrow e7f7 grey
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 3q4/pp2r2k/2n2Q1p/3p1P2/P1pP4/2P5/2PB3P/R6K b - - 0 30
+flip: 1
+solution: Re1+ Bxe1 Qxf6
+frame: darrow f4f5 grey
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r3r1k1/ppp3pp/2n2p2/8/2P1N3/3P2P1/P1P1R2P/4R1K1 w - - 1 21
+solution: Nxf6+ gxf6 Rxe8+ Rxe8 Rxe8+
+frame: darrow b8c6 grey
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 1k1r4/1p2n2p/1p1r1p2/3np1pP/1PB5/P3PP2/1B1R1P2/3R1K2 b - - 5 24
+flip: 1
+solution: Nxe3+ fxe3 Rxd2 Rxd2 Rxd2
+frame: darrow e2f1 grey
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 5rk1/3rppbp/p5p1/1p1B4/5P2/BP2PK2/P5PP/3R4 w - - 2 27
+solution: Bxf7+ Kxf7 Rxd7
+frame: darrow c7d7 grey
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 4r1k1/1p3pp1/6p1/P1P5/5r2/QBqp4/3N2PP/3K4 w - - 4 34
+solution: Bxf7+ Rxf7 Qxc3
+frame: darrow a8e8 grey
+
+[exercise]
+type: line
+title.de: Abzugsangriff (lichess)
+title.en: Discovered attack (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r2qr1k1/pp3ppp/2pb4/5b2/3PR3/3Q1N2/PP3PPP/R1B3K1 w - - 1 15
+solution: Rxe8+ Qxe8 Qxf5
+frame: darrow c8f5 grey

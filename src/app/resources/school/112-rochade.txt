@@ -1,0 +1,148 @@
+# mbChess Schachschule / chess school - part 1, chapter 12
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: castling
+part: 1
+order: 12
+title.de: Die Rochade
+title.en: Castling
+intro.de: Die Rochade ist der einzige Zug, bei dem zwei Figuren auf einmal ziehen: König und Turm. Sie bringt den König in Sicherheit und den Turm ins Spiel.
+intro.en: Castling is the only move in which two pieces move at once: king and rook. It brings the king to safety and the rook into play.
+summary.de: **Merke:** Bei der Rochade zieht der König zwei Felder zum Turm, der Turm springt über ihn. Das geht nur, wenn König und Turm noch nicht gezogen haben, die Felder dazwischen frei sind und der König nicht im Schach steht, nicht über ein angegriffenes Feld zieht und nicht im Schach landet.
+summary.en: **Remember:** when castling, the king moves two squares towards the rook and the rook jumps over it. This is only allowed if king and rook have not moved yet, the squares between them are empty and the king is not in check, does not pass a square that is attacked and does not land in check.
+
+[lesson]
+title.de: Kurze und lange Rochade
+title.en: Short and long castling
+text.de: Bei der **kurzen Rochade** (0-0) geht der König nach g1 und der Turm nach f1. Bei der **langen Rochade** (0-0-0) geht der König nach c1 und der Turm nach d1.
+text.en: In **short castling** (O-O) the king goes to g1 and the rook to f1. In **long castling** (O-O-O) the king goes to c1 and the rook to d1.
+card.title.de: König zuerst
+card.title.en: King first
+card.de: Am Brett fasst man zuerst den König an, zieht ihn zwei Felder und setzt dann den Turm daneben.
+card.en: At the board you touch the king first, move it two squares and then place the rook next to it.
+fen: r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1
+frame: arrow e1g1 blue; arrow h1f1 orange
+caption.de: Kurze Rochade: der König nach g1, der Turm nach f1.
+caption.en: Short castling: king to g1, rook to f1.
+frame: move e1g1
+caption.de: 0-0
+caption.en: O-O
+frame: arrow e8c8 blue; arrow a8d8 orange
+caption.de: Lange Rochade: der König nach c8, der Turm nach d8.
+caption.en: Long castling: king to c8, rook to d8.
+frame: move e8c8
+caption.de: 0-0-0
+caption.en: O-O-O
+
+[lesson]
+title.de: Wann darf man nicht rochieren?
+title.en: When is castling not allowed?
+text.de: Der Läufer auf c4 greift das Feld f1 an. Der König darf nicht über ein angegriffenes Feld ziehen, also ist die kurze Rochade verboten.
+text.en: The bishop on c4 attacks the square f1. The king may not pass a square that is attacked, so short castling is not allowed.
+fen: 4k3/8/8/8/2b5/8/8/4K2R w K - 0 1
+frame: arrow c4f1 red; mark f1 red
+caption.de: f1 ist angegriffen: keine Rochade.
+caption.en: f1 is attacked: no castling.
+frame: fen 4k3/8/8/8/8/8/8/4KN1R w K - 0 1; mark f1 orange
+caption.de: Steht eine Figur dazwischen, geht es auch nicht.
+caption.en: If a piece stands in between, it does not work either.
+frame: fen 4k3/8/8/8/8/8/4r3/4K2R w K - 0 1; arrow e2e1 red
+caption.de: Im Schach darf man nicht rochieren.
+caption.en: You may not castle out of check.
+
+[exercise]
+type: line
+title.de: Kurze Rochade
+title.en: Short castling
+task.de: Bring deinen König mit der kurzen Rochade in Sicherheit.
+task.en: Bring your king to safety with short castling.
+hint.de: Zieh den König zwei Felder nach rechts.
+hint.en: Move the king two squares to the right.
+fen: r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+solution: O-O
+
+[exercise]
+type: line
+title.de: Lange Rochade
+title.en: Long castling
+task.de: Rochiere lang.
+task.en: Castle long.
+hint.de: Zieh den König zwei Felder nach links.
+hint.en: Move the king two squares to the left.
+fen: r3kbnr/ppp2ppp/2nq4/3p1b2/3P4/2NQ1N2/PPPB1PPP/R3KB1R w KQkq - 6 6
+solution: O-O-O
+
+[exercise]
+type: quiz
+title.de: Darf man rochieren?
+title.en: Is castling allowed?
+done.de: Richtig!
+done.en: Correct!
+question.de: Darf Weiß jetzt kurz rochieren?
+question.en: May White castle short now?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Darf man rochieren?
+title.en: Is castling allowed?
+done.de: Richtig!
+done.en: Correct!
+question.de: Darf Weiß jetzt kurz rochieren?
+question.en: May White castle short now?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 4k3/8/8/8/8/6n1/8/4K2R w K - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Darf man rochieren?
+title.en: Is castling allowed?
+done.de: Richtig!
+done.en: Correct!
+question.de: Darf Weiß jetzt kurz rochieren?
+question.en: May White castle short now?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 4k3/8/8/8/8/8/6p1/4K2R w K - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Darf man rochieren?
+title.en: Is castling allowed?
+done.de: Richtig!
+done.en: Correct!
+question.de: Darf Weiß jetzt kurz rochieren?
+question.en: May White castle short now?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 4k3/8/8/8/8/1b6/8/4K2R w K - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Darf man rochieren?
+title.en: Is castling allowed?
+done.de: Richtig!
+done.en: Correct!
+question.de: Darf Schwarz jetzt lang rochieren?
+question.en: May Black castle long now?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: r3k3/8/8/8/8/8/8/R3K3 b Qq - 0 1
+flip: 1
+answer: 1

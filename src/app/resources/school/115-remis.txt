@@ -1,0 +1,133 @@
+# mbChess Schachschule / chess school - part 1, chapter 15
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: draws
+part: 1
+order: 15
+title.de: Wann ist es remis?
+title.en: When is it a draw?
+intro.de: Nicht jede Partie hat einen Sieger. Neben dem Patt gibt es noch weitere Wege zum Remis, dem Unentschieden.
+intro.en: Not every game has a winner. Besides stalemate there are other ways to a draw.
+summary.de: **Merke:** Remis ist eine Partie bei Patt, bei zu wenig Material zum Mattsetzen, bei dreifacher Stellungswiederholung, nach 50 Zügen ohne Bauernzug und ohne Schlagen und wenn beide sich einigen.
+summary.en: **Remember:** a game is drawn by stalemate, when there is not enough material to mate, by threefold repetition, after 50 moves without a pawn move or capture, and when both players agree.
+
+[lesson]
+title.de: Zu wenig Material
+title.en: Not enough material
+text.de: Mit König und Läufer allein oder König und Springer allein kann man nicht mattsetzen. Die Partie ist sofort remis. Das gilt erst recht für König gegen König.
+text.en: With king and bishop alone or king and knight alone you cannot give mate. The game is drawn at once. All the more so for king against king.
+card.title.de: Was reicht zum Matt?
+card.title.en: What is enough to mate?
+card.de: König + Turm oder König + Dame reichen zum Matt. König + Läufer oder König + Springer reichen nicht.
+card.en: King + rook or king + queen are enough to mate. King + bishop or king + knight are not.
+fen: 8/8/3k4/8/8/2B5/3K4/8 w - - 0 1
+frame: frame c3 orange
+caption.de: Ein Läufer allein kann nicht mattsetzen.
+caption.en: A bishop alone cannot mate.
+frame: fen 8/8/3k4/8/8/2N5/3K4/8 w - - 0 1; frame c3 orange
+caption.de: Ein Springer allein auch nicht.
+caption.en: Nor can a knight alone.
+frame: fen 8/8/3k4/8/8/2R5/3K4/8 w - - 0 1; frame c3 green
+caption.de: Ein Turm reicht dagegen.
+caption.en: A rook, however, is enough.
+
+[lesson]
+title.de: Stellungswiederholung
+title.en: Repetition
+text.de: Kommt dieselbe Stellung dreimal vor, kann man Remis verlangen. Oft geschieht das durch **Dauerschach**: Eine Seite gibt immer wieder Schach, der Gegner kann nicht entkommen.
+text.en: If the same position occurs three times, a draw can be claimed. Often this happens through **perpetual check**: one side keeps giving check and the opponent cannot escape.
+card.title.de: Dauerschach
+card.title.en: Perpetual check
+card.de: Schwarz hat eine Dame mehr, aber Weiß rettet sich mit Dauerschach.
+card.en: Black is a queen up, but White saves himself with perpetual check.
+fen: 6k1/5pp1/7p/8/8/8/1q3PPP/3Q2K1 w - - 0 1
+frame: move d1d8
+caption.de: 1.Dd8+ Kh7
+caption.en: 1.Qd8+ Kh7
+frame: move g8h7
+frame: move d8d3
+caption.de: 2.Dd3+: wieder Schach.
+caption.en: 2.Qd3+: check again.
+frame: move h7g8
+caption.de: 2...Kg8
+caption.en: 2...Kg8
+frame: move d3d8
+caption.de: 3.Dd8+ Kh7 4.Dd3+ ...
+caption.en: 3.Qd8+ Kh7 4.Qd3+ ...
+frame: move g8h7
+frame: move d8d3
+frame: bubble h7
+bubble.de: Immer wieder dieselbe Stellung: remis!
+bubble.en: The same position again and again: draw!
+
+[lesson]
+title.de: Die 50-Züge-Regel und Einigung
+title.en: The 50-move rule and agreement
+text.de: Ziehen beide Seiten 50 Züge lang keinen Bauern und schlagen nichts, ist die Partie remis. Außerdem können sich beide Spieler jederzeit auf Remis einigen: Man bietet es nach dem eigenen Zug an.
+text.en: If both sides make 50 moves without moving a pawn or capturing, the game is a draw. Also, both players can agree on a draw at any time: you offer it after making your own move.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+
+[exercise]
+type: draw
+title.de: Das letzte Stück
+title.en: The last piece
+task.de: Du hast Schwarz. Sorge sofort für ein Remis.
+task.en: You have Black. Make it a draw at once.
+hint.de: Ohne Bauern kann Weiß nicht mehr mattsetzen.
+hint.en: Without pawns White cannot mate any more.
+fen: 8/8/8/8/4k3/3P4/8/6K1 b - - 0 1
+flip: 1
+side: b
+
+[exercise]
+type: quiz
+title.de: Remis oder nicht?
+title.en: Draw or not?
+question.de: König und Läufer gegen König: Kann man gewinnen?
+question.en: King and bishop against king: can you win?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Remis oder nicht?
+title.en: Draw or not?
+question.de: König und Turm gegen König: Kann man gewinnen?
+question.en: King and rook against king: can you win?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Remis oder nicht?
+title.en: Draw or not?
+question.de: Dieselbe Stellung ist dreimal auf dem Brett gewesen. Darf man Remis verlangen?
+question.en: The same position has been on the board three times. May you claim a draw?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Remis oder nicht?
+title.en: Draw or not?
+question.de: Schwarz hat keinen legalen Zug und steht nicht im Schach. Wer hat gewonnen?
+question.en: Black has no legal move and is not in check. Who has won?
+option.de: Weiß
+option.de: Schwarz
+option.de: Niemand, es ist remis
+option.en: White
+option.en: Black
+option.en: Nobody, it is a draw
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 3

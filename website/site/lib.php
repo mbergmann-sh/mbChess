@@ -1,9 +1,61 @@
 <?php
 declare(strict_types=1);
 
+// Rubriken der Seite. "steps": Kurzanleitung zur Installation, `Text in Backticks` wird
+// als Code gezeigt.
 const MB_PLATFORMS = [
-    'windows' => ['label' => 'Windows', 'hint' => 'Windows 10 / 11, 64 Bit'],
-    'linux'   => ['label' => 'Linux',   'hint' => 'Debian 12+, Ubuntu und Derivate, 64 Bit, mit Qt 6 aus der Distribution'],
+    'windows' => [
+        'label' => 'Windows',
+        'hint'  => 'Windows 10 / 11, 64 Bit',
+        'steps' => [
+            'Den Installer in deiner Sprache herunterladen (Deutsch oder English).',
+            'Doppelklick auf die .exe. Meldet Windows „Der Computer wurde durch Windows geschützt“, '
+            . 'auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken (der Installer ist nicht signiert).',
+            'Dem Installer folgen. Vorgeschlagen wird `C:\mbChess`, die Engines sind schon ausgewählt, '
+            . 'das PDF-Handbuch ist optional.',
+            'Eine ältere Version wird dabei ersetzt, Einstellungen und Partien bleiben erhalten.',
+            'Starten über das Startmenü „mbChess“. Deinstallieren über Einstellungen > Apps.',
+        ],
+    ],
+    'linux' => [
+        'label' => 'Linux',
+        'hint'  => 'Debian 12+, Ubuntu und Derivate, 64 Bit, mit Qt 6 aus der Distribution',
+        'steps' => [
+            'Debian/Ubuntu: das .deb für dein System nehmen (z. B. `~debian13` oder `~ubuntu24.04` im Namen).',
+            'Im Terminal im Download-Ordner: `sudo apt install ./mbchess_<Version>~<System>_amd64.deb` '
+            . '(apt holt die Qt-6-Bibliotheken mit).',
+            'Starten über das Anwendungsmenü (Spiele) oder mit `mbchess`. '
+            . 'Entfernen: `sudo apt remove mbchess`.',
+            'Andere Distributionen: das .tar.gz entpacken (`tar xzf mbChess-*.tar.gz`), '
+            . 'die Qt-6-Pakete installieren und im Ordner `./mbchess` starten.',
+        ],
+    ],
+    'macos' => [
+        'label' => 'macOS',
+        'hint'  => 'macOS 10.15 Catalina oder neuer, Intel (Apple Silicon über Rosetta 2)',
+        'steps' => [
+            'Das .dmg per Doppelklick öffnen und `mbChess.app` auf den Ordner „Programme“ ziehen.',
+            'Beim ersten Start (die App ist nicht von Apple beglaubigt): im Ordner Programme mit '
+            . 'gedrückter ctrl-Taste auf mbChess klicken, „Öffnen“ wählen und bestätigen. Danach startet sie normal.',
+            'Meldet macOS „beschädigt“, einmal im Terminal: `xattr -dr com.apple.quarantine /Applications/mbChess.app`',
+            'Eigene Bücher, Partiesammlungen und Endspiel-Datenbanken gehören nach '
+            . '`~/Library/Application Support/mbChess/` (Finder: Gehe zu > Gehe zum Ordner).',
+            'Neue Version: einfach über die alte ziehen, Einstellungen bleiben erhalten.',
+        ],
+    ],
+    'android' => [
+        'label' => 'Android',
+        'hint'  => 'Android 13 bis 16, Tablet und Smartphone',
+        'steps' => [
+            'Die .apk direkt auf dem Gerät herunterladen (oder per USB-Kabel hinüberkopieren).',
+            'Die Datei in der Download-Liste oder in „Dateien“ antippen.',
+            'Fragt Android nach der Erlaubnis, Apps aus unbekannten Quellen zu installieren: '
+            . 'für Browser bzw. Dateien-App erlauben und zurückgehen.',
+            '„Installieren“ antippen. Meldet Google Play Protect eine unbekannte App, '
+            . '„Trotzdem installieren“ wählen (die App kommt nicht aus dem Play Store).',
+            'Neue Version: die neue .apk genauso über die alte installieren, Einstellungen bleiben erhalten.',
+        ],
+    ],
 ];
 
 function mb_config(): array
@@ -144,7 +196,13 @@ function mb_label(string $name): string
     if (str_ends_with($n, '.exe') || str_ends_with($n, '.msi')) {
         return $lang !== '' ? 'Installer ' . $lang : 'Installer';
     }
-    foreach (['.appimage' => 'AppImage', '.deb' => 'Debian-Paket', '.tar.gz' => 'Archiv (.tar.gz)',
+    if (str_ends_with($n, '.apk')) {
+        return 'Android-App (.apk)';
+    }
+    if (str_ends_with($n, '.pkg')) {
+        return $lang !== '' ? 'Installer ' . $lang : 'Installer (.pkg)';
+    }
+    foreach (['.dmg' => 'Disk-Image (.dmg)', '.appimage' => 'AppImage', '.deb' => 'Debian-Paket', '.tar.gz' => 'Archiv (.tar.gz)',
               '.tar.xz' => 'Archiv (.tar.xz)', '.tgz' => 'Archiv (.tgz)', '.zip' => 'Zip-Archiv', '.7z' => '7-Zip-Archiv'] as $ext => $l) {
         if (str_ends_with($n, $ext)) {
             return $lang !== '' ? $l . ' ' . $lang : $l;
@@ -164,6 +222,12 @@ function mb_size(int $bytes): string
 function h(string $s): string
 {
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+}
+
+/** Text einer Anleitung: escaped, `Backticks` werden zu <code>. */
+function mb_step(string $s): string
+{
+    return preg_replace('/`([^`]+)`/', '<code>$1</code>', h($s));
 }
 
 mb_config(); // lädt config.php (setzt auch die Zeitzone)

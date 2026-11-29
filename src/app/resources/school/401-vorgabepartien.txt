@@ -1,0 +1,85 @@
+# mbChess Schachschule / chess school - part 4, chapter 1
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: odds
+part: 4
+order: 1
+title.de: Vorgabepartien
+title.en: Games at odds
+intro.de: Jetzt wird richtig gespielt! Damit du eine Chance hast, verzichtet der Computer am Anfang auf Material. Je weiter du kommst, desto kleiner wird die Vorgabe.
+intro.en: Now it is time for real games! To give you a chance, the computer starts without some material. The further you get, the smaller the odds become.
+summary.de: **Merke:** Mit Materialvorteil gewinnst du am leichtesten, wenn du **tauschst**: Je weniger Figuren auf dem Brett sind, desto stärker wirkt dein Plus. Und vergiss nicht: Ein Patt verschenkt den Sieg.
+summary.en: **Remember:** with extra material you win most easily by **trading**: the fewer pieces on the board, the stronger your advantage. And do not forget: a stalemate throws the win away.
+
+[lesson]
+title.de: Was ist eine Vorgabe?
+title.en: What are odds?
+text.de: Früher gaben starke Spieler schwächeren eine **Vorgabe**: Sie spielten ohne Dame, Turm oder Springer. Hier fehlt Schwarz die Dame.
+text.en: In the old days strong players gave weaker ones **odds**: they played without the queen, a rook or a knight. Here Black is missing the queen.
+card.title.de: Der Plan
+card.title.en: The plan
+card.de: Entwickle deine Figuren, rochiere, tausche ab und setze dann mit deiner Übermacht matt.
+card.en: Develop your pieces, castle, trade off and then mate with your superior force.
+fen: rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: mark d8 red
+caption.de: Hier fehlt die schwarze Dame.
+caption.en: The black queen is missing here.
+
+[exercise]
+type: game
+title.de: Dame vor
+title.en: Queen odds
+task.de: Schwarz spielt ohne Dame. Setz ihn matt!
+task.en: Black plays without the queen. Mate him!
+hint.de: Entwickeln, rochieren, tauschen. Lass keine Figur ungedeckt stehen.
+hint.en: Develop, castle, trade. Do not leave any piece unprotected.
+fen: rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+opp: engine
+depth: 2
+
+[exercise]
+type: game
+title.de: Zwei Türme vor
+title.en: Two rooks odds
+task.de: Schwarz spielt ohne Türme. Setz ihn matt!
+task.en: Black plays without rooks. Mate him!
+hint.de: Entwickeln, rochieren, tauschen. Lass keine Figur ungedeckt stehen.
+hint.en: Develop, castle, trade. Do not leave any piece unprotected.
+fen: 1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQ - 0 1
+opp: engine
+depth: 2
+
+[exercise]
+type: game
+title.de: Turm vor
+title.en: Rook odds
+task.de: Schwarz spielt ohne den Turm h8. Setz ihn matt!
+task.en: Black plays without the rook on h8. Mate him!
+hint.de: Entwickeln, rochieren, tauschen. Lass keine Figur ungedeckt stehen.
+hint.en: Develop, castle, trade. Do not leave any piece unprotected.
+fen: rnbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQq - 0 1
+opp: engine
+depth: 3
+
+[exercise]
+type: game
+title.de: Springer vor
+title.en: Knight odds
+task.de: Schwarz spielt ohne den Springer b8. Setz ihn matt!
+task.en: Black plays without the knight on b8. Mate him!
+hint.de: Entwickeln, rochieren, tauschen. Lass keine Figur ungedeckt stehen.
+hint.en: Develop, castle, trade. Do not leave any piece unprotected.
+fen: r1bqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+opp: engine
+depth: 3
+
+[exercise]
+type: game
+title.de: Bauer und Zug vor
+title.en: Pawn and move
+task.de: Schwarz spielt ohne den Bauern f7. Setz ihn matt!
+task.en: Black plays without the pawn on f7. Mate him!
+hint.de: Entwickeln, rochieren, tauschen. Lass keine Figur ungedeckt stehen.
+hint.en: Develop, castle, trade. Do not leave any piece unprotected.
+fen: rnbqkbnr/ppppp1pp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+opp: engine
+depth: 3

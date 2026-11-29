@@ -1,0 +1,76 @@
+# mbChess Schachschule / chess school - part 4, chapter 2
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: pawnchess
+part: 4
+order: 2
+title.de: Bauernschach
+title.en: Pawn chess
+intro.de: Ein Spiel nur mit Bauern: Wer zuerst die gegnerische Grundreihe erreicht, gewinnt. Es gibt keine Könige, und Schach gibt es auch nicht.
+intro.en: A game with pawns only: whoever reaches the opponent's back rank first wins. There are no kings and no checks either.
+summary.de: **Merke:** Im Bauernschach zählen **Freibauern** (vor denen kein gegnerischer Bauer steht) und das **Zugrecht**. Oft entscheidet ein Bauernopfer, das einen Freibauern schafft.
+summary.en: **Remember:** in pawn chess **passed pawns** (with no enemy pawn in front of them) and **having the move** count. Often a pawn sacrifice that creates a passed pawn decides.
+
+[lesson]
+title.de: Die Regeln
+title.en: The rules
+text.de: Die Bauern ziehen und schlagen wie gewohnt, auch der Doppelschritt und en passant gelten. Wer zuerst die letzte Reihe erreicht, hat gewonnen.
+text.en: The pawns move and capture as usual; the double step and en passant apply too. Whoever reaches the last rank first has won.
+card.title.de: Ziel: die letzte Reihe
+card.title.en: Goal: the last rank
+card.de: Kann eine Seite nicht mehr ziehen, ist die Partie verloren.
+card.en: If one side cannot move any more, the game is lost.
+fen: 8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1
+frame: rect a8 h8 green
+caption.de: Das Ziel von Weiß.
+caption.en: White's goal.
+frame: move e2e4; move d7d5
+caption.de: 1.e4 d5
+caption.en: 1.e4 d5
+frame: move e4d5
+caption.de: 2.exd5: Der erste Bauer ist geschlagen.
+caption.en: 2.exd5: the first pawn has been taken.
+
+[exercise]
+type: reach
+title.de: Drei gegen drei
+title.en: Three against three
+task.de: Bring einen Bauern auf die achte Reihe.
+task.en: Get a pawn to the eighth rank.
+hint.de: Schaffe dir einen Freibauern und achte auf das Zugrecht.
+hint.en: Create a passed pawn and watch who has the move.
+fen: 8/ppp5/8/8/8/8/PPP5/8 w - - 0 1
+targets: a8 b8 c8 d8 e8 f8 g8 h8
+need: 1
+piece: any
+opp: engine
+depth: 4
+
+[exercise]
+type: reach
+title.de: Fünf gegen fünf
+title.en: Five against five
+task.de: Bring einen Bauern auf die achte Reihe.
+task.en: Get a pawn to the eighth rank.
+hint.de: Schaffe dir einen Freibauern und achte auf das Zugrecht.
+hint.en: Create a passed pawn and watch who has the move.
+fen: 8/ppppp3/8/8/8/8/PPPPP3/8 w - - 0 1
+targets: a8 b8 c8 d8 e8 f8 g8 h8
+need: 1
+piece: any
+opp: engine
+depth: 4
+
+[exercise]
+type: reach
+title.de: Acht gegen acht
+title.en: Eight against eight
+task.de: Bring einen Bauern auf die achte Reihe.
+task.en: Get a pawn to the eighth rank.
+hint.de: Schaffe dir einen Freibauern und achte auf das Zugrecht.
+hint.en: Create a passed pawn and watch who has the move.
+fen: 8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1
+targets: a8 b8 c8 d8 e8 f8 g8 h8
+need: 1
+piece: any
+opp: engine
+depth: 4

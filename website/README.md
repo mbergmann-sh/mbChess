@@ -1,7 +1,8 @@
 # mbChess Beta-Downloadseite
 
 Eine einzelne Seite, auf der Beta-Tester die aktuellen Builds für Windows und
-Linux herunterladen. Jeder Download wird gezählt, die Zahlen stehen auf der Seite.
+Linux, macOS und Android herunterladen. Jede Rubrik hat eine aufklappbare
+Kurzanleitung zur Installation (Text in `lib.php`, `MB_PLATFORMS`). Jeder Download wird gezählt, die Zahlen stehen auf der Seite.
 Die Seite hängt nicht vom Build ab: Du lädst sie einmal hoch und legst danach
 neue Builds von Hand in den passenden Ordner, egal von welchem Rechner aus.
 
@@ -17,7 +18,8 @@ neue Builds von Hand in den passenden Ordner, egal von welchem Rechner aus.
 1. Den **Inhalt** von `website/site/` per FTP in einen Ordner unter der
    Hauptdomain laden, z. B. nach `https://example.de/mbchess-beta/`. Der
    Ordnername ist frei wählbar, alle Pfade sind relativ.
-2. Auf dem Server die Ordner `builds/windows/` und `builds/linux/` anlegen,
+2. Auf dem Server die Ordner `builds/windows/`, `builds/linux/`,
+   `builds/macos/` und `builds/android/` anlegen,
    falls das FTP-Programm leere Ordner nicht mit hochlädt.
 3. Dem Ordner `data/` Schreibrechte für den Webserver geben (meist 755 oder
    775, bei manchen Hostern 777). Dort entstehen `counts.json` (Zähler) und
@@ -36,11 +38,15 @@ zurückkopiert hast.
 |---------|-------------------------------------------------------|-----------------------|
 | Windows | `install/output/mbChess-<Version>-Setup-de.exe` und `-en.exe` | `builds/windows/` |
 | Linux   | `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`, `mbchess_<Version>~<System>_amd64.deb` | `builds/linux/` |
+| macOS   | `install/output/mbChess-<Version>-macos10.15-x86_64.dmg` | `builds/macos/` |
+| Android | die signierte `.apk` (sobald der Android-Build fertig ist) | `builds/android/` |
 
 Die Windows-Installer entstehen auf Windows mit `qmake CONFIG+=installer`
 (oder `install\make-installer.bat`), das Linux-Archiv auf Linux mit
 `qmake CONFIG+=installer` (oder
-`python3 tools/make-linux-package.py --build-dir <Build-Ordner>`).
+`python3 tools/make-linux-package.py --build-dir <Build-Ordner>`), das
+macOS-Disk-Image auf dem Mac ebenfalls mit `qmake CONFIG+=installer` (oder
+`python3 tools/make-macos-dmg.py --build-dir <Build-Ordner>`).
 Jeder Rechner lädt nur seine eigenen Dateien hoch, die anderen bleiben
 unberührt.
 
@@ -50,10 +56,10 @@ unberührt.
 - Ältere Versionen erscheinen unter „Frühere Builds“. Löschen = Datei
   entfernen. Ihre Zählerstände bleiben erhalten und zählen zur Gesamtsumme.
 - **Feste Namen** gehen auch, z. B. immer `mbChess-Setup-de.exe`,
-  `mbChess-Setup-en.exe` und `mbChess-linux.tar.gz`: einfach überschreiben.
+  `mbChess-Setup-en.exe`, `mbChess-linux.tar.gz` und `mbChess-macos.dmg`: einfach überschreiben.
   Dann zeigt die Seite keine Versionsnummer, und der Zähler einer Datei zählt
   über alle Versionen weiter.
-- Erlaubte Endungen: zip, exe, msi, 7z, AppImage, deb, tar.gz, tar.xz, tgz
+- Erlaubte Endungen: zip, exe, msi, 7z, AppImage, apk, deb, dmg, pkg, tar.gz, tar.xz, tgz
   (in `config.php` änderbar). Andere Dateien werden ignoriert.
 
 ## Zähler

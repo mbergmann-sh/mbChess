@@ -1,0 +1,156 @@
+# mbChess Schachschule / chess school - part 1, chapter 9
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: material
+part: 1
+order: 9
+title.de: Was sind die Figuren wert?
+title.en: What are the pieces worth?
+intro.de: Nicht alle Figuren sind gleich stark. Damit du beim Tauschen weißt, ob sich ein Geschäft lohnt, bekommt jede Figur einen Wert in Bauerneinheiten.
+intro.en: Not all pieces are equally strong. So that you know whether a trade pays off, every piece gets a value in pawns.
+summary.de: **Merke:** Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9. Der König ist unbezahlbar. Wer mehr Material hat, gewinnt meistens.
+summary.en: **Remember:** Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king is priceless. Whoever has more material usually wins.
+
+[lesson]
+title.de: Die Werte
+title.en: The values
+text.de: Die Figuren werden in **Bauerneinheiten** gemessen. Ein Springer ist etwa drei Bauern wert, ein Turm fünf, eine Dame neun.
+text.en: Pieces are measured in **pawns**. A knight is worth about three pawns, a rook five, a queen nine.
+card.title.de: Die Werte
+card.title.en: The values
+card.de: Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9. Der König ist unbezahlbar.
+card.en: Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king is priceless.
+fen: 8/8/8/8/8/8/8/PNBRQK2 w - - 0 1
+frame: bubble a1
+bubble.de: 1
+bubble.en: 1
+frame: bubble b1
+bubble.de: 3
+bubble.en: 3
+frame: bubble c1
+bubble.de: 3
+bubble.en: 3
+frame: bubble d1
+bubble.de: 5
+bubble.en: 5
+frame: bubble e1
+bubble.de: 9
+bubble.en: 9
+frame: bubble f1
+bubble.de: ∞
+bubble.en: ∞
+
+[lesson]
+title.de: Ein guter Tausch
+title.en: A good trade
+text.de: Tauschst du einen Läufer gegen einen Turm, gewinnst du zwei Bauerneinheiten. Das nennt man **die Qualität gewinnen**.
+text.en: If you trade a bishop for a rook, you gain two pawns' worth. This is called **winning the exchange**.
+card.title.de: Rechnen lohnt sich
+card.title.en: Counting pays
+card.de: Läufer (3) gegen Turm (5): Weiß gewinnt 2 Bauerneinheiten, obwohl der Läufer zurückgeschlagen wird.
+card.en: Bishop (3) for rook (5): White gains 2 pawns' worth although the bishop is taken back.
+fen: 4k3/8/2p5/3r4/8/8/6B1/4K3 w - - 0 1
+frame: arrow g2d5 blue; arrow c6d5 green
+caption.de: Der Läufer greift den Turm an, der Bauer c6 deckt ihn.
+caption.en: The bishop attacks the rook, the pawn on c6 protects it.
+frame: move g2d5
+caption.de: Lxd5: Der Läufer schlägt den Turm ...
+caption.en: Bxd5: the bishop takes the rook ...
+frame: move c6d5
+caption.de: ... cxd5: Schwarz schlägt zurück. Weiß hat 5 bekommen und 3 gegeben.
+caption.en: ... cxd5: Black takes back. White got 5 and gave 3.
+
+[exercise]
+type: quiz
+title.de: Material zählen
+title.en: Counting material
+card.title.de: Die Werte
+card.title.en: The values
+card.de: Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9. Der König ist unbezahlbar.
+card.en: Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king is priceless.
+done.de: Weiß hat 12, Schwarz 12 Bauerneinheiten.
+done.en: White has 12, Black 12 pawns' worth.
+question.de: Wer hat mehr Material?
+question.en: Who has more material?
+option.de: Weiß
+option.de: Schwarz
+option.de: Beide gleich viel
+option.en: White
+option.en: Black
+option.en: Both the same
+fen: 4k3/pppq4/8/8/8/8/PP6/R3K2R w - - 0 1
+answer: 3
+
+[exercise]
+type: quiz
+title.de: Material zählen
+title.en: Counting material
+card.title.de: Die Werte
+card.title.en: The values
+card.de: Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9. Der König ist unbezahlbar.
+card.en: Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king is priceless.
+done.de: Weiß hat 5, Schwarz 6 Bauerneinheiten.
+done.en: White has 5, Black 6 pawns' worth.
+question.de: Wer hat mehr Material?
+question.en: Who has more material?
+option.de: Weiß
+option.de: Schwarz
+option.de: Beide gleich viel
+option.en: White
+option.en: Black
+option.en: Both the same
+fen: 4k3/2n5/2b5/8/8/8/8/3RK3 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Material zählen
+title.en: Counting material
+card.title.de: Die Werte
+card.title.en: The values
+card.de: Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9. Der König ist unbezahlbar.
+card.en: Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king is priceless.
+done.de: Weiß hat 10, Schwarz 9 Bauerneinheiten.
+done.en: White has 10, Black 9 pawns' worth.
+question.de: Wer hat mehr Material?
+question.en: Who has more material?
+option.de: Weiß
+option.de: Schwarz
+option.de: Beide gleich viel
+option.en: White
+option.en: Black
+option.en: Both the same
+fen: r3k3/pppp4/8/8/8/8/PPPP4/2N1KB2 w - - 0 1
+answer: 1
+
+[exercise]
+type: line
+title.de: Eine freie Figur
+title.en: A free piece
+task.de: Gewinne Material.
+task.en: Win material.
+hint.de: Der Läufer auf d5 ist ungedeckt.
+hint.en: The bishop on d5 is unprotected.
+fen: 4k3/8/8/3b4/8/8/8/3RK3 w - - 0 1
+solution: Rxd5
+
+[exercise]
+type: line
+title.de: Das Wertvollere nehmen
+title.en: Taking the more valuable one
+task.de: Dein Springer kann zweierlei schlagen. Nimm das Richtige!
+task.en: Your knight can capture two things. Take the right one!
+hint.de: Ein Bauer ist 1 wert, eine Dame 9.
+hint.en: A pawn is worth 1, a queen 9.
+fen: 4k3/8/8/3q4/4p3/2N5/8/4K3 w - - 0 1
+solution: Nxd5
+
+[exercise]
+type: line
+title.de: Nicht in die Falle
+title.en: Not into the trap
+task.de: Gewinne Material, ohne etwas zu verlieren.
+task.en: Win material without losing anything.
+hint.de: Der Bauer d6 ist von c7 gedeckt. Der Turm auf a4 nicht.
+hint.en: The pawn on d6 is protected by c7. The rook on a4 is not.
+fen: 4k3/2p5/3p4/8/r7/8/8/3QK3 w - - 0 1
+solution: Qxa4

@@ -33,8 +33,11 @@ unix:!macx: LIBS += -lpthread
 # CPU features. Default: x86-64 with AVX2 (every Intel/AMD CPU since about 2015),
 # Apple Silicon / ARM64 with NEON. Override for old CPUs with
 #   qmake MBCHESS_ENGINE_CPU=sse41      (or: generic)
+# macOS on Intel: SSE4.1, because many Macs that run Catalina (2012/2013 models with
+# Ivy Bridge CPUs) have no AVX2.
 isEmpty(MBCHESS_ENGINE_CPU) {
-    contains(QT_ARCH, x86_64): MBCHESS_ENGINE_CPU = avx2
+    macx:contains(QT_ARCH, x86_64): MBCHESS_ENGINE_CPU = sse41
+    else: contains(QT_ARCH, x86_64): MBCHESS_ENGINE_CPU = avx2
     else: contains(QT_ARCH, arm64)|contains(QT_ARCH, aarch64): MBCHESS_ENGINE_CPU = neon
     else: MBCHESS_ENGINE_CPU = generic
 }

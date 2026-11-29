@@ -1,0 +1,118 @@
+# mbChess Schachschule / chess school - part 2, chapter 7
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: mateknight
+part: 2
+order: 7
+title.de: Mattbilder mit dem Springer
+title.en: Mating patterns with the knight
+intro.de: Springermatts sind die überraschendsten, denn der Springer springt über alle Mauern.
+intro.en: Knight mates are the most surprising, because the knight jumps over all walls.
+summary.de: **Merke:** Gegen ein Springerschach hilft kein Dazwischenstellen. Steht der König eingeengt von eigenen Figuren, reicht oft ein einziger Springer zum Matt.
+summary.en: **Remember:** a knight check cannot be blocked. If the king is hemmed in by its own pieces, a single knight is often enough to mate.
+
+[lesson]
+title.de: Turm und Springer
+title.en: Rook and knight
+text.de: Das **arabische Matt**: Der Turm gibt Schach, der Springer deckt ihn und das letzte Fluchtfeld.
+text.en: The **Arabian mate**: the rook gives check, the knight protects it and covers the last escape square.
+fen: 7k/7R/5N2/8/8/8/8/6K1 b - - 0 1
+frame: arrow f6h7 green; arrow f6g8 green
+caption.de: Der Springer deckt h7 und g8.
+caption.en: The knight covers h7 and g8.
+frame: arrow h7h8 red
+caption.de: Der König kann den Turm nicht schlagen: Matt!
+caption.en: The king cannot take the rook: mate!
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug
+title.en: Mate in one
+task.de: Weiß am Zug setzt mit dem Springer matt.
+task.en: White to move mates with the knight.
+fen: 6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Springer matt.
+task.en: Black to move mates with the knight.
+fen: 5rk1/Q4ppp/4p3/1N1p4/P2P4/6Pn/6PP/6RK b - - 0 27
+flip: 1
+mate: 1
+frame: darrow f1g1 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Springer matt.
+task.en: Black to move mates with the knight.
+fen: r1bqk2r/ppp4p/5p2/4b3/2Pn2PQ/8/PP2PPP1/RNB1KBNR b KQkq - 0 10
+flip: 1
+mate: 1
+frame: darrow h3g4 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Springer matt.
+task.en: Black to move mates with the knight.
+fen: 1r6/6p1/R6p/2k5/6P1/3pnP1P/P2N4/K7 b - - 3 37
+flip: 1
+mate: 1
+frame: darrow b1d2 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Springer matt.
+task.en: Black to move mates with the knight.
+fen: r5k1/6p1/2N3pp/3p4/P2P4/1P5n/6PP/6RK b - - 0 34
+flip: 1
+mate: 1
+frame: darrow f1g1 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Springer matt.
+task.en: Black to move mates with the knight.
+fen: r1bk3r/ppp3pp/5p2/4p3/1bPn4/P5BP/1P1NPPP1/3RKB1R b K - 0 12
+flip: 1
+mate: 1
+frame: darrow a2a3 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen
+title.en: Mate in two
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: r6k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen (lichess)
+title.en: Mate in two (lichess)
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: r1b1k2r/3n1p2/p3p1pb/q2pP1Np/1ppP1Q2/2P5/PPB2PPP/R3KN1R w KQkq - 0 17
+mate: 2
+frame: darrow b5b4 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen (lichess)
+title.en: Mate in two (lichess)
+task.de: Schwarz am Zug setzt in zwei Zügen matt.
+task.en: Black to move mates in two moves.
+fen: Q7/1p2kp2/7p/8/P3n3/6b1/5r2/3R2K1 b - - 2 51
+flip: 1
+mate: 2
+frame: darrow f1g1 grey

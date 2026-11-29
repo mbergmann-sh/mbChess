@@ -1,0 +1,151 @@
+# mbChess Schachschule / chess school - part 1, chapter 16
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: opening
+part: 1
+order: 16
+title.de: Richtig eröffnen
+title.en: Opening the right way
+intro.de: Die ersten Züge entscheiden oft schon viel. Drei einfache Regeln helfen dir, gut in die Partie zu kommen.
+intro.en: The first moves often decide a lot. Three simple rules help you get off to a good start.
+summary.de: **Merke:** 1. Besetze das **Zentrum** mit Bauern. 2. **Entwickle** die Leichtfiguren, erst Springer, dann Läufer. 3. **Rochiere** früh. Zieh nicht ohne Grund zweimal mit derselben Figur und hol die Dame nicht zu früh heraus.
+summary.en: **Remember:** 1. Occupy the **centre** with pawns. 2. **Develop** the minor pieces, knights first, then bishops. 3. **Castle** early. Do not move the same piece twice without a reason and do not bring the queen out too early.
+
+[lesson]
+title.de: Ins Zentrum
+title.en: Into the centre
+text.de: Die Felder d4, e4, d5 und e5 sind das Zentrum. Wer es beherrscht, hat mehr Platz für seine Figuren.
+text.en: The squares d4, e4, d5 and e5 are the centre. Whoever controls it has more room for his pieces.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: rect d4 e5 green
+caption.de: Das Zentrum.
+caption.en: The centre.
+frame: move e2e4
+caption.de: 1.e4 besetzt ein Zentrumsfeld und öffnet Dame und Läufer den Weg.
+caption.en: 1.e4 occupies a centre square and opens the way for queen and bishop.
+frame: move e7e5
+caption.de: 1...e5: Schwarz tut dasselbe.
+caption.en: 1...e5: Black does the same.
+
+[lesson]
+title.de: Figuren entwickeln
+title.en: Developing pieces
+text.de: Bring Springer und Läufer von der Grundreihe ins Spiel. Jede Figur soll einmal ziehen, bevor eine zweimal zieht.
+text.en: Bring knights and bishops into play from the back rank. Every piece should move once before one moves twice.
+card.title.de: Erst die Springer
+card.title.en: Knights first
+card.de: Springer gehören nach f3 und c3 (für Schwarz f6 und c6). Von dort greifen sie das Zentrum an.
+card.en: Knights belong on f3 and c3 (for Black f6 and c6). From there they attack the centre.
+fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+frame: move g1f3; arrow f3e5 red
+caption.de: 2.Sf3 entwickelt und greift e5 an.
+caption.en: 2.Nf3 develops and attacks e5.
+frame: move b8c6
+caption.de: 2...Sc6 deckt den Bauern.
+caption.en: 2...Nc6 protects the pawn.
+frame: move f1c4; arrow c4f7 red
+caption.de: 3.Lc4 zielt auf f7, den schwächsten Punkt.
+caption.en: 3.Bc4 aims at f7, the weakest point.
+frame: move f8c5
+caption.de: 3...Lc5
+caption.en: 3...Bc5
+frame: move e1g1
+caption.de: 4.0-0: Der König ist sicher, der Turm kommt ins Spiel.
+caption.en: 4.O-O: the king is safe, the rook comes into play.
+
+[lesson]
+title.de: Was man vermeiden sollte
+title.en: What to avoid
+text.de: Ein früher Damenausflug lädt den Gegner ein, die Dame mit Tempo zu jagen. Randzüge wie a4 oder h4 tun nichts für die Entwicklung.
+text.en: An early queen sortie invites the opponent to chase the queen with gain of time. Edge moves like a4 or h4 do nothing for development.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: move e2e4
+caption.de: 1.e4 e5 2.Dh5?! Die Dame kommt zu früh.
+caption.en: 1.e4 e5 2.Qh5?! The queen comes out too early.
+frame: move e7e5
+frame: move d1h5
+frame: move b8c6
+caption.de: 2...Sc6 3.Lc4 g6!
+caption.en: 2...Nc6 3.Bc4 g6!
+frame: move f1c4
+frame: move g7g6
+frame: move h5f3
+caption.de: 4.Df3: Die Dame muss schon wieder ziehen ...
+caption.en: 4.Qf3: the queen has to move again ...
+frame: move g8f6
+caption.de: 4...Sf6: ... und Schwarz entwickelt sich in Ruhe.
+caption.en: 4...Nf6: ... and Black develops in peace.
+
+[exercise]
+type: line
+title.de: Der erste Zug
+title.en: The first move
+task.de: Mach einen guten ersten Zug.
+task.en: Make a good first move.
+hint.de: Ein Zentrumsbauer oder ein Springer Richtung Mitte.
+hint.en: A centre pawn or a knight towards the middle.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+solution: e4
+alt: d4 c4 Nf3
+
+[exercise]
+type: line
+title.de: Antwort mit Schwarz
+title.en: Answer with Black
+task.de: Weiß hat 1.e4 gespielt. Antworte mit einem guten Zug.
+task.en: White has played 1.e4. Answer with a good move.
+hint.de: Auch Schwarz will ins Zentrum.
+hint.en: Black wants the centre too.
+fen: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
+flip: 1
+solution: e5
+alt: c5 e6 c6 d5 d6 Nf6 Nc6
+side: b
+frame: darrow e2e4 grey
+
+[exercise]
+type: line
+title.de: Entwickeln
+title.en: Develop
+task.de: Entwickle eine Figur mit Angriff.
+task.en: Develop a piece with an attack.
+hint.de: Der Springer greift e5 an.
+hint.en: The knight attacks e5.
+fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+solution: Nf3
+frame: darrow e7e5 grey
+
+[exercise]
+type: line
+title.de: Der Läufer kommt
+title.en: The bishop comes
+task.de: Entwickle den Läufer.
+task.en: Develop the bishop.
+fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+solution: Bc4
+alt: Bb5
+frame: darrow b8c6 grey
+
+[exercise]
+type: line
+title.de: König in Sicherheit
+title.en: King to safety
+task.de: Der Weg ist frei. Bring deinen König in Sicherheit.
+task.en: The way is clear. Bring your king to safety.
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+solution: O-O
+frame: darrow f8c5 grey
+
+[exercise]
+type: quiz
+title.de: Gute Eröffnungsregel?
+title.en: A good opening rule?
+question.de: Welcher Rat ist für die Eröffnung richtig?
+question.en: Which advice is right for the opening?
+option.de: Möglichst früh mit der Dame angreifen
+option.de: Leichtfiguren entwickeln und rochieren
+option.de: Zuerst alle Randbauern ziehen
+option.en: Attack with the queen as early as possible
+option.en: Develop the minor pieces and castle
+option.en: Move all the edge pawns first
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+answer: 2

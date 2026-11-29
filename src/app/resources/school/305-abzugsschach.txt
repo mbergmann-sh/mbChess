@@ -1,0 +1,117 @@
+# mbChess Schachschule / chess school - part 3, chapter 5
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: discoveredcheck
+part: 3
+order: 5
+title.de: Abzugsschach und Doppelschach
+title.en: Discovered check and double check
+intro.de: Eine Figur zieht weg und gibt dabei den Weg für eine andere frei, die Schach bietet. Die ziehende Figur kann dabei anrichten, was sie will.
+intro.en: One piece moves away and clears the way for another one that gives check. The moving piece can do whatever damage it likes.
+summary.de: **Merke:** Beim **Abzugsschach** gibt die Figur dahinter Schach. Geben beide Figuren Schach, ist es ein **Doppelschach**: Dagegen hilft nur ein Königszug.
+summary.en: **Remember:** in a **discovered check** the piece behind gives check. If both pieces give check it is a **double check**: only a king move helps against it.
+
+[lesson]
+title.de: Das Abzugsschach
+title.en: The discovered check
+text.de: Der Läufer steht zwischen Turm und König. Zieht er weg, gibt der Turm Schach, und der Läufer darf sich die Dame holen.
+text.en: The bishop stands between rook and king. When it moves away, the rook gives check and the bishop may grab the queen.
+fen: 4k3/1q6/8/8/4B3/8/8/4R1K1 w - - 0 1
+frame: arrow e1e8 red; frame e4 orange
+caption.de: Der Turm zielt durch den Läufer auf den König.
+caption.en: The rook aims through the bishop at the king.
+frame: move e4b7; arrow e1e8 red
+caption.de: Lxb7+: Abzugsschach! Schwarz muss den König retten, die Dame ist weg.
+caption.en: Bxb7+: discovered check! Black has to save his king, the queen is gone.
+
+[lesson]
+title.de: Das Doppelschach
+title.en: The double check
+text.de: Zieht der Springer nach c7 oder f6, geben Springer und Turm gleichzeitig Schach.
+text.en: If the knight moves to c7 or f6, knight and rook give check at the same time.
+fen: 4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1
+frame: move e4f6; arrow e1e8 red; arrow f6e8 red
+caption.de: Sf6++: Doppelschach. Schlagen oder Dazwischenstellen hilft nicht, der König muss ziehen.
+caption.en: Nf6++: double check. Capturing or blocking does not help, the king must move.
+
+[exercise]
+type: line
+title.de: Abzugsschach
+title.en: Discovered check
+task.de: Gewinne die Dame.
+task.en: Win the queen.
+hint.de: Der Läufer zieht mit Abzugsschach.
+hint.en: The bishop moves with discovered check.
+fen: 4k3/1q6/8/8/4B3/8/8/4R1K1 w - - 0 1
+solution: Bxb7+
+
+[exercise]
+type: line
+title.de: Doppelschach (lichess)
+title.en: Double check (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/1r1k1pp1/4p1p1/2Pp4/8/2RK3P/5PP1/8 w - - 8 38
+solution: c6+ Kc8 cxb7+
+frame: darrow e7d7 grey
+
+[exercise]
+type: line
+title.de: Doppelschach (lichess)
+title.en: Double check (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/1p3r2/p3N1k1/7p/P1P2p2/2P5/4R1KP/8 b - - 0 45
+flip: 1
+solution: f3+ Kf1 fxe2+
+frame: darrow e3e2 grey
+
+[exercise]
+type: line
+title.de: Doppelschach (lichess)
+title.en: Double check (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/8/1p4k1/p1b2R2/P1P3PP/4p3/2n1K3/8 b - - 0 53
+flip: 1
+solution: Nd4+ Kxe3 Nxf5+
+frame: darrow h3h4 grey
+
+[exercise]
+type: line
+title.de: Doppelschach (lichess)
+title.en: Double check (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/1b3p1p/p2r1k2/6p1/4P3/P1PpRPP1/7P/4K3 w - - 4 34
+solution: e5+ Ke7 exd6+
+frame: darrow g7f6 grey
+
+[exercise]
+type: line
+title.de: Doppelschach (lichess)
+title.en: Double check (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 3q1rk1/1bp3p1/1p1pp2p/8/1PPP2nN/3B4/2Q2PPP/R5K1 w - - 3 18
+solution: Bh7+ Kh8 Ng6+ Kxh7 Nxf8+
+frame: darrow f6g4 grey
+
+[exercise]
+type: line
+title.de: Doppelschach (lichess)
+title.en: Double check (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/1bp3p1/7p/p4q1k/8/5N1P/1P4P1/6RK w - - 0 38
+solution: g4+ Kg6 gxf5+
+frame: darrow c2f5 grey
+
+[exercise]
+type: line
+title.de: Doppelschach (lichess)
+title.en: Double check (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 5k2/ppqb4/2pp1PPb/8/3Pr3/5R1P/PP4R1/6K1 w - - 1 34
+solution: g7+ Bxg7 fxg7+
+frame: darrow g7f8 grey

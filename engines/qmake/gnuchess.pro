@@ -19,6 +19,8 @@ HEADERS += $$files($$GC/*.h) $$files($$GC/frontend/*.h) $$files($$GC/adapter/*.h
 INCLUDEPATH += $$PWD/../gnuchess-config $$PWD/../gnuchess/lib $$GC
 DEFINES += HAVE_CONFIG_H NDEBUG
 QMAKE_CXXFLAGS += -pthread
+# clang (macOS, linux-clang) refuses the old "register" keyword in C++17 code
+contains(QMAKE_COMPILER, clang): QMAKE_CXXFLAGS += -Wno-register
 LIBS += -pthread
 
 # Opening book and settings, next to the program

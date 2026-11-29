@@ -1,0 +1,118 @@
+# mbChess Schachschule / chess school - part 3, chapter 10
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: opposition
+part: 3
+order: 10
+title.de: Die Opposition
+title.en: The opposition
+intro.de: Im Endspiel kommt es oft auf die Stellung der Könige an. Wer die Opposition hat, zwingt den anderen König zum Ausweichen.
+intro.en: In the endgame the position of the kings often matters. Whoever has the opposition forces the other king to give way.
+summary.de: **Merke:** Stehen sich die Könige mit einem Feld Abstand gegenüber, hat der die **Opposition**, der *nicht* am Zug ist. Der andere muss ausweichen. Mit drei oder fünf Feldern Abstand heißt das **Fernopposition**.
+summary.en: **Remember:** when the kings face each other with one square between them, the side that is *not* to move has the **opposition**. The other one has to give way. With three or five squares between them it is called **distant opposition**.
+
+[lesson]
+title.de: Könige gegenüber
+title.en: Kings face to face
+text.de: Die Könige stehen sich gegenüber, Schwarz ist am Zug. Er darf weder d4, e4 noch f4 betreten und muss zur Seite.
+text.en: The kings face each other and Black is to move. He may enter neither d4, e4 nor f4 and has to step aside.
+fen: 8/8/8/4k3/8/4K3/8/8 b - - 0 1
+frame: mark d4 e4 f4 red
+caption.de: Diese Felder sind für beide verboten.
+caption.en: These squares are forbidden for both.
+frame: move e5d5
+caption.de: Kd5: Schwarz weicht aus ...
+caption.en: Kd5: Black gives way ...
+frame: move e3f4
+caption.de: ... und der weiße König kommt vorbei.
+caption.en: ... and the white king gets past.
+
+[lesson]
+title.de: Fernopposition
+title.en: Distant opposition
+text.de: Auch mit drei Feldern Abstand gilt: Wer ziehen muss, verliert die Opposition.
+text.en: With three squares between them as well: whoever has to move loses the opposition.
+fen: 4k3/8/8/8/4K3/8/8/8 b - - 0 1
+frame: rect e5 e7 orange
+caption.de: Drei Felder dazwischen: Fernopposition.
+caption.en: Three squares in between: distant opposition.
+frame: move e8d8; move e4d4
+caption.de: Kd8 Kd4: Weiß hält die Opposition.
+caption.en: Kd8 Kd4: White keeps the opposition.
+
+[exercise]
+type: quiz
+title.de: Wer hat die Opposition?
+title.en: Who has the opposition?
+question.de: Schwarz ist am Zug. Wer hat die Opposition?
+question.en: Black is to move. Who has the opposition?
+option.de: Weiß
+option.de: Schwarz
+option.en: White
+option.en: Black
+fen: 8/8/4k3/8/4K3/8/8/8 b - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Wer hat die Opposition?
+title.en: Who has the opposition?
+question.de: Weiß ist am Zug. Wer hat die Opposition?
+question.en: White is to move. Who has the opposition?
+option.de: Weiß
+option.de: Schwarz
+option.en: White
+option.en: Black
+fen: 8/8/4k3/8/4K3/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Wer hat die Opposition?
+title.en: Who has the opposition?
+question.de: Weiß ist am Zug. Wer hat die Opposition?
+question.en: White is to move. Who has the opposition?
+option.de: Weiß
+option.de: Schwarz
+option.en: White
+option.en: Black
+fen: 4k3/8/8/8/4K3/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Wer hat die Opposition?
+title.en: Who has the opposition?
+question.de: Schwarz ist am Zug. Wer hat die Opposition?
+question.en: Black is to move. Who has the opposition?
+option.de: Weiß
+option.de: Schwarz
+option.en: White
+option.en: Black
+fen: 8/8/8/3k4/8/3K4/8/8 b - - 0 1
+answer: 1
+
+[exercise]
+type: reach
+title.de: Opposition nutzen
+title.en: Using the opposition
+task.de: Mach den Bauern zur Dame. Schwarz verteidigt perfekt.
+task.en: Promote the pawn. Black defends perfectly.
+hint.de: König vor den Bauern! Erst Kd4 oder Kf4, dann um die Opposition kämpfen.
+hint.en: King in front of the pawn! First Kd4 or Kf4, then fight for the opposition.
+fen: 4k3/8/8/8/8/4K3/4P3/8 w - - 0 1
+targets: e8
+piece: e2
+opp: kpk
+
+[exercise]
+type: reach
+title.de: Der Reservezug
+title.en: The spare tempo
+task.de: Weiß ist am Zug und hat die Opposition nicht. Hol sie dir zurück und mach den Bauern zur Dame!
+task.en: White is to move and does not have the opposition. Win it back and promote the pawn!
+hint.de: Ein kleiner Bauernschritt verschiebt das Zugrecht: e3!
+hint.en: A small pawn step shifts the move: e3!
+fen: 8/8/4k3/8/4K3/8/4P3/8 w - - 0 1
+targets: e8
+piece: e2
+opp: kpk

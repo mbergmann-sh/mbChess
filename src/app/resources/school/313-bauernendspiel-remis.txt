@@ -1,0 +1,78 @@
+# mbChess Schachschule / chess school - part 3, chapter 13
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: kpkdraw
+part: 3
+order: 13
+title.de: Bauernendspiel remis halten
+title.en: Holding the pawn endgame
+intro.de: Jetzt bist du der Verteidiger. Mit der richtigen Technik hältst du gegen König und Bauer remis.
+intro.en: Now you are the defender. With the right technique you draw against king and pawn.
+summary.de: **Merke:** Stell den König **vor** den Bauern und nimm die **Opposition**, wenn der weiße König herankommt. Zieht der Bauer mit Schach vor, geh direkt vor ihn zurück. Am Ende steht oft ein Patt.
+summary.en: **Remember:** put your king **in front of** the pawn and take the **opposition** when the white king approaches. If the pawn advances with check, step straight back in front of it. At the end there is often a stalemate.
+
+[lesson]
+title.de: Die Verteidigung
+title.en: The defence
+text.de: Schwarz hält remis, wenn er rechtzeitig die Opposition einnimmt.
+text.en: Black draws if he takes the opposition in time.
+fen: 4k3/8/8/4P3/4K3/8/8/8 b - - 0 1
+frame: move e8e7
+caption.de: Ke7: vor den Bauern.
+caption.en: Ke7: in front of the pawn.
+frame: move e4d5; move e7d7
+caption.de: Kd5 Kd7: Opposition!
+caption.en: Kd5 Kd7: opposition!
+frame: move e5e6; move d7e7
+caption.de: e6+ Ke7: direkt vor den Bauern.
+caption.en: e6+ Ke7: straight in front of the pawn.
+frame: move d5e5; move e7e8
+caption.de: Ke5 Ke8: zurück auf die Grundreihe.
+caption.en: Ke5 Ke8: back to the back rank.
+frame: move e5d6; move e8d8
+caption.de: Kd6 Kd8: wieder Opposition.
+caption.en: Kd6 Kd8: opposition again.
+frame: move e6e7; move d8e8
+caption.de: e7+ Ke8 ...
+caption.en: e7+ Ke8 ...
+frame: move d6e6
+caption.de: Ke6: Patt! Remis.
+caption.en: Ke6: stalemate! Draw.
+
+[exercise]
+type: draw
+title.de: Remis halten
+title.en: Hold the draw
+task.de: Du hast Schwarz. Halte remis!
+task.en: You have Black. Hold the draw!
+hint.de: Vor den Bauern und Opposition nehmen.
+hint.en: In front of the pawn and take the opposition.
+fen: 4k3/8/8/4P3/4K3/8/8/8 b - - 0 1
+flip: 1
+side: b
+opp: kpk
+
+[exercise]
+type: draw
+title.de: Remis halten
+title.en: Hold the draw
+task.de: Du hast Schwarz. Halte remis!
+task.en: You have Black. Hold the draw!
+hint.de: Vor den Bauern und Opposition nehmen.
+hint.en: In front of the pawn and take the opposition.
+fen: 8/8/4k3/8/4PK2/8/8/8 b - - 0 1
+flip: 1
+side: b
+opp: kpk
+
+[exercise]
+type: draw
+title.de: Remis halten
+title.en: Hold the draw
+task.de: Du hast Schwarz. Halte remis!
+task.en: You have Black. Hold the draw!
+hint.de: Vor den Bauern und Opposition nehmen.
+hint.en: In front of the pawn and take the opposition.
+fen: 8/3k4/8/3P4/3K4/8/8/8 b - - 0 1
+flip: 1
+side: b
+opp: kpk

@@ -1,0 +1,93 @@
+# mbChess Schachschule / chess school - part 3, chapter 15
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: intermezzo
+part: 3
+order: 15
+title.de: Der Zwischenzug
+title.en: The in-between move
+intro.de: Nicht jedes Zurückschlagen muss sofort sein. Manchmal gibt es vorher einen noch stärkeren Zug.
+intro.en: Not every recapture has to happen at once. Sometimes there is an even stronger move first.
+summary.de: **Merke:** Ein **Zwischenzug** ist ein unerwarteter Zug (oft ein Schach oder eine Drohung) statt des erwarteten Zurückschlagens. Frag dich vor jedem "automatischen" Zug: Gibt es etwas Besseres?
+summary.en: **Remember:** an **in-between move** (German *Zwischenzug*) is an unexpected move (often a check or a threat) instead of the expected recapture. Before every "automatic" move ask yourself: is there something better?
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r3kb1r/ppp1pp1p/2n3p1/4P3/3q4/5B1P/PP3PP1/R1BQK2R w KQkq - 0 12
+solution: Bxc6+ bxc6 Qxd4
+frame: darrow d5d4 grey
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r3kb1r/1p3ppp/p1n1p3/8/3q4/P4B1P/1P3PP1/R1BQK2R w KQkq - 0 13
+solution: Bxc6+ bxc6 Qxd4
+frame: darrow d5d4 grey
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r3kbnr/pp2pppp/2n5/8/1p1q4/P4B2/2P2PPP/RNBQK2R w KQkq - 0 9
+solution: Bxc6+ bxc6 Qxd4
+frame: darrow d5d4 grey
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r3kb1r/pp3ppp/2n1p3/8/3q4/P4B1P/1P3PP1/R1BQK2R w KQkq - 0 13
+solution: Bxc6+ bxc6 Qxd4
+frame: darrow d5d4 grey
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r3kb1r/1p2pppp/p1n5/8/3q1BP1/5B2/PP5P/R2QK2R w KQkq - 0 15
+solution: Bxc6+ bxc6 Qxd4
+frame: darrow d8d4 grey
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 5r1k/1pp3p1/1p1p3p/8/2Bn1R2/7P/PP2RPP1/6K1 b - - 0 24
+flip: 1
+solution: Nxe2+ Bxe2 Rxf4
+frame: darrow e4f4 grey
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/p1p1kp2/5R2/2b5/P3b3/1P5P/3P2QP/7K b - - 0 32
+flip: 1
+solution: Bxg2+ Kxg2 Kxf6
+frame: darrow f1f6 grey
+
+[exercise]
+type: line
+title.de: Zwischenzug (lichess)
+title.en: In-between move (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: r5k1/4qpp1/2Nb1nbp/pr1p4/B7/P3PPP1/1P5P/R1B1R1K1 w - - 0 23
+solution: Nxe7+ Bxe7 Bxb5
+frame: darrow b8b5 grey

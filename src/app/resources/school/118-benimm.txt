@@ -1,0 +1,114 @@
+# mbChess Schachschule / chess school - part 1, chapter 18
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: manners
+part: 1
+order: 18
+title.de: Regeln am Brett
+title.en: Rules at the board
+intro.de: Im Verein und im Turnier gelten ein paar Regeln, die man kennen sollte. Und Fairness gehört zum Schach dazu.
+intro.en: At the club and in tournaments there are some rules you should know. And fair play is part of chess.
+summary.de: **Merke:** Berührt, geführt: Wer eine Figur anfasst, muss sie ziehen. Zurechtrücken nur mit "j'adoube" vorher. Die Uhr mit der Hand drücken, die gezogen hat. Vor und nach der Partie gibt man sich die Hand.
+summary.en: **Remember:** touch-move: if you touch a piece you must move it. Adjust pieces only after saying "j'adoube". Press the clock with the hand that moved. Shake hands before and after the game.
+
+[lesson]
+title.de: Berührt, geführt
+title.en: Touch-move
+text.de: Fasst du absichtlich eine eigene Figur an, musst du mit ihr ziehen, wenn sie einen legalen Zug hat. Fasst du eine gegnerische Figur an, musst du sie schlagen, wenn es geht.
+text.en: If you deliberately touch one of your own pieces, you must move it if it has a legal move. If you touch an enemy piece, you must capture it if you can.
+card.title.de: J'adoube
+card.title.en: J'adoube
+card.de: Willst du eine Figur nur gerade auf ihr Feld rücken, sag vorher "j'adoube" (französisch: "ich rücke zurecht").
+card.en: If you only want to straighten a piece on its square, say "j'adoube" (French: "I adjust") first.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: frame g1 orange
+caption.de: Angefasst: Der Springer muss ziehen.
+caption.en: Touched: the knight has to move.
+frame: move g1f3
+caption.de: Sf3
+caption.en: Nf3
+
+[lesson]
+title.de: Uhr und Fairness
+title.en: Clock and fair play
+text.de: Im Turnier spielt man mit einer Schachuhr. Nach dem Zug drückt man die Uhr mit derselben Hand. Während der Partie redet man nicht und stört den Gegner nicht. Remis bietet man nach dem eigenen Zug an.
+text.en: In tournaments you play with a chess clock. After your move you press the clock with the same hand. During the game you do not talk and do not disturb your opponent. You offer a draw after making your move.
+card.title.de: Guter Stil
+card.title.en: Good style
+card.de: Vor der Partie und nach der Partie gibt man sich die Hand, auch nach einer Niederlage.
+card.en: You shake hands before and after the game, even after a loss.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+
+[exercise]
+type: quiz
+title.de: Was ist richtig?
+title.en: What is right?
+question.de: Du hast deinen Läufer angefasst, siehst dann aber einen besseren Springerzug. Was gilt?
+question.en: You have touched your bishop but then see a better knight move. What applies?
+option.de: Ich darf den Springer ziehen
+option.de: Ich muss mit dem Läufer ziehen
+option.de: Ich darf noch einmal überlegen
+option.en: I may move the knight
+option.en: I must move the bishop
+option.en: I may think again
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Was ist richtig?
+title.en: What is right?
+question.de: Eine Figur steht schief auf ihrem Feld. Was machst du?
+question.en: A piece is standing crooked on its square. What do you do?
+option.de: "J'adoube" sagen und dann zurechtrücken
+option.de: Einfach geraderücken
+option.de: Den Schiedsrichter rufen
+option.en: Say "j'adoube" and then adjust it
+option.en: Just straighten it
+option.en: Call the arbiter
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Was ist richtig?
+title.en: What is right?
+question.de: Mit welcher Hand drückst du die Uhr?
+question.en: Which hand do you press the clock with?
+option.de: Mit der linken
+option.de: Mit der, die gezogen hat
+option.de: Egal
+option.en: With the left one
+option.en: With the one that moved
+option.en: It does not matter
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Was ist richtig?
+title.en: What is right?
+question.de: Wann bietet man Remis an?
+question.en: When do you offer a draw?
+option.de: Nach dem eigenen Zug
+option.de: Während der Gegner nachdenkt, immer wieder
+option.de: Nie
+option.en: After making your own move
+option.en: Again and again while the opponent is thinking
+option.en: Never
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Was ist richtig?
+title.en: What is right?
+question.de: Du hast verloren. Was tust du?
+question.en: You have lost. What do you do?
+option.de: Dem Gegner die Hand geben und gratulieren
+option.de: Die Figuren umwerfen
+option.de: Wortlos gehen
+option.en: Shake the opponent's hand and congratulate him
+option.en: Knock over the pieces
+option.en: Leave without a word
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+answer: 1

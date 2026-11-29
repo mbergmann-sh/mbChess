@@ -1,0 +1,97 @@
+# mbChess Schachschule / chess school - part 3, chapter 4
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: skewer2
+part: 3
+order: 4
+title.de: Übungen zum Spieß
+title.en: Skewer exercises
+intro.de: Hier kannst du das Aufspießen üben. Suche Linien, auf denen zwei gegnerische Figuren hintereinander stehen.
+intro.en: Here you can practise skewering. Look for lines on which two enemy pieces stand one behind the other.
+summary.de: **Merke:** Stehen König und Dame (oder König und Turm) auf einer Linie, Reihe oder Diagonale, such nach einem Spieß.
+summary.en: **Remember:** when king and queen (or king and rook) stand on one file, rank or diagonal, look for a skewer.
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/1R6/7r/p2p1k2/1n6/8/5P2/1R3K2 b - - 0 48
+flip: 1
+solution: Rh1+ Ke2 Rxb1
+frame: darrow g7b7 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 4r3/8/8/5p2/4k3/4n3/3K4/4R3 w - - 14 68
+solution: Rxe3+ Kd5 Rxe8
+frame: darrow g4e3 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 5k2/2R5/5p2/5P2/6P1/p1K5/8/r7 b - - 3 45
+flip: 1
+solution: Rc1+ Kb4 Rxc7
+frame: darrow d4c3 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: r4rk1/2p3p1/1p3p1p/1Bp4P/4PPP1/1P2B3/8/2K4R b - - 2 24
+flip: 1
+solution: Ra1+ Kc2 Rxh1
+frame: darrow a6b5 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/pp2k3/2p1p1rp/8/2Q1K3/1P6/P7/8 b - - 7 47
+flip: 1
+solution: Rg4+ Ke3 Rxc4
+frame: darrow d3c4 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 5k1r/3n2p1/7p/R1p5/1p6/4P3/1P1N2PP/6K1 w - - 1 30
+solution: Ra8+ Ke7 Rxh8
+frame: darrow b6d7 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 3k4/8/8/P1PP4/1r6/3K3R/8/8 b - - 0 71
+flip: 1
+solution: Rb3+ Kd4 Rxh3
+frame: darrow c4d3 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/5p2/4k3/8/rP3P2/2P5/2K4R/8 b - - 0 57
+flip: 1
+solution: Ra2+ Kd3 Rxh2
+frame: darrow b2b4 grey

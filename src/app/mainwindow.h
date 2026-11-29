@@ -293,6 +293,7 @@ private:
     QMenu *m_tacticsMenu = nullptr;
     QMenu *m_openingMenu = nullptr;
     QAction *m_masterGamesAction = nullptr;
+    QAction *m_schoolAction = nullptr;
     QMenu *m_resistanceMenu = nullptr;
     QMenu *m_boardTrainingMenu = nullptr;
     Trainer *m_trainer = nullptr;

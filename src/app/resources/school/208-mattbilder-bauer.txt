@@ -1,0 +1,121 @@
+# mbChess Schachschule / chess school - part 2, chapter 8
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: matepawn
+part: 2
+order: 8
+title.de: Mattbilder mit dem Bauern
+title.en: Mating patterns with the pawn
+intro.de: Auch der kleinste Soldat kann den König mattsetzen, wenn ihm seine Figuren helfen.
+intro.en: Even the smallest soldier can mate the king when its pieces help.
+summary.de: **Merke:** Bauernmatts entstehen, wenn der König weit vorn steht oder von eigenen Figuren eingeklemmt ist. Ein gedeckter Bauer direkt vor dem König ist tödlich.
+summary.en: **Remember:** pawn mates happen when the king has come far forward or is squeezed by its own pieces. A protected pawn right in front of the king is deadly.
+
+[lesson]
+title.de: Der Bauer setzt matt
+title.en: The pawn mates
+text.de: Der König auf h4 hat sich zu weit vorgewagt und ist von seinen eigenen Bauern eingeklemmt.
+text.en: The king on h4 has ventured too far forward and is squeezed by its own pawns.
+fen: 8/8/8/7p/5K1k/7p/6P1/8 w - - 0 1
+frame: arrow g2g3 red
+caption.de: g3+ ...
+caption.en: g3+ ...
+frame: move g2g3; arrow f4g3 green
+caption.de: ... und der Bauer ist vom König gedeckt.
+caption.en: ... and the pawn is protected by the king.
+frame: mark g4 g5 red; mark h3 h5 orange
+caption.de: Der weiße König deckt g4 und g5, auf h3 und h5 stehen eigene Bauern: Matt!
+caption.en: The white king covers g4 and g5, h3 and h5 hold its own pawns: mate!
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Bauern matt.
+task.en: Black to move mates with the pawn.
+fen: 8/pR4p1/3B1pP1/k1pp1B2/np1P4/1K3P2/P1P5/8 b - - 0 36
+flip: 1
+mate: 1
+frame: darrow e7b7 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt mit dem Bauern matt.
+task.en: White to move mates with the pawn.
+fen: 8/8/1n3N2/6p1/7k/8/6PK/8 w - - 0 53
+mate: 1
+frame: darrow g6g5 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt mit dem Bauern matt.
+task.en: White to move mates with the pawn.
+fen: 7k/7P/2p2KP1/8/1P2B3/8/8/3q4 w - - 0 53
+mate: 1
+frame: darrow d2d1 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Bauern matt.
+task.en: Black to move mates with the pawn.
+fen: 6k1/1p1b3p/3B4/3P1pp1/P1Bb1P2/1P3KP1/7r/5R2 b - - 0 39
+flip: 1
+mate: 1
+frame: darrow b4d6 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Bauern matt.
+task.en: Black to move mates with the pawn.
+fen: R7/8/5pk1/P5p1/6K1/r6P/6P1/8 b - - 5 53
+flip: 1
+mate: 1
+frame: darrow g3g4 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt mit dem Bauern matt.
+task.en: White to move mates with the pawn.
+fen: r3R1R1/pbpp1p2/1p3kp1/8/6PP/2PB4/PqP2P2/6K1 w - - 1 23
+mate: 1
+frame: darrow c8b7 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen (lichess)
+title.en: Mate in two (lichess)
+task.de: Schwarz am Zug setzt in zwei Zügen matt.
+task.en: Black to move mates in two moves.
+fen: 3rr3/7R/4kpp1/4p3/1PppK1PP/5P2/1P6/3R1B2 b - - 1 38
+flip: 1
+mate: 2
+frame: darrow e3e4 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen (lichess)
+title.en: Mate in two (lichess)
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: 8/8/1R6/1p1rkpp1/p1p5/P3KPP1/1P6/8 w - - 0 55
+mate: 2
+frame: darrow f6f5 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen (lichess)
+title.en: Mate in two (lichess)
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: r1b2r2/p1p4p/1p3Bp1/2NpP3/2n2kP1/2P4P/P3KP2/7R w - - 0 24
+mate: 2
+frame: darrow b7b6 grey

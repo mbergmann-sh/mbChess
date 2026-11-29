@@ -9,6 +9,7 @@
 #include <QHash>
 #include <QImage>
 #include <QPixmap>
+#include <QVector>
 #include <QWidget>
 
 class QMimeData;
@@ -52,6 +53,20 @@ public:
     // invalid colour removes the mark. frame: only a frame around the square.
     void setMark(int sq, const QColor &color, bool frame = false);
     void clearMarks();
+
+    // Lessons (chess school): arrows, frames around blocks of squares and a speech
+    // bubble, drawn over the pieces. clearOverlays() removes them (not the marks).
+    void addArrow(int from, int to, const QColor &color, bool dashed = false);
+    void addRect(int corner1, int corner2, const QColor &color);
+    void setBubble(int sq, const QString &text);   // empty text: no bubble
+    void clearOverlays();
+    // Slides the piece of the move (and the rook of a castling) to its target; the board
+    // shows the position after the move. An illegal move (lesson pictures without kings)
+    // simply carries the piece over. ms <= 0: no animation.
+    void animateMove(const mbc::Position &before, mbc::Move move, int ms = 320);
+    bool isAnimating() const { return m_animation != nullptr; }
+    // The position after a move, also for lesson moves that are not legal.
+    static mbc::Position positionAfter(const mbc::Position &before, mbc::Move move);
     // MIME type of a dragged piece: "<piece>" or "<piece> <source square>"
     static const char *const PieceMimeType;
 
@@ -68,6 +83,8 @@ signals:
     void moveMade(mbc::Move move);
     // Square mode: the user clicked this square.
     void squareClicked(int square);
+    // animateMove() is done.
+    void animationFinished();
     // Edit mode: the position was changed by the user.
     void positionEdited(const mbc::Position &position);
 
@@ -120,6 +137,21 @@ private:
     bool m_squareMode = false;
     struct Mark { QColor color; bool frame; };
     QHash<int, Mark> m_marks;
+    struct Arrow { int from; int to; QColor color; bool dashed; };
+    struct Block { int a; int b; QColor color; };
+    QVector<Arrow> m_arrows;
+    QVector<Block> m_blocks;
+    int m_bubbleSquare = mbc::NoSquare;
+    QString m_bubbleText;
+    struct Slide { int from; int to; mbc::Piece piece; };
+    QVector<Slide> m_slides;
+    int m_capturedSquare = mbc::NoSquare;
+    mbc::Piece m_captured = mbc::NoPiece;
+    class QVariantAnimation *m_animation = nullptr;
+    qreal m_animProgress = 1.0;
+    void stopAnimation();
+    void drawArrow(QPainter &p, const Arrow &a);
+    void drawBubble(QPainter &p);
     mbc::Piece m_placePiece = mbc::NoPiece;
     int m_dragSource = mbc::NoSquare;   // edit mode: square of the dragged piece
 

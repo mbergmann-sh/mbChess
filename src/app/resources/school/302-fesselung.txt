@@ -1,0 +1,138 @@
+# mbChess Schachschule / chess school - part 3, chapter 2
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: pin
+part: 3
+order: 2
+title.de: Die Fesselung
+title.en: The pin
+intro.de: Eine gefesselte Figur kann nicht oder nur unter großen Verlusten ziehen, weil hinter ihr etwas Wertvolleres steht.
+intro.en: A pinned piece cannot move, or only at a great loss, because something more valuable stands behind it.
+summary.de: **Merke:** Bei der **Fesselung** greift eine Langschrittler-Figur eine Figur an, hinter der eine wertvollere steht. Steht dahinter der König, darf die gefesselte Figur gar nicht ziehen. Greif gefesselte Figuren noch einmal an!
+summary.en: **Remember:** in a **pin** a long-range piece attacks a piece with a more valuable one behind it. If the king stands behind it, the pinned piece may not move at all. Attack pinned pieces once more!
+
+[lesson]
+title.de: Gefesselt an den König
+title.en: Pinned to the king
+text.de: Der Läufer fesselt den Springer an den König. Der Springer darf nicht ziehen, denn sonst stünde der König im Schach.
+text.en: The bishop pins the knight to the king. The knight may not move, because then the king would be in check.
+fen: 4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1
+frame: move f1b5
+caption.de: Lb5: Die Fesselung.
+caption.en: Bb5: the pin.
+frame: arrow b5e8 red; frame c6 orange
+caption.de: Der Springer steht zwischen Läufer und König.
+caption.en: The knight stands between bishop and king.
+frame: fen 4k3/8/2n5/1B6/8/8/3P4/4K3 w - - 0 1; arrow d2d4 blue; move d2d4
+caption.de: Mit d4-d5 kann Weiß den gefesselten Springer noch einmal angreifen.
+caption.en: With d4-d5 White can attack the pinned knight once more.
+frame: move e8e7; move d4d5
+caption.de: Der Springer ist verloren.
+caption.en: The knight is lost.
+
+[lesson]
+title.de: Gefesselt an die Dame
+title.en: Pinned to the queen
+text.de: Hier steht hinter dem Springer die Dame. Der Springer darf ziehen, aber dann geht die Dame verloren. Das nennt man eine **relative Fesselung**.
+text.en: Here the queen stands behind the knight. The knight may move, but then the queen is lost. This is called a **relative pin**.
+fen: 3qk3/8/8/3n4/8/8/8/3RK3 w - - 0 1
+frame: arrow d1d8 red; frame d5 orange
+caption.de: Turm, Springer, Dame auf einer Linie.
+caption.en: Rook, knight, queen on one file.
+
+[exercise]
+type: line
+title.de: Fesseln und gewinnen
+title.en: Pin and win
+task.de: Fessle den Turm und gewinne ihn.
+task.en: Pin the rook and win it.
+hint.de: Der Turm steht vor dem König auf der e-Linie.
+hint.en: The rook stands in front of the king on the e-file.
+fen: 4k3/4r3/8/8/8/8/8/2B1K2R w - - 0 1
+solution: Kd2
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 3b4/8/4kp2/p1R3pp/3KP3/6P1/P6P/8 b - - 1 50
+flip: 1
+solution: Bb6 Kc4 Bxc5
+frame: darrow e3d4 grey
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 1k1r4/ppp5/8/8/2P5/5PQP/P1P1p1P1/3rR2K b - - 0 25
+flip: 1
+solution: Rxe1+ Qxe1 Rd1 Kg1 Rxe1+
+frame: darrow h2h3 grey
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/6pk/4P1qp/8/4KQ2/6P1/8/8 w - - 2 56
+solution: Qf5 Qxf5+ Kxf5
+frame: darrow h5g6 grey
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 2r2k2/p4p2/1p3p2/8/8/1P2P3/P2pQPPP/2qR2K1 b - - 7 29
+flip: 1
+solution: Qxd1+ Qxd1 Rc1 Kf1 Rxd1+
+frame: darrow g4e2 grey
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/5p2/4p3/1p1pPpkP/1P1P1Nn1/r1P3P1/2R3K1/8 b - - 12 55
+flip: 1
+solution: Ne3+ Kf3 Nxc2
+frame: darrow g1g2 grey
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 4b3/5k1p/4r1p1/3Qp3/P7/1P4P1/4PPKP/8 b - - 0 35
+flip: 1
+solution: Bc6 e4 Bxd5
+frame: darrow a2a4 grey
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 2r3k1/pp3ppp/8/8/8/N6P/PP1p2P1/2rR1RK1 b - - 5 31
+flip: 1
+solution: Rxd1 Rxd1 Rc1 Kf1 Rxd1+
+frame: darrow h1g1 grey
+
+[exercise]
+type: line
+title.de: Fesselung (lichess)
+title.en: Pin (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/8/2K5/2Q5/P2r4/2kp4/8/8 b - - 0 53
+flip: 1
+solution: Rc4 Kd6 Rxc5
+frame: darrow b6c5 grey

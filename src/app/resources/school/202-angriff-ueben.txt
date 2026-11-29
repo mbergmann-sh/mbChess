@@ -1,0 +1,92 @@
+# mbChess Schachschule / chess school - part 2, chapter 2
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: attackpractice
+part: 2
+order: 2
+title.de: Angreifen üben
+title.en: Practising attacks
+intro.de: Greife die markierte Figur an, aber so, dass deine Figur dabei nicht geschlagen werden kann.
+intro.en: Attack the marked piece, but in such a way that your piece cannot be captured.
+summary.de: **Merke:** Ein guter Angriff bringt den Gegner in Zugzwang zur Verteidigung. Achte darauf, dass die angreifende Figur selbst sicher steht.
+summary.en: **Remember:** a good attack forces the opponent to defend. Make sure the attacking piece itself is safe.
+
+[lesson]
+title.de: Sicher angreifen
+title.en: Attacking safely
+text.de: Der Läufer kann den Turm von zwei Feldern aus angreifen. Auf einem davon wird er sofort geschlagen.
+text.en: The bishop can attack the rook from two squares. On one of them it would be taken at once.
+fen: 4k3/8/8/1r6/8/8/8/2B1K3 w - - 0 1
+frame: arrow c1a3 green; frame a3 green
+caption.de: La3 greift den Turm an und steht sicher.
+caption.en: Ba3 attacks the rook and is safe.
+frame: arrow c1d2 red; frame d2 orange
+caption.de: Ld2? greift auch an, aber ... 
+caption.en: Bd2? attacks as well, but ...
+frame: fen 4k3/8/8/1r6/8/8/3B4/4K3 b - - 0 1; arrow b5b2 orange
+caption.de: ... das hilft nichts, der Turm geht einfach weg. Wichtig ist: Angreifer selbst nicht hängen lassen.
+caption.en: ... it does not help, the rook just moves away. What matters: do not leave the attacker hanging.
+
+[exercise]
+type: line
+title.de: Greif an!
+title.en: Attack!
+task.de: Greife die Dame mit dem Springer an.
+task.en: Attack the queen with the knight.
+hint.de: Die angreifende Figur muss sicher stehen.
+hint.en: The attacking piece must be safe.
+fen: 4k3/8/8/3q4/8/8/8/1N2K3 w - - 0 1
+solution: Nc3
+alt: 
+frame: frame d5 red
+
+[exercise]
+type: line
+title.de: Greif an!
+title.en: Attack!
+task.de: Greife den Turm an.
+task.en: Attack the rook.
+hint.de: Die angreifende Figur muss sicher stehen.
+hint.en: The attacking piece must be safe.
+fen: 4k3/8/3r4/8/8/8/8/4K1B1 w - - 0 1
+solution: Bc5
+alt: Bh2
+frame: frame d6 red
+
+[exercise]
+type: line
+title.de: Greif an!
+title.en: Attack!
+task.de: Greife den Springer an, ohne ihn gleich zu schlagen.
+task.en: Attack the knight without capturing it yet.
+hint.de: Die angreifende Figur muss sicher stehen.
+hint.en: The attacking piece must be safe.
+fen: 4k3/1p6/8/4n3/8/8/8/R3K3 w - - 0 1
+solution: Ra5
+alt: 
+frame: frame e5 red
+
+[exercise]
+type: line
+title.de: Greif an!
+title.en: Attack!
+task.de: Greife den Turm an.
+task.en: Attack the rook.
+hint.de: Die angreifende Figur muss sicher stehen.
+hint.en: The attacking piece must be safe.
+fen: 2r1k3/8/8/8/8/8/8/1Q2K3 w - - 0 1
+solution: Qb7
+alt: Qf5
+frame: frame c8 red
+
+[exercise]
+type: line
+title.de: Greif an!
+title.en: Attack!
+task.de: Greife den Läufer an.
+task.en: Attack the bishop.
+hint.de: Die angreifende Figur muss sicher stehen.
+hint.en: The attacking piece must be safe.
+fen: 4k3/8/2b5/8/8/8/3PN3/4K3 w - - 0 1
+solution: Nd4
+alt: 
+frame: frame c6 red

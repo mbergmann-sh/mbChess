@@ -1,0 +1,113 @@
+# mbChess Schachschule / chess school - part 2, chapter 5
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: materook
+part: 2
+order: 5
+title.de: Mattbilder mit dem Turm
+title.en: Mating patterns with the rook
+intro.de: Der Turm setzt vor allem auf der Grundreihe und am Rand matt.
+intro.en: The rook mates above all on the back rank and on the edge.
+summary.de: **Merke:** Das **Grundreihenmatt** droht immer, wenn der König hinter seinen eigenen Bauern eingesperrt ist. Mach deinem König rechtzeitig Luft (z.B. mit h3 oder h6).
+summary.en: **Remember:** the **back rank mate** threatens whenever the king is locked in behind its own pawns. Give your king air in time (e.g. with h3 or h6).
+
+[lesson]
+title.de: Das Grundreihenmatt
+title.en: The back rank mate
+text.de: Die Bauern vor dem König sind seine Gefängnismauern.
+text.en: The pawns in front of the king are its prison walls.
+fen: 6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1
+frame: arrow d1d8 red; move d1d8
+caption.de: Td8#
+caption.en: Rd8#
+frame: mark f7 g7 h7 orange
+caption.de: Kein Fluchtfeld.
+caption.en: No escape square.
+frame: fen 6k1/5pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1; mark h7 green
+caption.de: Mit dem Luftloch h7 wäre es kein Matt.
+caption.en: With the escape square h7 it would not be mate.
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug
+title.en: Mate in one
+task.de: Weiß am Zug setzt mit dem Turm matt.
+task.en: White to move mates with the rook.
+fen: 6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug
+title.en: Mate in one
+task.de: Schwarz am Zug setzt mit dem Turm matt.
+task.en: Black to move mates with the rook.
+fen: 3r2k1/8/8/8/8/8/5PPP/6K1 b - - 0 1
+flip: 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug
+title.en: Mate in one
+task.de: Weiß am Zug setzt mit dem Turm matt.
+task.en: White to move mates with the rook.
+fen: 7k/6R1/5N2/8/8/8/8/7K w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt mit dem Turm matt.
+task.en: White to move mates with the rook.
+fen: 1k3b1r/ppp3pp/8/8/8/6P1/1PP2q1P/1K1R4 w - - 0 19
+mate: 1
+frame: darrow f4f2 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt mit dem Turm matt.
+task.en: Black to move mates with the rook.
+fen: r4rk1/p2n2bp/4p1p1/6Q1/8/8/PP4PP/RN3R1K b - - 0 20
+flip: 1
+mate: 1
+frame: darrow e1f1 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt mit dem Turm matt.
+task.en: White to move mates with the rook.
+fen: 8/pp6/2p1p1n1/3nP1k1/3P2P1/1P4K1/P7/7R w - - 9 39
+mate: 1
+frame: darrow h4g6 grey
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen
+title.en: Mate in two
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: 6k1/8/6K1/8/8/8/8/7R w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen
+title.en: Mate in two
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: 6k1/8/8/8/8/8/R7/1R4K1 w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Matt in zwei Zügen
+title.en: Mate in two
+task.de: Weiß am Zug setzt in zwei Zügen matt.
+task.en: White to move mates in two moves.
+fen: 5r1k/4N1pp/8/7Q/8/4R3/5PPP/6K1 w - - 0 1
+mate: 2

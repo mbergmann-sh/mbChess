@@ -1,6 +1,7 @@
 <?php
 // mbChess Beta-Downloadseite: Einstellungen
-// Neue Builds einfach per FTP in builds/windows/ bzw. builds/linux/ hochladen.
+// Neue Builds einfach per FTP in builds/windows/, builds/linux/,
+// builds/macos/ bzw. builds/android/ hochladen.
 // Angezeigt wird jeweils die neueste Datei (nach Änderungsdatum), ältere
 // Builds erscheinen darunter als "Frühere Builds".
 
@@ -14,7 +15,7 @@ return [
     // Link zum Quellcode / Issue-Tracker (leer lassen = nicht anzeigen)
     'repo'         => 'https://github.com/mbergmann-sh/mbChess',
     // Erlaubte Dateiendungen für Builds
-    'extensions'   => ['zip', 'exe', 'msi', '7z', 'appimage', 'deb', 'tar.gz', 'tar.xz', 'tgz'],
+    'extensions'   => ['zip', 'exe', 'msi', '7z', 'appimage', 'apk', 'deb', 'dmg', 'pkg', 'tar.gz', 'tar.xz', 'tgz'],
     // Wie viele Dateien früherer Builds pro System angezeigt werden (0 = keine)
     'older_builds' => 10,
     // SHA-256-Prüfsummen anzeigen (werden einmal berechnet und zwischengespeichert)

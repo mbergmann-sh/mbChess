@@ -79,7 +79,12 @@ ThemeInfo pieceInfo(const QString &id)
 
 QStringList searchFolders()
 {
-    return { QStringLiteral(":/themes"), QCoreApplication::applicationDirPath() + QStringLiteral("/themes") };
+    QStringList folders{ QStringLiteral(":/themes"), QCoreApplication::applicationDirPath() + QStringLiteral("/themes") };
+#ifdef Q_OS_MACOS
+    // own themes and voices outside the app bundle (see datafolders.h)
+    folders << QDir::homePath() + QStringLiteral("/Library/Application Support/mbChess/themes");
+#endif
+    return folders;
 }
 
 QStringList boardThemes()

@@ -24,6 +24,8 @@ Das Wichtigste in Kürze:
 - **Partie mit Tutor**: Ein Tutor schaut sich jeden Ihrer Züge an und meldet sich, bevor ein
   schlechter Zug gespielt wird.
 - **Wertungspartien** mit einer eigenen Elo-Zahl, die mit Ihnen wächst.
+- **Schachschule**: ein animierter Grundkurs in 46 Kapiteln für Einsteiger, von der Gangart des
+  Königs bis zu Gabel, Fesselung, Opposition und ersten Übungspartien.
 - **Training**: Matt in 1 bis 3, über 2.300 Taktikaufgaben nach 22 Themen, Eröffnungs-Repertoire,
   Partien von Meistern nachraten, Durchhalten gegen die stärkste Engine, Endspiele und
   Übungen für Brett und Gedächtnis.
@@ -83,6 +85,16 @@ Für andere Linux-Systeme gibt es ein Archiv (`.tar.gz`) mit dem fertigen Progra
 Engines; es braucht ebenfalls die Qt-6-Bibliotheken des Systems. Entpacken Sie es an einen
 beliebigen Ort und starten Sie `mbchess` im entpackten Ordner `mbChess-<Version>`.
 
+Für den Mac gibt es ein Disk-Image `mbChess-<Version>-macos10.15-x86_64.dmg` (macOS 10.15
+Catalina oder neuer; auf Macs mit Apple-Chip läuft es über Rosetta 2). Öffnen Sie es per
+Doppelklick und ziehen Sie `mbChess.app` auf den Ordner „Programme“. Weil die App nicht von
+Apple beglaubigt ist, öffnen Sie sie beim ersten Mal mit gedrückter ctrl-Taste per Klick und
+„Öffnen“; danach startet sie normal. Meldet macOS, die App sei „beschädigt“, hilft einmal im
+Terminal `xattr -dr com.apple.quarantine /Applications/mbChess.app`. Die Engines stecken in der
+App. Ihre eigenen Ordner `Openings`, `Chessbooks`, `Syzygy`, `Gaviota`, `Training` und `themes`
+liegen unter macOS in `~/Library/Application Support/mbChess/` (im Finder: „Gehe zu → Gehe zum
+Ordner…“). Eine neue Version ziehen Sie einfach über die alte; Einstellungen bleiben erhalten.
+
 Alternativ bauen Sie mbChess aus dem Quelltext (Qt 6.4 oder neuer, unter macOS Catalina
 Qt 5.15). Die Anleitung steht in der Datei `README.md` des Quelltexts. Unter Debian und Ubuntu
 installiert `sh tools/install-build-deps.sh` vorher alle Pakete, die zum Bauen fehlen. Das Ergebnis liegt im
@@ -140,7 +152,7 @@ Anordnung speichert mbChess selbst.
 | --- | --- |
 | **Datei** | Spieler und Visitenkarte, Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
 | **Spielen** | Neue Partie, fertige Gegner, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere |
-| **Training** | Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Mattsuche |
+| **Training** | Schachschule, Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Mattsuche |
 | **Online** | Fernpartien auf FICS, Lichess und gegen ein anderes mbChess (eigener Server, WLAN oder Internet), Einladung per E-Mail, Online-Fenster, Kamera-Fenster, Verbindung trennen |
 | **Partie** | Zug zurücknehmen, Sofort ziehen, Aufgeben, durch die Partie blättern, Stellung aufbauen |
 | **Engines** | Engine-Analyse, Analyse-Engine und -Zeilen, Engines verwalten, Endspiel-Datenbanken |
@@ -322,7 +334,11 @@ noch klar gewonnen war.
 
 Das Fenster des Tutors nennt den Zug und seine Einstufung, was danach droht (etwa „Danach setzt
 dich der Gegner matt“ oder welche Figur verloren geht), wie die Bewertung fällt, und einen
-besseren Zug mit einer Beispielvariante. Bei einem ganz groben Fehler zeigt er ein anderes Bild
+besseren Zug mit einer Beispielvariante. Steckt ein taktisches Motiv dahinter, nennt er es mit
+dem Fachbegriff aus der Schachschule: **Gabel**, **Doppelangriff**, **Fesselung**, **Spieß**,
+**Abzugsschach**, **Doppelschach**, **Abzugsangriff**, **ersticktes Matt** oder
+**Grundreihenmatt**, etwa „Das ist eine Gabel: der Springer greift König und Turm gleichzeitig
+an.“ Bei einem ganz groben Fehler zeigt er ein anderes Bild
 und fragt: „Hast du gekifft?!“ Sie haben drei Möglichkeiten:
 
 - **Zurücknehmen und neu überlegen**: Ihr Zug wird nicht gespielt; Sie ziehen noch einmal.
@@ -464,6 +480,51 @@ lassen die Partie auf dem Hauptbrett in Ruhe.
 Während einer Aufgabe hilft keine Engine: Die Engine-Analyse wird abgeschaltet. Falsche Züge
 nimmt mbChess gar nicht erst an, sondern sagt, warum der Zug nicht passt; Sie versuchen es
 einfach noch einmal.
+
+## Die Schachschule
+
+**Training → Schachschule …** (Strg+Umschalt+S) öffnet einen Grundkurs für alle, die Schach
+lernen oder auffrischen wollen. Er spricht Sie mit „du“ an und hat 46 Kapitel in vier Teilen:
+
+| Teil | Kapitel |
+| --- | --- |
+| 1. Die Figuren und die Regeln | König, Turm, Läufer, Dame, Springer, Bauer, Brett und Grundstellung, Notation, Figurenwert, Schlagen, Schach, Rochade, Matt, Patt, Remisregeln, Eröffnung, Schäfer- und Narrenmatt, Regeln am Brett |
+| 2. Angriff, Verteidigung und Mattbilder | Angreifen und verteidigen (mit Übungen), Mattbilder mit Dame, Turm, Läufer, Springer und Bauer, Matt mit König und Dame, Matt mit zwei Türmen |
+| 3. Taktik und Endspiele | Doppelangriff, Fesselung, Spieß, Abzugsschach und Doppelschach, Abzugsangriff, Überlastung, Ablenkung, ersticktes Matt, Opposition, Matt mit dem Turm, Bauernendspiele gewinnen und remis halten, Quadratregel, Zwischenzug |
+| 4. Übungspartien | Vorgabepartien gegen den Computer, Bauernschach, Gladiatorenkampf (Dame gegen Bauern) |
+
+![Die Schachschule: eine Lektion mit Animation](images/schachschule.png)
+
+Links steht das Inhaltsverzeichnis mit Ihrem Fortschritt („3/8“ gelöste Übungen, ein Haken
+hinter jeder gelösten Übung). Ein Klick springt zu jedem Kapitel und jeder Seite. Jedes Kapitel
+beginnt mit einer Startseite und endet mit einer Zusammenfassung („Merke“). Dazwischen:
+
+- **Lektionen** erklären etwas mit einer kleinen Animation auf dem Brett: Züge, Pfeile,
+  umrandete Felder und Sprechblasen. Mit den Knöpfen unter dem Brett spielen Sie sie ab, halten
+  sie an oder gehen Schritt für Schritt vor und zurück. Rechts neben dem Brett steht eine
+  Infokarte mit dem Wichtigsten.
+- **Übungen** lassen Sie selbst ziehen: Ziele erreichen, Figuren schlagen, Schach geben,
+  mattsetzen, eine Lösung finden, remis halten, Felder anklicken oder eine Frage beantworten.
+  Wo es passt, verteidigt der Computer. **Hilfe** gibt zuerst einen Tipp, dann zeigt sie die
+  Figur und schließlich den Zug; **Lösung zeigen** spielt die Lösung vor, **Zurücknehmen** und
+  **Neu starten** helfen beim zweiten Versuch.
+
+**Weiter** und **Zurück** blättern durch den ganzen Kurs, auch über die Kapitelgrenzen.
+mbChess merkt sich, wo Sie aufgehört haben, und öffnet die Schachschule beim nächsten Mal genau
+dort. **Kapitel von vorn** springt an den Anfang des Kapitels, **Kurs zurücksetzen …** vergisst
+alle gelösten Übungen. Auf schmalen Bildschirmen (Telefon, Tablet hochkant) steht die Infokarte
+unter dem Brett, das Inhaltsverzeichnis öffnet der Knopf **Kapitel**.
+
+Viele Übungen in Teil 2 und 3 stammen aus der freien Aufgabendatenbank von lichess.org (CC0);
+sie tragen „(lichess)“ im Titel.
+
+### Eigene Kapitel
+
+Jedes Kapitel ist eine Textdatei. Eigene Kapitel legen Sie in den Ordner `Training/School` neben
+dem Programm; ein Kapitel mit derselben `id` wie ein eingebautes ersetzt dieses. Das Format ist
+in `src/app/schoollesson.h` beschrieben, Beispiele sind die Dateien in
+`src/app/resources/school`. Das Skript `tools/check-school.py` prüft eigene Kapitel (Stellungen,
+Züge, Lösungen, Matt in n, beide Sprachen): `python3 tools/check-school.py mein-kapitel.txt`.
 
 ## Das Trainingsfenster
 
@@ -1100,6 +1161,7 @@ Notation (K D T L S oder K Q R B N).
 | --- | --- |
 | Strg+N | Spielen → Neue Partie |
 | Strg+Umschalt+P | Datei → Spieler und Visitenkarte |
+| Strg+Umschalt+S | Training → Schachschule |
 | Strg+O | Partie öffnen (PGN) |
 | Strg+S | Partie als PGN speichern |
 | Strg+Q | Beenden |

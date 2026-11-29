@@ -1,0 +1,154 @@
+# mbChess Schachschule / chess school - part 1, chapter 2
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: rook
+part: 1
+order: 2
+title.de: Der Turm
+title.en: The rook
+intro.de: Der Turm ist eine Schwerfigur. Er zieht schnurgerade über das ganze Brett, so weit er will. Zwei Türme zusammen sind fast so stark wie eine Dame.
+intro.en: The rook is a major piece. It moves in straight lines across the whole board, as far as it likes. Two rooks together are almost as strong as a queen.
+summary.de: **Merke:** Der Turm zieht waagerecht und senkrecht, beliebig weit. Er kann nicht über andere Figuren springen. Gegnerische Figuren schlägt er, indem er auf ihr Feld zieht.
+summary.en: **Remember:** the rook moves horizontally and vertically, as far as it likes. It cannot jump over other pieces. It captures an enemy piece by moving to its square.
+
+[lesson]
+title.de: So zieht der Turm
+title.en: How the rook moves
+text.de: Der Turm zieht auf **Reihen** (waagerecht) und **Linien** (senkrecht). Er darf so weit ziehen, wie er will, solange ihm keine Figur im Weg steht.
+text.en: The rook moves along **ranks** (horizontally) and **files** (vertically). It may go as far as it likes as long as no piece is in the way.
+card.title.de: Immer 14 Felder
+card.title.en: Always 14 squares
+card.de: Von d4 aus erreicht der Turm 14 Felder, egal wo er steht. Darum ist er in der Ecke genauso stark wie in der Mitte.
+card.en: From d4 the rook reaches 14 squares, wherever it stands. That is why it is as strong in the corner as in the middle.
+fen: 8/8/8/8/3R4/8/8/8 w - - 0 1
+frame: frame d1 d2 d3 a4 b4 c4 e4 f4 g4 h4 d5 d6 d7 d8 green
+caption.de: Alle grün umrandeten Felder kann der Turm erreichen.
+caption.en: The rook can reach all the squares framed in green.
+frame: arrow d4d8 blue; move d4d8
+caption.de: Ganz nach oben: Td8.
+caption.en: All the way up: Rd8.
+frame: arrow d8h8 blue; move d8h8
+caption.de: Und nach rechts in die Ecke: Th8.
+caption.en: And to the right into the corner: Rh8.
+frame: frame h1 h2 h3 h4 h5 h6 h7 a8 b8 c8 d8 e8 f8 g8 green
+caption.de: Auch in der Ecke hat er 14 Felder.
+caption.en: In the corner it has 14 squares as well.
+
+[lesson]
+title.de: Hindernisse und Schlagen
+title.en: Obstacles and capturing
+text.de: Eine eigene Figur versperrt dem Turm den Weg. Eine gegnerische Figur darf er schlagen, aber nicht über sie hinwegziehen.
+text.en: One of its own pieces blocks the rook's way. An enemy piece may be captured, but the rook cannot move past it.
+fen: 8/8/3P4/8/3R2n1/8/8/8 w - - 0 1
+frame: frame d1 d2 d3 a4 b4 c4 e4 f4 g4 d5 green; mark d6 red
+caption.de: Der eigene Bauer auf d6 steht im Weg: d6, d7 und d8 sind gesperrt.
+caption.en: Its own pawn on d6 is in the way: d6, d7 and d8 are blocked.
+frame: mark g4 orange; arrow d4g4 red
+caption.de: Den Springer auf g4 darf der Turm schlagen ...
+caption.en: The rook may capture the knight on g4 ...
+frame: move d4g4
+caption.de: ... Txg4. Der Springer verschwindet vom Brett.
+caption.en: ... Rxg4. The knight leaves the board.
+
+[exercise]
+type: moves
+title.de: Fünf Turmzüge
+title.en: Five rook moves
+task.de: Mach fünf Züge mit dem Turm. Probier ruhig auch weite Züge!
+task.en: Make five moves with the rook. Feel free to try long moves too!
+fen: 7k/8/8/8/3R4/8/8/K7 w - - 0 1
+count: 5
+opp: none
+
+[exercise]
+type: reach
+title.de: Um die Ecke
+title.en: Round the corner
+task.de: Bring den Turm in **zwei Zügen** auf das blaue Feld.
+task.en: Bring the rook to the blue square in **two moves**.
+hint.de: Zieh zuerst auf die Linie oder die Reihe des Zielfeldes.
+hint.en: First move to the file or the rank of the target square.
+fen: 7k/8/8/8/8/8/5R2/K7 w - - 0 1
+targets: c7
+limit: 2
+opp: none
+
+[exercise]
+type: reach
+title.de: Quer über das Brett
+title.en: Across the board
+task.de: Bring den Turm in zwei Zügen nach g6.
+task.en: Bring the rook to g6 in two moves.
+hint.de: Der eigene König versperrt die erste Reihe. Nimm einen anderen Weg.
+hint.en: Your own king blocks the first rank. Take another way.
+fen: k7/8/8/8/8/8/8/1R4K1 w - - 0 1
+targets: g6
+limit: 2
+opp: none
+
+[exercise]
+type: reach
+title.de: Turm-Rundreise
+title.en: Rook tour
+task.de: Besuche alle vier blauen Felder in höchstens fünf Zügen.
+task.en: Visit all four blue squares in at most five moves.
+hint.de: Von b6 geht es geradeaus weiter nach b2.
+hint.en: From b6 you go straight on to b2.
+fen: 7k/8/8/8/3R4/8/8/K7 w - - 0 1
+targets: b6 b2 g2 g6
+limit: 5
+opp: none
+
+[exercise]
+type: capture
+title.de: Bauernjagd
+title.en: Pawn hunt
+task.de: Schlag beide schwarzen Bauern, bevor einer zur Dame wird.
+task.en: Capture both black pawns before one of them becomes a queen.
+hint.de: Ein Turm kann zwei Bauern auf derselben Reihe gleichzeitig angreifen.
+hint.en: A rook can attack two pawns on the same rank at once.
+card.title.de: Zwei auf einen Streich
+card.title.en: Two at one blow
+card.de: Stell den Turm so, dass er beide Bauern zugleich angreift. Dann kann Schwarz nicht beide retten.
+card.en: Place the rook so that it attacks both pawns at once. Then Black cannot save both.
+fen: 7k/8/8/5p2/1p6/8/8/3R2K1 w - - 0 1
+
+[exercise]
+type: checks
+title.de: Schach geben
+title.en: Giving check
+task.de: Gib dem schwarzen König dreimal hintereinander Schach.
+task.en: Give the black king check three times in a row.
+hint.de: Halte Abstand, damit der König deinen Turm nicht schlagen kann.
+hint.en: Keep your distance so that the king cannot take your rook.
+card.title.de: Schach
+card.title.en: Check
+card.de: Ein König steht im **Schach**, wenn er angegriffen wird. Mehr dazu lernst du später im Kapitel Schach.
+card.en: A king is in **check** when it is attacked. You learn more about this later in the chapter on check.
+fen: 8/8/4k3/8/8/8/8/R5K1 w - - 0 1
+count: 3
+
+[exercise]
+type: mate
+title.de: Grundreihenmatt
+title.en: Back rank mate
+task.de: Setz Schwarz mit einem Zug matt.
+task.en: Mate Black in one move.
+hint.de: Die eigenen Bauern sperren den schwarzen König ein.
+hint.en: His own pawns lock the black king in.
+card.title.de: Matt
+card.title.en: Mate
+card.de: **Matt** heißt: Der König steht im Schach und kann sich nicht mehr retten. Dann ist die Partie gewonnen.
+card.en: **Mate** means: the king is in check and cannot escape any more. Then the game is won.
+fen: 6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt am Rand
+title.en: Mate on the edge
+task.de: Setz Schwarz mit einem Zug matt.
+task.en: Mate Black in one move.
+hint.de: Dein König hält die Felder a7 und b7. Der Turm erledigt den Rest.
+hint.en: Your king guards a7 and b7. The rook does the rest.
+fen: k7/8/1K6/8/8/8/8/7R w - - 0 1
+mate: 1

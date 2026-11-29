@@ -1,0 +1,76 @@
+# mbChess Schachschule / chess school - part 3, chapter 12
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: kpkwin
+part: 3
+order: 12
+title.de: Bauernendspiel gewinnen
+title.en: Winning the pawn endgame
+intro.de: König und Bauer gegen König: Ob man gewinnt, hängt von den Königen ab. Mit der richtigen Technik bringst du den Bauern durch.
+intro.en: King and pawn against king: whether you win depends on the kings. With the right technique you get the pawn through.
+summary.de: **Merke:** Der König geht **vor** den Bauern, nicht hinter ihn. Erreicht er ein Feld zwei Reihen vor dem Bauern (ein **Schlüsselfeld**), gewinnt er. Mit Turmbauern (a- und h-Bauer) geht es oft nicht.
+summary.en: **Remember:** the king goes **in front of** the pawn, not behind it. If it reaches a square two ranks in front of the pawn (a **key square**), it wins. With rook pawns (a- and h-pawn) it often does not work.
+
+[lesson]
+title.de: Die Schlüsselfelder
+title.en: The key squares
+text.de: Für einen Bauern auf e4 sind d6, e6 und f6 die Schlüsselfelder. Kommt der weiße König dorthin, ist die Partie gewonnen, egal wo der schwarze König steht.
+text.en: For a pawn on e4 the key squares are d6, e6 and f6. If the white king gets there, the game is won, wherever the black king is.
+fen: 8/8/8/8/4P3/8/8/4K3 w - - 0 1
+frame: frame d6 e6 f6 green
+caption.de: Die Schlüsselfelder.
+caption.en: The key squares.
+frame: fen 8/8/4K3/8/4P3/8/8/4k3 w - - 0 1; frame e6 green
+caption.de: Steht der König hier, kommt der Bauer durch.
+caption.en: With the king here the pawn gets through.
+
+[exercise]
+type: reach
+title.de: Bauer durch
+title.en: Pawn through
+task.de: Der König steht schon vorn. Bring den Bauern zur Dame.
+task.en: The king is already in front. Promote the pawn.
+hint.de: Der König geht vor den Bauern und kämpft um die Opposition.
+hint.en: The king goes in front of the pawn and fights for the opposition.
+fen: 4k3/8/4K3/4P3/8/8/8/8 w - - 0 1
+targets: e8
+piece: e5
+opp: kpk
+
+[exercise]
+type: reach
+title.de: Bauer durch
+title.en: Pawn through
+task.de: Mach den Bauern zur Dame.
+task.en: Promote the pawn.
+hint.de: Der König geht vor den Bauern und kämpft um die Opposition.
+hint.en: The king goes in front of the pawn and fights for the opposition.
+fen: 2k5/8/8/1K6/2P5/8/8/8 w - - 0 1
+targets: c8
+piece: c4
+opp: kpk
+
+[exercise]
+type: reach
+title.de: Bauer durch
+title.en: Pawn through
+task.de: Mach den Bauern zur Dame. Der König zuerst!
+task.en: Promote the pawn. King first!
+hint.de: Der König geht vor den Bauern und kämpft um die Opposition.
+hint.en: The king goes in front of the pawn and fights for the opposition.
+fen: 8/8/3k4/8/8/3K4/3P4/8 w - - 0 1
+targets: d8
+piece: d2
+opp: kpk
+
+[exercise]
+type: reach
+title.de: Bauer durch
+title.en: Pawn through
+task.de: Mach den Bauern zur Dame.
+task.en: Promote the pawn.
+hint.de: Der König geht vor den Bauern und kämpft um die Opposition.
+hint.en: The king goes in front of the pawn and fights for the opposition.
+fen: 8/8/1k6/8/8/1K6/1P6/8 w - - 0 1
+targets: b8
+piece: b2
+opp: kpk

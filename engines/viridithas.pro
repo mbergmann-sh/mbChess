@@ -36,7 +36,9 @@ else: VIRI_CPU =
 VIRI_TARGET_DIR = $$OUT_PWD/obj/viridithas
 viri_exe.target   = $$DESTDIR/$$VIRI_EXE
 viri_exe.depends  = $$VIRI_NET
-viri_exe.commands = +cargo rustc --release --manifest-path $$shell_quote($$shell_path($$VIRI/Cargo.toml)) \
+# macOS: same oldest system as mbChess (common.pri)
+macx: VIRI_ENV = MACOSX_DEPLOYMENT_TARGET=$$QMAKE_MACOSX_DEPLOYMENT_TARGET
+viri_exe.commands = +$$VIRI_ENV cargo rustc --release --manifest-path $$shell_quote($$shell_path($$VIRI/Cargo.toml)) \
                         --target-dir $$shell_quote($$shell_path($$VIRI_TARGET_DIR)) $$VIRI_RUSTC_ARGS \
                     && $(COPY_FILE) $$shell_quote($$shell_path($$VIRI_TARGET_DIR/release/$$VIRI_EXE)) \
                                     $$shell_quote($$shell_path($$DESTDIR/$$VIRI_EXE))

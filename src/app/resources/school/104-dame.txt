@@ -1,0 +1,139 @@
+# mbChess Schachschule / chess school - part 1, chapter 4
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: queen
+part: 1
+order: 4
+title.de: Die Dame
+title.en: The queen
+intro.de: Die Dame ist die stärkste Figur. Sie zieht wie Turm und Läufer zusammen. Pass gut auf sie auf!
+intro.en: The queen is the strongest piece. She moves like a rook and a bishop together. Take good care of her!
+summary.de: **Merke:** Die Dame zieht waagerecht, senkrecht und schräg, beliebig weit. Weil sie so wertvoll ist, darf man sie nicht ungeschützt angreifbar stehen lassen.
+summary.en: **Remember:** the queen moves horizontally, vertically and diagonally, as far as she likes. Because she is so valuable you must not leave her where she can be taken.
+
+[lesson]
+title.de: So zieht die Dame
+title.en: How the queen moves
+text.de: Die Dame vereint Turm und Läufer: Sie zieht gerade **und** schräg, so weit sie will.
+text.en: The queen combines rook and bishop: she moves straight **and** diagonally, as far as she likes.
+card.title.de: Turm + Läufer
+card.title.en: Rook + bishop
+card.de: Von d4 aus erreicht die Dame 27 Felder, fast die Hälfte des Brettes!
+card.en: From d4 the queen reaches 27 squares, almost half of the board!
+fen: 8/8/8/8/3Q4/8/8/8 w - - 0 1
+frame: frame d1 d2 d3 a4 b4 c4 e4 f4 g4 h4 d5 d6 d7 d8 blue
+caption.de: Gerade wie ein Turm ...
+caption.en: Straight like a rook ...
+frame: frame a1 g1 b2 f2 c3 e3 c5 e5 b6 f6 a7 g7 h8 orange
+caption.de: ... und schräg wie ein Läufer.
+caption.en: ... and diagonally like a bishop.
+frame: frame a1 d1 g1 b2 d2 f2 c3 d3 e3 a4 b4 c4 e4 f4 g4 h4 c5 d5 e5 b6 d6 f6 a7 d7 g7 d8 h8 green
+caption.de: Zusammen: 27 Felder.
+caption.en: Together: 27 squares.
+frame: arrow d4h8 blue; move d4h8
+caption.de: Dh8, quer über das Brett.
+caption.en: Qh8, right across the board.
+frame: arrow h8a1 blue; move h8a1
+caption.de: Und auf der langen Diagonale nach a1.
+caption.en: And along the long diagonal to a1.
+
+[exercise]
+type: moves
+title.de: Fünf Damenzüge
+title.en: Five queen moves
+task.de: Mach fünf Züge mit der Dame.
+task.en: Make five moves with the queen.
+fen: 6k1/8/8/8/3Q4/8/8/K7 w - - 0 1
+count: 5
+opp: none
+
+[exercise]
+type: reach
+title.de: Zwei Züge, ein Ziel
+title.en: Two moves, one goal
+task.de: Bring die Dame in zwei Zügen nach c7.
+task.en: Bring the queen to c7 in two moves.
+hint.de: Erst schräg, dann gerade. Oder umgekehrt.
+hint.en: First diagonally, then straight. Or the other way round.
+fen: 7k/8/8/8/8/4Q3/8/K7 w - - 0 1
+targets: c7
+limit: 2
+opp: none
+
+[exercise]
+type: reach
+title.de: Noch ein Ziel
+title.en: Another goal
+task.de: Bring die Dame in zwei Zügen nach a2.
+task.en: Bring the queen to a2 in two moves.
+hint.de: Der eigene König steht im Weg. Die lange Diagonale ist frei.
+hint.en: Your own king is in the way. The long diagonal is free.
+fen: 1k6/8/8/8/8/8/8/K6Q w - - 0 1
+targets: a2
+limit: 2
+opp: none
+
+[exercise]
+type: reach
+title.de: Damen-Rundreise
+title.en: Queen tour
+task.de: Besuche alle blauen Felder in höchstens fünf Zügen.
+task.en: Visit all blue squares in at most five moves.
+fen: 6k1/8/8/8/3Q4/8/8/K7 w - - 0 1
+targets: a7 f7 h5 e2 b4
+limit: 5
+opp: none
+
+[exercise]
+type: checks
+title.de: Dreimal Schach
+title.en: Check three times
+task.de: Gib dem schwarzen König dreimal hintereinander Schach.
+task.en: Give the black king check three times in a row.
+hint.de: Pass auf, dass der König deine Dame nicht schlagen kann.
+hint.en: Take care that the king cannot take your queen.
+fen: 8/8/4k3/8/8/8/8/3Q2K1 w - - 0 1
+count: 3
+
+[exercise]
+type: mate
+title.de: Matt mit der Dame
+title.en: Mate with the queen
+task.de: Setz Schwarz mit einem Zug matt.
+task.en: Mate Black in one move.
+hint.de: Der weiße König bewacht a7 und b7.
+hint.en: The white king guards a7 and b7.
+fen: k7/8/1K6/8/8/8/8/3Q4 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt mit der Dame
+title.en: Mate with the queen
+task.de: Setz Schwarz mit einem Zug matt.
+task.en: Mate Black in one move.
+hint.de: Greife den König auf der achten Reihe an.
+hint.en: Attack the king along the eighth rank.
+fen: 7k/8/6K1/8/8/8/8/1Q6 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt mit der Dame
+title.en: Mate with the queen
+task.de: Setz Schwarz mit einem Zug matt.
+task.en: Mate Black in one move.
+hint.de: Die Dame kann direkt vor den König ziehen, wenn ihr König sie deckt.
+hint.en: The queen can move right in front of the king if her own king protects her.
+fen: 6k1/8/6K1/8/8/8/8/1Q6 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt mit der Dame
+title.en: Mate with the queen
+task.de: Setz Schwarz mit einem Zug matt.
+task.en: Mate Black in one move.
+hint.de: Schau dir die Diagonale h2-b8 und die achte Reihe an.
+hint.en: Look at the h2-b8 diagonal and the eighth rank.
+fen: 1k6/8/1K6/8/8/8/8/7Q w - - 0 1
+mate: 1

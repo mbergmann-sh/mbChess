@@ -23,6 +23,8 @@ At a glance:
 - **Game with tutor**: a tutor looks at each of your moves and speaks up before a bad one is
   played.
 - **Rated games** with an Elo rating of your own that grows with you.
+- **Chess school**: an animated beginners' course in 46 chapters, from how the king moves to
+  fork, pin, opposition and the first practice games.
 - **Training**: mate in 1 to 3, more than 2,300 tactics puzzles in 22 themes, opening
   repertoire, guessing the moves of master games, holding out against the strongest engine,
   endgames and exercises for board vision and memory.
@@ -80,6 +82,16 @@ For other Linux systems there is an archive (`.tar.gz`) with the ready-built pro
 engines; it also needs the system's Qt 6 libraries. Unpack it anywhere and start `mbchess` in
 the unpacked folder `mbChess-<version>`.
 
+For the Mac there is a disk image `mbChess-<version>-macos10.15-x86_64.dmg` (macOS 10.15
+Catalina or newer; on Macs with Apple silicon it runs through Rosetta 2). Double-click it and
+drag `mbChess.app` onto the Applications folder. The app is not notarised by Apple, so the
+first time ctrl-click it and choose "Open"; after that it starts normally. If macOS says the
+app is "damaged", run `xattr -dr com.apple.quarantine /Applications/mbChess.app` once in
+Terminal. The engines are inside the app. On macOS your own folders `Openings`, `Chessbooks`,
+`Syzygy`, `Gaviota`, `Training` and `themes` are in `~/Library/Application Support/mbChess/`
+(Finder: "Go → Go to Folder…"). Install a new version by dragging it over the old one; your
+settings are kept.
+
 Or build mbChess from the source code (Qt 6.4 or newer, Qt 5.15 on macOS Catalina). The
 instructions are in the file `README.md` of the source code. On Debian and Ubuntu,
 `sh tools/install-build-deps.sh` first installs all packages that are missing for the build. The result is in the folder `bin`
@@ -133,7 +145,7 @@ size, position and layout by itself.
 | --- | --- |
 | **File** | players and business card, open and save games, step through a database, FEN, benchmarks, quit |
 | **Play** | New game, ready-made opponents, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments |
-| **Training** | Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Mate search |
+| **Training** | Chess school, Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Mate search |
 | **Online** | games on FICS, Lichess and against another mbChess (own server, WLAN or internet), invitation by email, online panel, camera window, disconnect |
 | **Game** | take back, move now, resign, step through the game, set up a position |
 | **Engines** | engine analysis, analysis engine and lines, manage engines, endgame tablebases |
@@ -307,7 +319,10 @@ also counts as a terrible blunder, even if the position was already lost or stil
 
 The tutor's window names the move and its rating, what follows (for example "Then your opponent
 mates you" or which piece is lost), how the evaluation drops, and a better move with an example
-line. After a terrible blunder it shows a different picture and asks: "Are you stoned?!" You
+line. If a tactical motif is behind it, the tutor names it with the term from the chess school:
+**fork**, **double attack**, **pin**, **skewer**, **discovered check**, **double check**,
+**discovered attack**, **smothered mate** or **back rank mate**, for example "That is a fork:
+the knight attacks king and rook at the same time." After a terrible blunder it shows a different picture and asks: "Are you stoned?!" You
 have three choices:
 
 - **Take back and think again**: your move is not played; you move again.
@@ -442,6 +457,49 @@ main board, so a training task ends a running game (mbChess asks first). "Master
 
 During a task no engine helps: the engine analysis is switched off. mbChess does not accept
 wrong moves at all; it says why the move does not fit, and you simply try again.
+
+## The chess school
+
+**Training → Chess school…** (Ctrl+Shift+S) opens a beginners' course for everyone who wants to
+learn chess or brush it up. It has 46 chapters in four parts:
+
+| Part | Chapters |
+| --- | --- |
+| 1. The pieces and the rules | King, rook, bishop, queen, knight, pawn, board and starting position, notation, piece values, capturing, check, castling, mate, stalemate, draw rules, the opening, scholar's and fool's mate, rules at the board |
+| 2. Attack, defence and mating patterns | Attacking and defending (with exercises), mating patterns with queen, rook, bishop, knight and pawn, mate with king and queen, mate with two rooks |
+| 3. Tactics and endgames | Double attack, pin, skewer, discovered and double check, discovered attack, overloading, deflection, smothered mate, opposition, mate with the rook, winning and drawing pawn endgames, rule of the square, in-between move |
+| 4. Practice games | Games at odds against the computer, pawn chess, gladiator fight (queen against pawns) |
+
+![The chess school: a lesson with animation](images/chess-school.png)
+
+On the left is the table of contents with your progress ("3/8" exercises solved, a tick behind
+each solved exercise). A click jumps to any chapter and page. Each chapter starts with a start
+page and ends with a summary ("Remember"). In between:
+
+- **Lessons** explain something with a little animation on the board: moves, arrows, framed
+  squares and speech bubbles. The buttons below the board play it, pause it or go step by step
+  forward and back. An info card next to the board holds the key points.
+- **Exercises** let you move yourself: reach targets, capture pieces, give check, mate, find a
+  solution, hold a draw, click squares or answer a question. Where it fits, the computer
+  defends. **Help** first gives a tip, then shows the piece and finally the move; **Show
+  solution** plays the solution, **Take back** and **Start again** help with the next try.
+
+**Next** and **Back** page through the whole course, across chapters too. mbChess remembers
+where you stopped and opens the chess school there next time. **Start the chapter again** jumps
+to the beginning of the chapter, **Reset the course…** forgets all solved exercises. On narrow
+screens (phone, tablet in portrait) the info card is below the board and the button
+**Chapters** opens the table of contents.
+
+Many exercises in parts 2 and 3 come from the free puzzle database of lichess.org (CC0); they
+have "(lichess)" in their title.
+
+### Your own chapters
+
+Every chapter is a text file. Put your own chapters into the folder `Training/School` next to
+the program; a chapter with the same `id` as a built-in one replaces it. The format is described
+in `src/app/schoollesson.h`, the files in `src/app/resources/school` are examples. The script
+`tools/check-school.py` checks your own chapters (positions, moves, solutions, mate in n, both
+languages): `python3 tools/check-school.py my-chapter.txt`.
 
 ## The training window
 
@@ -1060,6 +1118,7 @@ K D T L S).
 | --- | --- |
 | Ctrl+N | Play → New game |
 | Ctrl+Shift+P | File → Players and business card |
+| Ctrl+Shift+S | Training → Chess school |
 | Ctrl+O | Open game (PGN) |
 | Ctrl+S | Save game as PGN |
 | Ctrl+Q | Quit |

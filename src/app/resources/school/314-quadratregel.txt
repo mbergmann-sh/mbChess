@@ -1,0 +1,124 @@
+# mbChess Schachschule / chess school - part 3, chapter 14
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: square
+part: 3
+order: 14
+title.de: Die Quadratregel
+title.en: The rule of the square
+intro.de: Kann der König einen Freibauern noch einholen? Statt Züge zu zählen, zeichnest du ein Quadrat.
+intro.en: Can the king still catch a passed pawn? Instead of counting moves you draw a square.
+summary.de: **Merke:** Zeichne vom Bauern bis zur Umwandlungsreihe ein Quadrat. Steht der König darin oder kann er im nächsten Zug hineinziehen, fängt er den Bauern. Steht der Bauer noch auf der Grundstellung, rechne vom Feld nach dem Doppelschritt.
+summary.en: **Remember:** draw a square from the pawn to the promotion rank. If the king stands inside it or can step into it on its move, it catches the pawn. If the pawn is still on its starting square, count from the square after the double step.
+
+[lesson]
+title.de: Das Quadrat
+title.en: The square
+text.de: Der Bauer b5 braucht vier Züge bis b1. Das Quadrat reicht von b5 bis f1.
+text.en: The pawn on b5 needs four moves to b1. The square goes from b5 to f1.
+fen: 8/8/8/1p6/8/6K1/8/7k w - - 0 1
+frame: rect b1 f5 orange
+caption.de: Das Quadrat des Bauern.
+caption.en: The pawn's square.
+frame: move g3f3; rect b1 f5 green
+caption.de: Kf3: Der König ist drin.
+caption.en: Kf3: the king is inside.
+frame: move b5b4; rect b1 e4 green
+caption.de: Zieht der Bauer, schrumpft das Quadrat. Der König bleibt drin.
+caption.en: When the pawn moves, the square shrinks. The king stays inside.
+frame: move f3e3; move b4b3; move e3d2; move b3b2; move d2c2
+caption.de: ... und fängt ihn.
+caption.en: ... and catches it.
+
+[exercise]
+type: quiz
+title.de: Fängt er ihn?
+title.en: Does he catch it?
+card.title.de: Quadrat
+card.title.en: Square
+card.de: Zeichne in Gedanken das Quadrat vom Bauern bis zur ersten Reihe.
+card.en: Draw the square from the pawn to the first rank in your mind.
+question.de: Weiß ist am Zug. Fängt der weiße König den Bauern?
+question.en: White is to move. Does the white king catch the pawn?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 8/8/8/1p6/8/6K1/8/7k w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Fängt er ihn?
+title.en: Does he catch it?
+card.title.de: Quadrat
+card.title.en: Square
+card.de: Zeichne in Gedanken das Quadrat vom Bauern bis zur ersten Reihe.
+card.en: Draw the square from the pawn to the first rank in your mind.
+question.de: Weiß ist am Zug. Fängt der weiße König den Bauern?
+question.en: White is to move. Does the white king catch the pawn?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 8/8/8/8/1p6/7K/8/k7 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Fängt er ihn?
+title.en: Does he catch it?
+card.title.de: Quadrat
+card.title.en: Square
+card.de: Zeichne in Gedanken das Quadrat vom Bauern bis zur ersten Reihe.
+card.en: Draw the square from the pawn to the first rank in your mind.
+question.de: Weiß ist am Zug. Fängt der weiße König den Bauern?
+question.en: White is to move. Does the white king catch the pawn?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 8/p7/8/8/8/5K2/8/7k w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Fängt er ihn?
+title.en: Does he catch it?
+card.title.de: Quadrat
+card.title.en: Square
+card.de: Zeichne in Gedanken das Quadrat vom Bauern bis zur ersten Reihe.
+card.en: Draw the square from the pawn to the first rank in your mind.
+question.de: Schwarz ist am Zug. Fängt der weiße König den Bauern?
+question.en: Black is to move. Does the white king catch the pawn?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 8/8/8/1p6/8/6K1/8/7k b - - 0 1
+answer: 2
+
+[exercise]
+type: capture
+title.de: Fang den Bauern
+title.en: Catch the pawn
+task.de: Fang den Bauern!
+task.en: Catch the pawn!
+hint.de: Zieh sofort ins Quadrat.
+hint.en: Step into the square at once.
+fen: 8/8/8/1p6/8/6K1/8/7k w - - 0 1
+
+[exercise]
+type: draw
+title.de: Die Réti-Studie
+title.en: Réti's study
+task.de: Eine berühmte Studie: Der weiße König ist weit weg vom Bauern h5. Trotzdem hält Weiß remis! Halte acht Züge durch.
+task.en: A famous study: the white king is far away from the pawn on h5. Still White draws! Hold out for eight moves.
+hint.de: Der König läuft schräg und hat zwei Ziele: den Bauern h5 einholen und den eigenen Bauern c6 unterstützen.
+hint.en: The king runs diagonally and has two goals: catch the pawn on h5 and support its own pawn on c6.
+card.title.de: Zwei Fliegen mit einer Klappe
+card.title.en: Two birds with one stone
+card.de: Richard Réti (1921): 1.Kg7! h4 2.Kf6 Kb6 3.Ke5! und der König erreicht entweder das Quadrat oder hilft dem c-Bauern.
+card.en: Richard Réti (1921): 1.Kg7! h4 2.Kf6 Kb6 3.Ke5! and the king either reaches the square or helps the c-pawn.
+fen: 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+count: 8
+opp: engine

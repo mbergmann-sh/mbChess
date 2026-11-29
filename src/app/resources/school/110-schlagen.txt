@@ -1,0 +1,103 @@
+# mbChess Schachschule / chess school - part 1, chapter 10
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: capture
+part: 1
+order: 10
+title.de: Figuren schlagen
+title.en: Capturing pieces
+intro.de: Schlagen ist der schnellste Weg, Material zu gewinnen. Aber Vorsicht: Steht die geschlagene Figur unter Schutz, wird zurückgeschlagen.
+intro.en: Capturing is the quickest way to win material. But careful: if the captured piece is protected, it is taken back.
+summary.de: **Merke:** Eine Figur schlägt, indem sie auf das Feld der gegnerischen Figur zieht. Bevor du schlägst, frag dich: Ist die Figur gedeckt? Was bekomme ich, was gebe ich?
+summary.en: **Remember:** a piece captures by moving to the square of the enemy piece. Before you capture, ask yourself: is the piece protected? What do I get, what do I give?
+
+[lesson]
+title.de: Gedeckt oder ungedeckt?
+title.en: Protected or not?
+text.de: Der Springer auf d5 ist von dem Bauern c6 **gedeckt**. Schlägt der Turm, schlägt der Bauer zurück.
+text.en: The knight on d5 is **protected** by the pawn on c6. If the rook captures, the pawn takes back.
+card.title.de: Erst zählen, dann schlagen
+card.title.en: Count first, then capture
+card.de: Turm (5) gegen Springer (3) ist ein schlechter Tausch. Zähle vor dem Schlagen immer Angreifer und Verteidiger.
+card.en: Rook (5) for knight (3) is a bad trade. Before capturing, always count attackers and defenders.
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+frame: arrow d1d5 red; arrow c6d5 green
+caption.de: Der Turm greift an, der Bauer deckt.
+caption.en: The rook attacks, the pawn protects.
+frame: move d1d5
+caption.de: Txd5?
+caption.en: Rxd5?
+frame: move c6d5
+caption.de: cxd5: Weiß hat einen Turm für einen Springer gegeben.
+caption.en: cxd5: White has given a rook for a knight.
+
+[exercise]
+type: capture
+title.de: Turm frisst
+title.en: The rook eats
+task.de: Schlag alle schwarzen Bauern in vier Zügen.
+task.en: Capture all black pawns in four moves.
+hint.de: Fang mit a5 an.
+hint.en: Start with a5.
+fen: 8/4p2p/8/p3p3/8/8/8/R6K w - - 0 1
+limit: 4
+opp: none
+
+[exercise]
+type: capture
+title.de: Läufer frisst
+title.en: The bishop eats
+task.de: Schlag alle schwarzen Bauern in drei Zügen.
+task.en: Capture all black pawns in three moves.
+fen: 8/4p3/8/6p1/8/4p3/8/2B4K w - - 0 1
+limit: 3
+opp: none
+
+[exercise]
+type: capture
+title.de: Springer frisst
+title.en: The knight eats
+task.de: Schlag alle schwarzen Bauern in vier Zügen.
+task.en: Capture all black pawns in four moves.
+fen: 8/7p/8/6p1/4p3/2p5/8/1N5K w - - 0 1
+limit: 4
+opp: none
+
+[exercise]
+type: capture
+title.de: Dame frisst
+title.en: The queen eats
+task.de: Schlag alle schwarzen Bauern in fünf Zügen.
+task.en: Capture all black pawns in five moves.
+hint.de: Plane die Reihenfolge so, dass jedes Schlagen das nächste vorbereitet.
+hint.en: Plan the order so that every capture prepares the next.
+fen: 8/p5p1/3p4/8/1p4p1/8/8/3Q3K w - - 0 1
+limit: 5
+opp: none
+
+[exercise]
+type: quiz
+title.de: Wie viele Schlagzüge?
+title.en: How many captures?
+question.de: Wie viele verschiedene Schlagzüge hat Weiß?
+question.en: How many different captures does White have?
+option.de: -1
+option.de: 0
+option.de: 1
+option.de: 2
+option.en: -1
+option.en: 0
+option.en: 1
+option.en: 2
+fen: 7k/8/1n3b2/2p5/3N4/4Q3/8/4K3 w - - 0 1
+answer: 2
+
+[exercise]
+type: line
+title.de: Die richtige Figur
+title.en: The right piece
+task.de: Der Springer auf d4 kann von zwei Figuren geschlagen werden. Nimm mit der weniger wertvollen!
+task.en: The knight on d4 can be captured by two pieces. Take with the less valuable one!
+hint.de: Der Springer ist vom Bauern c5 gedeckt. Wer zurückgeschlagen wird, sollte möglichst wenig wert sein.
+hint.en: The knight is protected by the pawn on c5. Whatever gets taken back should be worth as little as possible.
+fen: 4k3/8/8/2p5/3n4/4P3/2N5/4K3 w - - 0 1
+solution: exd4

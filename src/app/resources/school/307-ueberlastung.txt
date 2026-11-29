@@ -1,0 +1,127 @@
+# mbChess Schachschule / chess school - part 3, chapter 7
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: overload
+part: 3
+order: 7
+title.de: Die überlastete Figur
+title.en: The overloaded piece
+intro.de: Manche Figur hat zu viele Aufgaben auf einmal. Zwingst du sie, eine davon zu erfüllen, bleibt die andere liegen.
+intro.en: Some pieces have too many jobs at once. If you force one to do one of them, the other is left undone.
+summary.de: **Merke:** Eine **überlastete** Figur deckt zwei Dinge gleichzeitig. Schlag eines davon: Nimmt sie zurück, fällt das andere. Oft hilft dabei, den **Verteidiger zu beseitigen**.
+summary.en: **Remember:** an **overloaded** piece protects two things at once. Capture one of them: if it takes back, the other falls. Often it helps to **remove the defender**.
+
+[lesson]
+title.de: Zu viele Aufgaben
+title.en: Too many jobs
+text.de: Der schwarze Turm deckt den Springer auf e5 und gleichzeitig die Grundreihe.
+text.en: The black rook protects the knight on e5 and the back rank at the same time.
+fen: 4r2k/6pp/8/4n3/8/1Q6/6PP/4R1K1 w - - 0 1
+frame: arrow e8e5 green; rect a8 g8 green
+caption.de: Zwei Aufgaben für einen Turm.
+caption.en: Two jobs for one rook.
+frame: move e1e5
+caption.de: Txe5!
+caption.en: Rxe5!
+frame: move e8e5
+caption.de: Txe5 ...
+caption.en: Rxe5 ...
+frame: move b3b8
+caption.de: ... und Db8+ ...
+caption.en: ... and Qb8+ ...
+frame: move e5e8
+frame: move b8e8
+caption.de: ... Te8 Dxe8#. Der Turm konnte nicht beides.
+caption.en: ... Re8 Qxe8#. The rook could not do both.
+
+[exercise]
+type: line
+title.de: Überlastet
+title.en: Overloaded
+task.de: Nutze die Überlastung des Turms.
+task.en: Exploit the overloaded rook.
+hint.de: Schlag den Springer.
+hint.en: Capture the knight.
+fen: 4r2k/6pp/8/4n3/8/1Q6/6PP/4R1K1 w - - 0 1
+solution: Rxe5 Rxe5 Qb8+ Re8 Qxe8#
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: r4b1r/1p6/pkbRP2p/3BP3/5p2/1P3N2/P4PPP/2R3K1 b - - 0 27
+flip: 1
+solution: Bxd6 exd6 Bxd5
+frame: darrow e4d5 grey
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 6k1/5p2/p1br2pp/1p1n4/3N1p2/1P5P/PB3PP1/3RK3 w - - 12 48
+solution: Nxc6 Rxc6 Rxd5
+frame: darrow e8c6 grey
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 3k3r/p7/5n1p/1pp5/4b3/2Pn2P1/P2N1PP1/3R1K1R w - - 0 24
+solution: Nxe4 Nxe4 Rxd3+
+frame: darrow b7e4 grey
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 2r2rk1/3q1ppp/R2bp3/1Q1pn3/8/1P2B3/1PP2PPP/R5K1 w - - 9 21
+solution: Qxd7 Nxd7 Rxd6
+frame: darrow c6e5 grey
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/p4pk1/1p4p1/4p3/3qn3/5BP1/PQ3PK1/8 w - - 2 38
+solution: Qxd4 exd4 Bxe4
+frame: darrow c4d4 grey
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 4rrk1/1p1n1ppp/p3b3/2p5/3N4/1PP2N1P/P4KP1/R2R4 w - - 0 21
+solution: Nxe6 Rxe6 Rxd7
+frame: darrow c6c5 grey
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 5rk1/pp3nbp/4b1p1/8/3rp3/6BP/PP3PPN/3RRBK1 w - - 0 21
+solution: Rxd4 Bxd4 Rxe4
+frame: darrow d8d4 grey
+
+[exercise]
+type: line
+title.de: Verteidiger beseitigen (lichess)
+title.en: Removing the defender (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: r2q1rk1/1p2bppp/p1np1n2/5PB1/4N3/3B4/PPP2PPP/R2Q1RK1 b - - 0 12
+flip: 1
+solution: Nxe4 Bxe4 Bxg5
+frame: darrow c3e4 grey

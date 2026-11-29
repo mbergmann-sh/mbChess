@@ -55,6 +55,11 @@ Freies Schachprogramm (GPL-3.0-or-later) in C++/Qt für Windows, Linux, macOS un
 > Rochaderechte, En passant, Zugnummer, FEN-Zeile, Laden/Speichern als .fen, laufende Prüfung
 > der Stellung. Die übernommene Stellung steht als Analysebrett im Hauptfenster; „Neue Partie“
 > bietet dann „Von der Stellung auf dem Brett aus spielen“.
+> „Training → Schachschule“ (Strg+Umschalt+S): animierter Grundkurs für Einsteiger in 46 Kapiteln
+> (Figuren und Regeln, Angriff und Verteidigung, Mattbilder, Taktik, Endspiele, Übungspartien)
+> mit Lektionen, rund 300 Übungen und Fortschritt; eigene Kapitel im Ordner `Training/School`,
+> geprüft mit `tools/check-school.py`. Der Tutor nennt taktische Motive mit Fachbegriffen
+> (Gabel, Fesselung, Spieß, Abzugsschach, ersticktes Matt ...).
 > Menü „Training“: „Matt finden“ (Matt in 1, 2, 3; über 2.100 Aufgaben aus der freien
 > Lichess-Datenbank (CC0) und eigene, nach Schwierigkeit geordnet; mbChess verteidigt selbst mit
 > seinem exakten Matt-Löser, falsche Züge werden abgewiesen; Tipp, Lösung, Fortschritt; weitere
@@ -223,11 +228,32 @@ Das Paket installiert nach `/opt/mbChess` (Programm, Engines ohne Crafty, Sprach
 Handbücher, Datenordner für alle beschreibbar), legt `mbchess` und `mbchess-voicerecorder` in
 `/usr/bin` an und trägt mbChess ins Anwendungsmenü ein. Ohne `.deb`: `CONFIG+=no_deb`.
 
+### macOS-Disk-Image (Catalina und neuer)
+
+Auf dem Mac baut `qmake CONFIG+=installer` (bzw. `make` danach) das Disk-Image
+`install/output/mbChess-<Version>-macos10.15-<Architektur>.dmg` (Skript `tools/make-macos-dmg.py`):
+Es kopiert `bin/mbChess.app`, lässt Crafty weg, legt die Handbücher (PDF) in die App, holt mit
+`macdeployqt` die Qt-Frameworks hinein, signiert ad hoc (kein Apple-Entwicklerkonto nötig) und
+packt alles mit `hdiutil` zusammen mit einem Verweis auf „Programme“ und einer Kurzanleitung.
+Von Hand:
+
+```sh
+python3 tools/make-macos-dmg.py --build-dir <Build-Ordner> --qt-bin-dir ~/Qt/5.15.2/clang_64/bin
+```
+
+Für **Catalina (10.15)** das Kit **Qt 5.15** (*macOS*, `clang_64`) mit Xcode 12.4 nehmen; Qt 6.5
+und neuer laufen erst ab macOS 11. Die Engines baut clang mit SSE4.1 (`MBCHESS_ENGINE_CPU=sse41`),
+weil viele Catalina-Macs von 2012/2013 kein AVX2 haben; auf neueren Macs schneller:
+`qmake MBCHESS_ENGINE_CPU=avx2`. Viridithas braucht Rust (`rustup`), sonst wird es übersprungen.
+Die Sprachaufnahme braucht Qt 6 und fehlt mit Qt 5.15. Unter macOS liegen die Datenordner
+(`Openings`, `Chessbooks`, `Syzygy`, `Gaviota`, `Training`, `themes`) in
+`~/Library/Application Support/mbChess/`, weil die App selbst nicht beschreibbar sein soll.
+
 ### Beta-Downloadseite
 
 `website/` enthält die Downloadseite für Beta-Tester (PHP, mit Download-Zähler). Sie wird
-einmal hochgeladen, danach kommen neue Builds von Hand in `builds/windows/` bzw.
-`builds/linux/`. Unter Linux packt `qmake CONFIG+=installer` den Build als
+einmal hochgeladen, danach kommen neue Builds von Hand in `builds/windows/`,
+`builds/linux/` bzw. `builds/macos/`. Unter Linux packt `qmake CONFIG+=installer` den Build als
 `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`. Einzelheiten in
 [website/README.md](website/README.md).
 

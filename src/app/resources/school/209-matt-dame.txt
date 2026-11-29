@@ -1,0 +1,107 @@
+# mbChess Schachschule / chess school - part 2, chapter 9
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: kqk
+part: 2
+order: 9
+title.de: Matt mit König und Dame
+title.en: Mate with king and queen
+intro.de: Bleibt dir nur die Dame übrig, musst du wissen, wie man mattsetzt. Mit einer einfachen Methode gelingt es immer.
+intro.en: If only your queen is left, you need to know how to mate. With a simple method it always works.
+summary.de: **Merke:** 1. Die Dame zieht einen **Springerzug** vom König entfernt und engt ihn ein. 2. Folge dem König, bis er am Rand ist. 3. Hol den eigenen König heran. 4. Matt am Rand. Achte immer auf **Patt**!
+summary.en: **Remember:** 1. The queen moves a **knight's move** away from the king and boxes it in. 2. Follow the king until it reaches the edge. 3. Bring your own king closer. 4. Mate on the edge. Always watch out for **stalemate**!
+
+[lesson]
+title.de: Die Methode
+title.en: The method
+text.de: Die Dame stellt sich einen Springerzug vom gegnerischen König entfernt auf. So nimmt sie ihm viele Felder, ohne Schach zu geben.
+text.en: The queen places herself a knight's move away from the enemy king. In this way she takes many squares away from it without giving check.
+card.title.de: Springerabstand
+card.title.en: Knight's distance
+card.de: Jedes Mal, wenn der König zieht, folgt die Dame ihm im Springerabstand. Das Gefängnis wird immer kleiner.
+card.en: Every time the king moves, the queen follows it at a knight's distance. The prison gets smaller and smaller.
+fen: 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+frame: move d1d3; frame d3 blue
+caption.de: Dd3: Die Dame steht einen Springerzug vom König entfernt.
+caption.en: Qd3: the queen stands a knight's move away from the king.
+frame: move e5f4
+caption.de: Kf4: Der König weicht aus.
+caption.en: Kf4: the king steps aside.
+frame: move d3e2
+caption.de: De2: wieder im Springerabstand.
+caption.en: Qe2: knight's distance again.
+frame: move f4g5
+caption.de: Kg5
+caption.en: Kg5
+frame: move e2f3; rect g4 h8 green
+caption.de: Df3: Der König hat nur noch das grüne Rechteck.
+caption.en: Qf3: the king has only the green rectangle left.
+
+[lesson]
+title.de: Matt am Rand
+title.en: Mate on the edge
+text.de: Ist der König am Rand, kommt der eigene König dazu. Dann setzt die Dame matt, gedeckt vom König oder auf der Randreihe.
+text.en: When the king is on the edge, your own king joins in. Then the queen mates, protected by the king or along the edge.
+fen: k7/8/2K5/1Q6/8/8/8/8 w - - 0 1
+frame: arrow b5b7 red; move b5b7
+caption.de: Db7#: gedeckt vom König.
+caption.en: Qb7#: protected by the king.
+
+[exercise]
+type: mate
+title.de: Aufwärmen
+title.en: Warm-up
+task.de: Setz matt.
+task.en: Give mate.
+fen: 1k6/8/1K6/8/8/8/8/5Q2 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Aufwärmen
+title.en: Warm-up
+task.de: Setz in zwei Zügen matt.
+task.en: Mate in two.
+fen: 7k/8/5K2/8/8/8/8/1Q6 w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Aufwärmen
+title.en: Warm-up
+task.de: Setz matt. Aber Vorsicht: Patt lauert!
+task.en: Give mate. But careful: stalemate is lurking!
+fen: k7/8/8/2K5/8/8/8/1Q6 w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Matt mit der Dame
+title.en: Mate with the queen
+task.de: Setz Schwarz in höchstens 20 Zügen matt.
+task.en: Mate Black in at most 20 moves.
+hint.de: Springerabstand halten, König heranholen, Patt vermeiden.
+hint.en: Keep the knight's distance, bring your king, avoid stalemate.
+fen: 8/8/8/3k4/8/8/8/Q3K3 w - - 0 1
+limit: 20
+
+[exercise]
+type: mate
+title.de: Matt mit der Dame
+title.en: Mate with the queen
+task.de: Setz Schwarz in höchstens 20 Zügen matt.
+task.en: Mate Black in at most 20 moves.
+hint.de: Springerabstand halten, König heranholen, Patt vermeiden.
+hint.en: Keep the knight's distance, bring your king, avoid stalemate.
+fen: 8/8/8/8/8/2k5/8/4K2Q w - - 0 1
+limit: 20
+
+[exercise]
+type: mate
+title.de: Matt mit der Dame
+title.en: Mate with the queen
+task.de: Setz Schwarz in höchstens 20 Zügen matt.
+task.en: Mate Black in at most 20 moves.
+hint.de: Springerabstand halten, König heranholen, Patt vermeiden.
+hint.en: Keep the knight's distance, bring your king, avoid stalemate.
+fen: 3k4/8/8/8/8/8/8/Q6K w - - 0 1
+limit: 20

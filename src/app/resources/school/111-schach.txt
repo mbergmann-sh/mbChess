@@ -1,0 +1,148 @@
+# mbChess Schachschule / chess school - part 1, chapter 11
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: check
+part: 1
+order: 11
+title.de: Schach geben
+title.en: Giving check
+intro.de: Wird der König angegriffen, steht er im **Schach**. Dann muss sofort etwas geschehen, denn den König darf man nie im Schach stehen lassen.
+intro.en: When the king is attacked, it is in **check**. Then something must happen at once, because the king may never be left in check.
+summary.de: **Merke:** Gegen ein Schach gibt es drei Mittel: den König **wegziehen**, eine Figur **dazwischenstellen** oder die schachgebende Figur **schlagen**.
+summary.en: **Remember:** there are three ways out of check: **move** the king away, **block** with a piece or **capture** the checking piece.
+
+[lesson]
+title.de: Was ist Schach?
+title.en: What is check?
+text.de: Greift eine Figur den gegnerischen König an, sagt man **Schach**. Der Gegner muss das Schach sofort aufheben.
+text.en: When a piece attacks the enemy king, this is called **check**. The opponent has to get out of check at once.
+fen: 4k3/8/8/8/8/8/8/R3K3 w - - 0 1
+frame: arrow a1a8 blue; move a1a8
+caption.de: Ta8+: Der Turm gibt Schach.
+caption.en: Ra8+: the rook gives check.
+frame: arrow a8e8 red; mark e8 red
+caption.de: Der schwarze König wird angegriffen.
+caption.en: The black king is attacked.
+frame: move e8e7
+caption.de: Ke7: Der König geht aus dem Schach.
+caption.en: Ke7: the king steps out of check.
+
+[lesson]
+title.de: Drei Wege aus dem Schach
+title.en: Three ways out of check
+text.de: Die Dame auf a5 gibt Schach. Weiß hat drei Möglichkeiten.
+text.en: The queen on a5 gives check. White has three options.
+card.title.de: Drei Mittel
+card.title.en: Three remedies
+card.de: 1. König wegziehen. 2. Dazwischenstellen. 3. Die angreifende Figur schlagen.
+card.en: 1. Move the king. 2. Block. 3. Capture the attacking piece.
+fen: 4k3/8/8/q7/8/8/8/4K3 w - - 0 1
+frame: arrow a5e1 red
+caption.de: Schach von a5 über die Diagonale.
+caption.en: Check from a5 along the diagonal.
+frame: arrow e1f1 green; arrow e1e2 green; arrow e1f2 green
+caption.de: 1. Der König geht weg, z.B. nach f1, e2 oder f2.
+caption.en: 1. The king moves away, e.g. to f1, e2 or f2.
+frame: fen 4k3/8/8/q7/8/8/8/2B1K3 w - - 0 1; arrow c1d2 blue
+caption.de: 2. Ein Läufer könnte sich auf d2 dazwischenstellen.
+caption.en: 2. A bishop could block on d2.
+frame: fen 4k3/8/8/q7/8/8/8/R3K3 w - - 0 1; arrow a1a5 green
+caption.de: 3. Ein Turm auf a1 könnte die Dame schlagen.
+caption.en: 3. A rook on a1 could capture the queen.
+
+[exercise]
+type: checks
+title.de: Schach mit dem Turm
+title.en: Check with the rook
+task.de: Gib dem schwarzen König Schach.
+task.en: Give the black king check.
+fen: 4k3/8/8/8/8/8/8/2R1K3 w - - 0 1
+count: 1
+opp: none
+
+[exercise]
+type: checks
+title.de: Schach mit dem Läufer
+title.en: Check with the bishop
+task.de: Gib dem schwarzen König Schach.
+task.en: Give the black king check.
+fen: 4k3/8/8/8/8/8/8/4KB2 w - - 0 1
+count: 1
+opp: none
+
+[exercise]
+type: checks
+title.de: Schach mit dem Springer
+title.en: Check with the knight
+task.de: Gib dem schwarzen König Schach.
+task.en: Give the black king check.
+fen: 8/8/8/8/4k3/8/8/1N2K3 w - - 0 1
+count: 1
+opp: none
+
+[exercise]
+type: checks
+title.de: Schach mit der Dame
+title.en: Check with the queen
+task.de: Gib dem schwarzen König Schach.
+task.en: Give the black king check.
+fen: 4k3/8/8/8/8/8/8/Q3K3 w - - 0 1
+count: 1
+opp: none
+
+[exercise]
+type: checks
+title.de: Schach mit dem Bauern
+title.en: Check with the pawn
+task.de: Gib dem schwarzen König Schach.
+task.en: Give the black king check.
+fen: 8/8/8/2k5/8/1P6/8/4K3 w - - 0 1
+count: 1
+opp: none
+
+[exercise]
+type: line
+title.de: Weg aus dem Schach: wegziehen
+title.en: Out of check: move away
+task.de: Der Turm gibt Schach. Bring deinen König in Sicherheit.
+task.en: The rook gives check. Bring your king to safety.
+hint.de: Verlasse die erste Reihe.
+hint.en: Leave the first rank.
+fen: 4k3/8/8/8/8/8/8/r3K3 w - - 0 1
+solution: Ke2
+alt: Kd2 Kf2
+frame: darrow a8a1 grey
+
+[exercise]
+type: line
+title.de: Weg aus dem Schach: dazwischenstellen
+title.en: Out of check: block
+task.de: Die Dame gibt Schach. Stell eine Figur dazwischen.
+task.en: The queen gives check. Put a piece in between.
+fen: 4k3/8/8/q7/8/8/8/2B1K2R w - - 0 1
+solution: Bd2
+frame: darrow d8a5 grey
+
+[exercise]
+type: line
+title.de: Weg aus dem Schach: schlagen
+title.en: Out of check: capture
+task.de: Die Dame gibt Schach. Kannst du sie schlagen?
+task.en: The queen gives check. Can you capture her?
+hint.de: Die Dame ist nicht gedeckt.
+hint.en: The queen is not protected.
+fen: 4k3/8/8/8/8/8/3q4/R3K3 w - - 0 1
+solution: Kxd2
+frame: darrow d8d2 grey
+
+[exercise]
+type: line
+title.de: Die beste Antwort
+title.en: The best answer
+task.de: Der Läufer gibt Schach. Welche Antwort ist die beste?
+task.en: The bishop gives check. Which answer is best?
+hint.de: Stell eine gedeckte Figur dazwischen, die sich dabei entwickelt.
+hint.en: Block with a protected piece that develops at the same time.
+fen: 6k1/5ppp/8/8/1b6/8/PP3PPP/RNBQK2R w KQ - 0 1
+solution: Bd2
+alt: 
+frame: darrow f8b4 grey

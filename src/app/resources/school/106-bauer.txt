@@ -1,0 +1,159 @@
+# mbChess Schachschule / chess school - part 1, chapter 6
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: pawn
+part: 1
+order: 6
+title.de: Der Bauer
+title.en: The pawn
+intro.de: Bauern sind die kleinsten Figuren, aber sie haben einen großen Traum: Wer die letzte Reihe erreicht, wird verwandelt, meistens in eine Dame.
+intro.en: Pawns are the smallest pieces, but they have a big dream: whoever reaches the last rank is promoted, usually to a queen.
+summary.de: **Merke:** Der Bauer zieht ein Feld geradeaus, beim ersten Zug auch zwei. Er schlägt schräg nach vorn. Er zieht nie zurück. Auf der letzten Reihe wird er zu Dame, Turm, Läufer oder Springer. **En passant:** Zieht ein Bauer zwei Felder an einem gegnerischen Bauern vorbei, darf dieser ihn sofort so schlagen, als wäre er nur ein Feld gezogen.
+summary.en: **Remember:** the pawn moves one square straight ahead, on its first move also two. It captures diagonally forwards. It never moves back. On the last rank it becomes a queen, rook, bishop or knight. **En passant:** if a pawn moves two squares past an enemy pawn, that pawn may capture it at once as if it had moved only one square.
+
+[lesson]
+title.de: So zieht der Bauer
+title.en: How the pawn moves
+text.de: Der Bauer zieht nur vorwärts, ein Feld weit. Steht er noch auf seinem Ausgangsfeld, darf er auch zwei Felder ziehen.
+text.en: The pawn only moves forwards, one square. While it is still on its starting square it may also move two squares.
+card.title.de: Nur vorwärts
+card.title.en: Forwards only
+card.de: Der Bauer ist die einzige Figur, die nicht rückwärts ziehen kann. Überlege also gut, bevor du einen Bauern ziehst.
+card.en: The pawn is the only piece that cannot move backwards. So think well before you move a pawn.
+fen: 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+frame: frame e3 e4 green
+caption.de: Vom Ausgangsfeld e2 darf der Bauer nach e3 oder e4.
+caption.en: From its starting square e2 the pawn may go to e3 or e4.
+frame: move e2e4
+caption.de: Der Doppelschritt: e4.
+caption.en: The double step: e4.
+frame: frame e5 green
+caption.de: Ab jetzt geht es nur noch ein Feld weiter.
+caption.en: From now on it moves only one square at a time.
+frame: move e4e5; move e5e6
+caption.de: e5, e6 ... immer weiter nach vorn.
+caption.en: e5, e6 ... ever forwards.
+
+[lesson]
+title.de: Der Bauer schlägt schräg
+title.en: The pawn captures diagonally
+text.de: Der Bauer zieht gerade, aber er schlägt **schräg nach vorn**. Steht vor ihm eine Figur, ist er blockiert.
+text.en: The pawn moves straight, but it captures **diagonally forwards**. If a piece stands in front of it, it is blocked.
+fen: 4k3/8/8/2n1b3/3P4/8/8/4K3 w - - 0 1
+frame: mark c5 e5 red; arrow d4c5 red; arrow d4e5 red
+caption.de: Der Bauer auf d4 greift c5 und e5 an.
+caption.en: The pawn on d4 attacks c5 and e5.
+frame: move d4e5
+caption.de: Er schlägt den Läufer: dxe5.
+caption.en: It captures the bishop: dxe5.
+frame: fen 4k3/8/8/3p4/3P4/8/8/4K3 w - - 0 1; mark d5 orange
+caption.de: Stehen sich zwei Bauern gegenüber, sind beide blockiert.
+caption.en: When two pawns face each other, both are blocked.
+
+[lesson]
+title.de: Die Umwandlung
+title.en: Promotion
+text.de: Erreicht ein Bauer die letzte Reihe, wird er **umgewandelt**. Meistens wählt man eine Dame, manchmal ist ein Springer besser.
+text.en: When a pawn reaches the last rank it is **promoted**. Usually you choose a queen, sometimes a knight is better.
+fen: 4k3/1P6/8/8/8/8/8/4K3 w - - 0 1
+frame: arrow b7b8 green; frame b8 green
+caption.de: Der Bauer auf b7 ist kurz vor dem Ziel.
+caption.en: The pawn on b7 is close to its goal.
+frame: move b7b8q
+caption.de: b8=D: Aus dem Bauern ist eine Dame geworden!
+caption.en: b8=Q: the pawn has become a queen!
+
+[lesson]
+title.de: En passant
+title.en: En passant
+text.de: Eine Sonderregel: Zieht ein Bauer mit dem Doppelschritt neben einen gegnerischen Bauern, darf dieser ihn **im Vorbeigehen** (en passant) schlagen, aber nur sofort im nächsten Zug.
+text.en: A special rule: when a pawn makes a double step and lands next to an enemy pawn, that pawn may capture it **in passing** (en passant), but only immediately on the next move.
+card.title.de: Im Vorbeigehen
+card.title.en: In passing
+card.de: Der schlagende Bauer zieht dabei auf das Feld, das der andere übersprungen hat.
+card.en: The capturing pawn moves to the square the other one skipped.
+fen: 4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1
+frame: arrow d7d5 blue
+caption.de: Schwarz zieht d7-d5 und will am weißen Bauern vorbei.
+caption.en: Black plays d7-d5 and wants to slip past the white pawn.
+frame: move d7d5; mark d6 orange
+caption.de: Das Feld d6 wurde übersprungen.
+caption.en: The square d6 was skipped.
+frame: move e5d6
+caption.de: exd6 e.p.: Der Bauer auf d5 ist geschlagen.
+caption.en: exd6 e.p.: the pawn on d5 has been captured.
+
+[exercise]
+type: reach
+title.de: Zur Dame
+title.en: To a queen
+task.de: Bring den Bauern zur Umwandlung nach a8.
+task.en: Bring the pawn to a8 to promote it.
+fen: 4k3/8/8/8/8/8/P7/4K3 w - - 0 1
+targets: a8
+opp: none
+
+[exercise]
+type: line
+title.de: Im Vorbeigehen
+title.en: In passing
+task.de: Schwarz hat gerade d7-d5 gespielt. Schlag den Bauern en passant!
+task.en: Black has just played d7-d5. Capture the pawn en passant!
+hint.de: Der Bauer auf e5 zieht schräg auf das übersprungene Feld d6.
+hint.en: The pawn on e5 moves diagonally to the skipped square d6.
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+solution: exd6
+frame: darrow d7d5 grey
+
+[exercise]
+type: line
+title.de: Bauer schlägt
+title.en: Pawn takes
+task.de: Schlag den Springer mit dem Bauern.
+task.en: Capture the knight with the pawn.
+fen: 4k3/8/8/2n5/3P4/8/8/4K3 w - - 0 1
+solution: dxc5
+
+[exercise]
+type: reach
+title.de: Wettlauf
+title.en: Race
+task.de: Bring den Bauern auf die achte Reihe. Der schwarze König will ihn fangen.
+task.en: Bring the pawn to the eighth rank. The black king wants to catch it.
+hint.de: Nutze den Doppelschritt!
+hint.en: Use the double step!
+fen: 8/8/8/k7/8/8/6P1/6K1 w - - 0 1
+targets: g8
+
+[exercise]
+type: reach
+title.de: Der Durchbruch
+title.en: The breakthrough
+task.de: Drei gegen drei: Mach einen deiner Bauern zur Dame. Der schwarze König ist zu weit weg.
+task.en: Three against three: make one of your pawns a queen. The black king is too far away.
+hint.de: Opfere den mittleren Bauern: b6!
+hint.en: Sacrifice the middle pawn: b6!
+card.title.de: Bauerndurchbruch
+card.title.en: Pawn breakthrough
+card.de: Ein berühmter Trick: Mit einem Bauernopfer bricht ein Bauer durch. Nach b6 axb6 folgt c6! und nach bxc6 a6.
+card.en: A famous trick: with a pawn sacrifice one pawn breaks through. After b6 axb6 comes c6! and after bxc6 a6.
+fen: 7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1
+targets: a8 b8 c8
+need: 1
+piece: any
+
+[exercise]
+type: quiz
+title.de: Bauernfrage
+title.en: Pawn question
+done.de: Genau. Bauern schlagen nur schräg, geradeaus sind sie blockiert.
+done.en: Exactly. Pawns capture only diagonally; straight ahead they are blocked.
+question.de: Der weiße Bauer d4 steht vor dem schwarzen Bauern d5. Was kann er tun?
+question.en: The white pawn on d4 faces the black pawn on d5. What can it do?
+option.de: Den Bauern d5 schlagen
+option.de: Nichts, er ist blockiert
+option.de: Über ihn hinwegspringen
+option.en: Capture the pawn on d5
+option.en: Nothing, it is blocked
+option.en: Jump over it
+fen: 4k3/8/8/3p4/3P4/8/8/4K3 w - - 0 1
+answer: 2

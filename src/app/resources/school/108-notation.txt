@@ -1,0 +1,146 @@
+# mbChess Schachschule / chess school - part 1, chapter 8
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: notation
+part: 1
+order: 8
+title.de: Felder und Züge aufschreiben
+title.en: Naming squares and writing down moves
+intro.de: Jedes Feld hat einen Namen aus Buchstabe und Zahl. Damit kann man Züge aufschreiben und Partien nachspielen.
+intro.en: Every square has a name made of a letter and a number. With it you can write down moves and replay games.
+summary.de: **Merke:** Ein Zug wird mit dem Buchstaben der Figur und dem Zielfeld notiert: K König, D Dame, T Turm, L Läufer, S Springer, beim Bauern nur das Feld. x heißt schlägt, + Schach, # matt, 0-0 kurze und 0-0-0 lange Rochade.
+summary.en: **Remember:** a move is written with the letter of the piece and the target square: K king, Q queen, R rook, B bishop, N knight, for a pawn only the square. x means captures, + check, # mate, O-O short and O-O-O long castling.
+
+[lesson]
+title.de: Koordinaten
+title.en: Coordinates
+text.de: Zuerst kommt der Buchstabe der Linie, dann die Zahl der Reihe. So heißt das Feld unten links a1 und das oben rechts h8.
+text.en: First comes the letter of the file, then the number of the rank. So the square at the bottom left is a1 and the one at the top right h8.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+frame: mark a1 green; bubble a1
+bubble.de: a1
+bubble.en: a1
+frame: mark e4 green; bubble e4
+bubble.de: e4
+bubble.en: e4
+frame: mark f7 green; bubble f7
+bubble.de: f7
+bubble.en: f7
+frame: mark h8 green; bubble h8
+bubble.de: h8
+bubble.en: h8
+
+[lesson]
+title.de: Züge aufschreiben
+title.en: Writing down moves
+text.de: Für jede Figur gibt es einen Buchstaben: **K** König, **D** Dame, **T** Turm, **L** Läufer, **S** Springer. Bauern bekommen keinen Buchstaben.
+text.en: Every piece has a letter: **K** king, **Q** queen, **R** rook, **B** bishop, **N** knight. Pawns get no letter.
+card.title.de: Eine Partie in Zeichen
+card.title.en: A game in symbols
+card.de: 1.e4 e5 2.Sf3 Sc6 3.Lb5: Die Zahl zählt die Züge, zuerst steht der weiße, dann der schwarze Zug.
+card.en: 1.e4 e5 2.Nf3 Nc6 3.Bb5: the number counts the moves, first comes White's move, then Black's.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: move e2e4
+caption.de: 1.e4: Der Bauer zieht nach e4.
+caption.en: 1.e4: the pawn moves to e4.
+frame: move e7e5
+caption.de: 1...e5: Schwarz antwortet.
+caption.en: 1...e5: Black replies.
+frame: move g1f3
+caption.de: 2.Sf3: Der Springer zieht nach f3.
+caption.en: 2.Nf3: the knight moves to f3.
+frame: move b8c6
+caption.de: 2...Sc6
+caption.en: 2...Nc6
+frame: move f1b5
+caption.de: 3.Lb5: Der Läufer zieht nach b5.
+caption.en: 3.Bb5: the bishop moves to b5.
+frame: move a7a6
+caption.de: 3...a6
+caption.en: 3...a6
+frame: move b5c6
+caption.de: 4.Lxc6: Das x bedeutet: Der Läufer schlägt auf c6.
+caption.en: 4.Bxc6: the x means: the bishop captures on c6.
+
+[exercise]
+type: squares
+title.de: Wo ist e4?
+title.en: Where is e4?
+task.de: Klick das Feld e4 an.
+task.en: Click on the square e4.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+squares: e4
+
+[exercise]
+type: squares
+title.de: Wo ist c6?
+title.en: Where is c6?
+task.de: Klick das Feld c6 an.
+task.en: Click on the square c6.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+squares: c6
+
+[exercise]
+type: squares
+title.de: Wo ist g2?
+title.en: Where is g2?
+task.de: Klick das Feld g2 an.
+task.en: Click on the square g2.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+squares: g2
+
+[exercise]
+type: squares
+title.de: Wo ist b7?
+title.en: Where is b7?
+task.de: Klick das Feld b7 an.
+task.en: Click on the square b7.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+squares: b7
+
+[exercise]
+type: quiz
+title.de: Was bedeutet Sf3?
+title.en: What does Nf3 mean?
+question.de: Was bedeutet der Zug Sf3?
+question.en: What does the move Nf3 mean?
+option.de: Ein Springer zieht nach f3
+option.de: Ein Läufer zieht nach f3
+option.de: Der Bauer f zieht drei Felder
+option.en: A knight moves to f3
+option.en: A bishop moves to f3
+option.en: The f-pawn moves three squares
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Was bedeutet das Zeichen?
+title.en: What does the sign mean?
+question.de: Was bedeutet Dxf7#?
+question.en: What does Qxf7# mean?
+option.de: Die Dame zieht nach f7 und gibt Schach
+option.de: Die Dame schlägt auf f7 und setzt matt
+option.de: Die Dame wird auf f7 geschlagen
+option.en: The queen moves to f7 and gives check
+option.en: The queen captures on f7 and gives mate
+option.en: The queen is captured on f7
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: line
+title.de: Spiel den Zug
+title.en: Play the move
+task.de: Spiel den Zug 1.Sf3.
+task.en: Play the move 1.Nf3.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+solution: Nf3
+
+[exercise]
+type: line
+title.de: Noch ein Zug
+title.en: Another move
+task.de: Spiel 3.Lc4.
+task.en: Play 3.Bc4.
+fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+solution: Bc4

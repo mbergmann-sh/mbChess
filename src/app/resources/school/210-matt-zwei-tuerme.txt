@@ -1,0 +1,82 @@
+# mbChess Schachschule / chess school - part 2, chapter 10
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: krrk
+part: 2
+order: 10
+title.de: Matt mit zwei Türmen
+title.en: Mate with two rooks
+intro.de: Zwei Türme brauchen keinen König als Helfer. Sie setzen matt wie eine Leiter: Reihe für Reihe.
+intro.en: Two rooks do not need the king's help. They mate like a ladder: rank by rank.
+summary.de: **Merke:** Ein Turm sperrt eine Reihe ab, der andere gibt auf der nächsten Reihe Schach. Dann wechseln sie sich ab. Kommt der König zu nah, zieh den Turm ans andere Ende der Reihe.
+summary.en: **Remember:** one rook cuts off a rank, the other gives check on the next rank. Then they take turns. If the king comes too close, move the rook to the other end of the rank.
+
+[lesson]
+title.de: Die Treppe
+title.en: The ladder
+text.de: Die Türme drängen den König Reihe für Reihe an den Rand.
+text.en: The rooks push the king to the edge rank by rank.
+fen: 8/8/8/8/2k5/8/6R1/4K2R w - - 0 1
+frame: rect a1 h2 orange
+caption.de: Die Türme stehen weit weg vom König. So kann er sie nicht angreifen.
+caption.en: The rooks are far away from the king. So it cannot attack them.
+frame: move g2g3; rect a1 h3 orange
+caption.de: Tg3: Die dritte Reihe ist gesperrt.
+caption.en: Rg3: the third rank is cut off.
+frame: move c4c5
+frame: move h1h4; rect a1 h4 orange
+caption.de: Th4: jetzt auch die vierte.
+caption.en: Rh4: now the fourth as well.
+frame: move c5d5
+frame: move g3g5
+caption.de: Tg5+: Schach, eine Reihe höher.
+caption.en: Rg5+: check, one rank higher.
+frame: move d5c6
+frame: move h4h6
+caption.de: Th6+
+caption.en: Rh6+
+frame: move c6d7
+frame: move g5g7
+caption.de: Tg7+
+caption.en: Rg7+
+frame: move d7c8
+frame: move h6h8
+caption.de: Th8#: Die Treppe ist fertig.
+caption.en: Rh8#: the ladder is complete.
+
+[exercise]
+type: mate
+title.de: Letzte Stufe
+title.en: Last step
+task.de: Setz matt.
+task.en: Give mate.
+fen: k7/7R/8/8/8/8/8/6RK w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Zwei Stufen
+title.en: Two steps
+task.de: Setz in zwei Zügen matt.
+task.en: Mate in two.
+fen: k7/8/8/8/8/8/6R1/4K2R w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Die ganze Treppe
+title.en: The whole ladder
+task.de: Setz Schwarz in höchstens zwölf Zügen matt.
+task.en: Mate Black in at most twelve moves.
+hint.de: Abwechselnd absperren und Schach geben. Kommt der König zu nah, Turm ans andere Ende.
+hint.en: Take turns cutting off and giving check. If the king gets close, move the rook to the other end.
+fen: 8/8/8/4k3/8/8/R7/1R4K1 w - - 0 1
+limit: 12
+
+[exercise]
+type: mate
+title.de: Dame und Turm
+title.en: Queen and rook
+task.de: Mit Dame und Turm geht es noch schneller. Setz in höchstens acht Zügen matt.
+task.en: With queen and rook it is even faster. Mate in at most eight moves.
+fen: 8/8/8/3k4/8/8/8/Q3K2R w K - 0 1
+limit: 8

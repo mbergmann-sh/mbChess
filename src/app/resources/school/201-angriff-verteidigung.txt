@@ -1,0 +1,83 @@
+# mbChess Schachschule / chess school - part 2, chapter 1
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: attackdefence
+part: 2
+order: 1
+title.de: Angreifen und verteidigen
+title.en: Attacking and defending
+intro.de: Im zweiten Teil geht es darum, was die Figuren miteinander anstellen: angreifen, decken, mattsetzen.
+intro.en: The second part is about what the pieces do with each other: attack, protect, give mate.
+summary.de: **Merke:** Eine Figur ist **angegriffen**, wenn eine gegnerische Figur sie schlagen könnte. Sie ist **gedeckt**, wenn eine eigene Figur zurückschlagen könnte. Gegen einen Angriff hilft: wegziehen, decken, dazwischenstellen oder den Angreifer schlagen.
+summary.en: **Remember:** a piece is **attacked** if an enemy piece could capture it. It is **protected** if one of your own pieces could take back. Against an attack you can: move away, protect, block or capture the attacker.
+
+[lesson]
+title.de: Angriff
+title.en: Attack
+text.de: Der weiße Turm greift den schwarzen Springer an: Er könnte ihn im nächsten Zug schlagen.
+text.en: The white rook attacks the black knight: it could capture it on the next move.
+fen: 4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1
+frame: arrow d1d5 red; mark d5 red
+caption.de: Der Springer auf d5 ist angegriffen und ungedeckt.
+caption.en: The knight on d5 is attacked and unprotected.
+frame: move d5f6
+caption.de: Schwarz rettet ihn: Der Springer zieht weg.
+caption.en: Black saves it: the knight moves away.
+
+[lesson]
+title.de: Verteidigung
+title.en: Defence
+text.de: Jetzt deckt der Bauer e6 den Springer. Schlägt der Turm, schlägt der Bauer zurück, und Weiß hat einen Turm für einen Springer gegeben.
+text.en: Now the pawn on e6 protects the knight. If the rook captures, the pawn takes back, and White has given a rook for a knight.
+card.title.de: Gedeckt ist nicht immer sicher
+card.title.en: Protected is not always safe
+card.de: Eine gedeckte Figur ist nur dann sicher, wenn der Angreifer mehr wert ist als sie. Greift ein Bauer deinen gedeckten Turm an, verlierst du trotzdem Material.
+card.en: A protected piece is only safe if the attacker is worth more than it. If a pawn attacks your protected rook, you still lose material.
+fen: 4k3/8/4p3/3n4/8/8/8/3RK3 w - - 0 1
+frame: arrow d1d5 red; arrow e6d5 green
+caption.de: Angriff und Deckung.
+caption.en: Attack and protection.
+frame: frame d5 green
+caption.de: Der Springer ist sicher, denn Turm gegen Springer lohnt sich nicht.
+caption.en: The knight is safe because rook for knight does not pay.
+
+[exercise]
+type: quiz
+title.de: Angegriffen?
+title.en: Attacked?
+question.de: Ist der weiße Turm angegriffen?
+question.en: Is the white rook attacked?
+option.de: Ja, vom Läufer
+option.de: Nein
+option.en: Yes, by the bishop
+option.en: No
+fen: 4k3/8/2b5/8/8/8/6R1/4K3 w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Gedeckt?
+title.en: Protected?
+done.de: Richtig: Der Läufer auf b1 steht auf einer anderen Diagonale.
+done.en: Correct: the bishop on b1 is on a different diagonal.
+question.de: Ist der weiße Springer gedeckt?
+question.en: Is the white knight protected?
+option.de: Ja, vom Läufer
+option.de: Ja, vom König
+option.de: Nein
+option.en: Yes, by the bishop
+option.en: Yes, by the king
+option.en: No
+fen: 4k3/8/8/8/3N4/8/8/1B2K3 w - - 0 1
+answer: 3
+
+[exercise]
+type: line
+title.de: Decke den Turm
+title.en: Protect the rook
+task.de: Der Läufer greift deinen Turm an. Rette ihn!
+task.en: The bishop attacks your rook. Save it!
+hint.de: Du kannst wegziehen oder den Läufer schlagen ...
+hint.en: You can move away or capture the bishop ...
+fen: 4k3/8/8/8/2b5/8/8/1N2KR2 w - - 0 1
+solution: Rf4
+alt: Rg1 Rf3 Rf6 Rf5 Rf2 Rh1

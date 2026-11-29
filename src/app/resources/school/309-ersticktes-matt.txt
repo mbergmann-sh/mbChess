@@ -1,0 +1,70 @@
+# mbChess Schachschule / chess school - part 3, chapter 9
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: smothered
+part: 3
+order: 9
+title.de: Das erstickte Matt
+title.en: The smothered mate
+intro.de: Das schönste Springermatt: Der König wird von seinen eigenen Figuren eingemauert, und der Springer gibt den Gnadenstoß.
+intro.en: The most beautiful knight mate: the king is walled in by its own pieces and the knight gives the final blow.
+summary.de: **Merke:** Beim **erstickten Matt** hat der König keine Felder, weil eigene Figuren sie besetzen. Das typische Muster: Damenschach auf g8, Turm schlägt, Springer setzt auf f7 matt.
+summary.en: **Remember:** in a **smothered mate** the king has no squares because its own pieces occupy them. The typical pattern: queen check on g8, rook takes, knight mates on f7.
+
+[lesson]
+title.de: Das Ende zuerst
+title.en: The end first
+text.de: So sieht das erstickte Matt aus: Turm und Bauern versperren dem König alle Felder, der Springer gibt Schach.
+text.en: This is what the smothered mate looks like: rook and pawns block all the king's squares and the knight gives check.
+fen: 6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1
+frame: arrow f7h8 red; mark g8 g7 h7 orange
+caption.de: Kein Fluchtfeld, nichts kann dazwischen.
+caption.en: No escape square, nothing can block.
+
+[lesson]
+title.de: Ein Schritt zurück
+title.en: One step back
+text.de: Wie kommt man dorthin? Mit einem Damenopfer auf g8!
+text.en: How do you get there? With a queen sacrifice on g8!
+fen: r6k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1
+frame: arrow b3g8 red; move b3g8
+caption.de: Dg8+!! Der König darf nicht schlagen, g8 ist vom Springer gedeckt.
+caption.en: Qg8+!! The king may not take, g8 is covered by the knight.
+frame: move a8g8
+caption.de: Txg8: Der Turm muss schlagen und mauert den König ein.
+caption.en: Rxg8: the rook has to take and walls the king in.
+frame: move h6f7
+caption.de: Sf7#: erstickt!
+caption.en: Nf7#: smothered!
+
+[exercise]
+type: mate
+title.de: Ersticktes Matt
+title.en: Smothered mate
+task.de: Setz matt.
+task.en: Give mate.
+fen: 6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Das Damenopfer
+title.en: The queen sacrifice
+task.de: Setz in zwei Zügen matt.
+task.en: Mate in two.
+fen: r6k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Philidors Vermächtnis
+title.en: Philidor's legacy
+task.de: Setz in vier Zügen matt. Fang mit einem Springerschach an!
+task.en: Mate in four moves. Start with a knight check!
+hint.de: Sf7+, dann Sh6++ (Doppelschach), das Damenopfer auf g8 und Sf7#.
+hint.en: Nf7+, then Nh6++ (double check), the queen sacrifice on g8 and Nf7#.
+card.title.de: Philidors Vermächtnis
+card.title.en: Philidor's legacy
+card.de: Dieses Muster heißt nach dem Franzosen François-André Danican Philidor (18. Jahrhundert).
+card.en: This pattern is named after the Frenchman François-André Danican Philidor (18th century).
+fen: r6k/6pp/8/4N3/2Q5/8/8/6K1 w - - 0 1
+mate: 4

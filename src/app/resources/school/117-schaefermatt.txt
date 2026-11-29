@@ -1,0 +1,106 @@
+# mbChess Schachschule / chess school - part 1, chapter 17
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: earlymate
+part: 1
+order: 17
+title.de: Schnelle Matts und wie man sie abwehrt
+title.en: Quick mates and how to stop them
+intro.de: Manche Partien sind nach wenigen Zügen vorbei. Hier lernst du die berühmtesten Fallen kennen, damit du nie hineintappst.
+intro.en: Some games are over after a few moves. Here you get to know the most famous traps so that you never fall into them.
+summary.de: **Merke:** Der Punkt f7 (für Weiß f2) ist am Anfang nur vom König gedeckt. Greifen Dame und Läufer ihn an, decke ihn oder verjage die Dame. Öffne nicht leichtfertig die Diagonale vor deinem König.
+summary.en: **Remember:** at the start the square f7 (for White f2) is protected only by the king. If queen and bishop attack it, protect it or chase the queen away. Do not open the diagonal in front of your king lightly.
+
+[lesson]
+title.de: Das Schäfermatt
+title.en: Scholar's mate
+text.de: Weiß greift mit Dame und Läufer den Punkt f7 an. Passt Schwarz nicht auf, ist die Partie nach vier Zügen vorbei.
+text.en: White attacks the square f7 with queen and bishop. If Black is not careful, the game is over after four moves.
+card.title.de: Der schwache Punkt f7
+card.title.en: The weak square f7
+card.de: f7 ist nur vom König gedeckt. Gegen Dame und Läufer zusammen reicht das nicht.
+card.en: f7 is protected only by the king. Against queen and bishop together that is not enough.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: move e2e4; move e7e5
+caption.de: 1.e4 e5
+caption.en: 1.e4 e5
+frame: move d1h5; move b8c6
+caption.de: 2.Dh5 Sc6
+caption.en: 2.Qh5 Nc6
+frame: move f1c4; arrow c4f7 red; arrow h5f7 red
+caption.de: 3.Lc4: Dame und Läufer zielen auf f7.
+caption.en: 3.Bc4: queen and bishop aim at f7.
+frame: move g8f6
+caption.de: 3...Sf6?? greift die Dame an, übersieht aber die Drohung.
+caption.en: 3...Nf6?? attacks the queen but misses the threat.
+frame: move h5f7
+caption.de: 4.Dxf7#: Schäfermatt!
+caption.en: 4.Qxf7#: scholar's mate!
+
+[lesson]
+title.de: Das Narrenmatt
+title.en: Fool's mate
+text.de: Das kürzeste mögliche Matt: Weiß schwächt mit f3 und g4 die Diagonale vor seinem König.
+text.en: The shortest possible mate: with f3 and g4 White weakens the diagonal in front of his king.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: move f2f3; move e7e5
+caption.de: 1.f3? e5
+caption.en: 1.f3? e5
+frame: move g2g4; arrow d8h4 red
+caption.de: 2.g4?? und die Diagonale ist offen ...
+caption.en: 2.g4?? and the diagonal is open ...
+frame: move d8h4
+caption.de: 2...Dh4#: Narrenmatt nach nur zwei Zügen!
+caption.en: 2...Qh4#: fool's mate after only two moves!
+
+[exercise]
+type: mate
+title.de: Das Schäfermatt
+title.en: Scholar's mate
+task.de: Schwarz hat den Fehler gemacht. Setz matt!
+task.en: Black has made the mistake. Give mate!
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4
+mate: 1
+frame: darrow g8f6 grey
+
+[exercise]
+type: mate
+title.de: Das Narrenmatt
+title.en: Fool's mate
+task.de: Weiß hat zweimal falsch gezogen. Setz matt!
+task.en: White has moved wrongly twice. Give mate!
+fen: rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2
+flip: 1
+mate: 1
+frame: darrow g2g4 grey
+
+[exercise]
+type: line
+title.de: Die Dame kommt
+title.en: The queen comes
+task.de: Die Dame greift e5 an. Decke den Bauern.
+task.en: The queen attacks e5. Protect the pawn.
+hint.de: Mit einer Figur decken ist besser als mit der Dame.
+hint.en: Protecting with a piece is better than with the queen.
+fen: rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2
+flip: 1
+solution: Nc6
+alt: 
+frame: darrow d1h5 grey
+
+[exercise]
+type: line
+title.de: Schäfermatt abwehren
+title.en: Stopping scholar's mate
+task.de: Weiß droht Dxf7#. Wehr die Drohung ab!
+task.en: White threatens Qxf7#. Stop the threat!
+hint.de: Verjage die Dame oder decke f7.
+hint.en: Chase the queen away or protect f7.
+card.title.de: Die Dame verjagen
+card.title.en: Chasing the queen
+card.de: Nach g6 muss die Dame weichen, und Schwarz kann mit Sf6 Zeit gewinnen.
+card.en: After g6 the queen has to move and Black can gain time with Nf6.
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+flip: 1
+solution: Qe7
+alt: g6
+frame: darrow f1c4 grey; arrow h5f7 red; arrow c4f7 red

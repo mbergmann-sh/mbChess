@@ -51,6 +51,10 @@ HEADERS += \
     boardeditordialog.h \
     boardtrainingdialog.h \
     mastergamesdialog.h \
+    chessschooldialog.h \
+    schoollesson.h \
+    schoolengine.h \
+    tactics.h \
     ratedgame.h \
     players.h \
     playerdialog.h \
@@ -95,6 +99,10 @@ SOURCES += \
     boardeditordialog.cpp \
     boardtrainingdialog.cpp \
     mastergamesdialog.cpp \
+    chessschooldialog.cpp \
+    schoollesson.cpp \
+    schoolengine.cpp \
+    tactics.cpp \
     ratedgame.cpp \
     players.cpp \
     playerdialog.cpp \
@@ -113,7 +121,7 @@ SOURCES += \
 
 # The themes are large: let rcc write an object file directly instead of a huge C++ file.
 CONFIG += resources_big
-RESOURCES += resources/resources.qrc resources/themes.qrc
+RESOURCES += resources/resources.qrc resources/themes.qrc resources/school.qrc
 
 # Move sounds, announcements and the camera window (games against another mbChess) need
 # Qt Multimedia. Without it mbChess builds and
@@ -164,6 +172,9 @@ macx {
     ICON   = resources/icons/mbchess.icns
     # own Info.plist: macOS asks before the camera is used and needs a reason for it
     QMAKE_INFO_PLIST = resources/macos/Info.plist
+    VERSION = $$MBCHESS_VERSION                          # CFBundleShortVersionString
+    QMAKE_TARGET_BUNDLE_PREFIX = io.github.mbergmann-sh  # -> io.github.mbergmann-sh.mbChess
+    # disk image: qmake CONFIG+=installer (tools/make-macos-dmg.py)
 }
 # android { }  -> phase 6 (ANDROID_PACKAGE_SOURCE_DIR, engines as ANDROID_EXTRA_LIBS)
 

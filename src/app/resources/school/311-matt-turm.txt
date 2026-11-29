@@ -1,0 +1,89 @@
+# mbChess Schachschule / chess school - part 3, chapter 11
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: krk
+part: 3
+order: 11
+title.de: Matt mit König und Turm
+title.en: Mate with king and rook
+intro.de: Ein einzelner Turm braucht die Hilfe des Königs. Zusammen drängen sie den gegnerischen König an den Rand.
+intro.en: A single rook needs the king's help. Together they drive the enemy king to the edge.
+summary.de: **Merke:** Der Turm sperrt den König in einen **Kasten** ein. Der eigene König kommt heran und nimmt die **Opposition** ein. Dann gibt der Turm Schach und der Kasten wird kleiner, bis zum Matt am Rand.
+summary.en: **Remember:** the rook locks the king in a **box**. Your own king comes closer and takes the **opposition**. Then the rook gives check and the box shrinks until mate on the edge.
+
+[lesson]
+title.de: Der Kasten
+title.en: The box
+text.de: Der Turm schneidet den König ab. Er darf nicht über die Linie oder Reihe des Turms.
+text.en: The rook cuts the king off. It may not cross the rook's file or rank.
+fen: 8/8/8/4k3/8/8/8/R3K3 w - - 0 1
+frame: move a1a4; rect a5 h8 green
+caption.de: Ta4: Der König bleibt oberhalb der vierten Reihe.
+caption.en: Ra4: the king stays above the fourth rank.
+frame: move e5d5; move e1e2
+caption.de: Der eigene König kommt heran.
+caption.en: Your own king comes closer.
+frame: move d5c5; move e2d3
+frame: move c5b5; move a4h4
+caption.de: Greift der König den Turm an, geht der Turm weit weg.
+caption.en: If the king attacks the rook, the rook goes far away.
+
+[lesson]
+title.de: Matt am Rand
+title.en: Mate on the edge
+text.de: Stehen sich die Könige gegenüber, gibt der Turm am Rand Schach: Matt.
+text.en: When the kings face each other, the rook gives check on the edge: mate.
+fen: 3k4/8/3K4/8/8/8/8/7R w - - 0 1
+frame: arrow h1h8 red; move h1h8
+caption.de: Th8#: Der weiße König deckt c7, d7 und e7.
+caption.en: Rh8#: the white king covers c7, d7 and e7.
+
+[exercise]
+type: mate
+title.de: Aufwärmen
+title.en: Warm-up
+task.de: Setz matt.
+task.en: Give mate.
+fen: 3k4/8/3K4/8/8/8/8/7R w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Warten
+title.en: Waiting
+task.de: Setz in zwei Zügen matt.
+task.en: Mate in two.
+hint.de: Ein Wartezug mit dem Turm zwingt den König in die Opposition.
+hint.en: A waiting move with the rook forces the king into opposition.
+fen: 2k5/8/3K4/8/8/8/8/7R w - - 0 1
+mate: 2
+
+[exercise]
+type: mate
+title.de: Matt in drei
+title.en: Mate in three
+task.de: Setz in drei Zügen matt.
+task.en: Mate in three.
+fen: 2k5/8/8/2K5/8/8/8/7R w - - 0 1
+mate: 3
+
+[exercise]
+type: mate
+title.de: Matt mit dem Turm
+title.en: Mate with the rook
+task.de: Setz in höchstens 30 Zügen matt.
+task.en: Mate in at most 30 moves.
+hint.de: Kasten bauen, König heranholen, Opposition, Schach.
+hint.en: Build the box, bring the king, opposition, check.
+fen: 8/8/8/4k3/8/8/8/R3K3 w - - 0 1
+limit: 30
+
+[exercise]
+type: mate
+title.de: Matt mit dem Turm
+title.en: Mate with the rook
+task.de: Setz in höchstens 30 Zügen matt.
+task.en: Mate in at most 30 moves.
+hint.de: Kasten bauen, König heranholen, Opposition, Schach.
+hint.en: Build the box, bring the king, opposition, check.
+fen: 8/8/3k4/8/8/8/8/5RK1 w - - 0 1
+limit: 30

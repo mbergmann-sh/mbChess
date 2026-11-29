@@ -1,0 +1,165 @@
+# mbChess Schachschule / chess school - part 1, chapter 13
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: mate
+part: 1
+order: 13
+title.de: Matt setzen
+title.en: Giving mate
+intro.de: Das Ziel jeder Schachpartie: den gegnerischen König mattsetzen. Matt ist ein Schach, aus dem es keinen Ausweg mehr gibt.
+intro.en: The goal of every game of chess: to mate the enemy king. Mate is a check that cannot be escaped.
+summary.de: **Merke:** Matt heißt: Der König steht im Schach, und keines der drei Mittel hilft mehr. Er kann nicht wegziehen, nichts kann dazwischen, und der Angreifer kann nicht geschlagen werden.
+summary.en: **Remember:** mate means: the king is in check and none of the three remedies helps any more. It cannot move away, nothing can block and the attacker cannot be captured.
+
+[lesson]
+title.de: Schach oder matt?
+title.en: Check or mate?
+text.de: Der schwarze König ist von seinen eigenen Bauern eingesperrt. Ein Schach auf der Grundreihe ist hier tödlich.
+text.en: The black king is locked in by its own pawns. A check on the back rank is deadly here.
+card.title.de: Drei Fragen
+card.title.en: Three questions
+card.de: Prüfe bei jedem Schach: Kann der König weg? Kann etwas dazwischen? Kann der Angreifer geschlagen werden? Dreimal nein: Matt!
+card.en: With every check ask: can the king move? Can something block? Can the attacker be taken? Three times no: mate!
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+frame: arrow d1d8 blue
+caption.de: Der Turm zieht auf die achte Reihe.
+caption.en: The rook moves to the eighth rank.
+frame: move d1d8; arrow d8g8 red
+caption.de: Td8+: Schach!
+caption.en: Rd8+: check!
+frame: mark f7 g7 h7 orange
+caption.de: Die Bauern versperren die Fluchtfelder.
+caption.en: The pawns block the escape squares.
+frame: mark f8 h8 red
+caption.de: f8 und h8 greift der Turm an. Dazwischen kann nichts, schlagen kann ihn niemand: **Matt!**
+caption.en: The rook attacks f8 and h8. Nothing can block, nobody can capture it: **mate!**
+
+[exercise]
+type: quiz
+title.de: Ist das matt?
+title.en: Is it mate?
+done.de: Ja: Die Dame ist vom König gedeckt.
+done.en: Yes: the queen is protected by the king.
+question.de: Ist Schwarz matt?
+question.en: Is Black mated?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 7k/6Q1/5K2/8/8/8/8/8 b - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Ist das matt?
+title.en: Is it mate?
+done.de: Nein: Der König schlägt die ungedeckte Dame.
+done.en: No: the king takes the unprotected queen.
+question.de: Ist Schwarz matt?
+question.en: Is Black mated?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 7k/6Q1/8/8/8/8/8/6K1 b - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Ist das matt?
+title.en: Is it mate?
+done.de: Nein: Das Luftloch h7 rettet den König.
+done.en: No: the escape square h7 saves the king.
+question.de: Ist Schwarz matt?
+question.en: Is Black mated?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: R5k1/5pp1/7p/8/8/8/8/6K1 b - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Ist das matt?
+title.en: Is it mate?
+done.de: Ja: Der König ist von seinen eigenen Figuren erstickt.
+done.en: Yes: the king is smothered by its own pieces.
+question.de: Ist Schwarz matt?
+question.en: Is Black mated?
+option.de: Ja
+option.de: Nein
+option.en: Yes
+option.en: No
+fen: 6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1
+answer: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug
+title.en: Mate in one
+task.de: Weiß am Zug setzt matt.
+task.en: White to move gives mate.
+fen: 6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug
+title.en: Mate in one
+task.de: Weiß am Zug setzt matt.
+task.en: White to move gives mate.
+fen: 7k/8/6K1/8/8/8/Q7/8 w - - 0 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug
+title.en: Mate in one
+task.de: Schwarz am Zug setzt matt.
+task.en: Black to move gives mate.
+fen: 3r2k1/8/8/8/8/8/5PPP/6K1 b - - 0 1
+flip: 1
+mate: 1
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt matt.
+task.en: Black to move gives mate.
+fen: 1k4r1/p1pr4/1p4q1/3Pp3/1B2PP1p/3Q4/P1P3P1/1R3R1K b - - 0 30
+flip: 1
+mate: 1
+frame: darrow g3f4 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Weiß am Zug setzt matt.
+task.en: White to move gives mate.
+fen: 1k3b1r/ppp3pp/8/8/8/6P1/1PP2q1P/1K1R4 w - - 0 19
+mate: 1
+frame: darrow f4f2 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt matt.
+task.en: Black to move gives mate.
+fen: 6k1/pp3p2/2p3p1/3qb3/4N3/1P5R/Q4PP1/5K2 b - - 0 36
+flip: 1
+mate: 1
+frame: darrow b1a2 grey
+
+[exercise]
+type: mate
+title.de: Matt in einem Zug (lichess)
+title.en: Mate in one (lichess)
+task.de: Schwarz am Zug setzt matt.
+task.en: Black to move gives mate.
+fen: r4rk1/p2n2bp/4p1p1/6Q1/8/8/PP4PP/RN3R1K b - - 0 20
+flip: 1
+mate: 1
+frame: darrow e1f1 grey

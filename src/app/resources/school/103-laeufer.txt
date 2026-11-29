@@ -1,0 +1,146 @@
+# mbChess Schachschule / chess school - part 1, chapter 3
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: bishop
+part: 1
+order: 3
+title.de: Der Läufer
+title.en: The bishop
+intro.de: Der Läufer ist eine Leichtfigur. Er flitzt schräg über das Brett und bleibt dabei immer auf Feldern einer Farbe.
+intro.en: The bishop is a minor piece. It dashes diagonally across the board and always stays on squares of one colour.
+summary.de: **Merke:** Der Läufer zieht schräg, beliebig weit. Ein Läufer, der auf Weiß beginnt, bleibt für immer auf weißen Feldern. Zusammen ergänzen sich die beiden Läufer, das **Läuferpaar**.
+summary.en: **Remember:** the bishop moves diagonally, as far as it likes. A bishop that starts on a light square stays on light squares for ever. Together the two bishops complement each other, the **bishop pair**.
+
+[lesson]
+title.de: So zieht der Läufer
+title.en: How the bishop moves
+text.de: Der Läufer zieht auf den **Diagonalen**, also schräg, so weit er will. In der Mitte hat er die meisten Felder zur Auswahl.
+text.en: The bishop moves along the **diagonals**, as far as it likes. In the middle of the board it has the most squares to choose from.
+card.title.de: Schräg, so weit er will
+card.title.en: Diagonally, as far as it likes
+card.de: Ein Läufer in der Mitte erreicht 13 Felder, in der Ecke nur 7. Läufer gehören deshalb ins Zentrum oder auf lange Diagonalen.
+card.en: A bishop in the middle reaches 13 squares, in the corner only 7. So bishops belong in the centre or on long diagonals.
+fen: 8/8/8/8/3B4/8/8/8 w - - 0 1
+frame: frame a1 g1 b2 f2 c3 e3 c5 e5 b6 f6 a7 g7 h8 green
+caption.de: Von d4 aus hat der Läufer 13 Felder.
+caption.en: From d4 the bishop has 13 squares.
+frame: arrow d4g7 blue; move d4g7
+caption.de: Lg7: drei Felder schräg nach oben.
+caption.en: Bg7: three squares diagonally up.
+frame: arrow g7b2 blue; move g7b2
+caption.de: Und auf der langen Diagonale zurück nach b2.
+caption.en: And back along the long diagonal to b2.
+frame: frame a1 c1 a3 c3 d4 e5 f6 g7 h8 green
+caption.de: Nah an der Ecke hat er weniger Felder.
+caption.en: Close to the corner it has fewer squares.
+
+[lesson]
+title.de: Weißfeldrig und schwarzfeldrig
+title.en: Light and dark squares
+text.de: Jede Seite hat zwei Läufer: einen auf den weißen und einen auf den schwarzen Feldern. Sie können die Farbe nie wechseln.
+text.en: Each side has two bishops: one on the light squares and one on the dark squares. They can never change colour.
+card.title.de: Das Läuferpaar
+card.title.en: The bishop pair
+card.de: Der Läufer auf c1 steht auf einem schwarzen Feld, der auf f1 auf einem weißen. Zusammen erreichen sie jedes Feld des Brettes.
+card.en: The bishop on c1 stands on a dark square, the one on f1 on a light square. Together they reach every square of the board.
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+frame: frame b2 d2 a3 e3 f4 g5 h6 blue
+caption.de: Der schwarzfeldrige Läufer auf c1.
+caption.en: The dark-squared bishop on c1.
+frame: frame e2 g2 d3 h3 c4 b5 a6 orange
+caption.de: Der weißfeldrige Läufer auf f1.
+caption.en: The light-squared bishop on f1.
+frame: move c1h6; move f1b5
+caption.de: Egal wohin sie ziehen: Sie bleiben auf ihrer Farbe.
+caption.en: Wherever they go, they stay on their colour.
+
+[exercise]
+type: moves
+title.de: Fünf Läuferzüge
+title.en: Five bishop moves
+task.de: Mach fünf Züge mit dem Läufer.
+task.en: Make five moves with the bishop.
+fen: 6k1/8/8/8/3B4/8/8/K7 w - - 0 1
+count: 5
+opp: none
+
+[exercise]
+type: reach
+title.de: Ein Umweg ist nötig
+title.en: A detour is needed
+task.de: Bring den Läufer in zwei Zügen nach b8.
+task.en: Bring the bishop to b8 in two moves.
+hint.de: Suche ein Feld, das auf beiden Diagonalen liegt: der von c1 und der von b8.
+hint.en: Look for a square that lies on both diagonals: the one from c1 and the one from b8.
+fen: 7k/8/8/8/8/8/8/2B3K1 w - - 0 1
+targets: b8
+limit: 2
+opp: none
+
+[exercise]
+type: reach
+title.de: Nur weiße Felder
+title.en: Light squares only
+task.de: Besuche alle blauen Felder in höchstens fünf Zügen.
+task.en: Visit all blue squares in at most five moves.
+hint.de: Alle Ziele sind weiße Felder, deshalb schafft es der Läufer von f1.
+hint.en: All targets are light squares, so the bishop from f1 can do it.
+fen: 7k/8/8/8/8/8/8/K4B2 w - - 0 1
+targets: b5 d7 h3 e6
+limit: 5
+opp: none
+
+[exercise]
+type: quiz
+title.de: Welche Farbe?
+title.en: Which colour?
+done.de: Richtig! c1 ist schwarz, e4 ist weiß. Der Läufer bleibt immer auf seiner Farbe.
+done.en: Correct! c1 is dark, e4 is light. The bishop always stays on its colour.
+question.de: Kann der Läufer auf c1 jemals das Feld e4 erreichen?
+question.en: Can the bishop on c1 ever reach the square e4?
+option.de: Ja, in zwei Zügen
+option.de: Nein, e4 ist ein weißes Feld
+option.de: Nur, wenn er schlägt
+option.en: Yes, in two moves
+option.en: No, e4 is a light square
+option.en: Only by capturing
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+answer: 2
+
+[exercise]
+type: capture
+title.de: Den Bauern aufhalten
+title.en: Stopping the pawn
+task.de: Schlag den schwarzen Bauern, bevor er zur Dame wird.
+task.en: Capture the black pawn before it becomes a queen.
+hint.de: Es reicht, ein Feld vor dem Bauern zu beherrschen. Läuft er hinein, schlägst du ihn.
+hint.en: It is enough to control a square in front of the pawn. If it walks into it, you take it.
+fen: 7k/8/8/8/1p6/8/8/5BK1 w - - 0 1
+
+[exercise]
+type: checks
+title.de: Schach mit dem Läufer
+title.en: Check with the bishop
+task.de: Gib dem schwarzen König Schach.
+task.en: Give the black king check.
+card.title.de: Gleiche Farbe
+card.title.en: Same colour
+card.de: Ein Läufer kann nur Könige angreifen, die auf seiner Feldfarbe stehen. Der König auf e8 steht auf einem weißen Feld, also kann nur der weißfeldrige Läufer Schach geben.
+card.en: A bishop can only attack kings standing on its colour. The king on e8 is on a light square, so only the light-squared bishop can give check.
+fen: 4k3/8/8/8/8/8/8/4KB2 w - - 0 1
+count: 1
+opp: none
+
+[exercise]
+type: line
+title.de: Schach und Turmgewinn
+title.en: Check and win the rook
+task.de: Gib Schach und greife dabei gleichzeitig den Turm an.
+task.en: Give check and attack the rook at the same time.
+hint.de: Von d5 aus sieht der Läufer g8 und a8.
+hint.en: From d5 the bishop sees g8 and a8.
+card.title.de: Doppelangriff
+card.title.en: Double attack
+card.de: Ein Zug, der zwei Dinge auf einmal angreift, heißt **Doppelangriff**. Mit Schach ist er besonders stark, weil der Gegner zuerst seinen König retten muss.
+card.en: A move that attacks two things at once is a **double attack**. With check it is especially strong because the opponent has to save his king first.
+fen: r5k1/8/8/8/8/5B2/8/6K1 w - - 0 1
+solution: Bd5+ Kf8 Bxa8

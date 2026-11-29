@@ -1,0 +1,122 @@
+# mbChess Schachschule / chess school - part 3, chapter 3
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: skewer
+part: 3
+order: 3
+title.de: Der Spieß
+title.en: The skewer
+intro.de: Der Spieß ist die umgekehrte Fesselung: Die wertvolle Figur steht vorn, muss weichen, und die Figur dahinter wird geschlagen.
+intro.en: The skewer is a reversed pin: the valuable piece stands in front, has to move away and the piece behind it is taken.
+summary.de: **Merke:** Beim **Spieß** greift eine Langschrittler-Figur eine wertvolle Figur an (oft mit Schach). Weicht sie aus, fällt die Figur dahinter.
+summary.en: **Remember:** in a **skewer** a long-range piece attacks a valuable piece (often with check). When it moves away, the piece behind it falls.
+
+[lesson]
+title.de: Durch den König hindurch
+title.en: Through the king
+text.de: König und Dame stehen auf einer Diagonale. Ein Läuferschach spießt beide auf.
+text.en: King and queen stand on one diagonal. A bishop check skewers both.
+fen: 4B3/8/8/3k4/8/8/q7/4K3 w - - 0 1
+frame: arrow e8f7 blue; move e8f7
+caption.de: Lf7+
+caption.en: Bf7+
+frame: arrow f7a2 red
+caption.de: Der König muss die Diagonale verlassen ...
+caption.en: The king has to leave the diagonal ...
+frame: move d5d6
+caption.de: Kd6
+caption.en: Kd6
+frame: move f7a2
+caption.de: ... und Lxa2 gewinnt die Dame.
+caption.en: ... and Bxa2 wins the queen.
+
+[lesson]
+title.de: Der Turmspieß
+title.en: The rook skewer
+text.de: Auch Türme spießen auf, auf Reihen und Linien. König und Turm stehen hier auf der vierten Reihe.
+text.en: Rooks skewer too, along ranks and files. King and rook stand on the fourth rank here.
+fen: 8/8/8/8/2k4r/8/8/R3K3 w - - 0 1
+frame: arrow a1a4 blue; move a1a4
+caption.de: Ta4+
+caption.en: Ra4+
+frame: arrow a4h4 red
+caption.de: Der König muss die vierte Reihe verlassen ...
+caption.en: The king has to leave the fourth rank ...
+frame: move c4d5
+caption.de: Kd5
+caption.en: Kd5
+frame: move a4h4
+caption.de: ... und Txh4 gewinnt den Turm.
+caption.en: ... and Rxh4 wins the rook.
+
+[exercise]
+type: line
+title.de: Läuferspieß
+title.en: Bishop skewer
+task.de: Gewinne die Dame.
+task.en: Win the queen.
+hint.de: Gib Schach auf der Diagonale.
+hint.en: Give check along the diagonal.
+fen: 4B3/8/8/3k4/8/8/q7/4K3 w - - 0 1
+solution: Bf7+ Kd6 Bxa2
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/5pk1/6pp/1P5r/8/6P1/5P2/1R3K2 b - - 0 37
+flip: 1
+solution: Rh1+ Ke2 Rxb1
+frame: darrow g1f1 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/8/8/8/8/1RK5/1p2k2r/8 w - - 14 52
+solution: Rxb2+ Kf3 Rxh2
+frame: darrow e3e2 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/2k2r2/R7/p3p3/P3Kp2/1P6/8/8 w - - 4 52
+solution: Ra7+ Kd6 Rxf7
+frame: darrow e7f7 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/1p1b1rk1/p1r3p1/5p2/2Bp4/P6R/1P3P2/2K4R w - - 2 32
+solution: Rh7+ Kf6 Rxf7+
+frame: darrow f6c6 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/r3k3/4p3/3p4/5P2/8/5K1R/8 w - - 0 65
+solution: Rh7+ Kf6 Rxa7
+frame: darrow a3a7 grey
+
+[exercise]
+type: line
+title.de: Spieß (lichess)
+title.en: Skewer (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 7r/8/5p2/2k1p3/2P5/5PP1/2R2K2/8 b - - 7 50
+flip: 1
+solution: Rh2+ Ke3 Rxc2
+frame: darrow g2f2 grey

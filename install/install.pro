@@ -1,9 +1,10 @@
-# mbChess - Windows installer as the last build step.
+# mbChess - installer / package as the last build step (Windows, Linux, macOS).
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Only built with  qmake CONFIG+=installer  (see mbChess.pro). Windows: runs
 # make-installer.ps1, which deploys Qt with windeployqt and builds both
-# installers with the Qt Installer Framework into install/output.
+# installers with the Qt Installer Framework into install/output. Linux: .tar.gz
+# and .deb; macOS: .dmg (tools/make-macos-dmg.py).
 
 include(../common.pri)
 
@@ -24,8 +25,14 @@ win32 {
         --build-dir $$shell_quote($$MBCHESS_BUILD_ROOT)
     !no_deb: first.commands += && python3 $$shell_quote($$MBCHESS_ROOT/tools/make-deb.py) \
         --build-dir $$shell_quote($$MBCHESS_BUILD_ROOT)
+} else:macx {
+    # macOS: disk image install/output/mbChess-<version>-macos10.15-<arch>.dmg
+    # (macdeployqt + hdiutil, tools/make-macos-dmg.py)
+    first.commands = python3 $$shell_quote($$MBCHESS_ROOT/tools/make-macos-dmg.py) \
+        --build-dir $$shell_quote($$MBCHESS_BUILD_ROOT) \
+        --qt-bin-dir $$shell_quote($$[QT_INSTALL_BINS])
 } else {
-    first.commands = @echo "mbChess: the installer is only built on Windows and Linux"
+    first.commands = @echo "mbChess: the installer is only built on Windows, Linux and macOS"
 }
 
 OTHER_FILES += \
@@ -34,6 +41,7 @@ OTHER_FILES += \
     README.md \
     ../tools/make-linux-package.py \
     ../tools/make-deb.py \
+    ../tools/make-macos-dmg.py \
     ../tools/install-build-deps.sh \
     config/controlscript.qs \
     packages/mbchess.app/meta/installscript.qs \

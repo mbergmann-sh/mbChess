@@ -46,6 +46,16 @@ header('Content-Type: text/html; charset=utf-8');
     <section class="card">
       <h2><?= h($p['label']) ?></h2>
       <p class="hint"><?= h($p['hint']) ?></p>
+      <?php if (!empty($p['steps'])): ?>
+        <details class="howto">
+          <summary>Kurzanleitung: Installation</summary>
+          <ol>
+          <?php foreach ($p['steps'] as $step): ?>
+            <li><?= mb_step($step) ?></li>
+          <?php endforeach; ?>
+          </ol>
+        </details>
+      <?php endif; ?>
       <?php if ($current): $first = $current[0]; ?>
         <p class="ver">
           <?= $first['version'] ? 'Version ' . h($first['version']) . ' · ' : '' ?>

@@ -1,0 +1,142 @@
+# mbChess Schachschule / chess school - part 1, chapter 7
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: setup
+part: 1
+order: 7
+title.de: Das Brett und die Grundstellung
+title.en: The board and the starting position
+intro.de: Jetzt kennst du alle Figuren. Hier lernst du, wie das Brett liegt und wo die Figuren zu Beginn einer Partie stehen.
+intro.en: Now you know all the pieces. Here you learn how the board is placed and where the pieces stand at the start of a game.
+summary.de: **Merke:** Rechts unten liegt ein weißes Feld ("Weiß rechts"). Die Dame steht auf ihrer Farbe: die weiße Dame auf d1, die schwarze auf d8. Weiß zieht immer zuerst.
+summary.en: **Remember:** the bottom right square is light ("light on the right"). The queen stands on her own colour: the white queen on d1, the black one on d8. White always moves first.
+
+[lesson]
+title.de: Das Brett
+title.en: The board
+text.de: Das Schachbrett hat 64 Felder: 8 **Linien** von a bis h (senkrecht) und 8 **Reihen** von 1 bis 8 (waagerecht). Schräge Feldketten heißen **Diagonalen**.
+text.en: The chessboard has 64 squares: 8 **files** from a to h (vertical) and 8 **ranks** from 1 to 8 (horizontal). Diagonal lines of squares are called **diagonals**.
+card.title.de: Weiß rechts!
+card.title.en: Light on the right!
+card.de: Leg das Brett so hin, dass rechts unten ein weißes Feld liegt.
+card.en: Place the board so that there is a light square at the bottom right.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+frame: frame h1 green
+caption.de: Das Feld h1 rechts unten ist weiß.
+caption.en: The square h1 at the bottom right is light.
+frame: rect e1 e8 blue
+caption.de: Eine Linie: die e-Linie.
+caption.en: A file: the e-file.
+frame: rect a4 h4 orange
+caption.de: Eine Reihe: die vierte Reihe.
+caption.en: A rank: the fourth rank.
+frame: frame a1 b2 c3 d4 e5 f6 g7 h8 purple
+caption.de: Eine Diagonale: die lange Diagonale a1-h8.
+caption.en: A diagonal: the long diagonal a1-h8.
+frame: rect d4 e5 green
+caption.de: Die vier Felder d4, e4, d5 und e5 sind das **Zentrum**.
+caption.en: The four squares d4, e4, d5 and e5 are the **centre**.
+
+[lesson]
+title.de: Die Grundstellung
+title.en: The starting position
+text.de: Schau zu, wie die Figuren aufgestellt werden. Weiß steht auf den Reihen 1 und 2, Schwarz auf 7 und 8.
+text.en: Watch how the pieces are set up. White is on ranks 1 and 2, Black on 7 and 8.
+card.title.de: Dame auf ihrer Farbe
+card.title.en: Queen on her colour
+card.de: Die Könige stehen sich auf der e-Linie gegenüber, die Damen auf der d-Linie.
+card.en: The kings face each other on the e-file, the queens on the d-file.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+frame: fen 8/8/8/8/8/8/8/R6R w - - 0 1
+caption.de: Die Türme kommen in die Ecken.
+caption.en: The rooks go into the corners.
+frame: fen 8/8/8/8/8/8/8/RN4NR w - - 0 1
+caption.de: Daneben die Springer.
+caption.en: Next to them the knights.
+frame: fen 8/8/8/8/8/8/8/RNB2BNR w - - 0 1
+caption.de: Dann die Läufer.
+caption.en: Then the bishops.
+frame: fen 8/8/8/8/8/8/8/RNBQ1BNR w - - 0 1
+caption.de: Die Dame steht auf ihrer Farbe: d1.
+caption.en: The queen stands on her colour: d1.
+frame: fen 8/8/8/8/8/8/8/RNBQKBNR w - - 0 1
+caption.de: Der König kommt auf das letzte freie Feld, e1.
+caption.en: The king takes the last free square, e1.
+frame: fen 8/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1
+caption.de: Davor stehen die acht Bauern.
+caption.en: The eight pawns stand in front.
+frame: fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+caption.de: Schwarz stellt seine Figuren spiegelbildlich auf. Fertig!
+caption.en: Black sets up his pieces as a mirror image. Done!
+frame: frame d1 d8 green; frame e1 e8 orange
+caption.de: Damen auf d1 und d8, Könige auf e1 und e8.
+caption.en: Queens on d1 and d8, kings on e1 and e8.
+
+[exercise]
+type: squares
+title.de: Das Zentrum
+title.en: The centre
+task.de: Klick die vier Zentrumsfelder an.
+task.en: Click on the four centre squares.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+squares: d4 e4 d5 e5
+
+[exercise]
+type: squares
+title.de: Die c-Linie
+title.en: The c-file
+task.de: Klick alle Felder der c-Linie an.
+task.en: Click on all squares of the c-file.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+squares: c1 c2 c3 c4 c5 c6 c7 c8
+
+[exercise]
+type: squares
+title.de: Wo steht die Dame?
+title.en: Where is the queen?
+task.de: In dieser Grundstellung fehlen die Damen. Klick die beiden Felder an, auf denen sie stehen müssten.
+task.en: The queens are missing from this starting position. Click on the two squares where they should be.
+fen: rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1
+squares: d1 d8
+
+[exercise]
+type: squares
+title.de: Die Springer
+title.en: The knights
+task.de: Klick die vier Felder an, auf denen die Springer zu Beginn stehen.
+task.en: Click on the four squares where the knights stand at the start.
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+squares: b1 g1 b8 g8
+
+[exercise]
+type: quiz
+title.de: Die richtige Aufstellung
+title.en: The right setup
+done.de: Genau. Die Dame gehört auf ihre Farbe, d1 und d8.
+done.en: Exactly. The queen belongs on her colour, d1 and d8.
+question.de: Was ist an dieser Grundstellung falsch?
+question.en: What is wrong with this starting position?
+option.de: Nichts, alles stimmt
+option.de: König und Dame sind vertauscht
+option.de: Läufer und Springer sind vertauscht
+option.en: Nothing, it is all right
+option.en: King and queen have swapped places
+option.en: Bishops and knights have swapped places
+fen: rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Wer fängt an?
+title.en: Who starts?
+done.de: Richtig, Weiß zieht immer zuerst.
+done.en: Correct, White always moves first.
+question.de: Wer macht in einer Schachpartie den ersten Zug?
+question.en: Who makes the first move in a game of chess?
+option.de: Weiß
+option.de: Schwarz
+option.de: Wer will
+option.en: White
+option.en: Black
+option.en: Whoever wants
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+answer: 1

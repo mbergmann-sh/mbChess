@@ -1,0 +1,117 @@
+# mbChess Schachschule / chess school - part 3, chapter 8
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: deflection
+part: 3
+order: 8
+title.de: Die Ablenkung
+title.en: Deflection
+intro.de: Ein Verteidiger hält die gegnerische Stellung zusammen. Lockst du ihn weg, bricht sie zusammen.
+intro.en: A defender holds the enemy position together. If you lure it away, the position collapses.
+summary.de: **Merke:** Bei der **Ablenkung** zwingt man eine verteidigende Figur, ihren Posten zu verlassen, oft durch ein Opfer oder Schach. Das Gegenstück ist die **Hinlenkung**: Man lockt eine Figur auf ein schlechtes Feld.
+summary.en: **Remember:** in a **deflection** you force a defending piece to leave its post, often with a sacrifice or a check. The counterpart is **decoying**: you lure a piece onto a bad square.
+
+[lesson]
+title.de: Ein Beispiel
+title.en: An example
+text.de: Schau dir an, wie ein Verteidiger von seinem Posten gelockt wird.
+text.en: Watch how a defender is lured away from its post.
+fen: 8/3r4/8/2p1kp2/1pP2R2/1P1PK3/1P6/8 b - - 5 57
+flip: 1
+frame: darrow f3f4 grey
+caption.de: Der letzte Zug des Gegners.
+caption.en: The opponent's last move.
+frame: move d7d3
+caption.de: Rxd3+: Ablenkung! Der Verteidiger wird weggelockt.
+caption.en: Rxd3+: deflection! The defender is lured away.
+frame: move e3d3
+caption.de: Kxd3
+caption.en: Kxd3
+frame: move e5f4
+caption.de: Kxf4
+caption.en: Kxf4
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 3n4/4k1p1/4b1Bp/4B2P/3KP3/6P1/8/8 b - - 2 63
+flip: 1
+solution: Nc6+ Ke3 Nxe5
+frame: darrow d5d4 grey
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/ppk3p1/4Kp2/2p2B2/2P2P1P/1n6/1P3P2/8 b - - 1 33
+flip: 1
+solution: Nd4+ Kd5 Nxf5
+frame: darrow d5e6 grey
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/2r4p/3k2p1/4R1P1/2PK4/6P1/8/8 b - - 0 48
+flip: 1
+solution: Rxc4+ Kxc4 Kxe5
+frame: darrow b5e5 grey
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 4b3/6kp/2p1P3/1pPp1p2/1P6/5KP1/4N2P/8 b - - 1 40
+flip: 1
+solution: Bh5+ Kf4 Bxe2
+frame: darrow g2f3 grey
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 8/1b1r1p1k/p2r2pb/1p1Np2p/1P2P2P/P2R1PP1/B1R1K3/8 w - - 9 31
+solution: Nf6+ Rxf6 Rxd7
+frame: darrow d8d7 grey
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Weiß ist am Zug. Finde die beste Fortsetzung.
+task.en: White to move. Find the best continuation.
+fen: 3r3r/p3nk1p/2p1b1p1/4P3/4N3/8/PP3PPP/R4RK1 w - - 0 18
+solution: Ng5+ Kg8 Nxe6
+frame: darrow g8e7 grey
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 8/1pBb1k1p/p2p2p1/3Pp1b1/4P1P1/P2K3P/1P2B3/8 b - - 8 34
+flip: 1
+solution: Bb5+ Kc3 Bxe2
+frame: darrow e3d3 grey
+
+[exercise]
+type: line
+title.de: Ablenkung (lichess)
+title.en: Deflection (lichess)
+task.de: Schwarz ist am Zug. Finde die beste Fortsetzung.
+task.en: Black to move. Find the best continuation.
+fen: 5k2/6R1/6K1/4P3/5r2/8/8/8 b - - 0 56
+flip: 1
+solution: Rg4+ Kf5 Rxg7
+frame: darrow f6g6 grey

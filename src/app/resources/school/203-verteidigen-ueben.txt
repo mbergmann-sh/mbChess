@@ -1,0 +1,76 @@
+# mbChess Schachschule / chess school - part 2, chapter 3
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: defencepractice
+part: 2
+order: 3
+title.de: Verteidigen üben
+title.en: Practising defence
+intro.de: Jetzt bist du dran: Eine deiner Figuren wird angegriffen. Finde einen Zug, mit dem du kein Material verlierst.
+intro.en: Now it is your turn: one of your pieces is attacked. Find a move with which you lose no material.
+summary.de: **Merke:** Frag dich bei jedem gegnerischen Zug: Was greift er an? Dann rette die Figur durch Wegziehen, Decken, Dazwischenstellen oder Schlagen des Angreifers.
+summary.en: **Remember:** with every move of your opponent ask yourself: what does it attack? Then save the piece by moving it, protecting it, blocking or capturing the attacker.
+
+[exercise]
+type: line
+title.de: Rette die Figur!
+title.en: Save the piece!
+task.de: Der Springer greift deine Dame an. Rette sie!
+task.en: The knight attacks your queen. Save it!
+hint.de: Wegziehen, decken, dazwischenstellen oder den Angreifer schlagen.
+hint.en: Move away, protect, block or capture the attacker.
+fen: 4k3/8/8/8/8/2n5/8/R2QK3 w - - 0 1
+solution: Qd6
+alt: Qg4 Qd4 Qd3 Qh5+ Qf3 Qb3 Qd2 Qc2 Qc1 Ra8+
+frame: arrow c3d1 red
+
+[exercise]
+type: line
+title.de: Rette die Figur!
+title.en: Save the piece!
+task.de: Der Läufer greift deinen Turm an. Rette sie!
+task.en: The bishop attacks your rook. Save it!
+hint.de: Wegziehen, decken, dazwischenstellen oder den Angreifer schlagen.
+hint.en: Move away, protect, block or capture the attacker.
+fen: 4k3/8/8/1b6/8/8/5N2/4KR2 w - - 0 1
+solution: Rg1
+alt: Rh1
+frame: arrow b5f1 red
+
+[exercise]
+type: line
+title.de: Rette die Figur!
+title.en: Save the piece!
+task.de: Der Turm greift deinen Läufer an. Rette sie!
+task.en: The rook attacks your bishop. Save it!
+hint.de: Wegziehen, decken, dazwischenstellen oder den Angreifer schlagen.
+hint.en: Move away, protect, block or capture the attacker.
+fen: 3rk3/8/8/8/8/8/3B4/K7 w - - 0 1
+solution: Bg5
+alt: Bf4 Bc3 Bh6 Bb4 Bc1 Be3
+frame: arrow d8d2 red
+
+[exercise]
+type: line
+title.de: Rette die Figur!
+title.en: Save the piece!
+task.de: Der Bauer d4 greift deinen Springer an. Rette sie!
+task.en: The pawn on d4 attacks your knight. Save it!
+hint.de: Wegziehen, decken, dazwischenstellen oder den Angreifer schlagen.
+hint.en: Move away, protect, block or capture the attacker.
+fen: 4k3/pp6/8/8/3p4/4N3/PP6/4K3 w - - 0 1
+solution: Nf5
+alt: Nc2 Nf1 Ng2 Nd5 Ng4 Nc4 Nd1
+frame: arrow d4e3 red
+
+[exercise]
+type: line
+title.de: Rette die Figur!
+title.en: Save the piece!
+task.de: Die Dame greift deinen Springer an. Rette sie!
+task.en: The queen attacks your knight. Save it!
+hint.de: Wegziehen, decken, dazwischenstellen oder den Angreifer schlagen.
+hint.en: Move away, protect, block or capture the attacker.
+fen: 4k3/8/8/q7/8/8/3N4/R3K3 w - - 0 1
+solution: Rxa5
+alt: 
+frame: arrow a5d2 red

@@ -1,0 +1,134 @@
+# mbChess Schachschule - Teil 1, Kapitel 1: Der König
+id: king
+part: 1
+order: 1
+title.de: Der König
+title.en: The king
+intro.de: Der König ist die wichtigste Figur. Geht er verloren, ist die Partie vorbei. Er ist nicht besonders schnell, aber er kommt überall hin. In diesem Kapitel lernst du, wie er zieht, und lässt ihn schon kleine Aufgaben lösen.
+intro.en: The king is the most important piece. If he is lost, the game is over. He is not very fast, but he can go anywhere. In this chapter you learn how he moves and let him solve some first tasks.
+summary.de: **Merke:** Der König zieht in jede Richtung, aber immer nur ein Feld weit. Er darf nie auf ein Feld, das der Gegner angreift. Deshalb können sich zwei Könige nie direkt nebeneinander stellen.
+summary.en: **Remember:** the king moves in every direction, but only one square at a time. He may never step on a square the opponent attacks. That is why two kings can never stand next to each other.
+
+[lesson]
+title.de: So zieht der König
+title.en: How the king moves
+text.de: Der König darf in jede Richtung ziehen: nach vorn, nach hinten, zur Seite und schräg. Aber immer nur **ein Feld** weit. In der Mitte des Brettes hat er acht Felder zur Auswahl.
+text.en: The king may move in every direction: forwards, backwards, sideways and diagonally. But only **one square** at a time. In the middle of the board he can choose from eight squares.
+card.title.de: Ein Feld in jede Richtung
+card.title.en: One square in every direction
+card.de: Die grün umrandeten Felder kann der König erreichen. Je näher er am Rand steht, desto weniger Felder hat er.
+card.en: The king can reach the squares framed in green. The closer he is to the edge, the fewer squares he has.
+fen: 8/8/8/8/4K3/8/8/8 w - - 0 1
+frame: frame d3 d4 d5 e3 e5 f3 f4 f5 green; rect d3 f5 orange
+caption.de: Der König auf e4 hat acht Felder zur Auswahl.
+caption.en: The king on e4 can choose from eight squares.
+frame: move e4e5; frame d4 d5 d6 e4 e6 f4 f5 f6 green
+caption.de: Ein Schritt nach vorn: Jetzt steht er auf e5.
+caption.en: One step forward: now he is on e5.
+frame: move e5f6; frame e5 e6 e7 f5 f7 g5 g6 g7 green
+caption.de: Schräg geht es auch: Kf6.
+caption.en: Diagonally works as well: Kf6.
+frame: move f6g7; frame f6 f7 f8 g6 g8 h6 h7 h8 green
+caption.de: Noch einmal schräg. Am Rand wird es enger.
+caption.en: Diagonally once more. Near the edge it gets tighter.
+frame: move g7h8; frame g7 g8 h7 green
+caption.de: In der Ecke hat der König nur noch drei Felder.
+caption.en: In the corner the king has only three squares left.
+
+[lesson]
+title.de: Zwei Könige
+title.en: Two kings
+text.de: Ein König darf nie auf ein Feld ziehen, das der gegnerische König angreift. Die Felder zwischen zwei Königen sind deshalb für beide verboten.
+text.en: A king may never move to a square the other king attacks. So the squares between two kings are forbidden for both.
+card.title.de: Abstand halten!
+card.title.en: Keep your distance!
+card.de: Die rot markierten Felder darf keiner der beiden Könige betreten. Zwischen den Königen muss immer mindestens ein Feld frei bleiben.
+card.en: Neither king may step on the squares marked in red. There must always be at least one free square between the kings.
+fen: 8/8/4k3/8/4K3/8/8/8 w - - 0 1
+frame: frame d5 e5 f5 red
+caption.de: Die Felder d5, e5 und f5 greifen beide Könige an.
+caption.en: Both kings attack the squares d5, e5 and f5.
+frame: move e4d4; frame c5 d5 e5 red
+caption.de: Der weiße König geht zur Seite. Wieder sind die Felder dazwischen verboten.
+caption.en: The white king steps aside. Again the squares in between are forbidden.
+
+[exercise]
+type: moves
+count: 5
+title.de: Fünf Königszüge
+title.en: Five king moves
+task.de: Mach fünf Züge mit dem König, egal wohin.
+task.en: Make five moves with the king, anywhere you like.
+card.title.de: Einfach ziehen
+card.title.en: Just move
+card.de: Klick zuerst auf den König und dann auf das Zielfeld. Oder zieh ihn mit gedrückter Maustaste. Wenn du den König anklickst, siehst du, wohin er darf.
+card.en: Click on the king first and then on the target square. Or drag him with the mouse button pressed. When you click on the king you see where he may go.
+fen: 8/8/8/8/3K4/8/8/8 w - - 0 1
+
+[exercise]
+type: reach
+targets: c6
+title.de: Ein Ziel erreichen
+title.en: Reaching a goal
+task.de: Bring den König auf das blau umrandete Feld.
+task.en: Bring the king to the square framed in blue.
+card.de: Der kürzeste Weg führt schräg. Der schwarze König stört hier noch nicht.
+card.en: The shortest way is diagonal. The black king does not get in the way yet.
+fen: 4k3/8/8/8/8/8/3K4/8 w - - 0 1
+opp: none
+
+[exercise]
+type: reach
+targets: c6
+title.de: Der Gegner stellt sich in den Weg
+title.en: The opponent gets in the way
+task.de: Bring den König nach c6. Jetzt verteidigt der schwarze König!
+task.en: Bring the king to c6. Now the black king defends!
+hint.de: Die Könige dürfen nicht nebeneinander stehen. Geh um den schwarzen König herum.
+hint.en: The kings may not stand next to each other. Go around the black king.
+card.title.de: Steht der Gegner im Weg?
+card.title.en: Is the opponent in the way?
+card.de: Der schwarze König versucht, dich aufzuhalten. Denk daran: Zwischen den Königen muss ein Feld frei bleiben.
+card.en: The black king tries to stop you. Remember: there must be a free square between the kings.
+fen: 4k3/8/8/8/8/8/3K4/8 w - - 0 1
+
+[exercise]
+type: reach
+targets: b6 c4 f5 g3 h1
+title.de: Eine Rundreise
+title.en: A round trip
+task.de: Besuche mit dem König alle fünf blauen Felder. Die Reihenfolge ist egal.
+task.en: Visit all five blue squares with the king. The order does not matter.
+hint.de: Plane einen Weg, auf dem du keine Umwege machst.
+hint.en: Plan a route without detours.
+fen: 4k3/8/8/8/8/8/3K4/8 w - - 0 1
+
+[exercise]
+type: reach
+targets: a8 b8 c8 d8 e8 f8 g8 h8
+need: 1
+title.de: Bis zum anderen Ende
+title.en: Marching through
+task.de: Bring deinen König auf die achte Reihe, ganz oben. Schwarz will das verhindern.
+task.en: Bring your king to the eighth rank at the top. Black wants to stop you.
+hint.de: Lauf nicht direkt auf den schwarzen König zu, sondern zur Seite, wo er nicht hinkommt.
+hint.en: Do not run straight at the black king, go to the side where he cannot follow.
+card.title.de: Touchdown
+card.title.en: Touchdown
+card.de: Wie beim Football: Du musst irgendwo über die Linie kommen. Der Gegner kann nicht überall gleichzeitig sein.
+card.en: Like in football: you have to cross the line somewhere. The opponent cannot be everywhere at once.
+fen: 4k3/8/8/8/8/8/8/4K3 w - - 0 1
+
+[exercise]
+type: capture
+title.de: Dein erstes Endspiel
+title.en: Your first endgame
+task.de: Fang den schwarzen Bauern, bevor er zur Dame wird!
+task.en: Catch the black pawn before it becomes a queen!
+hint.de: Lauf schräg auf den Bauern zu. Schräg ist der König genauso schnell wie geradeaus.
+hint.en: Run diagonally towards the pawn. Diagonally the king is just as fast as straight ahead.
+card.title.de: Schlagen
+card.title.en: Capturing
+card.de: Der König schlägt so, wie er zieht: Er zieht auf das Feld der gegnerischen Figur und nimmt sie vom Brett. Kommt ein Bauer auf die letzte Reihe, wird er zur Dame.
+card.en: The king captures the way he moves: he moves to the square of the enemy piece and takes it off the board. If a pawn reaches the last rank it becomes a queen.
+fen: 7k/8/8/1p6/8/8/8/4K3 w - - 0 1

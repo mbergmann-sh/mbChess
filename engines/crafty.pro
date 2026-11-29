@@ -44,6 +44,7 @@ crafty_src.commands = ( $$sprintf($$QMAKE_MKDIR_CMD, $$qroot) ) && ( $$clean_par
 # 2. Compile: Crafty is one translation unit (crafty.c includes all other files).
 CRAFTY_FLAGS = -O3 -w -fomit-frame-pointer -DSYZYGY -DSKILL -DCPUS=64
 unix: CRAFTY_FLAGS += -DUNIX
+macx: CRAFTY_FLAGS += -mmacosx-version-min=$$QMAKE_MACOSX_DEPLOYMENT_TARGET
 equals(MBCHESS_ENGINE_CPU, avx2):  CRAFTY_FLAGS += -mpopcnt -mavx2
 equals(MBCHESS_ENGINE_CPU, sse41): CRAFTY_FLAGS += -mpopcnt -msse4.1
 CRAFTY_LIBS = -pthread -lm

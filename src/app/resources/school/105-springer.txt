@@ -1,0 +1,120 @@
+# mbChess Schachschule / chess school - part 1, chapter 5
+# Texte und Stellungen: mbChess (GPL); Rätsel mit "lichess" im Titel: Lichess-Datenbank (CC0)
+id: knight
+part: 1
+order: 5
+title.de: Der Springer
+title.en: The knight
+intro.de: Der Springer ist die besondere Figur: Er zieht in Form eines L und ist die einzige Figur, die über andere springen kann.
+intro.en: The knight is the special piece: it moves in the shape of an L and is the only piece that can jump over others.
+summary.de: **Merke:** Der Springer zieht zwei Felder geradeaus und eins zur Seite. Dabei springt er über alle Figuren. Er wechselt bei jedem Zug die Feldfarbe.
+summary.en: **Remember:** the knight moves two squares straight and one to the side. It jumps over all pieces. With every move it changes the colour of its square.
+
+[lesson]
+title.de: Das L
+title.en: The L
+text.de: Der Springer zieht zwei Felder gerade und dann eins zur Seite. Das sieht aus wie ein **L**.
+text.en: The knight moves two squares straight and then one to the side. That looks like an **L**.
+card.title.de: Farbwechsel
+card.title.en: Change of colour
+card.de: Steht der Springer auf einem weißen Feld, landet er immer auf einem schwarzen, und umgekehrt.
+card.en: If the knight is on a light square, it always lands on a dark one, and the other way round.
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+frame: arrow d4e6 blue; frame e6 green
+caption.de: Zwei nach oben, eins nach rechts: Se6.
+caption.en: Two up, one to the right: Ne6.
+frame: frame c2 e2 b3 f3 b5 f5 c6 e6 green
+caption.de: In der Mitte hat der Springer acht Felder.
+caption.en: In the middle the knight has eight squares.
+frame: move d4b5
+caption.de: Sb5 ...
+caption.en: Nb5 ...
+frame: move b5a7
+caption.de: ... und Sa7: Am Rand hat er nur noch wenige Felder.
+caption.en: ... and Na7: near the edge it has only a few squares left.
+frame: frame b5 c6 c8 orange
+caption.de: Merksatz: Springer am Rand bringt Kummer und Schand!
+caption.en: Rule of thumb: a knight on the rim is dim!
+
+[lesson]
+title.de: Der Springer springt
+title.en: The knight jumps
+text.de: Andere Figuren können den Springer nicht aufhalten. Er springt einfach über sie hinweg.
+text.en: Other pieces cannot stop the knight. It simply jumps over them.
+fen: 8/8/8/8/8/8/PPP5/1N6 w - - 0 1
+frame: arrow b1c3 blue
+caption.de: Die Bauern stehen im Weg? Kein Problem.
+caption.en: The pawns are in the way? No problem.
+frame: move b1c3
+caption.de: Sc3: Der Springer ist darüber gesprungen.
+caption.en: Nc3: the knight has jumped over them.
+
+[exercise]
+type: moves
+title.de: Fünf Springerzüge
+title.en: Five knight moves
+task.de: Mach fünf Züge mit dem Springer.
+task.en: Make five moves with the knight.
+fen: 7k/8/8/8/3N4/8/8/K7 w - - 0 1
+count: 5
+opp: none
+
+[exercise]
+type: reach
+title.de: Ins Zentrum
+title.en: Into the centre
+task.de: Bring den Springer in zwei Zügen nach d5.
+task.en: Bring the knight to d5 in two moves.
+fen: 7k/8/8/8/8/8/8/1N5K w - - 0 1
+targets: d5
+limit: 2
+opp: none
+
+[exercise]
+type: reach
+title.de: Drei Sprünge
+title.en: Three jumps
+task.de: Bring den Springer in drei Zügen nach e6.
+task.en: Bring the knight to e6 in three moves.
+hint.de: Über h3 und g5 geht es.
+hint.en: It works via h3 and g5.
+fen: k7/8/8/8/8/8/8/K5N1 w - - 0 1
+targets: e6
+limit: 3
+opp: none
+
+[exercise]
+type: reach
+title.de: Springer-Rundreise
+title.en: Knight tour
+task.de: Besuche die blauen Felder in der vorgegebenen Reihenfolge. Das orange Feld ist das nächste.
+task.en: Visit the blue squares in the given order. The orange square is the next one.
+fen: 7k/8/8/8/8/8/8/1N5K w - - 0 1
+targets: c3 e4 f6 d7 b6
+order: seq
+opp: none
+
+[exercise]
+type: line
+title.de: Die Springergabel
+title.en: The knight fork
+task.de: Gib Schach und gewinne den Turm.
+task.en: Give check and win the rook.
+hint.de: Von c7 aus greift der Springer e8 und a8 an.
+hint.en: From c7 the knight attacks e8 and a8.
+card.title.de: Gabel
+card.title.en: Fork
+card.de: Greift ein Springer zwei Figuren gleichzeitig an, nennt man das eine **Gabel**. Gegen ein Springerschach kann man nichts dazwischenstellen.
+card.en: When a knight attacks two pieces at once it is called a **fork**. A knight check cannot be blocked.
+fen: r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1
+solution: Nc7+ Kd7 Nxa8
+
+[exercise]
+type: capture
+title.de: Bauernfang
+title.en: Pawn catching
+task.de: Fang den schwarzen Bauern, bevor er zur Dame wird.
+task.en: Catch the black pawn before it becomes a queen.
+hint.de: Der König hilft mit! Und Vorsicht: Der Bauer kann den Springer schlagen.
+hint.en: The king helps! And careful: the pawn can capture the knight.
+fen: 7k/8/8/6p1/8/8/8/1N4K1 w - - 0 1

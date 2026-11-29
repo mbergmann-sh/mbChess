@@ -16,6 +16,7 @@
 #include "boardeditordialog.h"
 #include "boardtrainingdialog.h"
 #include "mastergamesdialog.h"
+#include "chessschooldialog.h"
 #include "ratedgame.h"
 #include "events.h"
 #include "eventsdialog.h"
@@ -351,6 +352,13 @@ void MainWindow::createUi()
     // Training: puzzles and endgames on the main board, and the mate search
     m_trainer = new Trainer(m_gm, m_languages, this);
     m_trainingMenu = menuBar()->addMenu(QString());
+    m_schoolAction = m_trainingMenu->addAction(QString(), this, [this] {
+        ChessSchoolDialog dialog(enginemanager::entry(analysisEnginePath()), m_board->boardTheme(),
+                                 m_board->pieceSet(), m_languages->pieceLetters(), this);
+        dialog.exec();
+    });
+    m_schoolAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_S));
+    m_trainingMenu->addSeparator();
     m_mateMenu = m_trainingMenu->addMenu(QString());
     connect(m_mateMenu, &QMenu::aboutToShow, this, &MainWindow::fillMateMenu);
     m_tacticsMenu = m_trainingMenu->addMenu(QString());
@@ -922,6 +930,7 @@ void MainWindow::retranslateUi()
     m_tacticsMenu->setTitle(tr("&Tactics"));
     m_openingMenu->setTitle(tr("&Openings"));
     m_masterGamesAction->setText(tr("Master &games..."));
+    m_schoolAction->setText(tr("&Chess school..."));
     m_resistanceMenu->setTitle(tr("&Hold out"));
     m_boardTrainingMenu->setTitle(tr("&Board and memory"));
     m_trainingDock->setWindowTitle(tr("Training"));

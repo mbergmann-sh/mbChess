@@ -112,6 +112,10 @@ RecorderWindow::RecorderWindow(QWidget *parent)
     if (!QFileInfo::exists(QCoreApplication::applicationDirPath() + QStringLiteral("/mbchess.exe"))
         && !QFileInfo::exists(QCoreApplication::applicationDirPath() + QStringLiteral("/mbchess")))
         base = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + QStringLiteral("/mbChess-Stimmen");
+#ifdef Q_OS_MACOS
+    // macOS: mbChess reads own voices from its Application Support folder (datafolders.h)
+    base = QDir::homePath() + QStringLiteral("/Library/Application Support/mbChess/themes/sounds");
+#endif
     m_baseFolder = s.value(QStringLiteral("baseFolder"), base).toString();
     m_folderLabel = new QLabel(this);
     m_folderLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
