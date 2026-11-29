@@ -7,7 +7,18 @@
 // mbChess: function templates instead of "auto" parameters (C++20), so that
 // Apple clang 12 (Xcode 12, macOS Catalina) compiles the engine.
 
+#include <cstddef>
 #include <cstdint>
+#include <memory>
+
+// mbChess: std::assume_aligned is missing in the libc++ of Xcode 12 (Catalina)
+template <std::size_t N, typename T> inline T *mbc_assume_aligned(T *p) {
+#if defined(__cpp_lib_assume_aligned)
+  return std::assume_aligned<N>(p);
+#else
+  return static_cast<T *>(__builtin_assume_aligned(p, N));
+#endif
+}
 
 #if defined(__AVX512F__)
 #include <immintrin.h>

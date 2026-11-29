@@ -215,7 +215,7 @@ INCBIN(nnue3, "nets/feanor.nnue");
     data = g_nnue3Data;
     break;
   }
-  return *std::assume_aligned<64>(reinterpret_cast<const NNUE_Params *>(data));
+  return *mbc_assume_aligned<64>(reinterpret_cast<const NNUE_Params *>(data));
 }
 
 [[nodiscard]] inline constexpr size_t phase_to_index(int phase) noexcept {
@@ -236,7 +236,7 @@ INCBIN(nnue3, "nets/feanor.nnue");
 [[nodiscard]] NNUE_INLINE const int16_t *
 nnue_feature_row(const NNUE_Params &net, size_t index) noexcept {
   PATRICIA_NNUE_ASSERT(index < INPUT_SIZE);
-  return std::assume_aligned<64>(net.feature_v.data() + index * LAYER1_SIZE);
+  return mbc_assume_aligned<64>(net.feature_v.data() + index * LAYER1_SIZE);
 }
 
 [[nodiscard]] constexpr int32_t screlu(int16_t x) noexcept {
