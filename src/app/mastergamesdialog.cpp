@@ -54,7 +54,7 @@ int pointsForDrop(double drop)
 
 QLocale uiLocale()
 {
-    return QLocale(LanguageManager::savedLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
+    return QLocale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
 }
 
 // Mate and stalemate need no engine
@@ -287,7 +287,7 @@ void MasterGamesDialog::chooseFile()
 
 QString MasterGamesDialog::gameName(const Game &g) const
 {
-    const QString name = g.tag(QStringLiteral("Name_") + LanguageManager::savedLanguage());
+    const QString name = g.tag(QStringLiteral("Name_") + LanguageManager::activeLanguage());
     if (!name.isEmpty())
         return name;
     QString text = g.tag(QStringLiteral("White")) + QStringLiteral(" - ") + g.tag(QStringLiteral("Black"));

@@ -17,7 +17,8 @@ using namespace mbc;
 
 QString SchoolText::text() const
 {
-    static const bool german = LanguageManager::savedLanguage() == QLatin1String("de");
+    // not cached: the language can be switched while the program runs
+    const bool german = LanguageManager::activeLanguage() == QLatin1String("de");
     if (german)
         return de.isEmpty() ? en : de;
     return en.isEmpty() ? de : en;

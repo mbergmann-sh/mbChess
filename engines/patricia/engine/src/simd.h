@@ -4,6 +4,9 @@
 
 #pragma once
 
+// mbChess: function templates instead of "auto" parameters (C++20), so that
+// Apple clang 12 (Xcode 12, macOS Catalina) compiles the engine.
+
 #include <cstdint>
 
 #if defined(__AVX512F__)
@@ -18,7 +21,7 @@ constexpr size_t REGISTER_SIZE = 0;
 
 #endif
 
-auto inline int16_load(auto data) {
+template <typename T1> inline auto int16_load(T1 data) {
 
 #if defined(__AVX512F__)
   return _mm512_load_si512(reinterpret_cast<const __m512i *>(data));
@@ -29,7 +32,7 @@ auto inline int16_load(auto data) {
 #endif
 }
 
-auto inline get_int16_vec(auto data) {
+template <typename T1> inline auto get_int16_vec(T1 data) {
 #if defined(__AVX512F__)
   return _mm512_set1_epi16(data);
 #elif defined(__AVX2__)
@@ -39,7 +42,7 @@ auto inline get_int16_vec(auto data) {
 #endif
 }
 
-auto inline vec_int16_clamp(auto vec, auto min_vec, auto max_vec) {
+template <typename T1, typename T2, typename T3> inline auto vec_int16_clamp(T1 vec, T2 min_vec, T3 max_vec) {
 #if defined(__AVX512F__)
   return _mm512_min_epi16(_mm512_max_epi16(vec, min_vec), max_vec);
   return vec;
@@ -50,7 +53,7 @@ auto inline vec_int16_clamp(auto vec, auto min_vec, auto max_vec) {
 #endif
 }
 
-auto inline vec_int16_multiply(auto vec1, auto vec2) {
+template <typename T1, typename T2> inline auto vec_int16_multiply(T1 vec1, T2 vec2) {
 #if defined(__AVX512F__)
   return _mm512_mullo_epi16(vec1, vec2);
 #elif defined(__AVX2__)
@@ -70,7 +73,7 @@ auto inline vec_int32_zero() {
 #endif
 }
 
-auto inline vec_int32_add(auto vec1, auto vec2) {
+template <typename T1, typename T2> inline auto vec_int32_add(T1 vec1, T2 vec2) {
 #if defined(__AVX512F__)
   return _mm512_add_epi32(vec1, vec2);
 #elif defined(__AVX2__)
@@ -80,7 +83,7 @@ auto inline vec_int32_add(auto vec1, auto vec2) {
 #endif
 }
 
-auto inline vec_int16_madd_int32(auto vec1, auto vec2) {
+template <typename T1, typename T2> inline auto vec_int16_madd_int32(T1 vec1, T2 vec2) {
 #if defined(__AVX512F__)
   return _mm512_madd_epi16(vec1, vec2);
 #elif defined(__AVX2__)
@@ -90,7 +93,7 @@ auto inline vec_int16_madd_int32(auto vec1, auto vec2) {
 #endif
 }
 
-auto inline vec_int32_hadd(auto vec) {
+template <typename T1> inline auto vec_int32_hadd(T1 vec) {
 #if defined(__AVX512F__)
   auto low = _mm512_castsi512_si256(vec);
   auto high = _mm512_extracti32x8_epi32(vec, 1);

@@ -266,7 +266,7 @@ namespace {
 
 QLocale uiLocale()
 {
-    return QLocale(LanguageManager::savedLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
+    return QLocale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
 }
 
 QString opponentText(const rated::Record &r)

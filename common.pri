@@ -15,7 +15,7 @@ CONFIG -= debug_and_release debug_and_release_target
 # Keep the code free of APIs that were already deprecated in Qt 5.15.
 DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00
 
-MBCHESS_VERSION = 0.1.43
+MBCHESS_VERSION = 0.1.45
 MBCHESS_CODENAME = Uppers and Downers
 DEFINES += MBCHESS_VERSION=\\\"$$MBCHESS_VERSION\\\"
 
@@ -69,6 +69,9 @@ INCLUDEPATH += $$PWD/src/libs
 macx {
     # Oldest supported macOS: 10.15 Catalina (requires the Qt 5.15 kit there)
     QMAKE_MACOSX_DEPLOYMENT_TARGET = 10.15
+    # Qt 5.15.2 only knows the 10.15 SDK and warns for every project with Xcode 12's
+    # 11.x SDK; the deployment target above is what matters.
+    CONFIG += sdk_no_version_check
 }
 
 # Link a static mbChess library: $$mbchessLinkLib(chesscore)

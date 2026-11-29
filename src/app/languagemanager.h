@@ -18,7 +18,12 @@ public:
     // Piece letters K, Q, R, B, N in the current language ("KDTLS" in German).
     QString pieceLetters() const;
 
+    // The language chosen in the menu ("de", "en"), empty for "system language".
     static QString savedLanguage();
+    // The language the program actually shows: the saved one, otherwise the system's
+    // ("de" if the first preferred UI language of the system is German, else "en").
+    static QString activeLanguage();
+    static QString systemLanguage();
 
 private:
     QTranslator m_appTranslator;

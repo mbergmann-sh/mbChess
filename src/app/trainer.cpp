@@ -130,7 +130,7 @@ QVector<Repertoire> repertoires()
         r.name = QFileInfo(path).completeBaseName();
         const QRegularExpression tag(QStringLiteral("\\[(\\w+)\\s+\"([^\"]*)\"\\]"));
         // [Name_de "..."], [Name_en "..."]: the name in the language of the program
-        const QString nameTag = QStringLiteral("Name_") + LanguageManager::savedLanguage();
+        const QString nameTag = QStringLiteral("Name_") + LanguageManager::activeLanguage();
         QString localName;
         auto it = tag.globalMatch(head);
         while (it.hasNext()) {
@@ -1504,7 +1504,7 @@ QString Trainer::resistanceEvalText(const Evaluation &e) const
     const int v = m_userColor == White ? e.value : -e.value;
     if (e.mate)
         return v > 0 ? tr("mate in %n for you", nullptr, v) : tr("mate in %n against you", nullptr, -v);
-    const QLocale locale(LanguageManager::savedLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
+    const QLocale locale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
     return (v > 0 ? QStringLiteral("+") : v < 0 ? QStringLiteral("\u2212") : QString())
         + locale.toString(qAbs(v) / 100.0, 'f', 2);
 }

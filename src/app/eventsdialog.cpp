@@ -228,7 +228,7 @@ TournamentDialog::TournamentDialog(QWidget *parent)
     setWindowTitle(tr("New tournament"));
     QSettings s;
     m_name = new QLineEdit(this);
-    const QLocale locale(LanguageManager::savedLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
+    const QLocale locale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
     m_name->setText(tr("Tournament of %1").arg(locale.toString(QDate::currentDate(), QLocale::ShortFormat)));
     m_system = new QComboBox(this);
     m_system->addItem(tr("Round robin (everyone plays everyone once)"));

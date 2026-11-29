@@ -93,7 +93,7 @@ QDate today(const Record &r)
 QString dateText(const QDate &d)
 {
     // in the language of the program, not of the system
-    const QLocale locale(LanguageManager::savedLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
+    const QLocale locale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
     return locale.toString(d, QLocale::LongFormat);
 }
 

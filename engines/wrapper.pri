@@ -27,10 +27,13 @@ defineTest(mbchessEngineWrapper) {
     $${name}_qmake.depends  = $$inner $$PWD/engine.pri $$MBCHESS_ROOT/common.pri
     $${name}_qmake.commands = $(QMAKE) -o $$mk $$shell_quote($$shell_path($$inner)) $$args
 
-    # Always ask the engine's Makefile; it only compiles what is missing or changed
+    # Always ask the engine's Makefile; it only compiles what is missing or changed.
+    # An engine that does not compile (e.g. an older compiler) only costs that engine:
+    # mbChess, the other engines and the installer step are still built.
     $${name}_build.target   = $${name}_build
     $${name}_build.depends  = $$mk
-    $${name}_build.commands = $(MAKE) -f $$mk
+    $${name}_build.commands = $(MAKE) -f $$mk || \
+        echo "mbChess: WARNUNG - Engine $$name nicht gebaut, siehe Fehler oben / WARNING - engine $$name not built, see the errors above"
 
     first.depends += $${name}_build
     QMAKE_EXTRA_TARGETS += $${name}_qmake $${name}_build

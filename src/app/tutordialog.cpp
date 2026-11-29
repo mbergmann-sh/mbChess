@@ -21,7 +21,7 @@ namespace {
 
 QLocale uiLocale()
 {
-    return QLocale(LanguageManager::savedLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
+    return QLocale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English);
 }
 
 // "+0,4", "-2,8", "mate in 3 for you", from the player's view

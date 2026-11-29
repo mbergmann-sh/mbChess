@@ -17,11 +17,30 @@ QString LanguageManager::savedLanguage()
     return QSettings().value(QStringLiteral("ui/language")).toString();
 }
 
+QString LanguageManager::systemLanguage()
+{
+    // uiLanguages() follows the language list of the system (on macOS: System Preferences >
+    // Language & Region), QLocale::system().language() only the region format there.
+    const QStringList ui = QLocale::system().uiLanguages();
+    if (!ui.isEmpty())
+        return ui.constFirst().startsWith(QLatin1String("de"), Qt::CaseInsensitive) ? QStringLiteral("de")
+                                                                                     : QStringLiteral("en");
+    return QLocale::system().language() == QLocale::German ? QStringLiteral("de") : QStringLiteral("en");
+}
+
+QString LanguageManager::activeLanguage()
+{
+    const QString saved = savedLanguage();
+    if (saved == QLatin1String("de") || saved == QLatin1String("en"))
+        return saved;
+    return systemLanguage();
+}
+
 void LanguageManager::setLanguage(const QString &code)
 {
     QString lang = code;
     if (lang.isEmpty())
-        lang = QLocale::system().language() == QLocale::German ? QStringLiteral("de") : QStringLiteral("en");
+        lang = systemLanguage();
     if (lang != QLatin1String("de") && lang != QLatin1String("en"))
         lang = QStringLiteral("en");
     if (lang == m_language)

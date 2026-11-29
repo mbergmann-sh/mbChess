@@ -27,6 +27,9 @@ INCLUDEPATH += $$AR $$AR/nnue
 AR_NET = arasanv8-20261005.nnue
 DEFINES += NDEBUG USE_INTRINSICS USE_ASM SMP_STATS SYZYGY_TBS NETWORK=$$AR_NET ARASAN_VERSION=26.1
 QMAKE_CXXFLAGS += -fno-strict-aliasing -fno-rtti
+# macOS: as Arasan's own Makefile (posix_memalign instead of std::aligned_alloc,
+# which the libc++ of Xcode 12 / Catalina does not offer)
+macx: DEFINES += _MAC
 
 contains(QT_ARCH, .*64.*): DEFINES += _64BIT
 
