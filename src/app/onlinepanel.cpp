@@ -2,20 +2,25 @@
 #include "onlinepanel.h"
 
 #include <net/lan.h>
+#include <net/lichess.h>
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDateTime>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QLocale>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScrollBar>
 #include <QSettings>
+#include <QSignalBlocker>
 #include <QSpinBox>
+#include <QTabWidget>
 #include <QVBoxLayout>
 
 using mbc::net::Session;
@@ -128,6 +133,65 @@ OnlinePanel::OnlinePanel(QWidget *parent) : QWidget(parent)
     offerButtons->addWidget(m_accept);
     offerButtons->addWidget(m_decline);
 
+    // Lichess: tournaments and friends
+    m_lichessTabs = new QTabWidget(this);
+    auto *tourPage = new QWidget(m_lichessTabs);
+    auto *tourLayout = new QVBoxLayout(tourPage);
+    m_tournaments = new QListWidget(tourPage);
+    m_join = new QPushButton(tourPage);
+    m_withdraw = new QPushButton(tourPage);
+    m_refreshTournaments = new QPushButton(tourPage);
+    auto *tourButtons = new QHBoxLayout;
+    tourButtons->addWidget(m_join);
+    tourButtons->addWidget(m_withdraw);
+    tourButtons->addWidget(m_refreshTournaments);
+    tourLayout->addWidget(m_tournaments, 1);
+    tourLayout->addLayout(tourButtons);
+    m_lichessTabs->addTab(tourPage, QString());
+    auto *friendPage = new QWidget(m_lichessTabs);
+    auto *friendLayout = new QVBoxLayout(friendPage);
+    m_friends = new QListWidget(friendPage);
+    m_challengeFriend = new QPushButton(friendPage);
+    m_refreshFriends = new QPushButton(friendPage);
+    auto *friendButtons = new QHBoxLayout;
+    friendButtons->addWidget(m_challengeFriend);
+    friendButtons->addWidget(m_refreshFriends);
+    friendLayout->addWidget(m_friends, 1);
+    friendLayout->addLayout(friendButtons);
+    m_lichessTabs->addTab(friendPage, QString());
+    m_lichessTabs->setMinimumHeight(130);
+    auto lichess = [this] { return qobject_cast<mbc::net::LichessClient *>(m_session); };
+    auto joinSelected = [this, lichess] {
+        QListWidgetItem *item = m_tournaments->currentItem();
+        if (lichess() && item)
+            lichess()->joinTournament(item->data(Qt::UserRole).toString());
+    };
+    connect(m_tournaments, &QListWidget::itemDoubleClicked, this, joinSelected);
+    connect(m_join, &QPushButton::clicked, this, joinSelected);
+    connect(m_tournaments, &QListWidget::currentRowChanged, this, &OnlinePanel::refresh);
+    connect(m_withdraw, &QPushButton::clicked, this, [lichess] {
+        if (lichess())
+            lichess()->withdrawTournament();
+    });
+    connect(m_refreshTournaments, &QPushButton::clicked, this, [lichess] {
+        if (lichess())
+            lichess()->refreshTournaments();
+    });
+    auto challengeSelected = [this] {
+        QListWidgetItem *item = m_friends->currentItem();
+        if (!item)
+            return;
+        saveSeekParams();
+        emit challengeRequested(item->data(Qt::UserRole).toString()); // with the clock of "Look for a game"
+    };
+    connect(m_friends, &QListWidget::itemDoubleClicked, this, challengeSelected);
+    connect(m_challengeFriend, &QPushButton::clicked, this, challengeSelected);
+    connect(m_friends, &QListWidget::currentRowChanged, this, &OnlinePanel::refresh);
+    connect(m_refreshFriends, &QPushButton::clicked, this, [lichess] {
+        if (lichess())
+            lichess()->refreshFriends();
+    });
+
     m_console = new QPlainTextEdit(this);
     m_console->setReadOnly(true);
     m_console->setMaximumBlockCount(3000);
@@ -152,7 +216,8 @@ OnlinePanel::OnlinePanel(QWidget *parent) : QWidget(parent)
     layout->addWidget(m_offersLabel);
     layout->addWidget(m_offers, 1);
     layout->addLayout(offerButtons);
-    layout->addWidget(m_console, 2);
+    layout->addWidget(m_lichessTabs, 2);
+    layout->addWidget(m_console, 1);
     layout->addLayout(inputRow);
     retranslate();
 }
@@ -168,6 +233,10 @@ void OnlinePanel::setSession(Session *session)
         connect(session, &Session::stateChanged, this, &OnlinePanel::refresh);
         connect(session, &Session::offersChanged, this, &OnlinePanel::fillOffers);
         connect(session, &Session::seeking, this, &OnlinePanel::setSeeking);
+        if (auto *li = qobject_cast<mbc::net::LichessClient *>(session)) {
+            connect(li, &mbc::net::LichessClient::tournamentsChanged, this, &OnlinePanel::fillTournaments);
+            connect(li, &mbc::net::LichessClient::friendsChanged, this, &OnlinePanel::fillFriends);
+        }
         if (auto *lan = qobject_cast<mbc::net::LanSession *>(session))
             connect(lan, &mbc::net::LanSession::peerChanged, this, &OnlinePanel::refresh);
         connect(session, &QObject::destroyed, this, [this] {
@@ -176,6 +245,67 @@ void OnlinePanel::setSession(Session *session)
         });
     }
     fillOffers();
+    fillTournaments();
+    fillFriends();
+    refresh();
+}
+
+void OnlinePanel::fillTournaments()
+{
+    const auto *li = qobject_cast<const mbc::net::LichessClient *>(m_session);
+    const QString current = m_tournaments->currentItem() ? m_tournaments->currentItem()->data(Qt::UserRole).toString() : QString();
+    QSignalBlocker block(m_tournaments);
+    m_tournaments->clear();
+    if (li) {
+        const QDateTime now = QDateTime::currentDateTimeUtc();
+        for (const mbc::net::LichessTournament &t : li->tournaments()) {
+            QString when;
+            if (t.started)
+                when = tr("running, %n minute(s) left", nullptr, int(qMax<qint64>(0, now.secsTo(t.finishesAt) / 60)));
+            else
+                when = tr("starts at %1").arg(t.startsAt.toLocalTime().time().toString(QStringLiteral("HH:mm")));
+            const QString text = tr("%1 (%2+%3)\n%4, %n player(s), %5", nullptr, t.players)
+                                     .arg(t.name)
+                                     .arg(t.minutes)
+                                     .arg(t.incrementSec)
+                                     .arg(when, t.rated ? tr("rated") : tr("unrated"));
+            auto *item = new QListWidgetItem(text, m_tournaments);
+            item->setData(Qt::UserRole, t.id);
+            if (t.id == li->joinedTournament()) {
+                QFont f = item->font();
+                f.setBold(true);
+                item->setFont(f);
+                item->setText(tr("Taking part: %1").arg(text));
+            }
+            if (t.id == current)
+                m_tournaments->setCurrentItem(item);
+        }
+        if (li->tournaments().isEmpty())
+            new QListWidgetItem(tr("(no tournaments, or not loaded yet: Refresh)"), m_tournaments);
+    }
+    refresh();
+}
+
+void OnlinePanel::fillFriends()
+{
+    const auto *li = qobject_cast<const mbc::net::LichessClient *>(m_session);
+    const QString current = m_friends->currentItem() ? m_friends->currentItem()->data(Qt::UserRole).toString() : QString();
+    QSignalBlocker block(m_friends);
+    m_friends->clear();
+    if (li) {
+        for (const mbc::net::LichessFriend &f : li->friends()) {
+            const QString name = f.title.isEmpty() ? f.name : f.title + QLatin1Char(' ') + f.name;
+            const QString state = f.playing ? tr("playing") : f.online ? tr("online") : tr("offline");
+            auto *item = new QListWidgetItem(QStringLiteral("%1 - %2").arg(name, state), m_friends);
+            item->setData(Qt::UserRole, f.name);
+            if (!f.online)
+                item->setForeground(palette().color(QPalette::Disabled, QPalette::Text));
+            if (f.name == current)
+                m_friends->setCurrentItem(item);
+        }
+        if (li->friends().isEmpty())
+            new QListWidgetItem(tr("(you follow nobody on Lichess yet)"), m_friends);
+    }
     refresh();
 }
 
@@ -206,6 +336,15 @@ void OnlinePanel::retranslate()
     m_accept->setText(tr("&Play"));
     m_decline->setText(tr("Decline challenge"));
     m_send->setText(tr("Send"));
+    m_lichessTabs->setTabText(0, tr("Tournaments"));
+    m_lichessTabs->setTabText(1, tr("Friends"));
+    m_join->setText(tr("&Take part"));
+    m_join->setToolTip(tr("Join the selected arena tournament: Lichess pairs you again after each game"));
+    m_withdraw->setText(tr("Leave"));
+    m_refreshTournaments->setText(tr("Refresh"));
+    m_challengeFriend->setText(tr("C&hallenge"));
+    m_challengeFriend->setToolTip(tr("Challenge the selected player with the time of \"Look for a game\""));
+    m_refreshFriends->setText(tr("Refresh"));
     refresh();
 }
 
@@ -275,6 +414,18 @@ void OnlinePanel::refresh()
     m_decline->setVisible(m_offers->isVisible());
     m_accept->setEnabled(connected && !playing && row >= 0);
     m_decline->setEnabled(connected && challenge);
+    const auto *li = qobject_cast<const mbc::net::LichessClient *>(m_session);
+    m_lichessTabs->setVisible(li != nullptr);
+    if (li) {
+        const QListWidgetItem *t = m_tournaments->currentItem();
+        m_join->setEnabled(connected && t && !t->data(Qt::UserRole).toString().isEmpty()
+                           && t->data(Qt::UserRole).toString() != li->joinedTournament());
+        m_withdraw->setEnabled(connected && !li->joinedTournament().isEmpty());
+        m_refreshTournaments->setEnabled(connected);
+        const QListWidgetItem *f = m_friends->currentItem();
+        m_challengeFriend->setEnabled(connected && !playing && f && !f->data(Qt::UserRole).toString().isEmpty());
+        m_refreshFriends->setEnabled(connected);
+    }
     m_input->setEnabled(connected);
     m_send->setEnabled(connected);
     m_input->setPlaceholderText(service == QLatin1String("FICS") ? tr("FICS command, e.g. \"say hello\" or \"finger\"")

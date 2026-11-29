@@ -95,6 +95,14 @@ OnlineController::OnlineController(GameManager *gm, QWidget *window)
     });
     connect(m_panel, &OnlinePanel::inviteRequested, this, &OnlineController::inviteByMail);
     connect(m_panel, &OnlinePanel::disconnectRequested, this, &OnlineController::disconnectSession);
+    connect(m_panel, &OnlinePanel::challengeRequested, this, [this](const QString &player) {
+        auto *lichess = qobject_cast<net::LichessClient *>(m_session.data());
+        if (!lichess || !lichess->isConnected())
+            return;
+        if (confirmEndGame && !confirmEndGame(tr("Challenge"), tr("A game against %1 ends this game.").arg(player)))
+            return;
+        lichess->challengePlayer(player, m_panel->seekParams());
+    });
     connect(m_panel, &OnlinePanel::seekRequested, this, [this] {
         if (!m_session || !m_session->isConnected())
             return;
@@ -569,8 +577,9 @@ LichessLoginDialog::LichessLoginDialog(QWidget *parent) : QDialog(parent)
                                 "<b>Board API</b>: you play the moves yourself, on the board in mbChess or on "
                                 "the DGT board. Engines must not help you (Lichess' fair play rules).</p>"
                                 "<p>mbChess needs a <b>personal access token</b> of your Lichess account with the "
-                                "rights \"Play games with the board API\" and \"Create, accept, decline "
-                                "challenges\". The button opens the Lichess page that creates it; copy the token "
+                                "rights \"Play games with the board API\", \"Create, accept, decline "
+                                "challenges\", \"Create, update, and join tournaments\" and \"Read followed "
+                                "players\". The button opens the Lichess page that creates it; copy the token "
                                 "into the field below.</p>"),
                              this);
     intro->setWordWrap(true);

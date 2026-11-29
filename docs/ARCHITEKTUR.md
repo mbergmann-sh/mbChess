@@ -52,7 +52,9 @@ persönlichem Token (Scopes `board:play`, `challenge:write`), NDJSON-Streams `/a
 und `/api/board/game/stream/{id}` (`NdjsonReader`), Züge/Remis/Aufgabe/Chat als POST, Gesuch als
 offen gehaltener POST `/api/board/seek`, Herausforderungen `/api/challenge/...`. Abgelehnte Züge
 setzen die Zugliste auf den Stand des Servers zurück. `MBCHESS_LICHESS_URL` lenkt auf einen
-Testserver um.
+Testserver um. Dazu Arena-Turniere (`GET /api/tournament`, `join`/`withdraw`, Scope
+`tournament:write`) und gefolgte Spieler (`/api/rel/following`, Scope `follow:read`, Status über
+`/api/users/status` jede Minute); eine Liste der offenen Lobby-Gesuche hat die API nicht.
 `LanSession` (`lan.*`) verbindet zwei mbChess direkt („eigener Server“, kein eigenes
 Serverprogramm): der Anbieter lauscht auf TCP 16016 und meldet sich alle 2 s per UDP-Broadcast
 auf Port 16017 (`LanBrowser` sammelt die Meldungen), der Beitretende schickt `hello` mit

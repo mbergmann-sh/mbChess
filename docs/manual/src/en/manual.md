@@ -671,8 +671,10 @@ engine games (bot accounts) there.
 Lichess needs an account (free) and a **personal access token**. This is how you get it:
 
 1. In the login window click **Create a token on lichess.org...**. The Lichess page opens with the
-   rights mbChess needs ("Play games with the board API" and "Create, accept, decline challenges")
-   already ticked.
+   rights mbChess needs ("Play games with the board API", "Create, accept, decline challenges",
+   "Create, update, and join tournaments" and "Read followed players") already ticked. A token
+   from mbChess 0.1.38 or older lacks the last two; for tournaments and friends create a new one
+   once.
 2. Log in to Lichess, click **Create** at the bottom and copy the token (it starts with `lip_`).
 3. Paste the token into the **Token** field and click **Connect**.
 
@@ -687,6 +689,21 @@ double-click accepts them. If a game of your account is already running when you
 in the browser, for example), mbChess takes it over with all its moves. Lichess decides about the
 clock, draws, resignations and time forfeits. In the input line you write to your opponent (the
 game's chat). **Rematch** challenges the last opponent again with colours reversed.
+
+Lichess does not give programs a list of the players who are waiting for a game right now; it
+chooses the opponent for a seek itself. So the Online panel shows two other lists below:
+
+- **Tournaments**: Lichess' running and upcoming arena tournaments (standard chess) with time
+  control, number of players and time left or start. **Take part** (or a double-click) joins;
+  Lichess then pairs you again right after each game, and the games run on the board like any
+  other, also on the DGT board. **Leave** withdraws you; mbChess does that itself when you
+  disconnect. **Refresh** reloads the list.
+- **Friends**: the players you follow on Lichess, with "online", "playing" or "offline" (updated
+  every minute). **Challenge** (or a double-click) challenges the selected player with the time,
+  colour and rating setting of "Look for a game". Whom you follow you set on lichess.org in the
+  player's profile.
+
+![Tournaments in the Online panel](images/lichess-tournaments.png)
 
 ![A game on Lichess](images/lichess.png)
 
@@ -1075,8 +1092,9 @@ supported.
 Some company and school networks block this port; then only another network helps. A firewall
 on the computer must let mbChess into the internet.
 
-**Lichess does not accept the token.** The token needs the rights "Play games with the board API"
-and "Create, accept, decline challenges". Create a new one with **Create a token on lichess.org...**
+**Lichess does not accept the token** (or says it "lacks a right" for tournaments and friends).
+The token needs the rights "Play games with the board API", "Create, accept, decline challenges",
+"Create, update, and join tournaments" and "Read followed players". Create a new one with **Create a token on lichess.org...**
 in the login window.
 
 **The other mbChess does not find my game.** In the WLAN both computers must be in the same

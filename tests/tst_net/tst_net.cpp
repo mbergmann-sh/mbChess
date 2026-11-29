@@ -5,6 +5,7 @@
 #include <net/lan.h>
 #include <net/lichess.h>
 
+#include <QJsonDocument>
 #include <QJsonObject>
 
 #include <QSignalSpy>
@@ -75,6 +76,7 @@ private slots:
     void ficsGame();
     void ndjson();
     void lichessResults();
+    void lichessTournaments();
     void lanGame();
     void lanWrongCode();
 };
@@ -233,6 +235,28 @@ void TestNet::lichessResults()
     QCOMPARE(lichessResult(QStringLiteral("stalemate"), QString()), Result::Draw);
     QCOMPARE(lichessResult(QStringLiteral("aborted"), QString()), Result::Unknown);
     QCOMPARE(lichessResult(QStringLiteral("outoftime"), QString()), Result::Draw);
+}
+
+void TestNet::lichessTournaments()
+{
+    const QByteArray json = R"({"created":[
+        {"id":"r1","fullName":"Hourly Rapid Arena","clock":{"limit":600,"increment":0},"minutes":57,"rated":true,
+         "status":10,"nbPlayers":12,"variant":{"key":"standard"},"startsAt":1764400000000,"finishesAt":1764403420000},
+        {"id":"z1","fullName":"Crazyhouse","clock":{"limit":180,"increment":0},"variant":{"key":"crazyhouse"}},
+        {"id":"p1","fullName":"Thematic","clock":{"limit":180,"increment":0},"variant":{"key":"standard"},"position":{"eco":"B20"}}],
+      "started":[{"id":"b1","fullName":"Hourly Blitz Arena","clock":{"limit":180,"increment":2},"rated":false,
+         "status":20,"nbPlayers":243,"variant":{"key":"standard"}}],"finished":[{"id":"f1"}]})";
+    const QVector<mbc::net::LichessTournament> list = mbc::net::parseLichessTournaments(QJsonDocument::fromJson(json).object());
+    QCOMPARE(list.size(), 2); // no variants, no thematic, no finished ones
+    QCOMPARE(list.at(0).id, QStringLiteral("b1")); // running first
+    QVERIFY(list.at(0).started);
+    QCOMPARE(list.at(0).minutes, 3);
+    QCOMPARE(list.at(0).incrementSec, 2);
+    QVERIFY(!list.at(0).rated);
+    QCOMPARE(list.at(1).name, QStringLiteral("Hourly Rapid Arena"));
+    QCOMPARE(list.at(1).players, 12);
+    QVERIFY(!list.at(1).started);
+    QCOMPARE(list.at(1).startsAt.toMSecsSinceEpoch(), qint64(1764400000000));
 }
 
 void TestNet::lanGame()

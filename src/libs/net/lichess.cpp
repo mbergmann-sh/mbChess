@@ -8,6 +8,9 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QTimer>
+
+#include <algorithm>
 #include <QUrlQuery>
 
 #ifndef MBCHESS_VERSION
@@ -90,7 +93,15 @@ LichessClient::LichessClient(QObject *parent)
     : Session(parent)
     , m_net(new QNetworkAccessManager(this))
     , m_base(QStringLiteral("https://lichess.org"))
+    , m_friendsTimer(new QTimer(this))
 {
+    m_friendsTimer->setInterval(60000);
+    connect(m_friendsTimer, &QTimer::timeout, this, [this] {
+        QStringList ids;
+        for (const LichessFriend &f : m_friends)
+            ids << f.id;
+        updateFriendStatus(ids);
+    });
 }
 
 LichessClient::~LichessClient()
@@ -104,7 +115,7 @@ LichessClient::~LichessClient()
 QUrl LichessClient::tokenPage()
 {
     return QUrl(QStringLiteral("https://lichess.org/account/oauth/token/create?scopes[]=board:play&scopes[]=challenge:write"
-                               "&description=mbChess"));
+                               "&scopes[]=tournament:write&scopes[]=follow:read&description=mbChess"));
 }
 
 QUrl LichessClient::challengeLink() const
@@ -145,6 +156,8 @@ QString LichessClient::replyError(QNetworkReply *reply, const QByteArray &body) 
     }
     if (code == 401)
         return tr("Lichess did not accept the token (wrong, expired or without the right scopes).");
+    if (code == 403 && text.contains(QLatin1String("scope"), Qt::CaseInsensitive))
+        return tr("The Lichess token lacks a right for this (%1). Create a new token in the login window.").arg(text);
     if (code == 429)
         return tr("Lichess: too many requests, please wait a minute.");
     if (text.isEmpty())
@@ -190,6 +203,9 @@ void LichessClient::connectWithToken(const QString &token)
         setState(State::Online);
         emit message(tr("Logged in as %1.").arg(userName()), Info);
         startEventStream();
+        refreshTournaments();
+        refreshFriends();
+        m_friendsTimer->start();
     });
 }
 
@@ -531,6 +547,8 @@ void LichessClient::sendText(const QString &text)
 
 void LichessClient::disconnectFromServer()
 {
+    withdrawTournament(); // otherwise Lichess keeps pairing the absent player
+    m_friendsTimer->stop();
     m_closing = true;
     for (QNetworkReply *r : { m_seek.data(), m_gameStream.data(), m_events.data() })
         if (r)
@@ -539,6 +557,171 @@ void LichessClient::disconnectFromServer()
         finishGame(Result::Unknown, tr("Disconnected from Lichess."));
     setState(State::Disconnected);
     emit message(tr("Disconnected from Lichess."), Info);
+}
+
+// ---------------------------------------------------------------------------
+// Tournaments and friends
+
+QVector<LichessTournament> parseLichessTournaments(const QJsonObject &o)
+{
+    QVector<LichessTournament> list;
+    for (const char *group : { "started", "created" }) {
+        for (const QJsonValue &v : o.value(QLatin1String(group)).toArray()) {
+            const QJsonObject t = v.toObject();
+            const QString variant = t.value(QLatin1String("variant")).toObject().value(QLatin1String("key")).toString();
+            if (!variant.isEmpty() && variant != QLatin1String("standard"))
+                continue; // mbChess plays standard chess only
+            if (t.value(QLatin1String("position")).isObject())
+                continue; // thematic start position
+            LichessTournament x;
+            x.id = t.value(QLatin1String("id")).toString();
+            x.name = t.value(QLatin1String("fullName")).toString();
+            const QJsonObject clock = t.value(QLatin1String("clock")).toObject();
+            x.minutes = int(clock.value(QLatin1String("limit")).toDouble() / 60);
+            x.incrementSec = clock.value(QLatin1String("increment")).toInt();
+            x.durationMin = t.value(QLatin1String("minutes")).toInt();
+            x.rated = t.value(QLatin1String("rated")).toBool(true);
+            x.started = t.value(QLatin1String("status")).toInt() == 20 || qstrcmp(group, "started") == 0;
+            x.players = t.value(QLatin1String("nbPlayers")).toInt();
+            x.startsAt = QDateTime::fromMSecsSinceEpoch(qint64(t.value(QLatin1String("startsAt")).toDouble()), Qt::UTC);
+            x.finishesAt = QDateTime::fromMSecsSinceEpoch(qint64(t.value(QLatin1String("finishesAt")).toDouble()), Qt::UTC);
+            x.perf = t.value(QLatin1String("perf")).toObject().value(QLatin1String("key")).toString();
+            if (!x.id.isEmpty())
+                list << x;
+        }
+    }
+    return list;
+}
+
+void LichessClient::refreshTournaments()
+{
+    QNetworkReply *r = request("GET", QStringLiteral("/api/tournament"));
+    connect(r, &QNetworkReply::finished, this, [this, r] {
+        r->deleteLater();
+        const QByteArray data = r->readAll();
+        if (r->error() != QNetworkReply::NoError) {
+            emit errorOccurred(replyError(r, data));
+            return;
+        }
+        m_tournaments = parseLichessTournaments(QJsonDocument::fromJson(data).object());
+        const bool stillThere = std::any_of(m_tournaments.cbegin(), m_tournaments.cend(),
+                                            [this](const LichessTournament &t) { return t.id == m_joinedTournament; });
+        if (!stillThere)
+            m_joinedTournament.clear(); // finished
+        emit tournamentsChanged();
+    });
+}
+
+void LichessClient::joinTournament(const QString &id)
+{
+    if (id.isEmpty() || !isConnected())
+        return;
+    if (!m_joinedTournament.isEmpty() && m_joinedTournament != id)
+        withdrawTournament();
+    QString name = id;
+    for (const LichessTournament &t : m_tournaments)
+        if (t.id == id)
+            name = t.name;
+    QNetworkReply *r = request("POST", QStringLiteral("/api/tournament/%1/join").arg(id));
+    connect(r, &QNetworkReply::finished, this, [this, r, id, name] {
+        r->deleteLater();
+        const QByteArray data = r->readAll();
+        if (r->error() != QNetworkReply::NoError) {
+            emit errorOccurred(replyError(r, data));
+            return;
+        }
+        m_joinedTournament = id;
+        emit message(tr("You take part in \"%1\". Lichess pairs you after each game; leave the tournament "
+                        "to stop.").arg(name),
+                     Info);
+        emit tournamentsChanged();
+        refreshTournaments();
+    });
+}
+
+void LichessClient::withdrawTournament()
+{
+    if (m_joinedTournament.isEmpty())
+        return;
+    post(QStringLiteral("/api/tournament/%1/withdraw").arg(m_joinedTournament));
+    m_joinedTournament.clear();
+    emit message(tr("You have left the tournament."), Info);
+    emit tournamentsChanged();
+}
+
+void LichessClient::refreshFriends()
+{
+    QNetworkReply *r = request("GET", QStringLiteral("/api/rel/following"));
+    connect(r, &QNetworkReply::finished, this, [this, r] {
+        r->deleteLater();
+        const QByteArray data = r->readAll();
+        if (r->error() != QNetworkReply::NoError) {
+            emit message(replyError(r, data), Info); // not essential: no error box
+            return;
+        }
+        NdjsonReader reader;
+        QVector<LichessFriend> list;
+        QStringList ids;
+        for (const QJsonObject &u : reader.feed(data + '\n')) {
+            LichessFriend f;
+            f.id = u.value(QLatin1String("id")).toString();
+            f.name = u.value(QLatin1String("username")).toString();
+            f.title = u.value(QLatin1String("title")).toString();
+            if (f.id.isEmpty())
+                continue;
+            for (const LichessFriend &old : std::as_const(m_friends))
+                if (old.id == f.id) {
+                    f.online = old.online;
+                    f.playing = old.playing;
+                }
+            list << f;
+            ids << f.id;
+        }
+        m_friends = list;
+        emit friendsChanged();
+        updateFriendStatus(ids);
+    });
+}
+
+void LichessClient::updateFriendStatus(const QStringList &ids)
+{
+    for (int from = 0; from < ids.size(); from += 100) { // at most 100 per request
+        const QStringList part = ids.mid(from, 100);
+        QNetworkReply *r = request("GET", QStringLiteral("/api/users/status?ids=") + part.join(QLatin1Char(',')));
+        connect(r, &QNetworkReply::finished, this, [this, r] {
+            r->deleteLater();
+            const QByteArray data = r->readAll();
+            if (r->error() != QNetworkReply::NoError)
+                return;
+            bool changed = false;
+            for (const QJsonValue &v : QJsonDocument::fromJson(data).array()) {
+                const QJsonObject s = v.toObject();
+                const QString id = s.value(QLatin1String("id")).toString();
+                for (LichessFriend &f : m_friends)
+                    if (f.id == id) {
+                        const bool online = s.value(QLatin1String("online")).toBool();
+                        const bool playing = s.value(QLatin1String("playing")).toBool();
+                        changed = changed || online != f.online || playing != f.playing;
+                        f.online = online;
+                        f.playing = playing;
+                    }
+            }
+            if (changed) {
+                // online players first
+                std::stable_sort(m_friends.begin(), m_friends.end(), [](const LichessFriend &a, const LichessFriend &b) {
+                    return a.online > b.online;
+                });
+                emit friendsChanged();
+            }
+        });
+    }
+}
+
+void LichessClient::challengePlayer(const QString &name, const SeekParams &params)
+{
+    SeekParams p = params;
+    p.opponent = name;
+    seek(p);
 }
 
 } // namespace mbc::net

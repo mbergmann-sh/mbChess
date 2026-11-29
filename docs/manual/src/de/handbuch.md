@@ -700,8 +700,10 @@ Lichess verlangt ein Konto (kostenlos) und einen **persönlichen Zugangs-Token**
 ihn:
 
 1. Im Anmeldefenster **Token auf lichess.org erstellen…** anklicken. Die Seite von Lichess öffnet
-   sich mit den Rechten, die mbChess braucht („Play games with the board API“ und „Create, accept,
-   decline challenges“), schon angekreuzt.
+   sich mit den Rechten, die mbChess braucht („Play games with the board API“, „Create, accept,
+   decline challenges“, „Create, update, and join tournaments“ und „Read followed players“), schon
+   angekreuzt. Ein Token aus mbChess 0.1.38 oder älter hat die beiden letzten Rechte noch nicht;
+   für Turniere und Freunde erstellen Sie einmal einen neuen.
 2. Bei Lichess anmelden, unten **Erstellen** klicken und den Token (beginnt mit `lip_`) kopieren.
 3. Den Token in das Feld **Token** einfügen und **Verbinden** klicken.
 
@@ -716,6 +718,23 @@ fett in der Liste; ein Doppelklick nimmt sie an. Läuft beim Verbinden schon ein
 Kontos (etwa im Browser begonnen), übernimmt mbChess sie mit allen Zügen. Uhr, Remis, Aufgabe und
 Zeitüberschreitung entscheidet Lichess. In die Eingabezeile schreiben Sie dem Gegner (Chat der
 Partie). **Revanche** fordert den letzten Gegner mit vertauschten Farben erneut heraus.
+
+Eine Liste der Spieler, die gerade auf eine Partie warten, gibt Lichess an Programme nicht heraus;
+den Gegner zu einem Gesuch sucht Lichess selbst aus. Darunter zeigt das Fenster Online deshalb
+zwei andere Listen:
+
+- **Turniere**: die laufenden und demnächst beginnenden Arena-Turniere von Lichess (normales
+  Schach) mit Bedenkzeit, Teilnehmerzahl und Restzeit oder Beginn. **Mitspielen** (oder ein
+  Doppelklick) meldet Sie an; Lichess lost Ihnen dann nach jeder Partie sofort den nächsten Gegner
+  zu, und die Partien laufen auf dem Brett wie jede andere, auch auf dem DGT-Brett. **Verlassen**
+  meldet Sie ab; beim Trennen der Verbindung tut mbChess das selbst. **Aktualisieren** lädt die
+  Liste neu.
+- **Freunde**: die Spieler, denen Sie auf Lichess folgen, mit „online“, „spielt gerade“ oder
+  „offline“ (jede Minute aktualisiert). **Herausfordern** (oder ein Doppelklick) fordert den
+  gewählten Spieler mit der Bedenkzeit, Farbe und Wertung aus „Partie suchen“ heraus. Wem Sie
+  folgen, legen Sie auf lichess.org im Profil des Spielers fest.
+
+![Turniere im Fenster Online](images/lichess-tournaments.png)
 
 ![Eine Partie auf Lichess](images/lichess.png)
 
@@ -1112,8 +1131,9 @@ unterstützt.
 Port 5000. Manche Firmen- und Schulnetze sperren diesen Port; dann hilft nur ein anderes Netz.
 Eine Firewall auf dem Rechner muss mbChess ins Internet lassen.
 
-**Lichess nimmt den Token nicht an.** Der Token muss die Rechte „Play games with the board API“
-und „Create, accept, decline challenges“ haben. Erstellen Sie im Anmeldefenster mit **Token auf
+**Lichess nimmt den Token nicht an** (oder meldet „fehlt dafür ein Recht“ bei Turnieren und
+Freunden). Der Token muss die Rechte „Play games with the board API“, „Create, accept, decline
+challenges“, „Create, update, and join tournaments“ und „Read followed players“ haben. Erstellen Sie im Anmeldefenster mit **Token auf
 lichess.org erstellen…** einen neuen.
 
 **Das andere mbChess findet meine Partie nicht.** Im WLAN müssen beide Rechner im selben Netz

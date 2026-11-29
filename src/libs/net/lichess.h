@@ -2,11 +2,15 @@
 // mbChess - Lichess (lichess.org) through its Board API: games of humans, moves made on a
 // board or in a program like mbChess. Engines must not help (Lichess' fair play rules); the
 // Bot API for engines is not used. HTTPS with a personal access token (scopes board:play and
-// challenge:write); the events and the games come as NDJSON streams (one JSON object per line).
+// challenge:write, tournament:write, follow:read); the events and the games come as NDJSON
+// streams (one JSON object per line). Besides seeks and challenges: the arena tournaments
+// (list, join, withdraw) and the players one follows with their online state. Lichess has no
+// API for the open seeks of the lobby.
 #pragma once
 
 #include "session.h"
 
+#include <QDateTime>
 #include <QHash>
 #include <QJsonObject>
 #include <QPointer>
@@ -14,6 +18,7 @@
 
 class QNetworkAccessManager;
 class QNetworkReply;
+class QTimer;
 
 namespace mbc::net {
 
@@ -27,6 +32,29 @@ public:
 private:
     QByteArray m_buffer;
 };
+
+// An arena tournament (standard chess) that has not finished yet
+struct LichessTournament
+{
+    QString id, name;
+    int minutes = 0, incrementSec = 0;   // clock of the games
+    int durationMin = 0;                 // length of the tournament
+    bool rated = true;
+    bool started = false;
+    int players = 0;
+    QDateTime startsAt, finishesAt;
+    QString perf;                        // "blitz", "rapid", ...
+};
+
+// A player the user follows on Lichess
+struct LichessFriend
+{
+    QString id, name, title;
+    bool online = false, playing = false;
+};
+
+// Parses the answer of GET /api/tournament (created and started arenas, standard chess only)
+QVector<LichessTournament> parseLichessTournaments(const QJsonObject &o);
 
 // The result of a finished Lichess game: "mate", "resign", "outoftime", ... and the winner.
 Result lichessResult(const QString &status, const QString &winner);
@@ -62,6 +90,23 @@ public:
     void sendText(const QString &text) override;
     void disconnectFromServer() override;
 
+    // Arena tournaments: the list (refreshed on request), joining and leaving. While joined,
+    // Lichess pairs the user again after each game; the games come like any other.
+    QVector<LichessTournament> tournaments() const { return m_tournaments; }
+    void refreshTournaments();
+    void joinTournament(const QString &id);
+    void withdrawTournament();
+    QString joinedTournament() const { return m_joinedTournament; }
+    // The players the user follows, with online state (refreshed every minute while connected)
+    QVector<LichessFriend> friends() const { return m_friends; }
+    void refreshFriends();
+    // A challenge to a player with the clock of params
+    void challengePlayer(const QString &name, const SeekParams &params);
+
+signals:
+    void tournamentsChanged();
+    void friendsChanged();
+
 private:
     QNetworkReply *request(const QByteArray &verb, const QString &path, const QByteArray &form = QByteArray());
     void post(const QString &path, const QByteArray &form = QByteArray(), const QString &what = QString());
@@ -90,6 +135,11 @@ private:
     bool m_opponentOffersDraw = false;
     QString m_lastOpponent;    // for "rematch": a new challenge
     SeekParams m_lastParams;
+    QVector<LichessTournament> m_tournaments;
+    QString m_joinedTournament;
+    QVector<LichessFriend> m_friends;
+    QTimer *m_friendsTimer = nullptr;
+    void updateFriendStatus(const QStringList &ids);
 };
 
 } // namespace mbc::net

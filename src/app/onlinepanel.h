@@ -18,6 +18,7 @@ class QPlainTextEdit;
 class QPushButton;
 class QSpinBox;
 class QGroupBox;
+class QTabWidget;
 
 class OnlinePanel : public QWidget
 {
@@ -44,6 +45,7 @@ signals:
     void inviteRequested();
     void disconnectRequested();
     void seekRequested();
+    void challengeRequested(const QString &player); // Lichess: a player one follows
 
 private:
     void acceptSelectedOffer();
@@ -51,6 +53,8 @@ private:
     void sendInput();
     void fillOffers();
     void saveSeekParams() const;
+    void fillTournaments();
+    void fillFriends();
 
     mbc::net::Session *m_session = nullptr;
     bool m_seeking = false;
@@ -70,6 +74,12 @@ private:
     QLabel *m_offersLabel;
     QListWidget *m_offers;
     QPushButton *m_accept, *m_decline;
+    // Lichess: arena tournaments and the players one follows
+    QTabWidget *m_lichessTabs;
+    QListWidget *m_tournaments;
+    QPushButton *m_join, *m_withdraw, *m_refreshTournaments;
+    QListWidget *m_friends;
+    QPushButton *m_challengeFriend, *m_refreshFriends;
     QPlainTextEdit *m_console;
     QLineEdit *m_input;
     QPushButton *m_send;

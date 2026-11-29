@@ -1797,52 +1797,52 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
 <context>
     <name>FicsLoginDialog</name>
     <message>
-        <location filename="../src/app/online.cpp" line="620"/>
+        <location filename="../src/app/online.cpp" line="629"/>
         <source>FICS - Free Internet Chess Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="623"/>
+        <location filename="../src/app/online.cpp" line="632"/>
         <source>FICS is a free chess server with players from all over the world. Guests play unrated games; with a free account (www.freechess.org) your games are rated.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="633"/>
+        <location filename="../src/app/online.cpp" line="642"/>
         <source>Log in as &amp;guest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="638"/>
+        <location filename="../src/app/online.cpp" line="647"/>
         <source>&amp;Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="640"/>
+        <location filename="../src/app/online.cpp" line="649"/>
         <source>&amp;Password:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="642"/>
+        <location filename="../src/app/online.cpp" line="651"/>
         <source>&amp;Server:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="643"/>
+        <location filename="../src/app/online.cpp" line="652"/>
         <source>P&amp;ort:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="648"/>
+        <location filename="../src/app/online.cpp" line="657"/>
         <source>The password is not stored. Engines must not help you on FICS: in online games mbChess switches the analysis and the tutor off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="653"/>
+        <location filename="../src/app/online.cpp" line="662"/>
         <source>&amp;Connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="673"/>
+        <location filename="../src/app/online.cpp" line="682"/>
         <source>Please enter name and password, or log in as guest.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2071,67 +2071,67 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
 <context>
     <name>LanHostDialog</name>
     <message>
-        <location filename="../src/app/online.cpp" line="754"/>
+        <location filename="../src/app/online.cpp" line="763"/>
         <source>Offer a game (own server)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="757"/>
+        <location filename="../src/app/online.cpp" line="766"/>
         <source>&lt;p&gt;mbChess waits for another mbChess to join. &lt;b&gt;In the same WLAN&lt;/b&gt; the other mbChess finds the game by itself (menu Online &amp;gt; Join a game). &lt;b&gt;Over the internet&lt;/b&gt; your router must forward the port (TCP) to this computer; your opponent then enters the public address of your router.&lt;/p&gt;&lt;p&gt;A human or an engine can play on each side. The join code is shown in the panel Online; send it with the invitation (menu Online &amp;gt; Invite by email).&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="768"/>
+        <location filename="../src/app/online.cpp" line="777"/>
         <source>Your &amp;name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="771"/>
+        <location filename="../src/app/online.cpp" line="780"/>
         <source>random</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="772"/>
+        <location filename="../src/app/online.cpp" line="781"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="773"/>
+        <location filename="../src/app/online.cpp" line="782"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="775"/>
+        <location filename="../src/app/online.cpp" line="784"/>
         <source>&amp;Colour here:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="784"/>
+        <location filename="../src/app/online.cpp" line="793"/>
         <source>minutes +</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="786"/>
+        <location filename="../src/app/online.cpp" line="795"/>
         <source>seconds per move (0 + 0: no clock)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="788"/>
+        <location filename="../src/app/online.cpp" line="797"/>
         <source>&amp;Time:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="794"/>
+        <location filename="../src/app/online.cpp" line="803"/>
         <source>P&amp;ort:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="797"/>
+        <location filename="../src/app/online.cpp" line="806"/>
         <source>&amp;Offer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="807"/>
+        <location filename="../src/app/online.cpp" line="816"/>
         <source>Please enter your name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2139,92 +2139,92 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
 <context>
     <name>LanJoinDialog</name>
     <message>
-        <location filename="../src/app/online.cpp" line="829"/>
+        <location filename="../src/app/online.cpp" line="838"/>
         <source>Join a game of another mbChess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="840"/>
+        <location filename="../src/app/online.cpp" line="849"/>
         <source>e.g. 192.168.1.20 or the address from the invitation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="846"/>
+        <location filename="../src/app/online.cpp" line="855"/>
         <source>from the invitation or the other screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="853"/>
+        <location filename="../src/app/online.cpp" line="862"/>
         <source>&amp;Address:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="854"/>
+        <location filename="../src/app/online.cpp" line="863"/>
         <source>P&amp;ort:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="855"/>
+        <location filename="../src/app/online.cpp" line="864"/>
         <source>&amp;Join code:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="856"/>
+        <location filename="../src/app/online.cpp" line="865"/>
         <source>Your &amp;name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="860"/>
+        <location filename="../src/app/online.cpp" line="869"/>
         <source>&amp;Join</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="876"/>
+        <location filename="../src/app/online.cpp" line="885"/>
         <source>Games in the WLAN cannot be found (%1). Enter address, port and join code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="888"/>
+        <location filename="../src/app/online.cpp" line="897"/>
         <source>%1 (engine of %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="889"/>
+        <location filename="../src/app/online.cpp" line="898"/>
         <source>you play Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="890"/>
+        <location filename="../src/app/online.cpp" line="899"/>
         <source>you play White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="891"/>
+        <location filename="../src/app/online.cpp" line="900"/>
         <source>colours by lot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="892"/>
+        <location filename="../src/app/online.cpp" line="901"/>
         <source>%1, %2, time %3 - %4:%5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="894"/>
+        <location filename="../src/app/online.cpp" line="903"/>
         <source> (playing)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="902"/>
+        <location filename="../src/app/online.cpp" line="911"/>
         <source>Looking for games in the WLAN ... (none found yet). Over the internet: enter address, port and join code from the invitation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="904"/>
+        <location filename="../src/app/online.cpp" line="913"/>
         <source>Games in the WLAN (click one, then enter the join code):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="910"/>
+        <location filename="../src/app/online.cpp" line="919"/>
         <source>Please enter address, join code and your name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2232,27 +2232,27 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
 <context>
     <name>LanPlayerWidget</name>
     <message>
-        <location filename="../src/app/online.cpp" line="696"/>
+        <location filename="../src/app/online.cpp" line="705"/>
         <source>I play myself (board or DGT board)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="699"/>
+        <location filename="../src/app/online.cpp" line="708"/>
         <source>Engine: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="713"/>
+        <location filename="../src/app/online.cpp" line="722"/>
         <source>S&amp;trength:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="715"/>
+        <location filename="../src/app/online.cpp" line="724"/>
         <source>T&amp;hreads:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="717"/>
+        <location filename="../src/app/online.cpp" line="726"/>
         <source>&amp;Plays here:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2269,37 +2269,37 @@ Drag a piece off the board or right-click it to remove it. Ctrl+drag copies a pi
 <context>
     <name>LichessLoginDialog</name>
     <message>
-        <location filename="../src/app/online.cpp" line="565"/>
+        <location filename="../src/app/online.cpp" line="573"/>
         <source>Lichess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="568"/>
-        <source>&lt;p&gt;Lichess (lichess.org) is a free chess server. mbChess plays there through the &lt;b&gt;Board API&lt;/b&gt;: you play the moves yourself, on the board in mbChess or on the DGT board. Engines must not help you (Lichess&apos; fair play rules).&lt;/p&gt;&lt;p&gt;mbChess needs a &lt;b&gt;personal access token&lt;/b&gt; of your Lichess account with the rights &quot;Play games with the board API&quot; and &quot;Create, accept, decline challenges&quot;. The button opens the Lichess page that creates it; copy the token into the field below.&lt;/p&gt;</source>
+        <location filename="../src/app/online.cpp" line="576"/>
+        <source>&lt;p&gt;Lichess (lichess.org) is a free chess server. mbChess plays there through the &lt;b&gt;Board API&lt;/b&gt;: you play the moves yourself, on the board in mbChess or on the DGT board. Engines must not help you (Lichess&apos; fair play rules).&lt;/p&gt;&lt;p&gt;mbChess needs a &lt;b&gt;personal access token&lt;/b&gt; of your Lichess account with the rights &quot;Play games with the board API&quot;, &quot;Create, accept, decline challenges&quot;, &quot;Create, update, and join tournaments&quot; and &quot;Read followed players&quot;. The button opens the Lichess page that creates it; copy the token into the field below.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="578"/>
+        <location filename="../src/app/online.cpp" line="587"/>
         <source>Create a &amp;token on lichess.org...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="585"/>
+        <location filename="../src/app/online.cpp" line="594"/>
         <source>&amp;Token:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="586"/>
+        <location filename="../src/app/online.cpp" line="595"/>
         <source>&amp;Remember the token on this computer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="591"/>
+        <location filename="../src/app/online.cpp" line="600"/>
         <source>&amp;Connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="601"/>
+        <location filename="../src/app/online.cpp" line="610"/>
         <source>Please enter the token of your Lichess account.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4740,167 +4740,177 @@ Open the DGT board settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="101"/>
+        <location filename="../src/app/online.cpp" line="102"/>
+        <source>Challenge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="102"/>
+        <source>A game against %1 ends this game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="109"/>
         <source>Look for a game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="101"/>
+        <location filename="../src/app/online.cpp" line="109"/>
         <source>A game found online ends this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="134"/>
+        <location filename="../src/app/online.cpp" line="142"/>
         <source>&amp;Online</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="135"/>
+        <location filename="../src/app/online.cpp" line="143"/>
         <source>&amp;FICS (Free Internet Chess Server)...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="136"/>
+        <location filename="../src/app/online.cpp" line="144"/>
         <source>&amp;Lichess (lichess.org)...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="137"/>
+        <location filename="../src/app/online.cpp" line="145"/>
         <source>&amp;Offer a game (own server)...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="138"/>
+        <location filename="../src/app/online.cpp" line="146"/>
         <source>&amp;Join a game of another mbChess...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="139"/>
+        <location filename="../src/app/online.cpp" line="147"/>
         <source>&amp;Invite by email...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="140"/>
+        <location filename="../src/app/online.cpp" line="148"/>
         <source>Show the &amp;online panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="141"/>
+        <location filename="../src/app/online.cpp" line="149"/>
         <source>&amp;Disconnect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="170"/>
+        <location filename="../src/app/online.cpp" line="178"/>
         <source>Resign</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="170"/>
+        <location filename="../src/app/online.cpp" line="178"/>
         <source>Resign this game against %1?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="216"/>
+        <location filename="../src/app/online.cpp" line="224"/>
         <source>Your opponent offers a draw (panel Online).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="228"/>
+        <location filename="../src/app/online.cpp" line="236"/>
         <source>Challenge from %1 (panel Online).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="239"/>
+        <location filename="../src/app/online.cpp" line="247"/>
         <source>Disconnect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="240"/>
+        <location filename="../src/app/online.cpp" line="248"/>
         <source>A game is running. Disconnecting ends it (it is lost or aborted). Disconnect anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="257"/>
+        <location filename="../src/app/online.cpp" line="265"/>
         <source>The online game against %1 starts, your game on the board ends.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="310"/>
+        <location filename="../src/app/online.cpp" line="318"/>
         <source>Online game against %1: you play %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="312"/>
+        <location filename="../src/app/online.cpp" line="320"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="312"/>
+        <location filename="../src/app/online.cpp" line="320"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="375"/>
+        <location filename="../src/app/online.cpp" line="383"/>
         <source>Game over: %1 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="400"/>
+        <location filename="../src/app/online.cpp" line="408"/>
         <source>FICS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="400"/>
+        <location filename="../src/app/online.cpp" line="408"/>
         <source>Connecting to FICS ends the online game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="412"/>
+        <location filename="../src/app/online.cpp" line="420"/>
         <source>Lichess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="412"/>
+        <location filename="../src/app/online.cpp" line="420"/>
         <source>Connecting to Lichess ends the online game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="427"/>
-        <location filename="../src/app/online.cpp" line="444"/>
+        <location filename="../src/app/online.cpp" line="435"/>
+        <location filename="../src/app/online.cpp" line="452"/>
         <source>Offer a game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="427"/>
+        <location filename="../src/app/online.cpp" line="435"/>
         <source>Offering a game ends the online game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="450"/>
+        <location filename="../src/app/online.cpp" line="458"/>
         <source>Waiting for an opponent: join code %1 (panel Online).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="458"/>
+        <location filename="../src/app/online.cpp" line="466"/>
         <source>Join a game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="458"/>
+        <location filename="../src/app/online.cpp" line="466"/>
         <source>Joining a game ends the online game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="475"/>
-        <location filename="../src/app/online.cpp" line="501"/>
-        <location filename="../src/app/online.cpp" line="508"/>
-        <location filename="../src/app/online.cpp" line="513"/>
-        <location filename="../src/app/online.cpp" line="553"/>
+        <location filename="../src/app/online.cpp" line="483"/>
+        <location filename="../src/app/online.cpp" line="509"/>
+        <location filename="../src/app/online.cpp" line="516"/>
+        <location filename="../src/app/online.cpp" line="521"/>
+        <location filename="../src/app/online.cpp" line="561"/>
         <source>Invite by email</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="476"/>
+        <location filename="../src/app/online.cpp" line="484"/>
         <source>Address your opponent connects to:
 in the same WLAN this computer&apos;s address,
 over the internet the public address of your router
@@ -4908,12 +4918,12 @@ over the internet the public address of your router
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="485"/>
+        <location filename="../src/app/online.cpp" line="493"/>
         <source>Invitation to a game of chess with mbChess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="486"/>
+        <location filename="../src/app/online.cpp" line="494"/>
         <source>Hello,
 
 let&apos;s play a game of chess, %1 against you, mbChess against mbChess.
@@ -4930,34 +4940,34 @@ See you on the board!
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="502"/>
+        <location filename="../src/app/online.cpp" line="510"/>
         <source>First connect or offer a game (menu Online), then the invitation can say where to find you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="509"/>
+        <location filename="../src/app/online.cpp" line="517"/>
         <source>You have joined a game; only the mbChess that offers it can invite.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="554"/>
+        <location filename="../src/app/online.cpp" line="562"/>
         <source>No mail program could be opened. The invitation is in the clipboard:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="514"/>
+        <location filename="../src/app/online.cpp" line="522"/>
         <source>Email address of your opponent (one person):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="527"/>
+        <location filename="../src/app/online.cpp" line="535"/>
         <source>Invitation to a game of chess on FICS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="528"/>
+        <location filename="../src/app/online.cpp" line="536"/>
         <source>Hello,
 
 let&apos;s play a game of chess on FICS, the Free Internet Chess Server. I am logged in as &quot;%1&quot;.
@@ -4972,12 +4982,12 @@ See you on the board!
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="537"/>
+        <location filename="../src/app/online.cpp" line="545"/>
         <source>Invitation to a game of chess on Lichess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="538"/>
+        <location filename="../src/app/online.cpp" line="546"/>
         <source>Hello,
 
 let&apos;s play a game of chess on Lichess. My name there is &quot;%1&quot;.
@@ -4994,7 +5004,7 @@ See you on the board!
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/online.cpp" line="557"/>
+        <location filename="../src/app/online.cpp" line="565"/>
         <source>The invitation is in your mail program, ready to send.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5002,222 +5012,323 @@ See you on the board!
 <context>
     <name>OnlinePanel</name>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="184"/>
+        <location filename="../src/app/onlinepanel.cpp" line="314"/>
         <source>&amp;Accept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="185"/>
+        <location filename="../src/app/onlinepanel.cpp" line="315"/>
         <source>Decline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="186"/>
+        <location filename="../src/app/onlinepanel.cpp" line="316"/>
         <source>Offer &amp;draw</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="187"/>
+        <location filename="../src/app/onlinepanel.cpp" line="317"/>
         <source>Resign</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="188"/>
+        <location filename="../src/app/onlinepanel.cpp" line="318"/>
         <source>Abort</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="189"/>
+        <location filename="../src/app/onlinepanel.cpp" line="319"/>
         <source>Ends the game without a result (only possible in the first moves)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="190"/>
+        <location filename="../src/app/onlinepanel.cpp" line="320"/>
         <source>Re&amp;match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="191"/>
+        <location filename="../src/app/onlinepanel.cpp" line="321"/>
         <source>Invite by &amp;email...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="192"/>
+        <location filename="../src/app/onlinepanel.cpp" line="322"/>
         <source>Opens your mail program with an invitation to a game, for one opponent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="193"/>
+        <location filename="../src/app/onlinepanel.cpp" line="323"/>
         <source>Dis&amp;connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="194"/>
+        <location filename="../src/app/onlinepanel.cpp" line="324"/>
         <source>Look for a game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="195"/>
+        <location filename="../src/app/onlinepanel.cpp" line="325"/>
         <source>Minutes:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="196"/>
+        <location filename="../src/app/onlinepanel.cpp" line="326"/>
         <source>+ seconds:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="197"/>
+        <location filename="../src/app/onlinepanel.cpp" line="271"/>
+        <location filename="../src/app/onlinepanel.cpp" line="327"/>
         <source>rated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="198"/>
+        <location filename="../src/app/onlinepanel.cpp" line="328"/>
         <source>Colour:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="199"/>
+        <location filename="../src/app/onlinepanel.cpp" line="329"/>
         <source>random</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="200"/>
+        <location filename="../src/app/onlinepanel.cpp" line="330"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="201"/>
+        <location filename="../src/app/onlinepanel.cpp" line="331"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="202"/>
+        <location filename="../src/app/onlinepanel.cpp" line="332"/>
         <source>Opponent:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="284"/>
+        <location filename="../src/app/onlinepanel.cpp" line="435"/>
         <source>empty: anyone (seek), else challenge this player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="203"/>
+        <location filename="../src/app/onlinepanel.cpp" line="333"/>
         <source>&amp;Look for a game</source>
         <translation type="unfinished"></translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/app/onlinepanel.cpp" line="264"/>
+        <source>running, %n minute(s) left</source>
+        <translation>
+            <numerusform>running, %n minute left</numerusform>
+            <numerusform>running, %n minutes left</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="204"/>
+        <location filename="../src/app/onlinepanel.cpp" line="266"/>
+        <source>starts at %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/app/onlinepanel.cpp" line="267"/>
+        <source>%1 (%2+%3)
+%4, %n player(s), %5</source>
+        <translation>
+            <numerusform>%1 (%2+%3)
+%4, %n player, %5</numerusform>
+            <numerusform>%1 (%2+%3)
+%4, %n players, %5</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="271"/>
+        <source>unrated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="278"/>
+        <source>Taking part: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="284"/>
+        <source>(no tournaments, or not loaded yet: Refresh)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="298"/>
+        <source>playing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="298"/>
+        <source>online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="298"/>
+        <source>offline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="307"/>
+        <source>(you follow nobody on Lichess yet)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="334"/>
         <source>Stop looking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="205"/>
+        <location filename="../src/app/onlinepanel.cpp" line="335"/>
         <source>Open seeks and challenges (double-click to play):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="206"/>
+        <location filename="../src/app/onlinepanel.cpp" line="336"/>
         <source>&amp;Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="207"/>
+        <location filename="../src/app/onlinepanel.cpp" line="337"/>
         <source>Decline challenge</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="208"/>
+        <location filename="../src/app/onlinepanel.cpp" line="338"/>
         <source>Send</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="221"/>
+        <location filename="../src/app/onlinepanel.cpp" line="339"/>
+        <source>Tournaments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="340"/>
+        <source>Friends</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="341"/>
+        <source>&amp;Take part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="342"/>
+        <source>Join the selected arena tournament: Lichess pairs you again after each game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="343"/>
+        <source>Leave</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="344"/>
+        <location filename="../src/app/onlinepanel.cpp" line="347"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="345"/>
+        <source>C&amp;hallenge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="346"/>
+        <source>Challenge the selected player with the time of &quot;Look for a game&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/onlinepanel.cpp" line="360"/>
         <source>Not connected. Menu Online: FICS, Lichess or a game with another mbChess.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="224"/>
+        <location filename="../src/app/onlinepanel.cpp" line="363"/>
         <source>%1: not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="225"/>
+        <location filename="../src/app/onlinepanel.cpp" line="364"/>
         <source>%1: connecting ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="226"/>
+        <location filename="../src/app/onlinepanel.cpp" line="365"/>
         <source>%1: logging in ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="228"/>
+        <location filename="../src/app/onlinepanel.cpp" line="367"/>
         <source>%1: connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="229"/>
+        <location filename="../src/app/onlinepanel.cpp" line="368"/>
         <source>%1: connected as %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="231"/>
+        <location filename="../src/app/onlinepanel.cpp" line="370"/>
         <source>Looking for an opponent ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="236"/>
+        <location filename="../src/app/onlinepanel.cpp" line="375"/>
         <source>%1: game running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="246"/>
+        <location filename="../src/app/onlinepanel.cpp" line="385"/>
         <source>%1 against %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="250"/>
+        <location filename="../src/app/onlinepanel.cpp" line="389"/>
         <source>, rated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="250"/>
+        <location filename="../src/app/onlinepanel.cpp" line="389"/>
         <source>, unrated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="251"/>
+        <location filename="../src/app/onlinepanel.cpp" line="390"/>
         <source>You play White.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="251"/>
+        <location filename="../src/app/onlinepanel.cpp" line="390"/>
         <source>You play Black.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="280"/>
+        <location filename="../src/app/onlinepanel.cpp" line="431"/>
         <source>FICS command, e.g. &quot;say hello&quot; or &quot;finger&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="281"/>
+        <location filename="../src/app/onlinepanel.cpp" line="432"/>
         <source>Message to the opponent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="283"/>
+        <location filename="../src/app/onlinepanel.cpp" line="434"/>
         <source>empty: anyone (seek), else challenge this Lichess player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="293"/>
+        <location filename="../src/app/onlinepanel.cpp" line="444"/>
         <source>Challenge: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/onlinepanel.cpp" line="349"/>
+        <location filename="../src/app/onlinepanel.cpp" line="500"/>
         <source>Your opponent offers a draw.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7216,119 +7327,124 @@ See you on the board!
 <context>
     <name>mbc::net::LichessClient</name>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="55"/>
+        <location filename="../src/libs/net/lichess.cpp" line="58"/>
         <source>Checkmate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="57"/>
+        <location filename="../src/libs/net/lichess.cpp" line="60"/>
         <source>Black resigns.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="57"/>
+        <location filename="../src/libs/net/lichess.cpp" line="60"/>
         <source>White resigns.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="58"/>
+        <location filename="../src/libs/net/lichess.cpp" line="61"/>
         <source>Stalemate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="59"/>
+        <location filename="../src/libs/net/lichess.cpp" line="62"/>
         <source>The opponent left the game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="60"/>
+        <location filename="../src/libs/net/lichess.cpp" line="63"/>
         <source>Draw.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="62"/>
+        <location filename="../src/libs/net/lichess.cpp" line="65"/>
         <source>Black lost on time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="63"/>
+        <location filename="../src/libs/net/lichess.cpp" line="66"/>
         <source>White lost on time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="64"/>
+        <location filename="../src/libs/net/lichess.cpp" line="67"/>
         <source>Time is up.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="65"/>
+        <location filename="../src/libs/net/lichess.cpp" line="68"/>
         <source>Game aborted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="66"/>
+        <location filename="../src/libs/net/lichess.cpp" line="69"/>
         <source>The game did not start in time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="67"/>
+        <location filename="../src/libs/net/lichess.cpp" line="70"/>
         <source>Game ended by Lichess (fair play).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="68"/>
+        <location filename="../src/libs/net/lichess.cpp" line="71"/>
         <source>Game over (%1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="74"/>
+        <location filename="../src/libs/net/lichess.cpp" line="77"/>
         <source>Lichess AI level %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="147"/>
+        <location filename="../src/libs/net/lichess.cpp" line="158"/>
         <source>Lichess did not accept the token (wrong, expired or without the right scopes).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="149"/>
+        <location filename="../src/libs/net/lichess.cpp" line="160"/>
+        <source>The Lichess token lacks a right for this (%1). Create a new token in the login window.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="162"/>
         <source>Lichess: too many requests, please wait a minute.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="152"/>
+        <location filename="../src/libs/net/lichess.cpp" line="165"/>
         <source>Lichess: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="177"/>
+        <location filename="../src/libs/net/lichess.cpp" line="190"/>
         <source>Connecting to %1 ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="191"/>
+        <location filename="../src/libs/net/lichess.cpp" line="204"/>
         <source>Logged in as %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="212"/>
+        <location filename="../src/libs/net/lichess.cpp" line="228"/>
         <source>Connection to Lichess lost.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="214"/>
-        <location filename="../src/libs/net/lichess.cpp" line="539"/>
-        <location filename="../src/libs/net/lichess.cpp" line="541"/>
+        <location filename="../src/libs/net/lichess.cpp" line="230"/>
+        <location filename="../src/libs/net/lichess.cpp" line="557"/>
+        <location filename="../src/libs/net/lichess.cpp" line="559"/>
         <source>Disconnected from Lichess.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="229"/>
+        <location filename="../src/libs/net/lichess.cpp" line="245"/>
         <source>Another game of yours is running on Lichess (%1); mbChess plays one game at a time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libs/net/lichess.cpp" line="248"/>
+        <location filename="../src/libs/net/lichess.cpp" line="264"/>
         <source>correspondence, %n day(s) per move</source>
         <translation>
             <numerusform>correspondence, %n day per move</numerusform>
@@ -7336,22 +7452,22 @@ See you on the board!
         </translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="262"/>
+        <location filename="../src/libs/net/lichess.cpp" line="278"/>
         <source>Challenge: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="270"/>
+        <location filename="../src/libs/net/lichess.cpp" line="286"/>
         <source>%1 declined the challenge.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="315"/>
+        <location filename="../src/libs/net/lichess.cpp" line="331"/>
         <source>The connection to the game was lost.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libs/net/lichess.cpp" line="358"/>
+        <location filename="../src/libs/net/lichess.cpp" line="374"/>
         <source>Your opponent left the game. You can claim the win in %n second(s) (Lichess, button on the website).</source>
         <translation>
             <numerusform>Your opponent left the game. You can claim the win in %n second (Lichess, button on the website).</numerusform>
@@ -7359,28 +7475,38 @@ See you on the board!
         </translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="360"/>
+        <location filename="../src/libs/net/lichess.cpp" line="376"/>
         <source>Your opponent left the game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="363"/>
+        <location filename="../src/libs/net/lichess.cpp" line="379"/>
         <source>Your opponent is back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="457"/>
+        <location filename="../src/libs/net/lichess.cpp" line="473"/>
         <source>Looking for an opponent: %1+%2 ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="491"/>
+        <location filename="../src/libs/net/lichess.cpp" line="507"/>
         <source>Challenge sent to %1; waiting for the answer ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/libs/net/lichess.cpp" line="524"/>
+        <location filename="../src/libs/net/lichess.cpp" line="540"/>
         <source>Messages go to the opponent of a running game.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="634"/>
+        <source>You take part in &quot;%1&quot;. Lichess pairs you after each game; leave the tournament to stop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/net/lichess.cpp" line="648"/>
+        <source>You have left the tournament.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
