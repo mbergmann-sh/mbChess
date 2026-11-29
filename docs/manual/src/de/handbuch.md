@@ -1088,7 +1088,9 @@ Programm **mbChess-Sprachaufnahme** Wort für Wort auf.
 
 ## Fenster-Design und Sprache
 
-**Ansicht → Fenster-Design** wählt zwischen „System“ und „Dunkles Design“. Das Menü
+**Ansicht → Fenster-Design** wählt zwischen „System“ und „Dunkles Design“. Im dunklen
+Design haben Kontrollkästchen und Optionsfelder einen hellen Rahmen, und die Trennleisten
+zwischen den Fensterbereichen tragen einen gepunkteten Griff, der unter der Maus blau wird. Das Menü
 **Sprache** schaltet zwischen Deutsch und Englisch um, auch die Figurenbuchstaben in der
 Notation (K D T L S oder K Q R B N).
 

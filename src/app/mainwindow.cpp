@@ -104,6 +104,19 @@ static const int kLayoutVersion = 2;
 using mbc::engine::SearchInfo;
 using mbc::engine::UciEngine;
 
+namespace {
+// The separators between the docks. The dark design draws them itself (with a grip);
+// the system style gets a thin bar that turns blue under the mouse.
+void applySeparatorStyle(QMainWindow *w)
+{
+    w->setStyleSheet(guitheme::current() == QLatin1String("dark")
+        ? QString()
+        : QStringLiteral(
+              "QMainWindow::separator { background: palette(mid); width: 5px; height: 5px; }"
+              "QMainWindow::separator:hover { background: palette(highlight); }"));
+}
+} // namespace
+
 MainWindow::MainWindow(LanguageManager *languages, QWidget *parent)
     : QMainWindow(parent)
     , m_languages(languages)
@@ -717,9 +730,7 @@ void MainWindow::createUi()
     m_cameraDock->setFloating(true);
     m_cameraDock->hide();
     resizeDocks({ m_notationDock }, { 420 }, Qt::Horizontal);
-    setStyleSheet(QStringLiteral(
-        "QMainWindow::separator { background: palette(mid); width: 5px; height: 5px; }"
-        "QMainWindow::separator:hover { background: palette(highlight); }"));
+    applySeparatorStyle(this);
 
     m_saveStateTimer = new QTimer(this);
     m_saveStateTimer->setSingleShot(true);
@@ -748,6 +759,7 @@ void MainWindow::createUi()
             m_guiThemeMenu->addSeparator();
         connect(a, &QAction::triggered, this, [this, id] {
             guitheme::apply(id);
+            applySeparatorStyle(this);
             QSettings().setValue(QStringLiteral("ui/guiTheme"), id);
             updateToolBarIcons();
         });

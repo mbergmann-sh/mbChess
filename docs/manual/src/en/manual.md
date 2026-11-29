@@ -1048,7 +1048,9 @@ recorder**.
 
 ## Window theme and language
 
-**View → Window theme** chooses between "System" and "Dark design". The **Language** menu
+**View → Window theme** chooses between "System" and "Dark design". In the dark design
+check boxes and radio buttons have a light border, and the bars between the window panes carry a
+dotted grip that turns blue under the mouse. The **Language** menu
 switches between English and German, including the piece letters in the notation (K Q R B N or
 K D T L S).
 
