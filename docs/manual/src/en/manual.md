@@ -122,6 +122,7 @@ size, position and layout by itself.
 | **Engine** | what the engine is calculating: depth, evaluation, main line, speed |
 | **Training** | task, hints and buttons of a training task (as a tab next to "Engine") |
 | **Online** | connection, seeks, messages and buttons of an online game (as a tab next to "Engine") |
+| **Camera** | in a game against another mbChess the picture of your opponent and your own (floating; **Online → Show the camera window**) |
 | **Notation** | the moves of the game with variations and comments, below it the move input |
 | **Evaluation** | the evaluation graph of the game |
 | **Games** | the game list of an open database |
@@ -133,7 +134,7 @@ size, position and layout by itself.
 | **File** | players and business card, open and save games, step through a database, FEN, benchmarks, quit |
 | **Play** | New game, ready-made opponents, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments |
 | **Training** | Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Mate search |
-| **Online** | games on FICS, Lichess and against another mbChess (own server, WLAN or internet), invitation by email, online panel, disconnect |
+| **Online** | games on FICS, Lichess and against another mbChess (own server, WLAN or internet), invitation by email, online panel, camera window, disconnect |
 | **Game** | take back, move now, resign, step through the game, set up a position |
 | **Engines** | engine analysis, analysis engine and lines, manage engines, endgame tablebases |
 | **Board** | flip board, coordinates, board style, pieces, sounds, voice, DGT board |
@@ -743,6 +744,24 @@ both sides; if the connection breaks, the game ends without a result.
 
 ![A game against another mbChess](images/lan-game.png)
 
+### Camera: seeing each other while playing
+
+In a game against another mbChess both players can see each other through their webcams.
+**Online → Show the camera window** opens the window **Camera**: at the top, large, the picture
+of your opponent, at the bottom left, small, your own (mirrored, as in a mirror). Choose the
+camera from the list and click **Switch the camera on**. The camera is off every time mbChess
+starts and only goes on when you switch it on; **Switch the camera off** stops sending at once.
+Your opponent sees your picture only while your camera is on; when they switch theirs on,
+mbChess says so in the status bar.
+
+There are pictures only, no sound. The pictures (about ten per second, 320 × 240 pixels) go over
+the same connection as the moves, so over the same port; no second port forwarding is needed. On
+a slow connection mbChess leaves pictures out; moves never wait for a picture. The camera window
+works only in games against another mbChess (version 0.1.40 or newer), not on FICS or Lichess.
+macOS asks the first time whether mbChess may use the camera.
+
+![The window Camera during a game](images/lan-camera.png)
+
 ## Invite by email
 
 **Online → Invite by email...** (also in the Online panel) invites one person to a game against
@@ -1102,6 +1121,13 @@ network; some guest WLANs keep the devices apart. Then type address and port by 
 internet the router of the one who offers the game needs port forwarding (TCP 16016), and the
 firewall must allow incoming connections for mbChess. "The join code is wrong": take the code
 from the Online panel of the one who offers the game; it changes each time a game is offered.
+
+**The camera window stays black.** Your opponent has to switch their camera on themselves, and
+needs mbChess 0.1.40 or newer. "No camera found": is the webcam connected and not used by another
+program (video conference)? On Windows **Settings → Privacy → Camera** must allow desktop apps to
+use the camera, on macOS **System Settings → Privacy → Camera** must allow mbChess. On Linux your user must be
+allowed to use the webcam (usually group `video`); under WSL Linux usually sees no webcam at
+all.
 
 **I cannot move.** During a game moves are made only at the end (End key). If the engine is
 to move, wait or press Space. While you follow a benchmark your own moves are locked. While the

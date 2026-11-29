@@ -201,6 +201,7 @@ void LanSession::join(const QString &host, quint16 port, const QString &code, co
                           { QStringLiteral("app"), QStringLiteral("mbChess " MBCHESS_VERSION) },
                           { QStringLiteral("name"), m_offer.name },
                           { QStringLiteral("player"), m_offer.player },
+                          { QStringLiteral("video"), 1 },
                           { QStringLiteral("code"), m_code } }));
     });
     connect(s, &QAbstractSocket::errorOccurred, this, [this, s](QAbstractSocket::SocketError e) {
@@ -227,12 +228,28 @@ void LanSession::onReadyRead()
         return;
     m_lastData = QDateTime::currentDateTimeUtc();
     m_buffer += m_socket->readAll();
-    if (m_buffer.size() > 1 << 20) { // nonsense
+    if (m_buffer.size() > 4 << 20) { // nonsense
         m_socket->abort();
         return;
     }
     int nl;
-    while ((nl = m_buffer.indexOf('\n')) >= 0) {
+    for (;;) {
+        if (m_binaryLeft > 0) {
+            // the bytes of a picture, after its "video" line
+            const int take = int(qMin<qint64>(m_binaryLeft, m_buffer.size()));
+            m_binary += m_buffer.left(take);
+            m_buffer.remove(0, take);
+            m_binaryLeft -= take;
+            if (m_binaryLeft > 0)
+                return; // more to come
+            emit videoFrameReceived(m_binary);
+            m_binary.clear();
+            if (!m_socket)
+                return;
+            continue;
+        }
+        if ((nl = m_buffer.indexOf('\n')) < 0)
+            break;
         const QByteArray line = m_buffer.left(nl).trimmed();
         m_buffer.remove(0, nl + 1);
         if (line.isEmpty())
@@ -269,10 +286,14 @@ void LanSession::onMessage(const QJsonObject &m)
             }
             m_peerName = m.value(QLatin1String("name")).toString().left(60);
             m_peerPlayer = m.value(QLatin1String("player")).toString().left(60);
+            m_peerVideo = m.value(QLatin1String("video")).toInt() >= 1;
             m_welcomed = true;
             send({ { QStringLiteral("t"), QStringLiteral("welcome") },
                    { QStringLiteral("name"), m_offer.name },
-                   { QStringLiteral("player"), m_offer.player } });
+                   { QStringLiteral("player"), m_offer.player },
+                   { QStringLiteral("video"), 1 } });
+            if (m_cameraOn && m_peerVideo)
+                send({ { QStringLiteral("t"), QStringLiteral("cam") }, { QStringLiteral("on"), true } });
             emit message(tr("%1 has joined (%2).").arg(withPlayer(m_peerName, m_peerPlayer), m.value(QLatin1String("app")).toString()),
                          Info);
             emit peerChanged();
@@ -282,7 +303,10 @@ void LanSession::onMessage(const QJsonObject &m)
         if (!m_host && t == QLatin1String("welcome")) {
             m_peerName = m.value(QLatin1String("name")).toString().left(60);
             m_peerPlayer = m.value(QLatin1String("player")).toString().left(60);
+            m_peerVideo = m.value(QLatin1String("video")).toInt() >= 1;
             m_welcomed = true;
+            if (m_cameraOn && m_peerVideo)
+                send({ { QStringLiteral("t"), QStringLiteral("cam") }, { QStringLiteral("on"), true } });
             setState(State::Online);
             emit message(tr("Connected with %1.").arg(withPlayer(m_peerName, m_peerPlayer)), Info);
             emit peerChanged();
@@ -324,6 +348,19 @@ void LanSession::onMessage(const QJsonObject &m)
         emit message(tr("%1 would like a rematch.").arg(m_peerName), Chat);
         if (m_host && m_rematchUs && !inGame())
             startGame();
+        return;
+    }
+    if (t == QLatin1String("video")) {
+        const qint64 len = qint64(m.value(QLatin1String("len")).toDouble());
+        if (len > 0 && len <= (1 << 20)) {
+            m_binaryLeft = len;
+            m_binary.clear();
+        }
+        return;
+    }
+    if (t == QLatin1String("cam")) {
+        m_peerCamera = m.value(QLatin1String("on")).toBool();
+        emit peerCameraChanged(m_peerCamera);
         return;
     }
     if (t == QLatin1String("chat")) {
@@ -507,6 +544,24 @@ void LanSession::rematch()
         emit message(tr("Rematch requested; waiting for %1 ...").arg(m_peerName), Info);
 }
 
+void LanSession::setCameraOn(bool on)
+{
+    m_cameraOn = on;
+    if (peerSupportsVideo())
+        send({ { QStringLiteral("t"), QStringLiteral("cam") }, { QStringLiteral("on"), on } });
+}
+
+bool LanSession::sendVideoFrame(const QByteArray &jpeg)
+{
+    if (!peerSupportsVideo() || !m_cameraOn || jpeg.isEmpty() || jpeg.size() > (1 << 20))
+        return false;
+    if (m_socket->bytesToWrite() > 96 * 1024)
+        return false; // a slow line: drop this picture
+    m_socket->write(encode({ { QStringLiteral("t"), QStringLiteral("video") }, { QStringLiteral("len"), double(jpeg.size()) } }));
+    m_socket->write(jpeg);
+    return true;
+}
+
 void LanSession::sendText(const QString &text)
 {
     const QString t = text.trimmed();
@@ -527,6 +582,12 @@ void LanSession::peerLost(const QString &reason)
     m_pingTimer->stop();
     const bool hadPeer = m_welcomed;
     m_welcomed = false;
+    m_binaryLeft = 0;
+    m_peerVideo = false;
+    if (m_peerCamera) {
+        m_peerCamera = false;
+        emit peerCameraChanged(false);
+    }
     if (inGame())
         finishGame(Result::Unknown, reason);
     if (hadPeer || !m_host)
@@ -559,6 +620,11 @@ void LanSession::disconnectFromServer()
     }
     m_pingTimer->stop();
     m_welcomed = false;
+    m_binaryLeft = 0;
+    if (m_peerCamera) {
+        m_peerCamera = false;
+        emit peerCameraChanged(false);
+    }
     if (inGame())
         finishGame(Result::Unknown, tr("Disconnected."));
     setState(State::Disconnected);

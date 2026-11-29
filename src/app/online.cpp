@@ -2,6 +2,7 @@
 #include "online.h"
 
 #include "betaexpiry.h"
+#include "camera.h"
 #include "chessclock.h"
 #include "enginemanager.h"
 #include "gamemanager.h"
@@ -59,7 +60,21 @@ OnlineController::OnlineController(GameManager *gm, QWidget *window)
     , m_gm(gm)
     , m_window(window)
     , m_panel(new OnlinePanel(window))
+    , m_cameraPanel(new CameraPanel(window))
+    , m_camera(new CameraSource(this))
 {
+    connect(m_cameraPanel, &CameraPanel::cameraToggled, this, &OnlineController::setCameraOn);
+    connect(m_camera, &CameraSource::frame, this, [this](const QImage &image) {
+        m_cameraPanel->showOwnFrame(image);
+        if (auto *lan = qobject_cast<net::LanSession *>(m_session.data()))
+            lan->sendVideoFrame(encodeCameraFrame(image));
+    });
+    connect(m_camera, &CameraSource::errorOccurred, this, [this](const QString &text) {
+        m_panel->addMessage(text, Session::Error);
+        if (showStatus)
+            showStatus(text, 10000);
+        setCameraOn(false);
+    });
     connect(m_gm, &GameManager::localMoveMade, this, &OnlineController::onLocalMove);
     connect(m_gm, &GameManager::gameEnded, this, [this](Result result, const QString &reason) {
         // mate, stalemate, draw by rule: with another mbChess both boards decide it
@@ -129,6 +144,11 @@ QMenu *OnlineController::createMenu(QWidget *parent)
         if (showPanel)
             showPanel();
     });
+    m_cameraAction = m_menu->addAction(QString(), this, [this] {
+        m_cameraPanel->fillDevices();
+        if (showCamera)
+            showCamera();
+    });
     m_disconnectAction = m_menu->addAction(QString(), this, &OnlineController::disconnectSession);
     connect(m_menu, &QMenu::aboutToShow, this, &OnlineController::updateActions);
     retranslate();
@@ -146,9 +166,42 @@ void OnlineController::retranslate()
         m_joinAction->setText(tr("&Join a game of another mbChess..."));
         m_inviteAction->setText(tr("&Invite by email..."));
         m_panelAction->setText(tr("Show the &online panel"));
+        m_cameraAction->setText(tr("Show the &camera window"));
         m_disconnectAction->setText(tr("&Disconnect"));
     }
     m_panel->retranslate();
+    m_cameraPanel->retranslate();
+}
+
+void OnlineController::updateCamera()
+{
+    auto *lan = qobject_cast<net::LanSession *>(m_session.data());
+    const bool possible = lan && lan->peerSupportsVideo();
+    if (!possible && m_camera->isRunning())
+        setCameraOn(false); // the opponent is gone: the camera goes off
+    m_cameraPanel->setAvailable(possible, lan ? lan->peerName() : QString());
+}
+
+void OnlineController::setCameraOn(bool on)
+{
+    auto *lan = qobject_cast<net::LanSession *>(m_session.data());
+    if (on) {
+        QString error;
+        if (!lan || !lan->peerSupportsVideo() || !m_camera->start(m_cameraPanel->selectedDevice(), &error)) {
+            if (!error.isEmpty()) {
+                m_panel->addMessage(error, Session::Error);
+                if (showStatus)
+                    showStatus(error, 8000);
+            }
+            m_cameraPanel->setCameraOn(false);
+            return;
+        }
+    } else {
+        m_camera->stop();
+    }
+    if (lan)
+        lan->setCameraOn(on && m_camera->isRunning());
+    m_cameraPanel->setCameraOn(on && m_camera->isRunning());
 }
 
 void OnlineController::updateActions()
@@ -208,10 +261,31 @@ void OnlineController::setSession(Session *session)
         m_session->disconnectFromServer();
         m_session->deleteLater();
     }
+    if (m_camera->isRunning())
+        setCameraOn(false);
     m_session = session;
     m_panel->setSession(session);
+    updateCamera();
     if (!session)
         return;
+    if (auto *lan = qobject_cast<net::LanSession *>(session)) {
+        connect(lan, &net::LanSession::peerChanged, this, &OnlineController::updateCamera);
+        connect(lan, &net::LanSession::videoFrameReceived, this, [this](const QByteArray &jpeg) {
+            const QImage image = QImage::fromData(jpeg, "JPG");
+            if (!image.isNull())
+                m_cameraPanel->showPeerFrame(image);
+        });
+        connect(lan, &net::LanSession::peerCameraChanged, this, [this, lan](bool on) {
+            m_cameraPanel->setPeerCameraOn(on);
+            if (on) {
+                m_cameraPanel->fillDevices();
+                if (showCamera)
+                    showCamera();
+                if (showStatus)
+                    showStatus(tr("%1 has switched the camera on (window Camera).").arg(lan->peerName()), 8000);
+            }
+        });
+    }
     connect(session, &Session::gameStarted, this, &OnlineController::onGameStarted);
     connect(session, &Session::movesChanged, this, &OnlineController::onMovesChanged);
     connect(session, &Session::clocksChanged, this, &OnlineController::onClocksChanged);

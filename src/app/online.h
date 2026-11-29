@@ -18,6 +18,8 @@
 
 #include <functional>
 
+class CameraPanel;
+class CameraSource;
 class GameManager;
 class OnlinePanel;
 namespace mbc::net {
@@ -44,6 +46,7 @@ public:
 
     QMenu *createMenu(QWidget *parent);
     OnlinePanel *panel() const { return m_panel; }
+    CameraPanel *cameraPanel() const { return m_cameraPanel; }
     void retranslate();
 
     // An online game is running on the board.
@@ -59,6 +62,7 @@ public:
     std::function<void(const GameSettings &, const mbc::Position &)> startGame;
     std::function<void(const QString &, int)> showStatus;
     std::function<void()> showPanel;
+    std::function<void()> showCamera;
 
 private:
     void connectFics();
@@ -70,6 +74,8 @@ private:
     void disconnectSession();
     void setSession(mbc::net::Session *session);
     void updateActions();
+    void updateCamera();      // what the camera window can do with the current connection
+    void setCameraOn(bool on);
 
     void onGameStarted(const mbc::net::GameStart &g);
     void onMovesChanged(const QStringList &moves);
@@ -83,6 +89,8 @@ private:
     GameManager *m_gm;
     QWidget *m_window;
     OnlinePanel *m_panel;
+    CameraPanel *m_cameraPanel;
+    CameraSource *m_camera;
     QPointer<mbc::net::Session> m_session;
     int m_serial = -1;             // GameManager::gameSerial() of the online game
     GameSettings m_gameSettings;   // what it was started with
@@ -98,6 +106,7 @@ private:
     QAction *m_joinAction = nullptr;
     QAction *m_inviteAction = nullptr;
     QAction *m_panelAction = nullptr;
+    QAction *m_cameraAction = nullptr;
     QAction *m_disconnectAction = nullptr;
 };
 

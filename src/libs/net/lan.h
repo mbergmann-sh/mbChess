@@ -13,6 +13,10 @@
 //                  {"t":"draw","a":"offer|accept|decline"}, {"t":"resign"}, {"t":"abort"},
 //                  {"t":"flag"} (the sender's time ran out), {"t":"over","result":"1-0"} (mate etc.),
 //                  {"t":"chat","text":"..."}, {"t":"rematch"}, {"t":"ping"}
+//   both           {"t":"cam","on":true}  (the sender's camera is on / off)
+//                  {"t":"video","len":n} followed by n bytes: one JPEG picture of the camera
+// "hello" and "welcome" carry "video":1 if the mbChess can show camera pictures; pictures are
+// only sent to such a peer (older mbChess would take them for broken lines).
 #pragma once
 
 #include "session.h"
@@ -80,6 +84,14 @@ public:
     // The game ended on the board (mate, stalemate, draw by rule): both sides see it
     void gameOverOnBoard(Result result, const QString &reason);
 
+    // Camera pictures (window "Camera"): only if the peer can show them
+    bool peerSupportsVideo() const { return hasPeer() && m_peerVideo; }
+    bool peerCameraOn() const { return m_peerCamera; }
+    void setCameraOn(bool on);
+    // Sends one JPEG picture; false (dropped) if the line is still busy with the last ones,
+    // so that moves never wait behind pictures.
+    bool sendVideoFrame(const QByteArray &jpeg);
+
     void sendMove(const QString &uci) override;
     void resign() override;
     void abort() override;
@@ -99,6 +111,8 @@ public:
 
 signals:
     void peerChanged();
+    void videoFrameReceived(const QByteArray &jpeg);
+    void peerCameraChanged(bool on);
 
 private:
     void onNewConnection();
@@ -129,6 +143,9 @@ private:
     bool m_drawOfferedByUs = false, m_drawOfferedByPeer = false;
     bool m_rematchUs = false, m_rematchPeer = false;
     QString m_lastHostColor;
+    bool m_peerVideo = false, m_peerCamera = false, m_cameraOn = false;
+    qint64 m_binaryLeft = 0;   // bytes of a picture still to read
+    QByteArray m_binary;
 };
 
 // Listens for hosts in the WLAN

@@ -129,6 +129,7 @@ Anordnung speichert mbChess selbst.
 | **Engine** | was die Engine gerade rechnet: Tiefe, Bewertung, Hauptvariante, Geschwindigkeit |
 | **Training** | Aufgabe, Hinweise und Knöpfe einer Trainingsaufgabe (als Karteireiter neben „Engine“) |
 | **Online** | Verbindung, Gesuche, Meldungen und Knöpfe einer Fernpartie (als Karteireiter neben „Engine“) |
+| **Kamera** | in einer Partie gegen ein anderes mbChess das Bild des Gegners und Ihr eigenes (schwebend; **Online → Kamera-Fenster zeigen**) |
 | **Notation** | die Züge der Partie mit Varianten und Kommentaren, darunter die Zugeingabe |
 | **Bewertung** | der Bewertungsgraph der Partie |
 | **Partien** | die Partienliste einer geöffneten Datenbank |
@@ -140,7 +141,7 @@ Anordnung speichert mbChess selbst.
 | **Datei** | Spieler und Visitenkarte, Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
 | **Spielen** | Neue Partie, fertige Gegner, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere |
 | **Training** | Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Mattsuche |
-| **Online** | Fernpartien auf FICS, Lichess und gegen ein anderes mbChess (eigener Server, WLAN oder Internet), Einladung per E-Mail, Online-Fenster, Verbindung trennen |
+| **Online** | Fernpartien auf FICS, Lichess und gegen ein anderes mbChess (eigener Server, WLAN oder Internet), Einladung per E-Mail, Online-Fenster, Kamera-Fenster, Verbindung trennen |
 | **Partie** | Zug zurücknehmen, Sofort ziehen, Aufgeben, durch die Partie blättern, Stellung aufbauen |
 | **Engines** | Engine-Analyse, Analyse-Engine und -Zeilen, Engines verwalten, Endspiel-Datenbanken |
 | **Brett** | Brett drehen, Koordinaten, Brettoptik, Figuren, Klänge, Stimme, DGT-Brett |
@@ -775,6 +776,25 @@ den Regeln erkennen beide Seiten selbst; bricht die Verbindung ab, endet die Par
 
 ![Eine Partie gegen ein anderes mbChess](images/lan-game.png)
 
+### Kamera: sich beim Spielen sehen
+
+In einer Partie gegen ein anderes mbChess können sich beide Spieler über ihre Webcams sehen.
+**Online → Kamera-Fenster zeigen** öffnet das Fenster **Kamera**: oben groß das Bild Ihres
+Gegners, unten links klein Ihr eigenes (gespiegelt, wie in einem Spiegel). Wählen Sie die Kamera
+aus der Liste und klicken Sie **Kamera einschalten**. Die Kamera ist bei jedem Start von mbChess
+aus und geht erst an, wenn Sie sie einschalten; **Kamera ausschalten** beendet die Übertragung
+sofort. Ihr Gegner sieht Ihr Bild nur, solange Ihre Kamera an ist; schaltet er seine ein, meldet
+mbChess das in der Statuszeile.
+
+Es gibt nur Bilder, keinen Ton. Die Bilder (etwa zehn pro Sekunde, 320 × 240 Punkte) gehen über
+dieselbe Verbindung wie die Züge, also über denselben Port; eine zweite Portweiterleitung ist
+nicht nötig. Ist die Verbindung langsam, lässt mbChess Bilder aus; die Züge warten nie auf ein
+Bild. Das Kamera-Fenster gibt es nur in Partien gegen ein anderes mbChess (ab Version 0.1.40),
+nicht auf FICS oder Lichess. macOS fragt beim ersten Einschalten, ob mbChess die Kamera
+benutzen darf.
+
+![Das Fenster Kamera während einer Partie](images/lan-camera.png)
+
 ## Per E-Mail einladen
 
 **Online → Per E-Mail einladen…** (auch im Fenster Online) lädt eine Person zu einer Partie
@@ -1141,6 +1161,14 @@ sein; manche Gäste-WLANs trennen die Geräte voneinander. Geben Sie dann Adress
 ein. Über das Internet braucht der Router des Anbieters eine Portweiterleitung (TCP 16016), und
 die Firewall muss mbChess eingehende Verbindungen erlauben. „Der Beitrittscode ist falsch“: den
 Code aus dem Fenster Online des Anbieters nehmen; er ändert sich bei jedem Anbieten.
+
+**Das Kamera-Fenster bleibt schwarz.** Der Gegner muss seine Kamera selbst einschalten, und er
+braucht mbChess 0.1.40 oder neuer. „Keine Kamera gefunden“: Ist die Webcam angeschlossen und
+nicht von einem anderen Programm (Videokonferenz) belegt? Unter Windows muss in
+**Einstellungen → Datenschutz → Kamera** der Zugriff für Desktop-Apps erlaubt sein, unter macOS
+in **Systemeinstellungen → Datenschutz → Kamera** für mbChess. Unter Linux muss Ihr Benutzer die
+Webcam benutzen dürfen (meist Gruppe `video`); unter WSL sieht Linux in der Regel gar keine
+Webcam.
 
 **Ich kann nicht ziehen.** Während einer Partie wird nur am Ende gezogen (Ende-Taste). Ist die
 Engine am Zug, warten Sie oder drücken die Leertaste. Beim Verfolgen eines Benchmarks sind

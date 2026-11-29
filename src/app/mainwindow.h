@@ -318,6 +318,7 @@ private:
     TrainingPanel *m_trainingPanel = nullptr;
     OnlineController *m_online = nullptr;   // menu Online, panel Online, games over the network
     QDockWidget *m_onlineDock = nullptr;
+    QDockWidget *m_cameraDock = nullptr;
     QDockWidget *m_trainingDock = nullptr;
     QAction *m_manageEnginesAction = nullptr;
     QAction *m_tablebaseAction = nullptr;

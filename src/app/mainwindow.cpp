@@ -3,6 +3,7 @@
 
 #include "online.h"
 #include "onlinepanel.h"
+#include "camera.h"
 
 #include "trainer.h"
 #include "trainingpanel.h"
@@ -142,6 +143,7 @@ MainWindow::MainWindow(LanguageManager *languages, QWidget *parent)
     restoreWindowState();
     m_trainingDock->hide(); // shown with a training task
     m_onlineDock->hide();   // shown when connecting (menu Online)
+    m_cameraDock->hide();   // shown with menu Online or when the opponent's camera goes on
 
 #ifdef MBCHESS_HAVE_DGT
     m_dgt = new dgt::Board(this);
@@ -678,6 +680,17 @@ void MainWindow::createUi()
         m_onlineDock->show();
         m_onlineDock->raise();
     };
+    m_cameraDock = makeDock("cameraDock", m_online->cameraPanel());
+    m_online->showCamera = [this] {
+        if (m_cameraDock->isFloating() && !m_cameraDock->isVisible()) {
+            // the first time: a small window at the top right of the board
+            const QRect r = geometry();
+            m_cameraDock->resize(400, 420);
+            m_cameraDock->move(r.right() - 420 - 440, r.top() + 80);
+        }
+        m_cameraDock->show();
+        m_cameraDock->raise();
+    };
 
     // Default layout: clock, engine and notation right of the board; below board and
     // right column a strip across the whole width (evaluation graph, later more).
@@ -699,6 +712,10 @@ void MainWindow::createUi()
     // The online panel too; shown when connecting.
     tabifyDockWidget(m_engineDock, m_onlineDock);
     m_onlineDock->hide();
+    // The camera window (games against another mbChess) floats over the window by default.
+    addDockWidget(Qt::RightDockWidgetArea, m_cameraDock);
+    m_cameraDock->setFloating(true);
+    m_cameraDock->hide();
     resizeDocks({ m_notationDock }, { 420 }, Qt::Horizontal);
     setStyleSheet(QStringLiteral(
         "QMainWindow::separator { background: palette(mid); width: 5px; height: 5px; }"
@@ -708,7 +725,7 @@ void MainWindow::createUi()
     m_saveStateTimer->setSingleShot(true);
     m_saveStateTimer->setInterval(1000);
     connect(m_saveStateTimer, &QTimer::timeout, this, &MainWindow::saveWindowState);
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock }) {
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock, m_cameraDock }) {
         connect(dock, &QDockWidget::dockLocationChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::visibilityChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::topLevelChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
@@ -716,7 +733,7 @@ void MainWindow::createUi()
     createToolBar();
 
     m_viewMenu->addAction(m_toolBar->toggleViewAction());
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock })
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock, m_cameraDock })
         m_viewMenu->addAction(dock->toggleViewAction());
     m_viewMenu->addSeparator();
     m_guiThemeMenu = m_viewMenu->addMenu(QString());
@@ -898,6 +915,7 @@ void MainWindow::retranslateUi()
     m_trainingDock->setWindowTitle(tr("Training"));
     m_trainingPanel->retranslate();
     m_onlineDock->setWindowTitle(tr("Online"));
+    m_cameraDock->setWindowTitle(tr("Camera"));
     m_online->retranslate();
     fillMateMenu();
     m_engineMenu->setTitle(tr("&Engines"));

@@ -37,6 +37,7 @@ HEADERS += \
     gamelistwidget.h \
     gamemanager.h \
     online.h \
+    camera.h \
     onlinepanel.h \
     opponents.h \
     trainer.h \
@@ -80,6 +81,7 @@ SOURCES += \
     gamelistwidget.cpp \
     gamemanager.cpp \
     online.cpp \
+    camera.cpp \
     onlinepanel.cpp \
     opponents.cpp \
     trainer.cpp \
@@ -113,11 +115,12 @@ SOURCES += \
 CONFIG += resources_big
 RESOURCES += resources/resources.qrc resources/themes.qrc
 
-# Move sounds and announcements need Qt Multimedia. Without it mbChess builds and
+# Move sounds, announcements and the camera window (games against another mbChess) need
+# Qt Multimedia. Without it mbChess builds and
 # runs silently (Qt Maintenance Tool: add "Qt Multimedia" to the kit to get sound).
 qtHaveModule(multimedia) {
     QT += multimedia
-    DEFINES += MBCHESS_HAVE_SOUND
+    DEFINES += MBCHESS_HAVE_SOUND MBCHESS_HAVE_CAMERA
 } else {
     message("mbChess: Qt Multimedia nicht gefunden - ohne Klaenge / no Qt Multimedia - no sound")
 }
@@ -159,6 +162,8 @@ win32 {
 macx {
     TARGET = mbChess
     ICON   = resources/icons/mbchess.icns
+    # own Info.plist: macOS asks before the camera is used and needs a reason for it
+    QMAKE_INFO_PLIST = resources/macos/Info.plist
 }
 # android { }  -> phase 6 (ANDROID_PACKAGE_SOURCE_DIR, engines as ANDROID_EXTRA_LIBS)
 

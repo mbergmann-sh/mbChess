@@ -64,6 +64,15 @@ Zug. Der Anbieter lost die Farben aus (Revanche: vertauscht). Matt/Patt/Remis na
 erkennt jede Seite selbst (`gameOverOnBoard`). Spielt hier eine Engine, startet
 `OnlineController` die Partie im Modus Mensch-gegen-Engine mit der Engine auf der eigenen Farbe;
 die menschliche Seite ist dann die entfernte.
+Kamera (0.1.40): `hello`/`welcome` tragen `"video":1`; `{"t":"cam","on":…}` meldet die Kamera,
+`{"t":"video","len":n}` kündigt n Bytes JPEG an, die roh hinter der Zeile folgen (dieselbe
+Verbindung, kein zweiter Port). `sendVideoFrame()` verwirft ein Bild, wenn mehr als 96 KB im
+Socket warten, damit Züge nie warten; Bilder gehen nur an Gegner mit `video`. In der App liefert
+`CameraSource` (`camera.*`; Qt 6: `QMediaCaptureSession` + `QVideoSink`, Qt 5: `QCamera` +
+eigene `QAbstractVideoSurface`) etwa 10 Bilder/s, `encodeCameraFrame()` macht 320×240-JPEGs
+(Qualität 60), `CameraPanel` ist das schwebende Fenster „Kamera“. `MBCHESS_FAKE_CAMERA=1` gibt
+ein Testbild als Kamera (Tests ohne Webcam). macOS: eigenes `Info.plist` mit
+`NSCameraUsageDescription`.
 
 In der App besitzt `OnlineController` (`online.*`) Session, Menü und Fenster `OnlinePanel`.
 Beim Partiestart startet er im `GameManager` eine Partie mit `GameSettings::online`: die Seite

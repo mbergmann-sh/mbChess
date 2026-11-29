@@ -79,6 +79,7 @@ private slots:
     void lichessTournaments();
     void lanGame();
     void lanWrongCode();
+    void lanVideo();
 };
 
 void TestNet::style12()
@@ -341,6 +342,38 @@ void TestNet::lanWrongCode()
     QVERIFY(errors.at(0).at(0).toString().contains(QStringLiteral("code")));
     QTRY_COMPARE(guest.state(), Session::State::Disconnected);
     QVERIFY(!host.inGame());
+}
+
+void TestNet::lanVideo()
+{
+    using namespace mbc::net;
+    LanSession host, guest;
+    LanOffer offer;
+    offer.name = QStringLiteral("Micha");
+    QVERIFY(host.startHost(0, offer));
+    QSignalSpy guestStart(&guest, &Session::gameStarted);
+    guest.join(QStringLiteral("127.0.0.1"), host.port(), host.joinCode(), QStringLiteral("Anna"), QString());
+    QTRY_COMPARE(guestStart.count(), 1);
+    QVERIFY(host.peerSupportsVideo() && guest.peerSupportsVideo());
+    QVERIFY(!host.sendVideoFrame("x")); // camera off: nothing is sent
+
+    QSignalSpy camOn(&guest, &LanSession::peerCameraChanged), frames(&guest, &LanSession::videoFrameReceived);
+    host.setCameraOn(true);
+    QTRY_COMPARE(camOn.count(), 1);
+    QVERIFY(guest.peerCameraOn());
+    // binary data with newlines in it, then a move: the line protocol goes on after the picture
+    QByteArray picture(30000, '\0');
+    for (int i = 0; i < picture.size(); ++i)
+        picture[i] = char(i % 251);
+    QVERIFY(host.sendVideoFrame(picture));
+    host.sendMove(QStringLiteral("e2e4"));
+    QTRY_COMPARE(frames.count(), 1);
+    QCOMPARE(frames.at(0).at(0).toByteArray(), picture);
+    QTRY_COMPARE(guest.moves(), QStringList{ QStringLiteral("e2e4") });
+
+    host.setCameraOn(false);
+    QTRY_COMPARE(camOn.count(), 2);
+    QVERIFY(!guest.peerCameraOn());
 }
 
 QTEST_GUILESS_MAIN(TestNet)
