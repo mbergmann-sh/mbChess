@@ -189,7 +189,7 @@ Move builtinMove(const Position &pos, int builtin)
             int gain = 0;
             if (m.isEnPassant())
                 gain = 1;
-            else if (pos.pieceAt(m.to()) != NoPiece)
+            else if (!m.isCastling() && pos.pieceAt(m.to()) != NoPiece)
                 gain = value[typeOf(pos.pieceAt(m.to()))];
             if (m.isPromotion())
                 gain += value[m.promotion()] - 1;

@@ -523,6 +523,16 @@ void GameManager::connectEngine(UciEngine *e)
         applyUserEngineOptions(e);
         applyEngineBookOptions(e);
         tablebases::applyToEngine(e, tablebases::activePath());
+        // Chess960: castling as "king takes rook" and X-FEN
+        // (Glaurung 2.2 offers the option but hangs in many start positions with castling rights)
+        const bool can960 = e->hasOption(QStringLiteral("UCI_Chess960"))
+                            && !e->name().startsWith(QLatin1String("Glaurung"), Qt::CaseInsensitive);
+        if (e->hasOption(QStringLiteral("UCI_Chess960")))
+            e->setOption(QStringLiteral("UCI_Chess960"),
+                         m_game.startPosition().isChess960() ? QStringLiteral("true") : QStringLiteral("false"));
+        if (!can960 && m_game.startPosition().isChess960())
+            emit engineError(tr("The engine %1 cannot play Chess960. Please choose another engine (Stockfish, "
+                                "Viridithas, Patricia).").arg(QFileInfo(e->program()).baseName()));
     });
     connect(e, &UciEngine::bestMove, this,
             [this, e](const QString &move, const QString &ponder) { onEngineBestMove(e, move, ponder); });
@@ -541,6 +551,7 @@ void GameManager::prepareEngine(UciEngine *e, const QString &path, QString *book
     for (auto it = m_settings.engineOptions.cbegin(); it != m_settings.engineOptions.cend(); ++it)
         bookSetup += QStringLiteral("|play:") + it.key() + QLatin1Char('=') + it.value(); // restart for other options
     bookSetup += QStringLiteral("|tb=") + tablebases::activePath() + QStringLiteral("|gtb=") + tablebases::gaviotaActivePath();
+    bookSetup += m_game.startPosition().isChess960() ? QStringLiteral("|960") : QString();
     *displayName = entry.name != entry.defaultName ? entry.name : QString();
     const bool sameEngine = e->program() == path && e->state() != UciEngine::State::NotRunning
         && *bookSetupState == bookSetup; // engines read their book only at start
@@ -566,8 +577,9 @@ void GameManager::applyEngineBookOptions(UciEngine *engine)
     // (its own format). Engines without such options (Stockfish, Viridithas) have no book.
     if (!engine->hasOption(QStringLiteral("OwnBook")))
         return;
-    engine->setOption(QStringLiteral("OwnBook"), m_settings.engineOwnBook ? QStringLiteral("true") : QStringLiteral("false"));
-    if (!m_settings.engineOwnBook)
+    const bool ownBook = m_settings.engineOwnBook && !m_game.startPosition().isChess960();
+    engine->setOption(QStringLiteral("OwnBook"), ownBook ? QStringLiteral("true") : QStringLiteral("false"));
+    if (!ownBook)
         return;
     const QString own = QDir::toNativeSeparators(m_settings.engineBookFile);
     // "BookFile" (Fruit, Toga, GNU Chess) or "Book File" (Glaurung), both PolyGlot
@@ -961,6 +973,8 @@ void GameManager::loadChessbook()
 bool GameManager::playBookMove()
 {
     const Position &pos = m_game.position();
+    if (m_game.startPosition().isChess960())
+        return false; // the books know only normal chess
     // first the opening book, then the chessbook
     Move m;
     QString source;

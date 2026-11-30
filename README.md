@@ -1,9 +1,73 @@
 # mbChess
 
-Freies Schachprogramm (GPL-3.0-or-later) in C++/Qt für Windows, Linux, macOS und später Android.
-*Free chess GUI (GPL-3.0-or-later) written in C++/Qt for Windows, Linux, macOS and later Android.*
+**Das vielseitige, freie Schachprogramm für Windows 10/11, Linux, macOS, Raspberry Pi und Android.**
+*The versatile free chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android.*
 
-> **Stand: Phase 2, Teil 1.** Enthalten sind die Bibliotheken `chesscore` (Zuggenerator,
+mbChess ist in C++/Qt geschrieben und steht unter der GPL (Version 3 oder neuer). Es spielt und
+analysiert mit freien UCI-Engines (Stockfish, Arasan, Fruit, Toga II, GNU Chess, Viridithas, Texel,
+Patricia und weitere werden mitgebaut, eigene UCI-Engines lassen sich einbinden), bringt eine
+Schachschule für Einsteiger und viele Trainingsmodi mit und spielt mit dem elektronischen
+**DGT SmartBoard**. Das Programm spricht Deutsch und Englisch.
+
+![mbChess mit Engine-Analyse, Pfeilen und Bewertungsgraph im hellen Design](docs/screenshots/mbchess-analyse.png)
+
+## Plattformen
+
+| System | Paket | DGT SmartBoard (USB) |
+| --- | --- | --- |
+| Windows 10/11 (64 Bit) | Installer Deutsch/Englisch (Qt Installer Framework) | ✅ getestet |
+| Linux: Debian 12+, Ubuntu 24.04+ und Derivate (x86_64) | `.deb` und `.tar.gz` | ✅ getestet |
+| macOS ab 10.15 Catalina | `.dmg` (nicht von Apple signiert) | ✅ getestet |
+| Raspberry Pi 4/400/5 (Raspberry Pi OS 64 Bit, arm64) | `.deb` und `.tar.gz`, auf dem Pi gebaut | ✅ getestet auf einem Raspberry Pi 400 |
+| Android 13 bis 16 (Tablet und Smartphone) | `.apk` | ⏳ noch nicht getestet |
+
+Das DGT SmartBoard (USB) wurde vom Autor auf Windows, Linux, macOS und einem Raspberry Pi 400
+erfolgreich getestet; auf Android steht der Test noch aus. Die DGT-Unterstützung entstand mit
+freundlicher Unterstützung durch die Firma Digital Game Technology, Niederlande.
+
+## Was mbChess kann
+
+- **Spielen** gegen jede UCI-Engine (Farbe, Spielstärke, CPU-Kerne, Hash, Bedenkzeit mit
+  Inkrement, Ponder), Mensch gegen Mensch, Engine gegen Engine, Blitzschach, fertige Gegner vom
+  Anfänger bis zum Meister, **Wertungspartien** mit eigener Elo-Zahl, **Partie mit Tutor**,
+  **Schach960** (Fischer-Random), Engine-Turniere sowie Matches und Turniere unter Spielern.
+- **Analysieren** mit einer Analyse-Engine (bis 5 Zeilen), Pfeilen auf dem Brett,
+  Bewertungsgraph, **Partie-Analyse** einer ganzen Partie, **Eröffnungsbaum**, Mattsuche,
+  Syzygy- und Gaviota-Endspieltabellen.
+- **Partien und Datenbanken**: PGN mit Varianten, Kommentaren und `[%eval]`, große
+  Partiesammlungen, Brett-Editor, FEN, ChessBase-Bücher (CTG) und -Datenbanken (CBH),
+  Diagramme als PNG/PDF.
+- **Eröffnungen**: PolyGlot-Bücher (`.bin`), ein eingebautes Buch, „Chessbooks“ aus eigenen
+  PGN-Sammlungen, 11 mitgelieferte Repertoires zum Erklären und Üben.
+- **Lernen und Trainieren**: Schachschule mit 46 animierten Kapiteln und rund 300 Übungen,
+  Matt in 1 bis 3, über 2.300 Taktikaufgaben in 22 Themen, Endspiele, Partien von Meistern,
+  Durchhalten, Brett und Gedächtnis, Blindschach, Fehler-Repertoire, Aufgaben-Wertung.
+- **Online** auf FICS und Lichess (Board API), gegen ein anderes mbChess im WLAN oder Internet,
+  Einladung per E-Mail.
+- **DGT SmartBoard** über USB oder Bluetooth Classic, mit automatischer Erkennung und
+  Wiederverbindung.
+- **Aussehen und Klang**: über 180 Brettthemen und fast 60 Figurensätze, helles System-Design
+  oder „Dunkles Design“, Zuggeräusche und Zugansagen (eigene Stimmen mit der Sprachaufnahme).
+- **Handbuch** auf Deutsch und Englisch als PDF und (Windows) als CHM-Hilfe mit F1.
+
+## In English
+
+mbChess is a free (GPL-3.0-or-later) chess program written in C++/Qt for Windows 10/11, Linux,
+macOS, Raspberry Pi and Android, in German and English. It plays and analyses with free UCI
+engines that are built along with it (Stockfish, Arasan, Fruit, Toga II, GNU Chess, Viridithas,
+Texel, Patricia and more; any other UCI engine can be added), reads and writes PGN databases,
+uses PolyGlot and ChessBase opening books and Syzygy/Gaviota tablebases, has ready-made opponents
+of every strength, rated games, Chess960, engine tournaments, game analysis, an opening tree,
+a tutor, a chess school for beginners, many training modes
+(mates, tactics, endgames, openings, master games) and online play on FICS and Lichess.
+The **DGT SmartBoard** (USB) was successfully tested by the author on Windows, Linux, macOS and a
+Raspberry Pi 400; Android is not tested yet. Build instructions below are in German; the
+[manual](docs/manual) is available in both languages.
+
+<details>
+<summary><b>Alle Funktionen im Detail</b> (zum Aufklappen)</summary>
+
+> Enthalten sind die Bibliotheken `chesscore` (Zuggenerator,
 > FEN, SAN/UCI, Partiebaum mit Varianten), `pgn` (Lesen/Schreiben mit Varianten, Kommentaren,
 > NAGs und `[%eval]`) und `engine` (UCI-Protokoll), Unit-Tests und das Programm: Brett in
 > Holzoptik mit Maus- und Tastatureingabe, Partie gegen Stockfish oder jede andere UCI-Engine
@@ -146,6 +210,8 @@ Freies Schachprogramm (GPL-3.0-or-later) in C++/Qt für Windows, Linux, macOS un
 >
 > Start mit einer bestimmten Stellung: `mbchess --fen "<FEN>"`, mit einer PGN-Datei: `mbchess partie.pgn`
 
+</details>
+
 ## Voraussetzungen
 
 | System | Qt | Compiler |
@@ -153,8 +219,15 @@ Freies Schachprogramm (GPL-3.0-or-later) in C++/Qt für Windows, Linux, macOS un
 | Windows 10/11 | Qt 6.4 oder neuer (entwickelt mit 6.12), Kit *MinGW 64-bit* | MinGW-w64 (über den Qt-Installer oder MSYS2) |
 | Linux (Debian 12 und neuer) | Qt 6.4+ (`qt6-base-dev qt6-svg-dev qt6-multimedia-dev qt6-serialport-dev qt6-tools-dev-tools qt6-l10n-tools`) oder Qt 5.15 (`qtbase5-dev libqt5svg5-dev qtmultimedia5-dev libqt5serialport5-dev qttools5-dev-tools`) | gcc ≥ 9 oder clang |
 | macOS ab 10.15 Catalina | Qt 5.15 (Catalina) oder Qt 6 (neuere macOS) | Xcode / clang |
+| Raspberry Pi 4/400/5 mit Raspberry Pi OS 64 Bit (Bookworm und neuer) | Qt 6.4+ (dieselben Pakete wie unter Debian) | gcc |
 
 C++17 ist erforderlich. Gebaut wird mit **qmake**.
+
+**Raspberry Pi:** gebaut wird direkt auf dem Pi, genau wie unter Debian (`sh tools/install-build-deps.sh`,
+dann qmake und `make -j4`). Die Engines werden automatisch mit NEON übersetzt (`MBCHESS_ENGINE_CPU=neon`).
+Der erste Build dauert auf einem Pi 400 deutlich länger als auf einem PC; `qmake CONFIG+=installer`
+erzeugt danach `mbchess_<Version>~<System>_arm64.deb` und `mbChess-<Version>-<System>-aarch64.tar.gz`.
+Das DGT-Brett erscheint dort wie unter Linux als `/dev/ttyACM0`.
 
 **Debian/Ubuntu:** `sh tools/install-build-deps.sh` zeigt, welche Pakete zum Bauen fehlen
 (Compiler, Qt 6, curl, git, dpkg-dev usw.), und installiert sie nach Rückfrage mit `sudo apt`
@@ -254,7 +327,7 @@ Die Sprachaufnahme braucht Qt 6 und fehlt mit Qt 5.15. Unter macOS liegen die Da
 `website/` enthält die Downloadseite für Beta-Tester (PHP, mit Download-Zähler). Sie wird
 einmal hochgeladen, danach kommen neue Builds von Hand in `builds/windows/`,
 `builds/linux/` bzw. `builds/macos/`. Unter Linux packt `qmake CONFIG+=installer` den Build als
-`install/output/mbChess-<Version>-<System>-x86_64.tar.gz`. Einzelheiten in
+`install/output/mbChess-<Version>-<System>-<Architektur>.tar.gz` (`x86_64`, auf dem Raspberry Pi `aarch64`). Einzelheiten in
 [website/README.md](website/README.md).
 
 ## Aufbau
@@ -271,10 +344,13 @@ src/app/             Programm (Qt Widgets)
 translations/        Deutsch/Englisch (Qt Linguist)
 tests/               Unit-Tests (Qt Test)
 docs/                Architektur-Notizen, Handbuch (docs/manual: PDF und CHM, Quelle in docs/manual/src)
-install/             Windows-Installer (Qt Installer Framework)
+install/             Installer und Pakete (Windows: Qt Installer Framework, Linux: .deb/.tar.gz, macOS: .dmg)
+docs/screenshots/    Bilder für diese README
+website/             Downloadseite für Beta-Tester
 ```
 
-Weitere Bibliotheken (`net`, `dgt`, `training`) kommen in den nächsten Phasen dazu, siehe [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md).
+Weitere Bibliotheken: `src/libs/book` (Eröffnungsbücher), `src/libs/dgt` (DGT-Brett), `src/libs/net` (FICS, Lichess),
+`src/libs/gaviota` (Gaviota-Tabellen); die Planung steht in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md).
 
 ## Übersetzungen
 

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gamelistwidget.h"
 
+#include <algorithm>
+
 #include <QEvent>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -8,6 +10,9 @@
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
+#include <QAction>
+#include <QItemSelectionModel>
+#include <QSet>
 #include <QSortFilterProxyModel>
 #include <QTableView>
 #include <QThread>
@@ -17,6 +22,38 @@
 
 using mbc::pgn::GameInfo;
 using mbc::pgn::PgnIndex;
+
+// The search field filters by text; a game filter (search results) by game number.
+class GameFilterProxy : public QSortFilterProxyModel
+{
+public:
+    using QSortFilterProxyModel::QSortFilterProxyModel;
+    void setGames(const QVector<int> &games)
+    {
+        m_games = QSet<int>(games.cbegin(), games.cend());
+        m_active = true;
+        invalidateFilter();
+    }
+    void clearGames()
+    {
+        m_games.clear();
+        m_active = false;
+        invalidateFilter();
+    }
+    bool isActive() const { return m_active; }
+
+protected:
+    bool filterAcceptsRow(int row, const QModelIndex &parent) const override
+    {
+        if (m_active && !m_games.contains(row))
+            return false;
+        return QSortFilterProxyModel::filterAcceptsRow(row, parent);
+    }
+
+private:
+    QSet<int> m_games;
+    bool m_active = false;
+};
 
 // ---------------------------------------------------------------------------
 // Model
@@ -156,7 +193,7 @@ GameListWidget::GameListWidget(QWidget *parent)
     m_cancel->setVisible(false);
 
     m_model = new GameListModel(this);
-    m_proxy = new QSortFilterProxyModel(this);
+    m_proxy = new GameFilterProxy(this);
     m_proxy->setSourceModel(m_model);
     m_proxy->setSortRole(Qt::UserRole);
     m_proxy->setFilterCaseSensitivity(Qt::CaseInsensitive);
@@ -167,7 +204,8 @@ GameListWidget::GameListWidget(QWidget *parent)
     m_view->setSortingEnabled(true);
     m_view->sortByColumn(GameListModel::Number, Qt::AscendingOrder);
     m_view->setSelectionBehavior(QAbstractItemView::SelectRows);
-    m_view->setSelectionMode(QAbstractItemView::SingleSelection);
+    m_view->setSelectionMode(QAbstractItemView::ExtendedSelection);
+    m_view->setContextMenuPolicy(Qt::ActionsContextMenu);
     m_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_view->setAlternatingRowColors(true);
     m_view->setWordWrap(false);
@@ -187,10 +225,22 @@ GameListWidget::GameListWidget(QWidget *parent)
     top->addWidget(m_countLabel);
     top->addWidget(m_cancel);
     top->addWidget(m_search, 1);
+    m_filterBar = new QWidget(this);
+    m_filterLabel = new QLabel(m_filterBar);
+    m_filterLabel->setWordWrap(true);
+    m_filterClear = new QToolButton(m_filterBar);
+    auto *filterRow = new QHBoxLayout(m_filterBar);
+    filterRow->setContentsMargins(0, 0, 0, 0);
+    filterRow->addWidget(m_filterLabel, 1);
+    filterRow->addWidget(m_filterClear);
+    m_filterBar->setVisible(false);
+    connect(m_filterClear, &QToolButton::clicked, this, &GameListWidget::clearGameFilter);
+
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(4, 4, 4, 4);
     layout->setSpacing(4);
     layout->addLayout(top);
+    layout->addWidget(m_filterBar);
     layout->addWidget(m_view, 1);
 
     connect(m_search, &QLineEdit::textChanged, this, [this](const QString &text) {
@@ -201,6 +251,8 @@ GameListWidget::GameListWidget(QWidget *parent)
         if (index.isValid())
             emit gameActivated(m_proxy->mapToSource(index).row());
     });
+    connect(m_view->selectionModel(), &QItemSelectionModel::selectionChanged, this,
+            &GameListWidget::selectionChanged);
     connect(m_cancel, &QToolButton::clicked, this, [this]() {
         if (m_cancelFlag)
             *m_cancelFlag = true;
@@ -296,10 +348,69 @@ void GameListWidget::finishLoading(std::shared_ptr<PgnIndex> index, bool ok, con
     m_index = index;
     m_model->setIndex(m_index);
     m_current = -1;
+    if (m_reloading) {
+        // after an edit: keep the search text, drop the game filter (the numbers changed)
+        m_reloading = false;
+        m_proxy->clearGames();
+        m_filterBar->setVisible(false);
+        if (m_reloadCurrent >= 0 && m_reloadCurrent < m_index->size())
+            setCurrentGame(m_reloadCurrent);
+        updateCount();
+        emit reloaded(m_index->size());
+        return;
+    }
     m_search->clear();
     m_proxy->setFilterFixedString(QString());
+    m_proxy->clearGames();
+    m_filterBar->setVisible(false);
     updateCount();
     emit gamesLoaded(m_index->size());
+}
+
+void GameListWidget::reload(int current)
+{
+    const QString file = fileName();
+    if (file.isEmpty())
+        return;
+    m_reloading = true;
+    m_reloadCurrent = current;
+    openFile(file);
+}
+
+QVector<int> GameListWidget::selectedGames() const
+{
+    QVector<int> games;
+    for (const QModelIndex &i : m_view->selectionModel()->selectedRows())
+        games.append(m_proxy->mapToSource(i).row());
+    std::sort(games.begin(), games.end());
+    return games;
+}
+
+void GameListWidget::setGameFilter(const QVector<int> &games, const QString &note)
+{
+    m_proxy->setGames(games);
+    m_filterLabel->setText(note);
+    m_filterBar->setVisible(true);
+    updateCount();
+}
+
+void GameListWidget::clearGameFilter()
+{
+    m_proxy->clearGames();
+    m_filterBar->setVisible(false);
+    updateCount();
+    if (m_current >= 0)
+        setCurrentGame(m_current);
+}
+
+bool GameListWidget::hasGameFilter() const
+{
+    return m_proxy->isActive();
+}
+
+void GameListWidget::addContextAction(QAction *action)
+{
+    m_view->addAction(action);
 }
 
 void GameListWidget::close()
@@ -310,6 +421,8 @@ void GameListWidget::close()
     m_loading = false;
     m_index.reset();
     m_model->setIndex(nullptr);
+    m_proxy->clearGames();
+    m_filterBar->setVisible(false);
     m_current = -1;
     m_fileLabel->clear();
     m_cancel->setVisible(false);
@@ -363,6 +476,7 @@ void GameListWidget::retranslate()
 {
     m_search->setPlaceholderText(tr("Search: player, event, site, ECO, year..."));
     m_cancel->setText(tr("Cancel"));
+    m_filterClear->setText(tr("Show all games"));
     m_model->retranslate();
     updateCount();
 }

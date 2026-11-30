@@ -191,6 +191,13 @@ QString cacheFileFor(const QString &cbhPath)
         + QStringLiteral(".pgn");
 }
 
+bool isCacheFile(const QString &pgnPath)
+{
+    const QString cache = QDir::cleanPath(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
+                                          + QStringLiteral("/chessbase"));
+    return QDir::cleanPath(QFileInfo(pgnPath).absoluteFilePath()).startsWith(cache + QLatin1Char('/'));
+}
+
 bool convertToCache(const QString &cbhPath, QString *error)
 {
     const QString cache = cacheFileFor(cbhPath);

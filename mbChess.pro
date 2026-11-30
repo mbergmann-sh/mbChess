@@ -15,6 +15,7 @@ SUBDIRS += \
     book \
     engine \
     gaviota \
+    syzygy \
     net \
     app \
     tests
@@ -28,11 +29,13 @@ engine.subdir    = src/libs/engine
 engine.depends   = chesscore
 gaviota.subdir   = src/libs/gaviota
 gaviota.depends  = chesscore
+syzygy.subdir    = src/libs/syzygy
+syzygy.depends   = chesscore
 net.subdir       = src/libs/net
 net.depends      = chesscore
 
 app.subdir  = src/app
-app.depends = chesscore pgn book engine gaviota net
+app.depends = chesscore pgn book engine gaviota syzygy net
 
 # DGT e-boards need Qt Serial Port (Qt Maintenance Tool: "Qt Serial Port").
 # Without it mbChess builds without DGT support.

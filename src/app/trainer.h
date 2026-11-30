@@ -32,6 +32,8 @@
 
 #include <QHash>
 #include <QObject>
+
+#include <functional>
 #include <QPair>
 #include <QStringList>
 #include <QVector>
@@ -66,8 +68,18 @@ QString tacticGroupName(int group);
 const QVector<Puzzle> &matePuzzles(int n);
 // All tactics puzzles (resources/training/tactics.txt, Training/tactics*.txt, Lichess CSV).
 const QVector<Puzzle> &tacticPuzzles();
-// Those of one theme (empty: all), in order of rating.
+// Those of one theme (empty: all), in order of rating. RetryTheme: the puzzles that went
+// wrong and wait to be repeated (in the order they went wrong).
 QVector<int> tacticIndexes(const QString &theme);
+inline const char *const RetryTheme = "*retry";
+
+// Puzzle rating of the learner (Elo, like lichess): every first try of a rated puzzle
+// (Find the mate, Tactics) changes it. Puzzles are picked near this rating.
+int puzzleRating();
+int ratedPuzzleCount();
+bool adaptivePuzzles();             // pick puzzles near the rating (else in order of difficulty)
+void setAdaptivePuzzles(bool on);
+void resetPuzzleRating();
 QString trainingFolder();   // "Training" next to the program
 
 // Training > Openings: a repertoire file (built in or Training/Repertoire/*.pgn)
@@ -118,6 +130,11 @@ public:
     static void setResistanceSeconds(int s);
     static int resistanceRecord(mbc::Color color, int limit);
     static void resetResistanceRecords();
+    // Repertoire from the own mistakes: the opening training from the position that is
+    // due first (repertoirereview.h).
+    bool prepareOpeningReview(const QString &source, mbc::Color color, GameSettings *settings, mbc::Position *start,
+                              QString *error);
+    bool isReview() const { return !m_reviewKey.isEmpty(); }
     QString openingSource() const { return m_openingSource; }
     mbc::Color openingColor() const { return m_userColor; }
     // The same task once more.
@@ -135,7 +152,7 @@ public:
     QString title() const;
     QString task() const;
     QString source() const;      // where the puzzle comes from (with a link), may be empty
-    QString progress() const;
+    QString progress() const;    // with the puzzle rating (HTML line break)
     QString message() const { return m_message; }
 
     static QString endgameName(int type);
@@ -144,6 +161,7 @@ public:
     static QString tacticsMenuText(const QString &theme);   // "Fork (3 of 378 solved)"
     static QString openingMenuText(const QString &name, const QString &source, mbc::Color color);
     static void resetTacticsProgress();
+    static int retryCount();              // tactics puzzles waiting to be repeated
 
 signals:
     void changed();             // texts or state changed
@@ -196,12 +214,20 @@ private:
     // Tactics
     QString m_theme;              // empty: mixed
     int m_sinceRetry = 0;         // puzzles since the last one that came again
+    int m_ratingChange = 0;       // of the last finished puzzle (0: not rated)
+    bool m_ratingShown = false;   // m_ratingChange belongs to the puzzle on the board
+    void ratePuzzle(bool solved);
+    void rememberMistake();
+    QString progressText() const;
+    int pickNear(const QVector<int> &candidates, const std::function<int(int)> &ratingOf) const;
 
     // Openings
     QString m_openingSource;
     QString m_openingName;
     QHash<QString, QVector<QPair<QString, int>>> m_openingTree; // position (FEN without counters) -> moves
     int m_bookDepth = 12;         // the book: up to this full move
+    QString m_reviewKey;          // review: the position that is asked (empty: no review)
+    bool m_reviewAnswered = false;
 
     // Hold out
     int m_resistLimit = 2;        // pawns

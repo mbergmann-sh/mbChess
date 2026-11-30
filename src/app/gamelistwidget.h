@@ -17,6 +17,8 @@ class QLineEdit;
 class QSortFilterProxyModel;
 class QTableView;
 class QToolButton;
+class QAction;
+class GameFilterProxy;
 
 class GameListModel : public QAbstractTableModel
 {
@@ -58,9 +60,25 @@ public:
     // The next/previous game in the order the list shows (sorting, filter); -1 if none.
     int neighbourGame(int step) const;
     bool isLoading() const { return m_loading; }
+    std::shared_ptr<const mbc::pgn::PgnIndex> index() const { return m_index; }
+
+    // Selected games (file order).
+    QVector<int> selectedGames() const;
+    // Shows only these games (search results, duplicates) with a note and a button
+    // that shows all games again.
+    void setGameFilter(const QVector<int> &games, const QString &note);
+    void clearGameFilter();
+    bool hasGameFilter() const;
+    // Reads the file again after it was changed; reloaded() follows instead of
+    // gamesLoaded(). current: the game to mark afterwards (-1: none).
+    void reload(int current);
+    // Entries of the list's context menu.
+    void addContextAction(QAction *action);
 
 signals:
     void gamesLoaded(int count);
+    void reloaded(int count);
+    void selectionChanged();
     void loadFailed(const QString &error);
     void gameActivated(int game);
 
@@ -78,7 +96,12 @@ private:
     QToolButton *m_cancel = nullptr;
     QTableView *m_view = nullptr;
     GameListModel *m_model = nullptr;
-    QSortFilterProxyModel *m_proxy = nullptr;
+    GameFilterProxy *m_proxy = nullptr;
+    QWidget *m_filterBar = nullptr;
+    QLabel *m_filterLabel = nullptr;
+    QToolButton *m_filterClear = nullptr;
+    bool m_reloading = false;
+    int m_reloadCurrent = -1;
     std::shared_ptr<const mbc::pgn::PgnIndex> m_index;
     int m_current = -1;
     bool m_loading = false;

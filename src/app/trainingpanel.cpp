@@ -30,6 +30,7 @@ TrainingPanel::TrainingPanel(Trainer *trainer, QWidget *parent) : QWidget(parent
     m_help->setTextInteractionFlags(Qt::TextSelectableByMouse);
     m_progress = new QLabel(this);
     m_progress->setWordWrap(true);
+    m_progress->setTextFormat(Qt::RichText);
 
     m_hint = new QPushButton(this);
     m_solution = new QPushButton(this);

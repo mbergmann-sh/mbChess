@@ -9,6 +9,6 @@ CONFIG  += staticlib
 QT       = core
 DESTDIR  = $$MBCHESS_LIB_DIR
 
-HEADERS += pgn.h pgnindex.h chessbase.h
-SOURCES += pgn.cpp pgnindex.cpp chessbase.cpp
+HEADERS += pgn.h pgnindex.h pgnedit.h chessbase.h
+SOURCES += pgn.cpp pgnindex.cpp pgnedit.cpp chessbase.cpp
 OTHER_FILES += cbhtables.inc

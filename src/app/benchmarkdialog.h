@@ -9,6 +9,7 @@
 
 class QCheckBox;
 class QLabel;
+class QLineEdit;
 class QListWidget;
 class QPushButton;
 class QSpinBox;
@@ -17,7 +18,8 @@ class BenchmarkDialog : public QDialog
 {
     Q_OBJECT
 public:
-    explicit BenchmarkDialog(QWidget *parent = nullptr);
+    // tournament: menu Play > Engine tournament (name, Chess960, PGN file of its own)
+    explicit BenchmarkDialog(QWidget *parent = nullptr, bool tournament = false);
 
     BenchmarkSettings settings() const;
     void accept() override;
@@ -44,5 +46,9 @@ private:
     QCheckBox *m_follow = nullptr;
     QCheckBox *m_showResults = nullptr;
     QLabel *m_estimate = nullptr;
+    bool m_tournament = false;
+    QLineEdit *m_title = nullptr;
+    QCheckBox *m_chess960 = nullptr;
+    QLabel *m_pgnLabel = nullptr;
     QPushButton *m_startButton = nullptr;
 };

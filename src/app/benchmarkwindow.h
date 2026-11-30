@@ -9,6 +9,7 @@
 
 class QLabel;
 class QPushButton;
+class QTableWidget;
 class QTreeWidget;
 
 class BenchmarkWindow : public QWidget
@@ -34,6 +35,8 @@ private:
     QLabel *m_gamesLabel = nullptr;
     QTreeWidget *m_standings = nullptr;
     QTreeWidget *m_games = nullptr;
+    QLabel *m_crossLabel = nullptr;
+    QTableWidget *m_cross = nullptr;     // crosstable: results of each pairing
     QPushButton *m_saveButton = nullptr;
     QPushButton *m_closeButton = nullptr;
     int m_status = 0; // 0 running, 1 finished, 2 cancelled

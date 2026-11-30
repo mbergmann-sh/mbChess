@@ -12,7 +12,7 @@
 var TEXTS = {
     de: {
         welcome: "<h2>Willkommen bei mb-Chess,</h2>"
-               + "<p>dem vielseitigen Schachprogramm für Windows, Linux, MacOS und Android.</p>"
+               + "<p>dem vielseitigen Schachprogramm für Windows 10/11, Linux, macOS, Raspberry Pi und Android.</p>"
                + "<p>Dieser Assistent installiert mbChess @VERSION@ auf Ihrem Computer. "
                + "Auf Wunsch werden auch die mitgelieferten UCI-Schach-Engines und das Handbuch (PDF) installiert.</p>"
                + "<p>mbChess ist freie Software unter der GNU General Public License, Version 3 oder später. "
@@ -24,7 +24,7 @@ var TEXTS = {
     },
     en: {
         welcome: "<h2>Welcome to mb-Chess,</h2>"
-               + "<p>the versatile chess program for Windows, Linux, MacOS and Android.</p>"
+               + "<p>the versatile chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android.</p>"
                + "<p>This wizard installs mbChess @VERSION@ on your computer. "
                + "If you like, it also installs the bundled UCI chess engines and the manual (PDF).</p>"
                + "<p>mbChess is free software under the GNU General Public License, version 3 or later. "

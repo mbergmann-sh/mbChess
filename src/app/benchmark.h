@@ -29,6 +29,13 @@ struct BenchmarkSettings
     QString gaviotaPath;             // Gaviota folder (Texel), empty: none
     bool followOnBoard = true;       // show the running game on the main board (not used by the runner)
     bool showResultsAtEnd = true;    // open the results window after a complete run (not used by the runner)
+    // Engine tournament (menu Play): a name of its own, Chess960 start positions (the same
+    // for both colours of a pairing) instead of the 12 openings, every game appended to a
+    // PGN file as soon as it ends.
+    bool tournament = false;
+    QString title;
+    bool chess960 = false;
+    QString pgnFile;
 };
 
 struct BenchmarkGame
@@ -39,6 +46,7 @@ struct BenchmarkGame
     QString reason;                  // "Checkmate", "Time forfeit", ...
     QString opening;                 // name of the start line
     int plies = 0;
+    int round = 0;                   // round of the round robin (from 1)
     qint64 durationMs = 0;           // wall clock time of the game
     qint64 thinkMs[2] = { 0, 0 };    // time used by White, Black
     int moves[2] = { 0, 0 };         // moves played by White, Black (without the opening)
@@ -99,7 +107,8 @@ private:
     {
         int white;
         int black;
-        int opening;
+        int opening;                 // index of the opening, or the Chess960 start position
+        int round;
     };
     struct Player
     {

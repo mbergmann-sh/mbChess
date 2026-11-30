@@ -7,6 +7,7 @@
 #include <chesscore/position.h>
 
 #include <QtTest>
+#include <QSet>
 
 using namespace mbc;
 
@@ -81,6 +82,55 @@ private slots:
         QTest::newRow("pos6 d1") << pos6 << 1 << quint64(46);
         QTest::newRow("pos6 d2") << pos6 << 2 << quint64(2079);
         QTest::newRow("pos6 d3") << pos6 << 3 << quint64(89890);
+
+        // Chess960 (Shredder-FEN castling letters), Chess Programming Wiki "Chess960 Perft Results"
+        const QString c1 = QStringLiteral("bqnb1rkr/pp3ppp/3ppn2/2p5/5P2/P2P4/NPP1P1PP/BQ1BNRKR w HFhf - 2 9");
+        QTest::newRow("960 #1 d1") << c1 << 1 << quint64(21);
+        QTest::newRow("960 #1 d2") << c1 << 2 << quint64(528);
+        QTest::newRow("960 #1 d3") << c1 << 3 << quint64(12189);
+        QTest::newRow("960 #1 d4") << c1 << 4 << quint64(326672);
+        const QString c2 = QStringLiteral("2nnrbkr/p1qppppp/8/1ppb4/6PP/3PP3/PPP2P2/BQNNRBKR w HEhe - 1 9");
+        QTest::newRow("960 #2 d1") << c2 << 1 << quint64(21);
+        QTest::newRow("960 #2 d2") << c2 << 2 << quint64(807);
+        QTest::newRow("960 #2 d3") << c2 << 3 << quint64(18002);
+        QTest::newRow("960 #2 d4") << c2 << 4 << quint64(667366);
+        const QString c3 = QStringLiteral("b1q1rrkb/pppppppp/3nn3/8/P7/1PPP4/4PPPP/BQNNRKRB w GE - 1 9");
+        QTest::newRow("960 #3 d1") << c3 << 1 << quint64(20);
+        QTest::newRow("960 #3 d2") << c3 << 2 << quint64(479);
+        QTest::newRow("960 #3 d3") << c3 << 3 << quint64(10471);
+        QTest::newRow("960 #3 d4") << c3 << 4 << quint64(273318);
+    }
+
+    void chess960Start()
+    {
+        // number 518 is the normal start position
+        Position p = Position::chess960Start(518);
+        QCOMPARE(p.toFen().section(QLatin1Char(' '), 0, 0),
+                 QString::fromLatin1(Position::StartFen).section(QLatin1Char(' '), 0, 0));
+        QVERIFY(p.isChess960());
+        QCOMPARE(Position::chess960Number(p), 518);
+        // all 960 positions are different and legal, castling both sides
+        QSet<QString> seen;
+        for (int n = 0; n < 960; ++n) {
+            const Position s = Position::chess960Start(n);
+            QCOMPARE(s.castlingRights(), int(AllCastling));
+            seen.insert(s.toFen());
+        }
+        QCOMPARE(seen.size(), 960);
+        // castling as "king takes rook", O-O in SAN
+        Position q;
+        QVERIFY(q.setFromFen(QStringLiteral("1r2k2r/8/8/8/8/8/8/1R2K1R1 w GBhb - 0 1")));
+        QVERIFY(q.isChess960());
+        const Move oo = parseUci(q, QStringLiteral("e1g1"));
+        QVERIFY(oo.isCastling());
+        QCOMPARE(toSan(q, oo), QStringLiteral("O-O"));
+        Position after = q.after(oo);
+        QCOMPARE(after.pieceAt(6), WhiteKing);
+        QCOMPARE(after.pieceAt(5), WhiteRook);
+        QCOMPARE(after.toFen(), QStringLiteral("1r2k2r/8/8/8/8/8/8/1R3RK1 b kq - 1 1"));
+        const Move ooo = parseSan(q, QStringLiteral("O-O-O"));
+        QCOMPARE(toUci(ooo), QStringLiteral("e1b1"));
+        QCOMPARE(q.after(ooo).toFen(), QStringLiteral("1r2k2r/8/8/8/8/8/8/2KR2R1 b kq - 1 1"));
     }
 
     void perft()

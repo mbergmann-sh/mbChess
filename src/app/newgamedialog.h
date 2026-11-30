@@ -4,6 +4,8 @@
 
 #include "chessclock.h"
 
+#include <chesscore/position.h>
+
 #include <QDialog>
 #include <QMap>
 
@@ -37,6 +39,9 @@ struct GameSettings
     int hashMb = 128;
     TimeControl timeControl;
     bool autoQueen = false;   // promote to a queen without asking
+    // Chess960 (Fischer random): the pieces of the back rank are shuffled.
+    bool chess960 = false;
+    int chess960Number = -1;  // 0..959, -1: random
     // Opening book of mbChess (PolyGlot .bin): the engine's first moves come from it.
     bool useBook = true;
     QString bookFile;         // empty: the built-in book
@@ -97,6 +102,10 @@ public:
     void setEngineVsEngine();
     // Preselects a game against the engine (menu Play > Game with tutor).
     void setAgainstEngine();
+    // Preselects Chess960 (menu Play > Chess960).
+    void setChess960();
+    // The start position: Chess960 (chosen or random) or the normal one.
+    mbc::Position startPosition() const;
 
     struct Level { int elo; const char *name; };
     static const Level kLevels[];
@@ -130,6 +139,8 @@ private:
     QCheckBox *m_autoQueen;
     QCheckBox *m_ponder;
     QCheckBox *m_fromPosition;
+    QCheckBox *m_chess960 = nullptr;
+    QSpinBox *m_chess960Number = nullptr;
     QCheckBox *m_useBook;
     QComboBox *m_bookCombo;
     QSpinBox *m_bookDepth;

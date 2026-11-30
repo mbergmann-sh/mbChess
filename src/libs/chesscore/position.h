@@ -34,6 +34,21 @@ public:
     int fullmoveNumber() const { return m_fullmove; }
     std::uint64_t hash() const { return m_hash; }
 
+    // Chess960 (Fischer random): king and rooks start anywhere on the back rank. Castling
+    // moves then go "king takes own rook" (UCI_Chess960: e.g. b1a1); in normal chess they
+    // go to g1/c1. setFromFen() switches it on for FENs only Chess960 allows (Shredder or
+    // X-FEN castling letters, king/rooks off e/a/h); for 960 positions that look normal,
+    // call setChess960(true).
+    bool isChess960() const { return m_chess960; }
+    void setChess960(bool on);
+    // Start position number 0..959 (518 = normal chess); -1: random.
+    static Position chess960Start(int number = -1);
+    static int chess960Number(const Position &pos); // -1 if pos is not a 960 start position
+    // Castling: where king and rook start and end (from the move's flag and the side to move).
+    int castlingRookSquare(Move m) const;
+    int castlingKingTarget(Move m) const;
+    int castlingRookTarget(Move m) const;
+
     Bitboard pieces(Color c, PieceType t) const { return m_bb[makePiece(c, t)]; }
     Bitboard occupancy(Color c) const { return m_occ[c]; }
     Bitboard occupancy() const { return m_occ[White] | m_occ[Black]; }
@@ -94,6 +109,10 @@ private:
     int m_halfmove = 0;
     int m_fullmove = 1;
     std::uint64_t m_hash = 0;
+    bool m_chess960 = false;
+    std::int8_t m_castleKing[2] = { 4, 60 };              // king start square (White, Black)
+    std::int8_t m_castleRook[4] = { 7, 0, 63, 56 };       // rook of K, Q, k, q
+    int castlingKeep(int sq) const;                       // rights that survive a move touching sq
 };
 
 // Counts leaf nodes of the legal move tree (for testing the move generator).

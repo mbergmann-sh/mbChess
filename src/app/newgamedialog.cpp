@@ -99,6 +99,8 @@ GameSettings GameSettings::load()
     g.timeControl.baseMs = s.value(QStringLiteral("game/timeBaseMs"), 300000).toLongLong();
     g.timeControl.incrementMs = s.value(QStringLiteral("game/timeIncMs"), 3000).toLongLong();
     g.autoQueen = s.value(QStringLiteral("game/autoQueen"), false).toBool();
+    g.chess960 = s.value(QStringLiteral("game/chess960"), false).toBool();
+    g.chess960Number = qBound(-1, s.value(QStringLiteral("game/chess960Number"), -1).toInt(), 959);
     g.useBook = s.value(QStringLiteral("book/use"), true).toBool();
     g.bookFile = s.value(QStringLiteral("book/file")).toString();
     g.bookDepth = qBound(1, s.value(QStringLiteral("book/depth"), 12).toInt(), 60);
@@ -124,6 +126,8 @@ void GameSettings::save() const
     s.setValue(QStringLiteral("game/timeBaseMs"), timeControl.baseMs);
     s.setValue(QStringLiteral("game/timeIncMs"), timeControl.incrementMs);
     s.setValue(QStringLiteral("game/autoQueen"), autoQueen);
+    s.setValue(QStringLiteral("game/chess960"), chess960);
+    s.setValue(QStringLiteral("game/chess960Number"), chess960Number);
     s.setValue(QStringLiteral("book/use"), useBook);
     s.setValue(QStringLiteral("book/file"), bookFile);
     s.setValue(QStringLiteral("book/depth"), bookDepth);
@@ -256,6 +260,32 @@ NewGameDialog::NewGameDialog(const GameSettings &settings, QWidget *parent)
     m_fromPosition->setToolTip(tr("Off: the game starts from the initial position."));
     m_fromPosition->setVisible(false);
     form->addRow(QString(), m_fromPosition);
+
+    // Chess960
+    {
+        auto *row = new QWidget(this);
+        auto *h = new QHBoxLayout(row);
+        h->setContentsMargins(0, 0, 0, 0);
+        m_chess960 = new QCheckBox(tr("Chess&960 (Fischer random), start position no."), row);
+        m_chess960->setToolTip(tr("The pieces of the back rank stand in one of 960 shuffled orders (the same for "
+                                  "both sides). Castling: the king goes to g1 or c1 and the rook next to it, as in "
+                                  "normal chess; drag the king onto its own rook or onto the target square."));
+        m_chess960Number = new QSpinBox(row);
+        m_chess960Number->setRange(-1, 959);
+        m_chess960Number->setSpecialValueText(tr("random"));
+        m_chess960->setChecked(settings.chess960);
+        m_chess960Number->setValue(settings.chess960Number);
+        h->addWidget(m_chess960);
+        h->addWidget(m_chess960Number);
+        h->addStretch();
+        form->addRow(QString(), row);
+        auto sync = [this] {
+            m_chess960Number->setEnabled(m_chess960->isChecked());
+            m_fromPosition->setEnabled(!m_chess960->isChecked());
+        };
+        connect(m_chess960, &QCheckBox::toggled, this, sync);
+        sync();
+    }
 
     // Opening books and chessbooks
     auto *bookBox = new QGroupBox(tr("Opening book and chessbooks"), this);
@@ -467,6 +497,18 @@ void NewGameDialog::browseEngine()
         selectEngine(file);
 }
 
+void NewGameDialog::setChess960()
+{
+    m_chess960->setChecked(true);
+}
+
+mbc::Position NewGameDialog::startPosition() const
+{
+    if (m_chess960->isChecked())
+        return mbc::Position::chess960Start(m_chess960Number->value());
+    return mbc::Position::startPosition();
+}
+
 void NewGameDialog::offerBoardPosition(bool checked)
 {
     m_fromPosition->setVisible(true);
@@ -475,7 +517,7 @@ void NewGameDialog::offerBoardPosition(bool checked)
 
 bool NewGameDialog::fromBoardPosition() const
 {
-    return !m_fromPosition->isHidden() && m_fromPosition->isChecked();
+    return !m_fromPosition->isHidden() && m_fromPosition->isChecked() && !m_chess960->isChecked();
 }
 
 void NewGameDialog::accept()
@@ -525,6 +567,8 @@ GameSettings NewGameDialog::settings() const
     g.hashMb = m_hash->value();
     g.timeControl = TimeControl::fromPgnTag(m_time->currentData().toString());
     g.autoQueen = m_autoQueen->isChecked();
+    g.chess960 = m_chess960->isChecked();
+    g.chess960Number = m_chess960Number->value();
     g.useBook = m_useBook->isChecked();
     g.bookFile = m_bookCombo->currentData().toString();
     g.bookDepth = m_bookDepth->value();

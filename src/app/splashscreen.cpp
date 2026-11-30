@@ -59,12 +59,13 @@ SplashScreen::SplashScreen()
     sub.setPixelSize(15);
     p.setFont(sub);
     p.setPen(QColor(0xd6, 0xdd, 0xe4));
-    p.drawText(QRect(x, 100, kWidth - x - 20, 44), Qt::AlignLeft | Qt::TextWordWrap,
-               tr("The versatile chess program for Windows, Linux, macOS and Android"));
+    // room for three lines: the platform list is long in German
+    p.drawText(QRect(x, 100, kWidth - x - 20, 58), Qt::AlignLeft | Qt::TextWordWrap,
+               tr("The versatile chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android"));
     p.setPen(QColor(0xa9, 0xb7, 0xc4));
-    p.drawText(QRect(x, 156, kWidth - x - 20, 22), Qt::AlignLeft,
+    p.drawText(QRect(x, 166, kWidth - x - 20, 22), Qt::AlignLeft,
                tr("Version %1 \"%2\"").arg(QApplication::applicationVersion(), QStringLiteral(MBCHESS_CODENAME)));
-    p.drawText(QRect(x, 178, kWidth - x - 20, 22), Qt::AlignLeft,
+    p.drawText(QRect(x, 188, kWidth - x - 20, 22), Qt::AlignLeft,
                QStringLiteral("© Michael Bergmann 2026"));
     p.end();
     setPixmap(pm);

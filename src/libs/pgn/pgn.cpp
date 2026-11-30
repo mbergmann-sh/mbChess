@@ -68,6 +68,10 @@ struct GameBuilder
                 start = Position::startPosition();
             }
         }
+        // Chess960: [Variant "Chess960"] (also "Fischerandom", "chess 960" ...)
+        const QString variant = tags.value(QStringLiteral("Variant")).toLower().remove(QLatin1Char(' '));
+        if (variant.contains(QLatin1String("960")) || variant.startsWith(QLatin1String("fischer")))
+            start.setChess960(true);
         game.reset(start);
         for (auto it = tags.constBegin(); it != tags.constEnd(); ++it)
             if (it.key() != QLatin1String("FEN") && it.key() != QLatin1String("SetUp"))
@@ -200,7 +204,9 @@ QString write(const Game &game)
     tags.remove(QStringLiteral("SetUp"));
     tags.remove(QStringLiteral("FEN"));
     const Position &start = game.startPosition();
-    if (start.toFen() != QLatin1String(Position::StartFen)) {
+    if (start.isChess960() && !tags.contains(QStringLiteral("Variant")))
+        tags.insert(QStringLiteral("Variant"), QStringLiteral("Chess960"));
+    if (start.toFen() != QLatin1String(Position::StartFen) || start.isChess960()) {
         out += QStringLiteral("[SetUp \"1\"]\n");
         out += QStringLiteral("[FEN \"%1\"]\n").arg(start.toFen());
     }
@@ -488,6 +494,60 @@ QString commentText(const QString &comment)
     QString s = comment;
     s.remove(rx);
     return s.simplified();
+}
+
+QString removeCommentGraphics(const QString &comment)
+{
+    if (!comment.contains(QLatin1String("[%")))
+        return comment;
+    static const QRegularExpression rx(QStringLiteral("\\s*\\[%(csl|cal)\\s+[^\\]]*\\]"));
+    QString s = comment;
+    s.remove(rx);
+    return s.trimmed();
+}
+
+QString toggleCommentMark(const QString &comment, int from, int to, QChar color)
+{
+    if (from < 0 || from > 63 || to < 0 || to > 63)
+        return comment;
+    CommentGraphics g = commentGraphics(comment);
+    color = color.toUpper();
+    const bool arrow = from != to;
+    QVector<Mark> &list = arrow ? g.arrows : g.squares;
+    bool found = false;
+    for (int i = 0; i < list.size(); ++i) {
+        if (list[i].square != from || (arrow && list[i].to != to))
+            continue;
+        found = true;
+        if (list[i].color == color)
+            list.removeAt(i);
+        else
+            list[i].color = color;
+        break;
+    }
+    if (!found) {
+        Mark m;
+        m.square = from;
+        m.to = arrow ? to : -1;
+        m.color = color;
+        list.append(m);
+    }
+    QStringList cmds;
+    auto sq = [](int s) { return QString(QChar('a' + s % 8)) + QChar('1' + s / 8); };
+    QStringList items;
+    for (const Mark &m : g.squares)
+        items << QString(m.color) + sq(m.square);
+    if (!items.isEmpty())
+        cmds << QStringLiteral("[%csl ") + items.join(QLatin1Char(',')) + QLatin1Char(']');
+    items.clear();
+    for (const Mark &m : g.arrows)
+        items << QString(m.color) + sq(m.square) + sq(m.to);
+    if (!items.isEmpty())
+        cmds << QStringLiteral("[%cal ") + items.join(QLatin1Char(',')) + QLatin1Char(']');
+    const QString rest = removeCommentGraphics(comment);
+    if (!rest.isEmpty())
+        cmds << rest;
+    return cmds.join(QLatin1Char(' '));
 }
 
 bool readFile(const QString &fileName, QVector<Game> *games, QString *error)

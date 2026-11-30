@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// mbChess - looks on the download page whether there is a newer version.
+#include "updatecheck.h"
+
+#include "betaexpiry.h"
+#include "languagemanager.h"
+
+#include <QApplication>
+#include <QDate>
+#include <QDesktopServices>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QMessageBox>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QPointer>
+#include <QPushButton>
+#include <QSettings>
+#include <QUrl>
+#include <QVersionNumber>
+
+#ifndef MBCHESS_VERSION
+#define MBCHESS_VERSION "0.0.0"
+#endif
+
+namespace updatecheck {
+
+namespace {
+
+const char *platformName()
+{
+#if defined(Q_OS_ANDROID)
+    return "android";
+#elif defined(Q_OS_WIN)
+    return "windows";
+#elif defined(Q_OS_MACOS)
+    return "macos";
+#else
+    return "linux";
+#endif
+}
+
+// The page itself (for the browser) and its version.php
+QString pageUrl()
+{
+    QString url = beta::downloadUrl().trimmed();
+    if (url.endsWith(QLatin1String("/index.php")))
+        url.chop(int(qstrlen("index.php")));
+    return url;
+}
+
+QUrl versionUrl()
+{
+    QString url = pageUrl();
+    if (!url.endsWith(QLatin1Char('/')))
+        url += QLatin1Char('/');
+    return QUrl(url + QLatin1String("version.php"));
+}
+
+void showNewer(QWidget *parent, const QString &version, const QString &date)
+{
+    QMessageBox box(QMessageBox::Information, QApplication::translate("UpdateCheck", "New version"),
+                    QApplication::translate("UpdateCheck", "mbChess %1 is available (you have %2).")
+                        .arg(version, QStringLiteral(MBCHESS_VERSION)),
+                    QMessageBox::NoButton, parent);
+    if (!date.isEmpty()) {
+        const QDate d = QDate::fromString(date, Qt::ISODate);
+        box.setInformativeText(QApplication::translate("UpdateCheck", "Published on %1.")
+                                   .arg(QLocale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English).toString(d, QLocale::ShortFormat)));
+    }
+    QPushButton *open = box.addButton(QApplication::translate("UpdateCheck", "Open the download page"),
+                                      QMessageBox::AcceptRole);
+    box.addButton(QApplication::translate("UpdateCheck", "Later"), QMessageBox::RejectRole);
+    box.exec();
+    if (box.clickedButton() == open)
+        QDesktopServices::openUrl(QUrl(pageUrl()));
+}
+
+void run(QWidget *parent, bool quiet)
+{
+    auto *nam = new QNetworkAccessManager(parent);
+    QNetworkRequest request(versionUrl());
+    request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("mbChess/" MBCHESS_VERSION));
+    request.setTransferTimeout(15000);
+    QNetworkReply *reply = nam->get(request);
+    QPointer<QWidget> guard(parent);
+    QObject::connect(reply, &QNetworkReply::finished, nam, [=] {
+        reply->deleteLater();
+        nam->deleteLater();
+        if (!guard)
+            return;
+        const QString title = QApplication::translate("UpdateCheck", "Check for updates");
+        if (reply->error() != QNetworkReply::NoError) {
+            if (!quiet)
+                QMessageBox::warning(parent, title,
+                                     QApplication::translate("UpdateCheck", "The download page could not be reached:\n%1")
+                                         .arg(reply->errorString()));
+            return;
+        }
+        const QJsonObject p = QJsonDocument::fromJson(reply->readAll())
+                                  .object().value(QLatin1String("platforms")).toObject()
+                                  .value(QLatin1String(platformName())).toObject();
+        const QString version = p.value(QLatin1String("version")).toString();
+        const QString date = p.value(QLatin1String("date")).toString();
+        QSettings s;
+        s.setValue(QStringLiteral("update/lastCheck"), QDate::currentDate());
+        if (version.isEmpty()) {
+            if (!quiet)
+                QMessageBox::information(parent, title,
+                                         QApplication::translate("UpdateCheck", "The download page has no version "
+                                                                                "for this system yet."));
+            return;
+        }
+        if (!isNewer(version, QStringLiteral(MBCHESS_VERSION))) {
+            if (!quiet)
+                QMessageBox::information(parent, title,
+                                         QApplication::translate("UpdateCheck", "mbChess %1 is the newest version.")
+                                             .arg(QStringLiteral(MBCHESS_VERSION)));
+            return;
+        }
+        if (quiet && s.value(QStringLiteral("update/reported")).toString() == version)
+            return; // already said at an earlier start
+        s.setValue(QStringLiteral("update/reported"), version);
+        showNewer(parent, version, date);
+    });
+}
+
+} // namespace
+
+bool isAvailable() { return !beta::downloadUrl().trimmed().isEmpty(); }
+
+bool checkAtStartup() { return QSettings().value(QStringLiteral("update/check"), true).toBool(); }
+
+void setCheckAtStartup(bool on) { QSettings().setValue(QStringLiteral("update/check"), on); }
+
+void checkQuietly(QWidget *parent)
+{
+    if (!isAvailable() || !checkAtStartup())
+        return;
+    if (QSettings().value(QStringLiteral("update/lastCheck")).toDate() == QDate::currentDate())
+        return; // once a day is enough
+    run(parent, true);
+}
+
+void checkNow(QWidget *parent)
+{
+    if (!isAvailable()) {
+        QMessageBox::information(parent, QApplication::translate("UpdateCheck", "Check for updates"),
+                                 QApplication::translate("UpdateCheck", "This build has no download address "
+                                                                        "(MBCHESS_BETA_URL in common.pri)."));
+        return;
+    }
+    run(parent, false);
+}
+
+bool isNewer(const QString &remote, const QString &local)
+{
+    return QVersionNumber::compare(QVersionNumber::fromString(remote), QVersionNumber::fromString(local)) > 0;
+}
+
+} // namespace updatecheck

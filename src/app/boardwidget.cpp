@@ -5,6 +5,7 @@
 
 #include <compat/compat.h>
 
+#include <algorithm>
 #include <QApplication>
 #include <QDrag>
 #include <QDragEnterEvent>
@@ -177,6 +178,27 @@ void BoardWidget::setEditMode(bool on)
     clearSelection();
 }
 
+void BoardWidget::setAnnotations(const QVector<QPair<int, QColor>> &squares,
+                                 const QVector<QPair<QPair<int, int>, QColor>> &arrows)
+{
+    QVector<Arrow> a;
+    for (const auto &x : arrows)
+        a.append({ x.first.first, x.first.second, x.second, false });
+    if (squares.isEmpty() && a.isEmpty() && m_annSquares.isEmpty() && m_annArrows.isEmpty())
+        return;
+    m_annSquares = squares;
+    m_annArrows = a;
+    update();
+}
+
+void BoardWidget::setBlind(bool on)
+{
+    if (m_blind == on)
+        return;
+    m_blind = on;
+    update();
+}
+
 void BoardWidget::setSquareMode(bool on)
 {
     m_squareMode = on;
@@ -265,13 +287,13 @@ void BoardWidget::animateMove(const Position &before, Move move, int ms)
         return;
     }
     m_slides.clear();
-    m_slides.append({ move.from(), move.to(), before.pieceAt(move.from()) });
     if (move.isCastling() && before.isLegal(move)) {
-        const int rank = move.from() / 8;
-        if (move.flag() == Move::CastleKingSide)
-            m_slides.append({ rank * 8 + 7, rank * 8 + 5, before.pieceAt(rank * 8 + 7) });
-        else
-            m_slides.append({ rank * 8, rank * 8 + 3, before.pieceAt(rank * 8) });
+        // also Chess960: king and rook from wherever they stand to g/f (c/d)
+        const int rookFrom = before.castlingRookSquare(move);
+        m_slides.append({ move.from(), before.castlingKingTarget(move), before.pieceAt(move.from()) });
+        m_slides.append({ rookFrom, before.castlingRookTarget(move), before.pieceAt(rookFrom) });
+    } else {
+        m_slides.append({ move.from(), move.to(), before.pieceAt(move.from()) });
     }
     m_capturedSquare = move.to();
     m_captured = before.pieceAt(move.to());
@@ -701,12 +723,14 @@ void BoardWidget::paintEvent(QPaintEvent *)
             p.fillRect(r, it->color);
         }
     }
+    for (const auto &m : m_annSquares)
+        p.fillRect(squareRect(m.first), m.second);
     // Selected square
     if (m_selected != NoSquare)
         p.fillRect(squareRect(m_selected), kSelected);
 
     // King in check
-    if (m_position.inCheck()) {
+    if (m_position.inCheck() && !m_blind) {
         const QRectF r = squareRect(m_position.kingSquare(m_position.sideToMove()));
         QRadialGradient g(r.center(), r.width() * 0.6);
         g.setColorAt(0.0, QColor(255, 20, 20, 230));
@@ -719,7 +743,7 @@ void BoardWidget::paintEvent(QPaintEvent *)
     const int pieceSize = int(m_squareSize);
     for (int sq = 0; sq < 64; ++sq) {
         const Piece pc = m_position.pieceAt(sq);
-        if (pc == NoPiece || (m_dragging && sq == m_selected) || sq == m_dragSource)
+        if (m_blind || pc == NoPiece || (m_dragging && sq == m_selected) || sq == m_dragSource)
             continue;
         bool sliding = false;
         for (const Slide &s : m_slides)
@@ -729,7 +753,7 @@ void BoardWidget::paintEvent(QPaintEvent *)
         p.drawPixmap(squareRect(sq).topLeft(), piecePixmap(pc, pieceSize));
     }
     // Animation: the captured piece stays until the mover arrives, the movers slide
-    if (!m_slides.isEmpty()) {
+    if (!m_slides.isEmpty() && !m_blind) {
         if (m_captured != NoPiece && m_animProgress < 0.85)
             p.drawPixmap(squareRect(m_capturedSquare).topLeft(), piecePixmap(m_captured, pieceSize));
         for (const Slide &s : m_slides) {
@@ -749,12 +773,22 @@ void BoardWidget::paintEvent(QPaintEvent *)
     }
     for (const Arrow &a : m_arrows)
         drawArrow(p, a);
+    for (const Arrow &a : m_annArrows)
+        drawArrow(p, a);
+    // Right button held: preview of the arrow being drawn
+    if (m_drawFrom != NoSquare && m_drawTo != NoSquare && m_drawTo != m_drawFrom) {
+        QColor c = m_drawColor == QLatin1Char('R') ? QColor(220, 40, 40)
+                 : m_drawColor == QLatin1Char('B') ? QColor(40, 110, 230)
+                 : m_drawColor == QLatin1Char('Y') ? QColor(230, 190, 20) : QColor(30, 160, 60);
+        c.setAlpha(140);
+        drawArrow(p, { m_drawFrom, m_drawTo, c, false });
+    }
 
     // Legal targets of the selected piece
-    if (m_selected != NoSquare) {
+    if (m_selected != NoSquare && !m_blind) {
         p.setPen(Qt::NoPen);
         for (const Move &m : m_selectedMoves) {
-            const QRectF r = squareRect(m.to());
+            const QRectF r = squareRect(m.isCastling() ? m_position.castlingKingTarget(m) : m.to());
             if (m_position.isCapture(m)) {
                 p.setBrush(Qt::NoBrush);
                 p.setPen(QPen(kTargetDot, m_squareSize * 0.08));
@@ -782,11 +816,22 @@ void BoardWidget::paintEvent(QPaintEvent *)
     }
 
     // Dragged piece on top
-    if (m_dragging && m_selected != NoSquare) {
+    if (m_dragging && m_selected != NoSquare && !m_blind) {
         const QPixmap pm = piecePixmap(m_position.pieceAt(m_selected), pieceSize);
         p.drawPixmap(m_dragPos - QPointF(pieceSize / 2.0, pieceSize / 2.0), pm);
     }
     drawBubble(p);
+}
+
+QChar BoardWidget::drawColor(Qt::KeyboardModifiers mods)
+{
+    const bool alt = mods & Qt::AltModifier;
+    const bool red = mods & (Qt::ShiftModifier | Qt::ControlModifier);
+    if (alt && red)
+        return QLatin1Char('Y');
+    if (alt)
+        return QLatin1Char('B');
+    return red ? QLatin1Char('R') : QLatin1Char('G');
 }
 
 bool BoardWidget::canMoveFrom(int sq) const
@@ -817,7 +862,7 @@ void BoardWidget::clearSelection()
 bool BoardWidget::isTarget(int sq) const
 {
     for (const Move &m : m_selectedMoves)
-        if (m.to() == sq)
+        if (m.to() == sq || (m.isCastling() && m_position.castlingKingTarget(m) == sq))
             return true;
     return false;
 }
@@ -828,14 +873,17 @@ void BoardWidget::mousePressEvent(QMouseEvent *event)
         editPress(event);
         return;
     }
+    if (event->button() == Qt::RightButton) {
+        if (!m_squareMode)
+            clearSelection();
+        m_drawFrom = m_drawTo = squareAt(compat::mousePos(event));
+        m_drawColor = drawColor(event->modifiers());
+        return;
+    }
     if (m_squareMode) {
         const int sq = squareAt(compat::mousePos(event));
         if (event->button() == Qt::LeftButton && sq != NoSquare)
             emit squareClicked(sq);
-        return;
-    }
-    if (event->button() == Qt::RightButton) {
-        clearSelection();
         return;
     }
     if (event->button() != Qt::LeftButton)
@@ -867,6 +915,15 @@ void BoardWidget::mouseMoveEvent(QMouseEvent *event)
         return;
     }
     const QPoint pos = compat::mousePos(event);
+    if (m_drawFrom != NoSquare && (event->buttons() & Qt::RightButton)) {
+        const int sq = squareAt(pos);
+        if (sq != NoSquare && sq != m_drawTo) {
+            m_drawTo = sq;
+            m_drawColor = drawColor(event->modifiers());
+            update();
+        }
+        return;
+    }
     if (m_pressed && !m_dragging
         && (pos - m_pressPos).manhattanLength() >= QApplication::startDragDistance()) {
         m_dragging = true;
@@ -889,6 +946,15 @@ void BoardWidget::mouseReleaseEvent(QMouseEvent *event)
 {
     if (m_editMode) {
         editRelease(event);
+        return;
+    }
+    if (event->button() == Qt::RightButton && m_drawFrom != NoSquare) {
+        const int from = m_drawFrom;
+        const int sq = squareAt(compat::mousePos(event));
+        const int to = sq != NoSquare ? sq : m_drawTo;
+        m_drawFrom = m_drawTo = NoSquare;
+        update();
+        emit annotationDrawn(from, to, drawColor(event->modifiers()));
         return;
     }
     if (event->button() != Qt::LeftButton || !m_pressed)
@@ -916,10 +982,18 @@ void BoardWidget::tryMove(int to, const QPoint &globalPos)
 {
     MoveList candidates;
     for (const Move &m : m_selectedMoves)
-        if (m.to() == to)
+        if (m.to() == to || (m.isCastling() && m_position.castlingKingTarget(m) == to))
             candidates.push_back(m);
     if (candidates.empty())
         return;
+    // Chess960: a normal king move to g1/c1 goes before castling (castle: king onto the rook)
+    bool normal = false;
+    for (const Move &m : candidates)
+        normal = normal || !m.isCastling();
+    if (normal && candidates.size() > 1)
+        candidates.erase(std::remove_if(candidates.begin(), candidates.end(),
+                                        [](const Move &m) { return m.isCastling(); }),
+                         candidates.end());
 
     Move chosen = candidates.front();
     if (candidates.size() > 1) { // promotion

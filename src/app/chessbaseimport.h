@@ -26,5 +26,7 @@ QString cachedPgn(QWidget *parent, const QString &cbhPath);
 // get, and the conversion itself. Thread safe.
 QString cacheFileFor(const QString &cbhPath);
 bool convertToCache(const QString &cbhPath, QString *error);
+// true for such a cache copy (it is not edited: it would be made again from the .cbh).
+bool isCacheFile(const QString &pgnPath);
 
 } // namespace chessbaseimport

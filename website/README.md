@@ -37,7 +37,7 @@ zurückkopiert hast.
 | System  | Datei aus dem Build                                   | Ordner auf dem Server |
 |---------|-------------------------------------------------------|-----------------------|
 | Windows | `install/output/mbChess-<Version>-Setup-de.exe` und `-en.exe` | `builds/windows/` |
-| Linux   | `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`, `mbchess_<Version>~<System>_amd64.deb` | `builds/linux/` |
+| Linux   | `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`, `mbchess_<Version>~<System>_amd64.deb` (Raspberry Pi: `-aarch64.tar.gz`, `_arm64.deb`) | `builds/linux/` |
 | macOS   | `install/output/mbChess-<Version>-macos10.15-x86_64.dmg` | `builds/macos/` |
 | Android | die signierte `.apk` (sobald der Android-Build fertig ist) | `builds/android/` |
 
@@ -61,6 +61,15 @@ unberührt.
   über alle Versionen weiter.
 - Erlaubte Endungen: zip, exe, msi, 7z, AppImage, apk, deb, dmg, pkg, tar.gz, tar.xz, tgz
   (in `config.php` änderbar). Andere Dateien werden ignoriert.
+
+## Update-Suche im Programm
+
+mbChess fragt (Hilfe > Nach Updates suchen, sonst einmal am Tag beim Start) `version.php` ab.
+Die Datei liefert je System die Versionsnummer des neuesten Builds als JSON, aus dem Dateinamen.
+Bei **festen Namen** ohne Versionsnummer schreiben Sie die Version in
+`builds/<system>/version.txt` (z. B. `0.1.51`). Damit ein Build die Seite kennt, setzen Sie in
+`common.pri` die Adresse: `MBCHESS_BETA_URL = https://example.org/mbchess-beta/` (oder beim
+Bauen `qmake MBCHESS_BETA_URL=...`). Ohne Adresse sucht das Programm nicht nach Updates.
 
 ## Zähler
 

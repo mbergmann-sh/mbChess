@@ -570,7 +570,7 @@ QString OnlineController::lanInvitation(const net::LanSession *lan, QString *sub
               "1. Start mbChess and choose menu Online > Join a game of another mbChess.\n"
               "2. Enter address %2, port %3 and the join code %4.\n\n"
               "In the same WLAN mbChess also finds my game in the list by itself.\n\n"
-              "mbChess, the free chess program for Windows, Linux and macOS: %5\n\n"
+              "mbChess, the free chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android: %5\n\n"
               "See you on the board!\n")
         .arg(lan->userName(), address)
         .arg(lan->port())
@@ -612,7 +612,7 @@ void OnlineController::inviteByMail()
                   "1. Log in on www.freechess.org (as a guest is fine), with mbChess (menu Online > FICS) "
                   "or another chess program, server freechess.org, port 5000.\n"
                   "2. Type this command:  match %1 %2 %3\n\n"
-                  "mbChess, the free chess program for Windows, Linux and macOS: %4\n\n"
+                  "mbChess, the free chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android: %4\n\n"
                   "See you on the board!\n")
                    .arg(me).arg(p.minutes).arg(p.incrementSec).arg(downloadPage());
     } else if (auto *lichess = qobject_cast<net::LichessClient *>(m_session.data())) {
@@ -621,7 +621,7 @@ void OnlineController::inviteByMail()
                   "let's play a game of chess on Lichess. My name there is \"%1\".\n\n"
                   "Open this link, log in (a Lichess account is free) and send me the challenge:\n%2\n\n"
                   "Or, with mbChess: menu Online > Lichess, opponent \"%1\", Look for a game.\n\n"
-                  "mbChess, the free chess program for Windows, Linux and macOS: %3\n\n"
+                  "mbChess, the free chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android: %3\n\n"
                   "See you on the board!\n")
                    .arg(me, lichess->challengeLink().toString(), downloadPage());
     }

@@ -36,6 +36,7 @@
 | Tarrasch Toy Engine 0.908 | Bill Forster | MIT |
 | Crafty 25.2 (nicht enthalten, beim Bauen geladen) | Robert Hyatt | nur privater Gebrauch, keine Weitergabe |
 | Gaviota-Tablebases, Probecode (`src/libs/gaviota/gtb/`, mit LZMA, zlib, LZF, Huffman) | Miguel A. Ballicora (LZMA: Igor Pavlov, zlib: Jean-loup Gailly und Mark Adler, LZF: Marc Lehmann) | MIT (LZMA: Public Domain, zlib: zlib-Lizenz, LZF: BSD-2-Clause) |
+| Fathom, Syzygy-Probecode in mbChess selbst (`src/libs/syzygy/fathom/`, aus Patricia 5.1) | Ronald de Man, basil00, Jon Dart | MIT |
 | Syzygy-Endspiel-Datenbanken (nicht enthalten, lädt der Benutzer im Programm herunter, Server lichess.org bzw. sesse.net) | Ronald de Man (Format und Generator) | frei verfügbar |
 
 ## About-Bild / About picture

@@ -115,7 +115,11 @@ private:
     void benchmarkGameFinished(const BenchmarkGame &game);
 
     // Game flow
-    void newGameDialog(bool engineVsEngine = false, bool againstEngine = false);
+    void newGameDialog(bool engineVsEngine = false, bool againstEngine = false, bool chess960 = false);
+    void analyseGame();
+    void startTournament();
+    void addPuzzleRatingActions(QMenu *menu);
+    void startBenchmarkOrTournament(bool tournament);
     // Menu Play: the opponents' submenus, filled when they open (engines may have changed)
     void fillOpponentMenu(QMenu *menu, int group);
     void startOpponent(int group, int index);
@@ -204,6 +208,9 @@ private:
     QString manualFile() const;
     void updateView();
     void showCommentGraphics();
+    void showAnnotations();
+    void startOpeningReview(const QString &source, mbc::Color color);
+    void onAnnotationDrawn(int from, int to, QChar color);
     QString statusText() const;
     void restoreWindowState();
     void saveWindowState();
@@ -237,6 +244,10 @@ private:
     QMenu *m_computerMenu = nullptr;
     QMenu *m_characterMenu = nullptr;
     QAction *m_engineVsEngineAction = nullptr;
+    QAction *m_tournamentAction = nullptr;
+    QAction *m_chess960Action = nullptr;
+    QAction *m_gameAnalysisAction = nullptr;
+    class GameAnalyzer *m_gameAnalyzer = nullptr;
     QMenu *m_gameMenu = nullptr;
     QMenu *m_boardMenu = nullptr;
     QMenu *m_viewMenu = nullptr;
@@ -246,6 +257,17 @@ private:
     QActionGroup *m_pieceSetGroup = nullptr;
     QAction *m_effectsAction = nullptr;
     QAction *m_speechAction = nullptr;
+    QAction *m_blindAction = nullptr;
+    QAction *m_updateAction = nullptr;
+    QAction *m_updateAutoAction = nullptr;
+    QMenu *m_exportMenu = nullptr;
+    QAction *m_copyDiagramAction = nullptr;
+    QAction *m_saveDiagramAction = nullptr;
+    QAction *m_exportPdfAction = nullptr;
+    void copyDiagram();
+    void saveDiagram();
+    void exportPdf();
+    void setBlind(bool on);
     SoundPlayer *m_sound = nullptr;
     QMenu *m_voiceMenu = nullptr;
     QActionGroup *m_voiceGroup = nullptr;
@@ -294,6 +316,8 @@ private:
     QDockWidget *m_graphDock = nullptr;
     QDockWidget *m_gameListDock = nullptr;
     GameListWidget *m_gameList = nullptr;
+    class DatabaseEditor *m_dbEditor = nullptr;
+    QMenu *m_databaseMenu = nullptr;
     QAction *m_prevGameAction = nullptr;
     QMenu *m_engineMenu = nullptr;
     QMenu *m_trainingMenu = nullptr;
@@ -306,6 +330,10 @@ private:
     QMenu *m_resistanceMenu = nullptr;
     QMenu *m_boardTrainingMenu = nullptr;
     Trainer *m_trainer = nullptr;
+    // Right-button drawings that do not go into the game (games against the engine,
+    // training): kept for this position only.
+    QString m_tempGraphics;
+    QString m_tempGraphicsKey;
     Tutor *m_tutor = nullptr;
     QAction *m_tutorGameAction = nullptr;
     QAction *m_ratedGameAction = nullptr;
@@ -332,6 +360,8 @@ private:
     QDockWidget *m_trainingDock = nullptr;
     class OpeningExplainer *m_explainer = nullptr;
     QDockWidget *m_explainDock = nullptr;
+    class OpeningExplorer *m_explorer = nullptr;
+    QDockWidget *m_explorerDock = nullptr;
     QString m_explainSource;          // the repertoire shown with "Explain and play through"
     mbc::Color m_explainColor = mbc::White;
     int m_explainSerial = -1;         // its game on the board (GameManager::gameSerial), -1: none

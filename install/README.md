@@ -49,8 +49,8 @@ nicht versioniert.
 
 ## Der Installer
 
-- Willkommensseite: „Willkommen bei mb-Chess, dem vielseitigen Schachprogramm für Windows, Linux,
-  MacOS und Android“, © Michael Bergmann 2026 und Lizenzhinweis; danach die Lizenzseite (GPL 3,
+- Willkommensseite: „Willkommen bei mb-Chess, dem vielseitigen Schachprogramm für Windows 10/11, Linux,
+  macOS, Raspberry Pi und Android“, © Michael Bergmann 2026 und Lizenzhinweis; danach die Lizenzseite (GPL 3,
   im deutschen Installer mit deutscher Einleitung, dazu die Lizenzen der Engines).
 - Zielordner: `C:\mbChess` (änderbar).
 - Komponenten:

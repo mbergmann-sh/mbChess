@@ -7,7 +7,7 @@ lang: de
 
 # Willkommen bei mbChess
 
-mbChess ist ein freies Schachprogramm für Windows, Linux und macOS (Android folgt). Sie
+mbChess ist ein freies Schachprogramm für Windows 10/11, Linux, macOS, Raspberry Pi und Android. Sie
 können damit gegen starke Schach-Engines und gegen Gegner jeder Spielstärke spielen, mit einem
 Tutor an Ihrer Seite üben, Matt-, Taktik- und Endspielaufgaben lösen, Eröffnungen und das
 Brettsehen trainieren, Partien nachspielen und analysieren, Engines gegeneinander antreten
@@ -111,6 +111,14 @@ noch, wo es die neue Version gibt, und beendet sich.
 Eine neue Version läuft wieder volle sechs Wochen. Einstellungen, Partien, Wertungen und
 Engines bleiben beim Wechsel erhalten. **Hilfe → Über mbChess** zeigt, bis wann Ihre Version
 läuft.
+
+### Nach Updates suchen
+
+Kennt Ihre Version die Adresse der Download-Seite, schaut mbChess einige Sekunden nach dem Start
+einmal am Tag nach, ob es eine neuere Version für Ihr System gibt, und meldet jede neue Version
+einmal, mit einem Knopf zur Download-Seite. **Hilfe → Nach Updates suchen…** fragt sofort nach,
+**Hilfe → Beim Start nach Updates suchen** schaltet die tägliche Suche ab. Übertragen wird dabei
+nur die Anfrage nach der neuesten Versionsnummer.
 
 ## Der Startbildschirm
 
@@ -309,6 +317,39 @@ Dialog „Neue Partie“ für eine eigene Zeitvorgabe.
 **Spielen → Engine gegen Engine …** öffnet „Neue Partie“ mit dem Gegner „Engine gegen Engine“.
 Wählen Sie die beiden Engines und die Bedenkzeit und schauen Sie zu. Für viele Partien unter
 gleichen Bedingungen gibt es den Engine-Benchmark (Kapitel „Engine-Benchmark“).
+
+## Engine-Turnier
+
+**Spielen → Engine-Turnier …** lässt mehrere Engines ein Rundenturnier spielen: jede gegen
+jede, mit denselben Eröffnungen für beide Farben. Geben Sie dem Turnier einen **Namen**, wählen
+Sie die Teilnehmer und die Bedenkzeit wie beim Engine-Benchmark (Kapitel „Engine-Benchmark“).
+Mit **Schach960** spielen die Engines zufällige Chess960-Startstellungen, jede mit beiden
+Farben; dafür taugen nur Engines, die Chess960 beherrschen (Stockfish, Viridithas, Patricia).
+
+Jede fertige Partie speichert mbChess sofort in der Datei `Tournaments/<Name>.pgn` neben dem
+Programm; der Dialog zeigt den genauen Pfad. Die **Turniertabelle** zeigt die Rangliste mit
+Punkten, Sonneborn-Berger-Wertung und einer groben Elo-Schätzung (**Elo +/-**, der Abstand zum
+Durchschnitt der Teilnehmer), darunter die **Kreuztabelle** (Zeile gegen Spalte: 1 gewonnen,
+½ remis, 0 verloren) und alle Partien.
+
+## Chess960
+
+**Spielen → Schach960 (Fischer-Random) …** öffnet „Neue Partie“ mit eingeschaltetem
+**Schach960**. Die Figuren der Grundreihe stehen dann in einer von 960 gemischten Anordnungen,
+für beide Seiten gleich; der König steht immer zwischen den Türmen und die Läufer auf
+verschiedenfarbigen Feldern. Wählen Sie eine **Startstellung Nr.** von 0 bis 959 oder lassen
+Sie „zufällig“ stehen (Nr. 518 ist die normale Grundstellung). Die Nummer steht während der
+Partie in der Statusleiste unter „Eröffnung“.
+
+Rochiert wird wie im normalen Schach: Der König landet auf g1 oder c1 (g8/c8), der Turm direkt
+daneben auf f1 oder d1. Ziehen Sie den König dazu auf das Zielfeld oder auf den eigenen Turm.
+Alle Felder zwischen König, Turm und ihren Zielfeldern müssen frei sein, und der König darf
+nicht durch ein angegriffenes Feld ziehen.
+
+Als Gegner eignen sich Stockfish, Viridithas und Patricia; Fruit, Texel, Toga, Arasan und
+Glaurung können kein Chess960 (mbChess meldet das beim Start). Eröffnungsbücher sind in
+Chess960 aus. Gespeichert wird die Partie mit `[Variant "Chess960"]` und der Startstellung als
+FEN, so dass andere Programme sie richtig lesen.
 
 ## Partie mit Tutor
 
@@ -567,7 +608,8 @@ Bei den Lichess-Aufgaben macht zuerst der Gegner einen Zug; achten Sie darauf, d
 das Matt. Der Gegner verteidigt sich danach immer mit dem Zug, der das Matt am längsten
 hinauszögert. mbChess rechnet jede Stellung selbst exakt nach: Jeder Zug, der in der
 verbleibenden Zugzahl matt setzt, zählt, auch wenn er nicht in der Lösung steht. Ein Zug, der
-nicht rechtzeitig matt setzt, wird abgelehnt („Sf7 setzt nicht rechtzeitig matt“).
+nicht rechtzeitig matt setzt, wird abgelehnt („Sf7 setzt nicht rechtzeitig matt“). Ihre
+Aufgaben-Wertung steht im Abschnitt „Aufgaben-Wertung und Fehler wiederholen“.
 
 ## Taktik
 
@@ -585,6 +627,25 @@ finden Sie den besten Zug und spielen die ganze Kombination; der Gegner antworte
 der Lösung. Es zählt nur der Zug der Lösung (oder ein Zug, der sofort matt setzt). Eine nicht
 gelöste Aufgabe kommt nach drei anderen noch einmal. Der Tipp nennt die Figur und weitere Themen
 der Aufgabe.
+
+## Aufgaben-Wertung und Fehler wiederholen
+
+Bei **Matt finden** und **Taktik** hat jede Lichess-Aufgabe eine Wertung, und Sie bekommen
+eine eigene **Aufgaben-Wertung**. Sie beginnt bei 1500 und ändert sich nach der Elo-Formel:
+Eine gelöste Aufgabe bringt Punkte, umso mehr, je schwerer sie war; ein falscher Zug, ein Tipp
+oder die gezeigte Lösung kostet Punkte. Es zählt nur der erste Versuch an einer Aufgabe. In
+den ersten 30 Aufgaben ändert sich die Wertung schneller (bis zu 40 Punkte), danach um bis zu
+20. Das Trainingsfenster zeigt die Wertung mit der letzten Änderung, etwa „Ihre
+Aufgaben-Wertung: 1479 (−21)“.
+
+- **Aufgaben passend zu meiner Wertung** (in den Menüs Matt finden und Taktik, standardmäßig
+  an): Die nächste Aufgabe ist etwa so schwer wie Ihre Wertung. Aus: Die Aufgaben kommen von
+  leicht nach schwer.
+- **Aufgaben-Wertung zurücksetzen …** beginnt wieder bei 1500; gelöste Aufgaben bleiben gelöst.
+- **Taktik → Fehler wiederholen** sammelt alle Aufgaben, bei denen Sie einen Fehler gemacht
+  oder die Lösung angesehen haben, auch wenn Sie danach gleich zur nächsten Aufgabe gegangen
+  sind. Eine fehlerfrei gelöste Aufgabe verschwindet aus der Liste. Bei Matt finden kommen
+  solche Aufgaben nach drei anderen von selbst wieder.
 
 ## Eröffnungen
 
@@ -606,6 +667,17 @@ andere Fortsetzung, die häufigeren öfter.
 
   Beim Üben spielen Sie die Züge Ihres Repertoires, bis die Linie endet. Ein Zug, der nicht im Repertoire steht, wird
   abgelehnt. Das Menü zeigt, wie viele Linien Sie schon ohne Fehler gespielt haben.
+  - **Fehler wiederholen (… fällig, … insgesamt)** erscheint, sobald Sie in diesem Repertoire
+    einen Fehler gemacht haben (siehe unten).
+- **Repertoire aus eigenen Fehlern**: Jede Stellung, in der Sie beim Üben einen falschen Zug
+  gespielt haben, merkt sich mbChess. Ebenso nach einer Partie gegen den Computer: Haben Sie
+  dort ab dem dritten Zug eines Ihrer Repertoires verlassen, wird die Stellung vorgemerkt, und
+  die Statusleiste sagt es. **Fehler wiederholen** beginnt das Training genau in der fälligen
+  Stellung. Die Stellungen kommen nach dem Prinzip der Lernkartei (Leitner-System) wieder:
+  richtig beantwortet nach 3, dann 7, dann 21 Tagen; nach der vierten richtigen Antwort gilt
+  die Stellung als gelernt. Ein Fehler legt sie zurück ins erste Fach (morgen wieder). Ist nichts
+  fällig, nennt der Menüpunkt den nächsten Termin. **Fehler vergessen** löscht die Liste des
+  Repertoires.
 - **Eigene Repertoires (Ordner) …** öffnet den Ordner `Training/Repertoire` neben dem Programm.
   Legen Sie dort PGN-Dateien mit Ihrem Repertoire ab, gern mit Varianten. Die Angabe
   `[Repertoire "White"]` oder `[Repertoire "Black"]` in der PGN sagt, für welche Seite es ist;
@@ -909,7 +981,15 @@ anderen Partie, einer neuen Stellung), und bietet **Partie speichern…** an.
 PGN-Dateien aus ChessBase, Lichess und vielen Schachkursen enthalten in den Kommentaren Befehle
 für farbige Felder (`[%csl Gd4,Re5]`) und Pfeile (`[%cal Gg1f3]`). mbChess zeichnet sie auf
 das Brett, sobald Sie zu dem Zug gehen (grün, gelb, rot, blau); in der Notation erscheint nur
-der Text. Ein ChessBase-Bewertungsprofil (`[%evp …]`) wird zu den Bewertungen der Hauptvariante
+der Text.
+
+Sie können solche Markierungen auch selbst zeichnen, wie auf Lichess: Mit der **rechten
+Maustaste** auf ein Feld klicken färbt das Feld, mit gedrückter rechter Maustaste zu einem
+anderen Feld ziehen zeichnet einen Pfeil. Ohne Taste wird es grün, mit **Umschalt** (oder
+Strg) rot, mit **Alt** blau, mit **Alt+Umschalt** gelb. Dieselbe Markierung noch einmal
+entfernt sie, eine andere Farbe ersetzt sie. Beim Nachspielen und Analysieren kommen die
+Markierungen in den Kommentar des aktuellen Zugs und werden mit der Partie gespeichert; in einer
+laufenden Partie und im Training sind sie nur Notizen für die aktuelle Stellung. Ein ChessBase-Bewertungsprofil (`[%evp …]`) wird zu den Bewertungen der Hauptvariante
 und damit zum Bewertungsgraphen. Umlaute stimmen auch in älteren Dateien, die nicht in UTF-8,
 sondern im Windows-Zeichensatz gespeichert sind.
 
@@ -923,6 +1003,30 @@ Doppelklick oder Enter lädt eine Partie. **Datei → Vorherige Partie** (Strg+B
 
 Große Dateien (60.000 Partien und mehr) liest mbChess im Hintergrund ein; Sie können
 währenddessen weiterarbeiten.
+
+### Datenbanken bearbeiten
+
+Das Menü **Datei → Datenbank** (und das Kontextmenü der Liste mit der rechten Maustaste):
+
+- **Partie in Datenbank speichern…** hängt die Partie auf dem Brett an eine PGN-Datei an. Sie
+  können eine vorhandene Datei wählen oder einen neuen Namen eingeben; vorgeschlagen wird die
+  geöffnete Datenbank, sonst die zuletzt benutzte.
+- **Änderungen der Partie in die Datenbank zurückschreiben** ersetzt die aus der Liste geladene
+  Partie durch die Partie auf dem Brett, etwa nachdem Sie Kommentare, Varianten oder Pfeile
+  ergänzt haben. mbChess fragt vorher nach und nennt beide Partien.
+- **Markierte Partien löschen** (Taste Entf in der Liste) löscht die ausgewählten Partien. Mit
+  Strg- und Umschalt-Klick markieren Sie mehrere.
+- **Doppelte Partien suchen** findet Partien mit denselben Spielern, demselben Datum, Ergebnis
+  und denselben Zügen. Sie können sie anzeigen lassen oder die überzähligen Kopien gleich löschen;
+  die erste Partie jeder Gruppe bleibt.
+- **Partien mit der Brettstellung suchen** zeigt alle Partien, deren Hauptvariante die Stellung
+  auf dem Brett erreicht, auch über Zugumstellung. Bauen Sie die Stellung dazu vorher auf oder
+  spielen Sie die Züge.
+- **Alle Partien zeigen** hebt eine solche Auswahl wieder auf (ebenso der Knopf über der Liste).
+
+Vor jeder Änderung bleibt die alte Datei als `<Name>.pgn.bak` erhalten. Die PGN-Kopien von
+ChessBase-Datenbanken werden nicht geändert (sie würden neu erstellt); speichern Sie Partien
+daraus in eine eigene PGN-Datenbank.
 
 ## ChessBase-Datenbanken
 
@@ -946,6 +1050,22 @@ als `.cbh`.
 **Datei → Stellung aus FEN setzen** stellt eine Stellung aus einer FEN-Zeile auf das Brett,
 **Datei → FEN kopieren** legt die FEN der aktuellen Stellung in die Zwischenablage. Die FEN
 steht außerdem immer unter dem Brett.
+
+## Diagramme und PDF
+
+Unter **Datei → Diagramm und PDF**:
+
+- **Diagramm als Bild kopieren** (Strg+Umschalt+C) legt die Stellung als Bild in die
+  Zwischenablage, zum Einfügen in ein Textprogramm, eine E-Mail oder ein Forum.
+- **Diagramm als Bild speichern…** schreibt sie als PNG-Datei (800 × 800 Pixel).
+- **Partie als PDF exportieren…** schreibt die Partie als PDF-Dokument (A4) mit Spielern,
+  Turnier und Ergebnis, den Zügen mit Kommentaren und Varianten und mit Diagrammen. Vorher
+  wählen Sie, nach wie vielen Zügen jeweils ein Diagramm kommt, ob nach Kommentaren mit Pfeilen
+  oder farbigen Feldern ein Diagramm folgt, ob die Schlussstellung gezeigt wird und ob die
+  Varianten mit hinein sollen. Das PDF öffnet sich danach im PDF-Betrachter.
+
+Die Diagramme haben die Brettoptik und die Figuren, die Sie gerade eingestellt haben, und
+zeigen Pfeile und farbige Felder aus dem Kommentar des Zugs.
 
 # Notation, Varianten und Kommentare
 
@@ -983,6 +1103,51 @@ Hauptvariante. Die Analyse folgt jedem Zug und jedem Blättern.
 Die Bewertung der besten Zeile wird am Zug gespeichert; sie erscheint im Bewertungsgraphen und
 in der gespeicherten PGN. Während einer laufenden Partie gegen Engine oder Uhr und während einer
 Trainingsaufgabe ist die Analyse gesperrt.
+
+## Partie analysieren
+
+**Engines → Partie analysieren …** (Strg+Umschalt+A) lässt eine Engine jede Stellung der
+Hauptvariante für eine feste Zeit prüfen. Im Dialog wählen Sie die Engine, die **Zeit pro
+Zug** (1 bis 60 Sekunden), die Zahl der Kerne und ob die Züge beider Seiten oder nur von Weiß
+oder Schwarz markiert werden; mbChess nennt die erwartete Dauer. Während der Analyse folgt das
+Brett der geprüften Stellung; **Abbrechen** beendet sie.
+
+mbChess vergleicht danach jeden gespielten Zug mit dem besten Zug der Engine und misst, wie
+stark die Gewinnchancen sinken (wie bei lichess.org):
+
+| Zeichen | Bedeutung | Verlust an Gewinnchancen |
+| --- | --- | --- |
+| ?! | Ungenauigkeit | ab 10 % |
+| ? | Fehler | ab 20 % |
+| ?? | grober Fehler | ab 30 % |
+
+Zum markierten Zug schreibt mbChess einen Kommentar wie „Besser war Sf3 (+0.45).“ und fügt den
+besseren Zug mit der Fortsetzung der Engine als **Variante** ein (abschaltbar). Stellungen in
+den Syzygy-Endspieldatenbanken beurteilt mbChess exakt, etwa „Gewinn verschenkt
+(Endspieldatenbank).“ **Frühere Markierungen entfernen** löscht vorher die Zeichen und
+Kommentare einer älteren Analyse, eigene Kommentare bleiben.
+
+Die Bewertungen jedes Zuges stehen danach im **Bewertungsgraphen**. Zum Schluss zeigt mbChess
+für jede Seite die Zahl der Ungenauigkeiten, Fehler und groben Fehler, den durchschnittlichen
+Verlust in Hundertstel-Bauern und die **Genauigkeit** in Prozent. Speichern Sie die Partie
+(Datei → Speichern), um die Analyse zu behalten. Während einer laufenden Partie ist die
+Analyse gesperrt.
+
+## Eröffnungsbaum
+
+**Ansicht → Eröffnungsbaum** zeigt neben dem Engine-Fenster, welche Züge in der Stellung auf
+dem Brett in Ihren Partiedatenbanken gespielt wurden: wie oft, mit welchem Ergebnis (ein
+Balken Weiß / remis / Schwarz), mit welcher durchschnittlichen Elo-Zahl und wann zuletzt. Ein
+Klick auf einen Zug spielt ihn auf dem Brett. Als Quelle wählen Sie oben:
+
+- **Offene Partiedatenbank**: die PGN-Datei, die in der Partieliste geöffnet ist,
+- **Alle Datenbanken im Ordner Chessbooks**,
+- **PGN-Datei wählen …**: eine eigene Datei.
+
+Der Baum wird im Hintergrund aufgebaut (bei großen Dateien mit Fortschrittsanzeige) und enthält
+die ersten 40 Züge jeder Partie. In Stellungen der Syzygy-Endspieldatenbanken zeigt er statt der
+Statistik das exakte Ergebnis jedes Zuges (gewinnt, remis, verliert, mit DTZ). Während einer
+Partie und in Chess960 bleibt der Baum leer.
 
 ## Bewertungen lesen
 
@@ -1119,9 +1284,14 @@ beim Spielen, und mbChess zeigt in der Analyse (ohne Engine-Gegner und ohne Uhr)
 mit bis zu 5 Steinen das Ergebnis in der Statuszeile, zum Beispiel „Endspiel-Datenbank: Weiß setzt in
 9 Zügen matt.“ In einer laufenden Partie erscheint dieser Hinweis nicht.
 
+**Syzygy-Tabellen in mbChess selbst:** Liegen die Syzygy-Dateien im eingestellten Ordner, nutzt
+mbChess sie auch ohne Engine. In der Analyse zeigt die Statuszeile bei Stellungen mit wenigen
+Steinen das genaue Ergebnis, etwa „Weiß gewinnt (DTZ 12)“; der Eröffnungsbaum zeigt jeden Zug
+mit seinem Ergebnis, und **Partie analysieren** beurteilt solche Stellungen exakt.
+
 # Engine-Benchmark
 
-**Datei → Benchmarks → Engine-Turnier** lässt die ausgewählten Engines ein Rundenturnier
+**Datei → Benchmarks → Engine-Benchmark** lässt die ausgewählten Engines ein Rundenturnier
 gegeneinander spielen: jede gegen jede, mit denselben Eröffnungen für beide Farben und gleichen
 Bedingungen.
 
@@ -1147,7 +1317,9 @@ Stellung aufbauen, FEN einfügen, Mattsuche, Stellung vom DGT-Brett übernehmen 
 verwalten sind ausgegraut, bis er beendet oder abgebrochen ist.
 
 **Datei → Benchmarks → Ergebnisse anzeigen** zeigt die Tabelle (der Sieger ist hervorgehoben)
-und alle Partien mit Dauer; die Partien lassen sich als PGN speichern.
+und alle Partien mit Dauer; die Partien lassen sich als PGN speichern. Ein Turnier mit Namen,
+Kreuztabelle, eigener PGN-Datei und Chess960 bietet **Spielen → Engine-Turnier** (Kapitel
+„Das Menü Spielen“).
 
 # DGT-Brett
 
@@ -1206,6 +1378,15 @@ und Figuren von AmiChess und über 170 Bretter und rund 50 Figurensätze aus Luc
 **Koordinaten anzeigen** blendet die Buchstaben und Zahlen am Rand ein. Eigene Themen legen
 Sie in den Ordner `themes` neben dem Programm.
 
+## Blindschach
+
+**Brett → Blindschach (Figuren ausblenden)** (Strg+B) zeigt nur noch das leere Brett, auch
+ohne Zielpunkte und Schachmarkierung. Die Züge werden angesagt (die Ansage schaltet sich dabei
+ein), und Sie geben Ihre Züge im Eingabefeld unter der Notation ein, etwa `Sf3`, `e4` oder
+`g1f3`; Felder anklicken geht auch. Die Notation bleibt sichtbar; wer ganz blind spielen
+möchte, schließt das Fenster Notation über das Menü **Ansicht**. Spracheingabe gibt es nicht.
+Beim nächsten Programmstart sind die Figuren wieder zu sehen.
+
 ## Klänge und Zugansagen
 
 **Brett → Zuggeräusche** und **Brett → Züge ansagen** schalten Geräusche und Ansagen ein und
@@ -1238,7 +1419,11 @@ Notation (K D T L S oder K Q R B N).
 | Strg+E | Stellung aufbauen |
 | Strg+M | Training → Mattsuche |
 | Alt+F2 | Engine-Analyse an/aus |
+| Strg+Umschalt+A | Engines → Partie analysieren |
 | Strg+R | Brett drehen |
+| Strg+B | Blindschach an/aus |
+| Strg+Umschalt+C | Diagramm als Bild kopieren |
+| Entf (in der Partienliste) | Markierte Partien löschen |
 | Strg+D | DGT-Brett verwenden an/aus |
 | Pos1 / ← / → / Ende | zum Anfang / zurück / vor / zum Ende |
 | F1 | dieses Handbuch |
@@ -1259,6 +1444,7 @@ Neben dem Programm (unter Windows meist `C:\mbChess`) liegen diese Ordner:
 | `Gaviota` | Endspiel-Datenbanken (Gaviota) |
 | `Training` | eigene Matt- und Taktikaufgaben, Lichess-CSV-Dateien |
 | `Training/Repertoire` | eigene Eröffnungs-Repertoires (`*.pgn`) |
+| `Tournaments` | die Partien der Engine-Turniere (`*.pgn`) |
 | `themes` | eigene Bretter und Figurensätze |
 | `Handbuch` / `Manual` | dieses Handbuch (CHM unter Windows, PDF) |
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # mbChess - packs a Linux build (bin/ of the build folder) into
-# install/output/mbChess-<version>-<system>-x86_64.tar.gz for the beta testers
+# install/output/mbChess-<version>-<system>-<machine>.tar.gz for the beta testers (x86_64, aarch64)
 # (<system> from /etc/os-release, e.g. debian13, ubuntu24.04).
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
@@ -13,6 +13,7 @@
 
 import argparse
 import io
+import platform
 import re
 import sys
 import tarfile
@@ -25,7 +26,7 @@ LINUX_README = """mbChess {version} für Linux (Beta)
 ================================
 
 Entpacken und starten:
-    tar xzf mbChess-{version}-*-x86_64.tar.gz
+    tar xzf mbChess-{version}-*.tar.gz
     cd mbChess-{version}
     ./mbchess
 
@@ -87,7 +88,8 @@ def pack(ver, build_dir, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     # built against this system's Qt: the name says which (mbChess-0.1.34-ubuntu24.04-x86_64.tar.gz)
     tag = distro_tag() or "linux"
-    name = f"mbChess-{ver}-{tag}-x86_64.tar.gz"
+    # x86_64 on PCs, aarch64 on a Raspberry Pi 4/400/5 with 64-bit Raspberry Pi OS
+    name = f"mbChess-{ver}-{tag}-{platform.machine() or 'x86_64'}.tar.gz"
     top = f"mbChess-{ver}"
     tmp = out_dir / (name + ".part")
 

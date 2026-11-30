@@ -6,6 +6,7 @@
 #include <pgn/pgn.h>
 
 #include <QDate>
+#include <cmath>
 #include <QDir>
 #include <QEvent>
 #include <QFile>
@@ -18,6 +19,7 @@
 #include <QSaveFile>
 #include <QSettings>
 #include <QSplitter>
+#include <QTableWidget>
 #include <QTreeWidget>
 #include <QVBoxLayout>
 
@@ -91,6 +93,16 @@ BenchmarkWindow::BenchmarkWindow(BenchmarkRunner *runner, QWidget *parent)
     m_standings->header()->setStretchLastSection(false);
     topLayout->addWidget(m_standings);
 
+    auto *middle = new QWidget(splitter);
+    auto *middleLayout = new QVBoxLayout(middle);
+    middleLayout->setContentsMargins(0, 0, 0, 0);
+    m_crossLabel = new QLabel(middle);
+    middleLayout->addWidget(m_crossLabel);
+    m_cross = new QTableWidget(middle);
+    m_cross->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_cross->setSelectionMode(QAbstractItemView::NoSelection);
+    middleLayout->addWidget(m_cross);
+
     auto *bottom = new QWidget(splitter);
     auto *bottomLayout = new QVBoxLayout(bottom);
     bottomLayout->setContentsMargins(0, 0, 0, 0);
@@ -105,9 +117,11 @@ BenchmarkWindow::BenchmarkWindow(BenchmarkRunner *runner, QWidget *parent)
     m_games->header()->setStretchLastSection(false);
     bottomLayout->addWidget(m_games);
     splitter->addWidget(top);
+    splitter->addWidget(middle);
     splitter->addWidget(bottom);
     splitter->setStretchFactor(0, 1);
-    splitter->setStretchFactor(1, 2);
+    splitter->setStretchFactor(1, 1);
+    splitter->setStretchFactor(2, 2);
     layout->addWidget(splitter, 1);
 
     auto *buttons = new QHBoxLayout;
@@ -120,6 +134,9 @@ BenchmarkWindow::BenchmarkWindow(BenchmarkRunner *runner, QWidget *parent)
     buttons->addWidget(m_closeButton);
     layout->addLayout(buttons);
 
+    // opened only after the end (table shown when complete): finished or cancelled already
+    if (!runner->isRunning() && runner->totalGames() > 0)
+        m_status = runner->games().size() >= runner->totalGames() ? 1 : 2;
     connect(runner, &BenchmarkRunner::gameStarted, this, [this] { m_status = 0; refresh(); });
     connect(runner, &BenchmarkRunner::gameFinished, this, &BenchmarkWindow::refresh);
     connect(runner, &BenchmarkRunner::finished, this, [this](bool cancelled) {
@@ -146,11 +163,13 @@ void BenchmarkWindow::changeEvent(QEvent *event)
 
 void BenchmarkWindow::retranslateUi()
 {
-    setWindowTitle(tr("Benchmark results"));
+    setWindowTitle(m_runner->settings().tournament ? tr("Tournament table") : tr("Benchmark results"));
     m_standingsLabel->setText(tr("<b>Standings</b>"));
+    m_crossLabel->setText(tr("<b>Crosstable</b> (row against column: 1 won, \u00bd draw, 0 lost)"));
     m_gamesLabel->setText(tr("<b>Games</b>"));
     m_standings->setHeaderLabels({ tr("Rank"), tr("Engine"), tr("Points"), tr("Games"), tr("Won"), tr("Drawn"),
-                                   tr("Lost"), tr("Score"), tr("Sonneborn-Berger"), tr("Avg. time per move") });
+                                   tr("Lost"), tr("Score"), tr("Sonneborn-Berger"), tr("Avg. time per move"),
+                                   tr("Elo +/-") });
     m_games->setHeaderLabels({ tr("No."), tr("White"), tr("Black"), tr("Result"), tr("Reason"), tr("Opening"),
                                tr("Moves"), tr("Duration"), tr("Time White"), tr("Time Black") });
     m_saveButton->setText(tr("&Save games as PGN..."));
@@ -163,6 +182,7 @@ void BenchmarkWindow::refresh()
     const BenchmarkSettings &set = m_runner->settings();
     const QVector<BenchmarkGame> &games = m_runner->games();
     const int n = int(set.engines.size());
+    setWindowTitle(set.tournament ? tr("Tournament table") : tr("Benchmark results"));
 
     // --- standings
     QVector<Standing> st(n);
@@ -230,7 +250,16 @@ void BenchmarkWindow::refresh()
         const double avg = s.moves ? double(s.thinkMs) / s.moves / 1000.0 : 0;
         item->setText(9, s.moves ? tr("%1 s").arg(avg, 0, 'f', 2) : QString());
         item->setData(9, Qt::UserRole, avg);
-        for (int c = 7; c <= 9; ++c)
+        // rating difference to the average of the field from the score (logistic curve)
+        if (s.games) {
+            const double p = qBound(0.01, s.points / s.games, 0.99);
+            const double diff = -400.0 * std::log10(1.0 / p - 1.0);
+            item->setText(10, QStringLiteral("%1%2").arg(diff >= 0 ? QStringLiteral("+") : QString()).arg(qRound(diff)));
+            item->setData(10, Qt::UserRole, diff);
+            item->setToolTip(10, tr("Estimated rating difference to the average of the participants, "
+                                    "from the score (very rough with few games)."));
+        }
+        for (int c = 7; c <= 10; ++c)
             item->setTextAlignment(c, Qt::AlignRight | Qt::AlignVCenter);
         if (winner) {
             QFont f = item->font(0);
@@ -247,6 +276,50 @@ void BenchmarkWindow::refresh()
     m_standings->sortByColumn(m_standings->header()->sortIndicatorSection(), m_standings->header()->sortIndicatorOrder());
     for (int c = 0; c < m_standings->columnCount(); ++c)
         m_standings->resizeColumnToContents(c);
+
+    // --- crosstable, in the order of the standings
+    {
+        QVector<int> order;
+        for (const Standing &x : st)
+            order << x.engine;
+        QVector<QVector<QString>> cells(n, QVector<QString>(n));
+        for (const BenchmarkGame &g : games) {
+            const QString w = g.result == Result::WhiteWins ? QStringLiteral("1")
+                : g.result == Result::Draw ? QStringLiteral("\u00bd") : QStringLiteral("0");
+            const QString b = g.result == Result::BlackWins ? QStringLiteral("1")
+                : g.result == Result::Draw ? QStringLiteral("\u00bd") : QStringLiteral("0");
+            cells[g.white][g.black] += w;
+            cells[g.black][g.white] += b;
+        }
+        m_cross->clear();
+        m_cross->setRowCount(n);
+        m_cross->setColumnCount(n + 1);
+        QStringList columns;
+        QStringList rows;
+        for (int i = 0; i < n; ++i) {
+            columns << QString::number(i + 1);
+            rows << QStringLiteral("%1  %2").arg(i + 1).arg(set.engines.at(order.at(i)).name);
+        }
+        columns << tr("Points");
+        m_cross->setHorizontalHeaderLabels(columns);
+        m_cross->setVerticalHeaderLabels(rows);
+        for (int r = 0; r < n; ++r) {
+            for (int c = 0; c < n; ++c) {
+                auto *cell = new QTableWidgetItem(r == c ? QStringLiteral("\u2013") : cells[order.at(r)][order.at(c)]);
+                cell->setTextAlignment(Qt::AlignCenter);
+                if (r == c)
+                    cell->setBackground(QColor(128, 128, 128, 60));
+                m_cross->setItem(r, c, cell);
+            }
+            auto *pts = new QTableWidgetItem(pointsText(st[r].points));
+            pts->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
+            QFont f = pts->font();
+            f.setBold(true);
+            pts->setFont(f);
+            m_cross->setItem(r, n, pts);
+        }
+        m_cross->resizeColumnsToContents();
+    }
 
     // --- games
     m_games->setSortingEnabled(false);
@@ -295,9 +368,17 @@ void BenchmarkWindow::refresh()
             + QStringLiteral("<br>")
         : QString();
     const QString strength = set.elo > 0 ? tr("limited to %1 Elo where possible").arg(set.elo) : tr("full strength");
-    m_summary->setText(expected + tr("<b>Engine benchmark</b> (%1): %2 of %3 games played, playing time %4, total time %5.<br>"
+    const QString heading = set.tournament
+        ? QStringLiteral("<b>%1</b>%2").arg(set.title.toHtmlEscaped(), set.chess960 ? QStringLiteral(" (Chess960)") : QString())
+            + (set.pgnFile.isEmpty() ? QString() : QStringLiteral("<br>") + tr("Games file: %1").arg(QDir::toNativeSeparators(set.pgnFile).toHtmlEscaped()))
+            + QStringLiteral("<br>")
+        : QString();
+    m_summary->setText(heading + expected + (set.tournament ? tr("<b>Tournament</b> (%1): %2 of %3 games played, playing time %4, total time %5.<br>"
+                                               "Time control %6 min + %7 s per move, %8 thread(s) and %9 MB hash per engine, %10, "
+                                               "no own books%11.")
+                                            : tr("<b>Engine benchmark</b> (%1): %2 of %3 games played, playing time %4, total time %5.<br>"
                           "Time control %6 min + %7 s per move, %8 thread(s) and %9 MB hash per engine, %10, "
-                          "no own books%11.")
+                          "no own books%11."))
                            .arg(status)
                            .arg(games.size())
                            .arg(m_runner->totalGames())

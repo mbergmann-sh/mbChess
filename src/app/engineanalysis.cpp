@@ -46,6 +46,7 @@ void EngineAnalysis::start(const EngineEntry &engine, int threads, int hashMb)
     m_hashMb = hashMb;
     m_running = true;
     m_ready = false;
+    m_chess960 = false;
     m_lines.clear();
     m_engine = new UciEngine(this);
     connect(m_engine, &UciEngine::optionsKnown, this, &EngineAnalysis::applyOptions);
@@ -162,6 +163,14 @@ void EngineAnalysis::search()
     }
     const QString startFen = m_startPosition.toFen() == QLatin1String(Position::StartFen)
         ? QString() : m_startPosition.toFen();
+    if (m_engine->hasOption(QStringLiteral("UCI_Chess960"))) {
+        const bool chess960 = m_startPosition.isChess960();
+        if (chess960 != m_chess960) {
+            m_engine->stop(true);
+            m_engine->setOption(QStringLiteral("UCI_Chess960"), chess960 ? QStringLiteral("true") : QStringLiteral("false"));
+            m_chess960 = chess960;
+        }
+    }
     GoParameters p;
     p.infinite = true;
     m_engine->go(startFen, m_moves, p);

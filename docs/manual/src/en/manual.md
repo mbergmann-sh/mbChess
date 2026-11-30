@@ -7,7 +7,7 @@ lang: en
 
 # Welcome to mbChess
 
-mbChess is a free chess program for Windows, Linux and macOS (Android will follow). You can
+mbChess is a free chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android. You can
 play against strong chess engines and against opponents of any strength, practise with a tutor
 at your side, solve mate, tactics and endgame puzzles, train openings and board vision, replay
 and analyse games, let engines play each other and play on an electronic DGT board.
@@ -106,6 +106,14 @@ install the current version soon; after that it only shows where to get the new 
 
 A new version runs for another full six weeks. Settings, games, ratings and engines are kept
 when you change versions. **Help → About mbChess** shows until when your version runs.
+
+### Check for updates
+
+If your version knows the address of the download page, mbChess looks once a day, a few
+seconds after the start, whether there is a newer version for your system, and reports each
+new version once, with a button to the download page. **Help → Check for updates…** asks at
+once; **Help → Check for updates at start** switches the daily check off. Only the request for
+the newest version number is sent.
 
 ## The start screen
 
@@ -296,6 +304,39 @@ own.
 **Play → Engine against engine…** opens "New game" with the opponent "Engine against engine".
 Choose the two engines and the time control and watch. For many games under equal conditions
 there is the engine benchmark (chapter "Engine benchmark").
+
+## Engine tournament
+
+**Play → Engine tournament…** lets several engines play a round-robin tournament: every engine
+against every other one, with the same openings for both colours. Give the tournament a
+**name**, choose the participants and the time control as for the engine benchmark (chapter
+"Engine benchmark"). With **Chess960** the engines play random Chess960 start positions, each
+with both colours; only engines that know Chess960 can take part (Stockfish, Viridithas,
+Patricia).
+
+mbChess saves every finished game at once in the file `Tournaments/<name>.pgn` next to the
+program; the dialog shows the exact path. The **tournament table** shows the standings with
+points, Sonneborn-Berger score and a rough Elo estimate (**Elo +/-**, the difference to the
+average of the participants), below it the **crosstable** (row against column: 1 won, ½ draw,
+0 lost) and all games.
+
+## Chess960
+
+**Play → Chess960 (Fischer random)…** opens "New game" with **Chess960** switched on. The
+pieces of the back rank then stand in one of 960 shuffled orders, the same for both sides; the
+king always stands between the rooks and the bishops on squares of different colours. Choose a
+**start position no.** from 0 to 959 or leave it at "random" (no. 518 is the normal initial
+position). The number is shown in the status bar under "Opening" during the game.
+
+Castling works as in normal chess: the king lands on g1 or c1 (g8/c8), the rook right next to
+it on f1 or d1. Drag the king onto the target square or onto its own rook. All squares between
+king, rook and their target squares must be empty, and the king must not pass an attacked
+square.
+
+Stockfish, Viridithas and Patricia can be your opponents; Fruit, Texel, Toga, Arasan and
+Glaurung cannot play Chess960 (mbChess says so at the start). Opening books are off in
+Chess960. The game is saved with `[Variant "Chess960"]` and the start position as FEN, so that
+other programs read it correctly.
 
 ## Game with tutor
 
@@ -560,6 +601,22 @@ solution. Only the move of the solution counts (or a move that mates at once). A
 not solve comes back after three others. The hint names the piece and the puzzle's other
 themes.
 
+## Puzzle rating and repeating mistakes
+
+In **Find the mate** and **Tactics** every Lichess puzzle has a rating, and you get a
+**puzzle rating** of your own. It starts at 1500 and changes by the Elo formula: a solved
+puzzle earns points, the more the harder it was; a wrong move, a hint or the shown solution
+costs points. Only the first try at a puzzle counts. In the first 30 puzzles the rating moves
+faster (up to 40 points), after that by up to 20. The training window shows the rating with
+the last change, for example "Your puzzle rating: 1479 (−21)".
+
+- **Puzzles matching my rating** (in the menus Find the mate and Tactics, on by default): the
+  next puzzle is about as hard as your rating. Off: the puzzles come from easy to hard.
+- **Reset puzzle rating…** starts again at 1500; solved puzzles stay solved.
+- **Tactics → Repeat mistakes** collects all puzzles where you made a mistake or looked at the
+  solution, even if you went on to the next puzzle right away. A puzzle solved without mistakes
+  leaves the list. In Find the mate such puzzles come back by themselves after three others.
+
 ## Openings
 
 **Training → Openings** trains openings move by move. The opponent picks a different
@@ -581,6 +638,16 @@ continuation each time, the more common ones more often.
 
   When practising you play the moves of your repertoire until the line ends. A move that is not in the repertoire is
   refused. The menu shows how many lines you have already played without a mistake.
+  - **Repeat my mistakes (… due, … in all)** appears as soon as you have made a mistake in this
+    repertoire (see below).
+- **Repertoire from your own mistakes**: mbChess remembers every position in which you played
+  a wrong move while practising. The same after a game against the computer: if you left one of
+  your repertoires there from the third move on, the position is noted and the status bar says
+  so. **Repeat my mistakes** starts the training right in the position that is due. The
+  positions come back like a flash-card box (Leitner system): answered correctly after 3, then 7,
+  then 21 days; after the fourth correct answer the position counts as learnt. A mistake puts it
+  back into the first box (again tomorrow). When nothing is due, the menu entry names the next
+  date. **Forget my mistakes** clears the list of the repertoire.
 - **Own repertoires (folder)…** opens the folder `Training/Repertoire` next to the program.
   Put PGN files with your repertoire there, variations welcome. The tag `[Repertoire "White"]`
   or `[Repertoire "Black"]` in the PGN says which side it is for; without it the menu offers
@@ -872,7 +939,14 @@ they are lost (on quitting, a new game, opening another game, a new position) an
 
 PGN files from ChessBase, Lichess and many chess courses hold commands for coloured squares
 (`[%csl Gd4,Re5]`) and arrows (`[%cal Gg1f3]`) in their comments. mbChess draws them on the
-board when you go to the move (green, yellow, red, blue); the notation shows only the text. A
+board when you go to the move (green, yellow, red, blue); the notation shows only the text.
+
+You can draw such marks yourself, as on Lichess: a click with the **right mouse button** on a
+square colours it, dragging with the right button held to another square draws an arrow.
+Without a key it is green, with **Shift** (or Ctrl) red, with **Alt** blue, with **Alt+Shift**
+yellow. The same mark again removes it, another colour replaces it. While replaying and
+analysing, the marks go into the comment of the current move and are saved with the game; in a
+running game and in training they are only notes for the current position. A
 ChessBase evaluation profile (`[%evp …]`) becomes the evaluations of the main line and so the
 evaluation graph. Accented letters also come out right in older files that are saved in the
 Windows code page instead of UTF-8.
@@ -887,6 +961,27 @@ field filters by player, event, site, ECO or year. Double click or Enter loads a
 
 mbChess reads large files (60,000 games and more) in the background; you can go on working
 meanwhile.
+
+### Editing databases
+
+The menu **File → Database** (and the context menu of the list, right mouse button):
+
+- **Save the game into a database…** appends the game on the board to a PGN file. Choose an
+  existing file or type a new name; the open database is suggested, else the one used last.
+- **Write the changes of the game back into the database** replaces the game loaded from the
+  list with the game on the board, for example after you added comments, variations or
+  arrows. mbChess asks first and names both games.
+- **Delete the selected games** (Del key in the list) deletes the selected games. Select
+  several with Ctrl and Shift clicks.
+- **Find duplicate games** finds games with the same players, date, result and moves. Show
+  them, or delete the surplus copies at once; the first game of each group is kept.
+- **Find games with the board position** shows all games whose main line reaches the position
+  on the board, transpositions included. Set the position up or play the moves first.
+- **Show all games** shows the whole list again (as does the button above the list).
+
+Before each change the old file is kept as `<name>.pgn.bak`. The PGN copies of ChessBase
+databases are not changed (they would be made again); save games from them into a PGN
+database of your own.
 
 ## ChessBase databases
 
@@ -909,6 +1004,22 @@ databases as `.cbh` in ChessBase.
 **File → Set position from FEN** puts a position from a FEN line on the board, **File → Copy
 FEN** copies the FEN of the current position to the clipboard. The FEN is also always shown
 below the board.
+
+## Diagrams and PDF
+
+In **File → Diagram and PDF**:
+
+- **Copy diagram as picture** (Ctrl+Shift+C) puts the position on the clipboard as a picture,
+  to paste it into a word processor, an e-mail or a forum.
+- **Save diagram as picture…** writes it as a PNG file (800 × 800 pixels).
+- **Export the game as PDF…** writes the game as a PDF document (A4) with players, event and
+  result, the moves with comments and variations, and diagrams. First choose after how many
+  moves a diagram comes, whether comments with arrows or coloured squares get a diagram,
+  whether the final position is shown and whether the variations go in. The PDF then opens in
+  the PDF viewer.
+
+The diagrams use the board style and pieces you have set and show arrows and coloured squares
+from the comment of the move.
 
 # Notation, variations and comments
 
@@ -945,6 +1056,50 @@ analysis follows every move and every step through the game.
 The evaluation of the best line is stored at the move; it appears in the evaluation graph and
 in the saved PGN. During a running game against an engine or with a clock and during a
 training task the analysis is locked.
+
+## Analysing a game
+
+**Engines → Analyse game…** (Ctrl+Shift+A) lets an engine check every position of the main
+line for a fixed time. In the dialog you choose the engine, the **time per move** (1 to 60
+seconds), the number of cores and whether the moves of both sides or only of White or Black
+are marked; mbChess shows the expected duration. During the analysis the board follows the
+position being checked; **Cancel** stops it.
+
+mbChess then compares every move played with the engine's best move and measures how much the
+winning chances drop (as on lichess.org):
+
+| Mark | Meaning | Loss of winning chances |
+| --- | --- | --- |
+| ?! | inaccuracy | 10 % or more |
+| ? | mistake | 20 % or more |
+| ?? | blunder | 30 % or more |
+
+With a marked move mbChess writes a comment such as "Better was Nf3 (+0.45)." and adds the
+better move with the engine's continuation as a **variation** (can be switched off). Positions
+in the Syzygy tablebases are judged exactly, for example "Win thrown away (tablebase)."
+**Remove earlier marks** first deletes the marks and comments of an older analysis; your own
+comments stay.
+
+The evaluation of every move then appears in the **evaluation graph**. At the end mbChess
+shows for each side the number of inaccuracies, mistakes and blunders, the average loss in
+centipawns and the **accuracy** in percent. Save the game (File → Save) to keep the analysis.
+The analysis is locked during a running game.
+
+## Opening tree
+
+**View → Opening tree** shows next to the engine panel which moves were played in the position
+on the board in your game databases: how often, with which result (a bar White / draw /
+Black), with which average rating and when last. A click on a move plays it on the board.
+Choose the source at the top:
+
+- **Open game database**: the PGN file open in the game list,
+- **All databases in the folder Chessbooks**,
+- **Choose a PGN file…**: a file of your own.
+
+The tree is built in the background (with a progress display for large files) and holds the
+first 40 moves of every game. In positions of the Syzygy tablebases it shows the exact result
+of every move instead (wins, draw, loses, with DTZ). During a game and in Chess960 the tree
+stays empty.
 
 ## Reading evaluations
 
@@ -1078,9 +1233,14 @@ analysis (no engine opponent, no clock) mbChess shows the result of positions wi
 pieces in the status line, for example "Tablebase: White mates in 9 moves." During a game this
 hint is not shown.
 
+**Syzygy tables in mbChess itself:** when the Syzygy files are in the chosen folder, mbChess
+uses them without an engine too. In the analysis the status line shows the exact result of
+positions with few pieces, for example "White wins (DTZ 12)"; the opening tree shows every move
+with its result, and **Analyse game** judges such positions exactly.
+
 # Engine benchmark
 
-**File → Benchmarks → Engine tournament** lets the selected engines play a round-robin
+**File → Benchmarks → Engine benchmark** lets the selected engines play a round-robin
 tournament: every engine against every other one, with the same openings for both colours and
 equal conditions.
 
@@ -1106,7 +1266,9 @@ Set up position, Paste FEN, Mate search, taking the position from the DGT board 
 engines are greyed out until it is finished or cancelled.
 
 **File → Benchmarks → Show results** shows the table (the winner is highlighted) and all games
-with their duration; the games can be saved as PGN.
+with their duration; the games can be saved as PGN. A tournament with a name, crosstable,
+its own PGN file and Chess960 is offered by **Play → Engine tournament** (chapter "The Play
+menu").
 
 # DGT board
 
@@ -1162,6 +1324,15 @@ of AmiChess and more than 170 boards and about 50 piece sets from Lucas Chess. *
 coordinates** shows the letters and numbers at the edge. Put your own themes into the folder
 `themes` next to the program.
 
+## Blindfold chess
+
+**Board → Blindfold chess (hide the pieces)** (Ctrl+B) shows only the empty board, without
+target dots or check marking. The moves are announced (announcements switch on), and you type
+your moves into the input field below the notation, such as `Nf3`, `e4` or `g1f3`; clicking
+the squares works too. The notation stays visible; to play fully blind, close the window
+Notation in the **View** menu. There is no voice input. At the next start the pieces are shown
+again.
+
 ## Sounds and announcements
 
 **Board → Move sounds** and **Board → Announce moves** switch sounds and announcements on and
@@ -1194,7 +1365,11 @@ K D T L S).
 | Ctrl+E | Set up position |
 | Ctrl+M | Training → Mate search |
 | Alt+F2 | Engine analysis on/off |
+| Ctrl+Shift+A | Engines → Analyse game |
 | Ctrl+R | Flip board |
+| Ctrl+B | Blindfold chess on/off |
+| Ctrl+Shift+C | Copy diagram as picture |
+| Del (in the game list) | Delete the selected games |
 | Ctrl+D | Use the DGT board on/off |
 | Home / ← / → / End | go to the start / back / forward / to the end |
 | F1 | this manual |
@@ -1215,6 +1390,7 @@ Next to the program (on Windows usually `C:\mbChess`) are these folders:
 | `Gaviota` | endgame tablebases (Gaviota) |
 | `Training` | your own mate and tactics puzzles, Lichess CSV files |
 | `Training/Repertoire` | your own opening repertoires (`*.pgn`) |
+| `Tournaments` | the games of the engine tournaments (`*.pgn`) |
 | `themes` | your own boards and piece sets |
 | `Handbuch` / `Manual` | this manual (CHM on Windows, PDF) |
 

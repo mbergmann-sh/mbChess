@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mainwindow.h"
+#include "gameanalyzer.h"
+#include "openingexplorer.h"
+#include "diagramexport.h"
+#include "updatecheck.h"
+#include "databaseeditor.h"
+#include "repertoirereview.h"
 
 #include "chessbaseimport.h"
 #include "online.h"
@@ -74,6 +80,9 @@
 #include <QHBoxLayout>
 #include <QDialogButtonBox>
 #include <QDialog>
+#include <QFormLayout>
+#include <QSpinBox>
+#include <QCheckBox>
 #include <QHash>
 #include <QEvent>
 #include <QFileDialog>
@@ -85,6 +94,8 @@
 #include <QLocale>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <memory>
+#include <QProgressDialog>
 #include <QRandomGenerator>
 #include <QProgressBar>
 #include <QPushButton>
@@ -276,6 +287,7 @@ void MainWindow::createUi()
                                   == QMessageBox::Yes && confirmEndGame(tr("Open game"), tr("Opening another game ends this game.")))
             openPgnFile(pgn);
     });
+    m_databaseMenu = m_fileMenu->addMenu(QString());
     m_fileMenu->addSeparator();
     m_prevGameAction = m_fileMenu->addAction(QString(), this, [this] { stepDatabaseGame(-1); });
     m_prevGameAction->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_PageUp));
@@ -286,6 +298,12 @@ void MainWindow::createUi()
     m_fileMenu->addSeparator();
     m_setFenAction = m_fileMenu->addAction(QString(), this, &MainWindow::setFenDialog);
     m_copyFenAction = m_fileMenu->addAction(QString(), this, &MainWindow::copyFen);
+    m_exportMenu = m_fileMenu->addMenu(QString());
+    m_copyDiagramAction = m_exportMenu->addAction(QString(), this, &MainWindow::copyDiagram);
+    m_copyDiagramAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_C));
+    m_saveDiagramAction = m_exportMenu->addAction(QString(), this, &MainWindow::saveDiagram);
+    m_exportMenu->addSeparator();
+    m_exportPdfAction = m_exportMenu->addAction(QString(), this, &MainWindow::exportPdf);
     m_fileMenu->addSeparator();
     m_benchmarkMenu = m_fileMenu->addMenu(QString());
     m_benchmarkStartAction = m_benchmarkMenu->addAction(QString(), this, &MainWindow::startBenchmark);
@@ -326,6 +344,8 @@ void MainWindow::createUi()
     fillBlitzMenu();
     m_playMenu->addSeparator();
     m_engineVsEngineAction = m_playMenu->addAction(QString(), this, [this] { newGameDialog(true); });
+    m_tournamentAction = m_playMenu->addAction(QString(), this, &MainWindow::startTournament);
+    m_chess960Action = m_playMenu->addAction(QString(), this, [this] { newGameDialog(false, false, true); });
 
     // Tutor: an engine of its own looks at the player's moves in games against the computer
     m_tutor = new Tutor(this);
@@ -447,6 +467,8 @@ void MainWindow::createUi()
     m_analysisEngineMenu = m_engineMenu->addMenu(QString());
     m_analysisEngineGroup = new QActionGroup(this);
     connect(m_analysisEngineMenu, &QMenu::aboutToShow, this, &MainWindow::fillAnalysisEngineMenu);
+    m_gameAnalysisAction = m_engineMenu->addAction(QString(), this, &MainWindow::analyseGame);
+    m_gameAnalysisAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_A));
     m_analysisLinesMenu = m_engineMenu->addMenu(QString());
     m_analysisLinesGroup = new QActionGroup(this);
     {
@@ -479,6 +501,10 @@ void MainWindow::createUi()
     m_coordinatesAction->setChecked(QSettings().value(QStringLiteral("board/coordinates"), true).toBool());
     connect(m_coordinatesAction, &QAction::toggled, this,
             [](bool on) { QSettings().setValue(QStringLiteral("board/coordinates"), on); });
+    m_blindAction = m_boardMenu->addAction(QString());
+    m_blindAction->setCheckable(true);   // not saved: each start shows the pieces again
+    m_blindAction->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_B));
+    connect(m_blindAction, &QAction::toggled, this, &MainWindow::setBlind);
     m_boardMenu->addSeparator();
     m_boardThemeMenu = m_boardMenu->addMenu(QString());
     m_pieceSetMenu = m_boardMenu->addMenu(QString());
@@ -513,6 +539,15 @@ void MainWindow::createUi()
     m_manualAction = m_helpMenu->addAction(QString(), this, &MainWindow::showManual);
     m_manualAction->setShortcut(QKeySequence::HelpContents); // F1
     m_helpMenu->addSeparator();
+    m_updateAction = m_helpMenu->addAction(QString(), this, [this] { updatecheck::checkNow(this); });
+    m_updateAutoAction = m_helpMenu->addAction(QString());
+    m_updateAutoAction->setCheckable(true);
+    m_updateAutoAction->setChecked(updatecheck::checkAtStartup());
+    m_updateAutoAction->setVisible(updatecheck::isAvailable());
+    connect(m_updateAutoAction, &QAction::toggled, this, [](bool on) { updatecheck::setCheckAtStartup(on); });
+    // a few seconds after the start, without holding anything up
+    QTimer::singleShot(5000, this, [this] { updatecheck::checkQuietly(this); });
+    m_helpMenu->addSeparator();
     m_aboutAction = m_helpMenu->addAction(QString(), this, &MainWindow::showAbout);
     m_aboutQtAction = m_helpMenu->addAction(QString(), qApp, &QApplication::aboutQt);
 
@@ -521,6 +556,7 @@ void MainWindow::createUi()
     auto *centralLayout = new QVBoxLayout(central);
     m_board = new BoardWidget(central);
     connect(m_board, &BoardWidget::moveMade, this, &MainWindow::onBoardMove);
+    connect(m_board, &BoardWidget::annotationDrawn, this, &MainWindow::onAnnotationDrawn);
     connect(m_coordinatesAction, &QAction::toggled, m_board, &BoardWidget::setShowCoordinates);
     m_board->setShowCoordinates(m_coordinatesAction->isChecked());
     createThemeMenus();
@@ -692,6 +728,23 @@ void MainWindow::createUi()
             loadDatabaseGame(index);
     });
     m_gameListDock = makeDock("gameListDock", m_gameList);
+    m_dbEditor = new DatabaseEditor(m_gameList, this, [this]() -> const Game & { return m_game; });
+    m_dbEditor->fillMenu(m_databaseMenu);
+    connect(m_dbEditor, &DatabaseEditor::statusMessage, this, [this](const QString &text, int ms) { showStatus(text, ms); });
+    connect(m_gameList, &GameListWidget::reloaded, this, &MainWindow::updateDatabaseActions);
+
+    // Opening tree: moves of the user's databases in the position on the board
+    m_explorer = new OpeningExplorer(this);
+    connect(m_explorer, &OpeningExplorer::moveChosen, this, &MainWindow::onBoardMove);
+    m_explorerDock = makeDock("explorerDock", m_explorer);
+    connect(m_explorerDock->toggleViewAction(), &QAction::triggered, this, [this](bool on) {
+        if (on)
+            m_explorerDock->raise(); // in front of the engine panel it shares the place with
+    });
+    connect(m_explorerDock, &QDockWidget::visibilityChanged, this, [this](bool visible) {
+        if (visible)
+            m_explorer->setPosition(m_game.position(), m_languages->pieceLetters());
+    });
 
     m_trainingPanel = new TrainingPanel(m_trainer, this);
     m_trainingDock = makeDock("trainingDock", m_trainingPanel);
@@ -764,6 +817,8 @@ void MainWindow::createUi()
     // The online panel too; shown when connecting.
     tabifyDockWidget(m_engineDock, m_onlineDock);
     m_onlineDock->hide();
+    tabifyDockWidget(m_engineDock, m_explorerDock);
+    m_explorerDock->hide();
     // The camera window (games against another mbChess) floats over the window by default.
     addDockWidget(Qt::RightDockWidgetArea, m_cameraDock);
     m_cameraDock->setFloating(true);
@@ -775,7 +830,7 @@ void MainWindow::createUi()
     m_saveStateTimer->setSingleShot(true);
     m_saveStateTimer->setInterval(1000);
     connect(m_saveStateTimer, &QTimer::timeout, this, &MainWindow::saveWindowState);
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_onlineDock, m_cameraDock }) {
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock, m_cameraDock }) {
         connect(dock, &QDockWidget::dockLocationChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::visibilityChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::topLevelChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
@@ -783,7 +838,7 @@ void MainWindow::createUi()
     createToolBar();
 
     m_viewMenu->addAction(m_toolBar->toggleViewAction());
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_onlineDock, m_cameraDock })
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock, m_cameraDock })
         m_viewMenu->addAction(dock->toggleViewAction());
     m_viewMenu->addSeparator();
     m_guiThemeMenu = m_viewMenu->addMenu(QString());
@@ -804,7 +859,7 @@ void MainWindow::createUi()
         });
     }
     m_resetLayoutAction = m_viewMenu->addAction(QString(), this, [this] {
-        for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock })
+        for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_explorerDock })
             dock->setFloating(false);
         restoreState(m_defaultLayout, kLayoutVersion);
         m_toolBar->show();
@@ -892,6 +947,26 @@ void MainWindow::updateToolBarIcons()
     updateDgtIcon();
 }
 
+void MainWindow::setBlind(bool on)
+{
+    // Blindfold chess: hide the pieces, announce the moves, type the own moves.
+    m_board->setBlind(on);
+    if (!on) {
+        statusBar()->showMessage(tr("Blindfold chess off: the pieces are shown again."), 4000);
+        return;
+    }
+    if (SoundPlayer::isAvailable() && !m_speechAction->isChecked())
+        m_speechAction->setChecked(true);
+    statusBar()->showMessage(SoundPlayer::isAvailable()
+                                 ? tr("Blindfold chess: the pieces are hidden and moves are announced. "
+                                      "Type your moves into the input field (e.g. Nf3).")
+                                 : tr("Blindfold chess: the pieces are hidden. Type your moves into the "
+                                      "input field (e.g. Nf3)."),
+                             10000);
+    if (m_input)
+        m_input->setFocus();
+}
+
 void MainWindow::updateSoundIcons()
 {
     auto icon = [](const char *name) { return guitheme::toolbarIcon(QLatin1String(name)); };
@@ -920,6 +995,9 @@ void MainWindow::retranslateUi()
     m_blitzMenu->setTitle(tr("B&litz"));
     fillBlitzMenu();
     m_engineVsEngineAction->setText(tr("&Engine against engine..."));
+    m_tournamentAction->setText(tr("Engine &tournament..."));
+    m_chess960Action->setText(tr("Chess&960 (Fischer random)..."));
+    m_gameAnalysisAction->setText(tr("Analyse &game..."));
     m_tutorGameAction->setText(tr("Game with &tutor..."));
     m_tutorAction->setText(tr("T&utor helps"));
     m_ratedGameAction->setText(tr("&Rated game..."));
@@ -939,14 +1017,21 @@ void MainWindow::retranslateUi()
         menu->clear(); // refilled in the new language when opened
     m_openAction->setText(tr("&Open game (PGN, ChessBase)..."));
     m_chessBaseMenu->setTitle(tr("C&hessBase"));
+    m_databaseMenu->setTitle(tr("Data&base"));
+    if (m_dbEditor)
+        m_dbEditor->retranslate();
     m_convertCtgAction->setText(tr("Convert a ChessBase &book (.ctg) to PolyGlot..."));
     m_convertCbhAction->setText(tr("Convert a ChessBase &database (.cbh) to PGN..."));
     m_saveAction->setText(tr("&Save game as PGN..."));
     m_setFenAction->setText(tr("Set position from &FEN..."));
     m_copyFenAction->setText(tr("&Copy FEN"));
+    m_exportMenu->setTitle(tr("&Diagram and PDF"));
+    m_copyDiagramAction->setText(tr("&Copy diagram as picture"));
+    m_saveDiagramAction->setText(tr("&Save diagram as picture..."));
+    m_exportPdfAction->setText(tr("Export the game as &PDF..."));
     m_quitAction->setText(tr("&Quit"));
     m_benchmarkMenu->setTitle(tr("&Benchmarks"));
-    m_benchmarkStartAction->setText(tr("&Engine tournament..."));
+    m_benchmarkStartAction->setText(tr("&Engine benchmark..."));
     m_benchmarkCancelAction->setText(tr("&Cancel benchmark"));
     m_benchmarkResultsAction->setText(tr("Show &results"));
     m_benchmarkFollowAction->setText(tr("&Follow the games on the board"));
@@ -994,6 +1079,9 @@ void MainWindow::retranslateUi()
     m_boardMenu->setTitle(tr("&Board"));
     m_flipAction->setText(tr("&Flip board"));
     m_coordinatesAction->setText(tr("Show &coordinates"));
+    m_blindAction->setText(tr("&Blindfold chess (hide the pieces)"));
+    m_blindAction->setToolTip(tr("The pieces are not shown. Enter your moves in the input field below the "
+                                 "move list (e.g. Nf3 or g1f3) or click the squares; moves are announced."));
     retranslateThemeMenus();
     m_startAction->setText(tr("Go to the &start"));
     m_backAction->setText(tr("Move &back"));
@@ -1005,6 +1093,7 @@ void MainWindow::retranslateUi()
     m_notationDock->setWindowTitle(tr("Notation"));
     m_graphDock->setWindowTitle(tr("Evaluation"));
     m_gameListDock->setWindowTitle(tr("Games"));
+    m_explorerDock->setWindowTitle(tr("Opening tree"));
     m_prevGameAction->setText(tr("P&revious game"));
     m_nextGameAction->setText(tr("Ne&xt game"));
     m_resetLayoutAction->setText(tr("&Reset window layout"));
@@ -1020,6 +1109,8 @@ void MainWindow::retranslateUi()
     m_helpMenu->setTitle(tr("&Help"));
     m_aboutAction->setText(tr("&About mbChess"));
     m_manualAction->setText(tr("&Manual"));
+    m_updateAction->setText(tr("Check for &updates..."));
+    m_updateAutoAction->setText(tr("Check for updates at &start"));
     m_aboutQtAction->setText(tr("About &Qt"));
     m_input->setPlaceholderText(tr("e.g. e4, Nf3, O-O or g1f3"));
     m_inputLabel->setText(tr("Move with the mouse (click the piece, then the target square, or drag it), "
@@ -1149,7 +1240,7 @@ void MainWindow::startBlitz(int minutes, int increment, bool againstComputer)
     showStatus(tr("Blitz game %1, good luck!").arg(s.timeControl.label()), 5000);
 }
 
-void MainWindow::newGameDialog(bool engineVsEngine, bool againstEngine)
+void MainWindow::newGameDialog(bool engineVsEngine, bool againstEngine, bool chess960)
 {
     if (!confirmEndGame(tr("New game"), tr("A new game ends this game.")))
         return;
@@ -1158,6 +1249,8 @@ void MainWindow::newGameDialog(bool engineVsEngine, bool againstEngine)
         dlg.setEngineVsEngine();
     else if (againstEngine)
         dlg.setAgainstEngine();
+    if (chess960)
+        dlg.setChess960();
     // the position on the board, if it is not the initial one
     const Position board = m_game.position();
     const bool offer = !m_watching && board.toFen() != QLatin1String(Position::StartFen)
@@ -1168,7 +1261,7 @@ void MainWindow::newGameDialog(bool engineVsEngine, bool againstEngine)
         return;
     const GameSettings s = dlg.settings();
     s.save();
-    startGame(s, dlg.fromBoardPosition() ? board : Position::startPosition());
+    startGame(s, dlg.fromBoardPosition() ? board : dlg.startPosition());
 }
 
 void MainWindow::startGame(const GameSettings &settings, const Position &start)
@@ -1199,10 +1292,19 @@ void MainWindow::onGameEnded(Result result, const QString &reason)
         players::addResult(players::activeId(), players::Against::Computer,
                            result == Result::Draw ? 0.5 : (result == Result::WhiteWins) == white ? 1 : 0);
     }
+    QString note;
+    if (!m_watching && !m_trainer->isOnBoard() && gs.hasEngine() && !gs.engineVsEngine()
+        && gs.builtinPlayer != GameSettings::BuiltinTrainer && m_eventSerial != m_gm->gameSerial()) {
+        // where the player left an own repertoire: noted for "Repeat my mistakes"
+        const QStringList left = review::checkGame(m_game, gs.mode == GameSettings::HumanWhiteVsEngine ? White : Black);
+        if (!left.isEmpty())
+            note = QLatin1Char(' ') + tr("You left the repertoire \"%1\"; the position is noted for practice "
+                                         "(Training > Openings).").arg(left.join(QStringLiteral("\", \"")));
+    }
     if (result == Result::Draw)
         m_sound->announce(m_game.status() == GameStatus::Stalemate ? QStringLiteral("stalemate")
                                                                     : QStringLiteral("draw"));
-    showStatus(reason + QLatin1Char(' ') + resultToString(result), 8000);
+    showStatus(reason + QLatin1Char(' ') + resultToString(result) + note, note.isEmpty() ? 8000 : 15000);
 }
 
 
@@ -1832,6 +1934,7 @@ void MainWindow::databaseLoaded(int count)
         QMessageBox::warning(this, tr("Open game"), tr("The file contains no games."));
         return;
     }
+    m_explorer->setOpenDatabase(m_gameList->fileName());
     if (count > 1) {
         const bool wasHidden = m_gameListDock->isHidden();
         m_gameListDock->show();
@@ -2019,12 +2122,36 @@ void MainWindow::fillMateMenu()
     for (int n = 1; n <= 3; ++n)
         m_mateMenu->addAction(Trainer::mateMenuText(n), this, [this, n] { startMateTraining(n); });
     m_mateMenu->addSeparator();
+    addPuzzleRatingActions(m_mateMenu);
     m_mateMenu->addAction(tr("&Reset progress..."), this, [this] {
         if (QMessageBox::question(this, tr("Find the mate"),
                                   tr("Mark all puzzles as unsolved and start again with the easiest ones?"))
             == QMessageBox::Yes)
             Trainer::resetMateProgress();
     });
+}
+
+void MainWindow::addPuzzleRatingActions(QMenu *menu)
+{
+    // puzzle rating (Elo of the learner): shown, used to pick puzzles, can be reset
+    const int count = training::ratedPuzzleCount();
+    QAction *info = menu->addAction(count > 0 ? tr("Your puzzle rating: %1 (%n puzzle(s))", nullptr, count)
+                                                    .arg(training::puzzleRating())
+                                              : tr("Your puzzle rating: %1 (start value)").arg(training::puzzleRating()));
+    info->setEnabled(false);
+    QAction *adaptive = menu->addAction(tr("Puzzles &matching my rating"));
+    adaptive->setCheckable(true);
+    adaptive->setChecked(training::adaptivePuzzles());
+    adaptive->setToolTip(tr("On: the next puzzle is about as hard as your rating. Off: the puzzles come "
+                            "in order of difficulty."));
+    connect(adaptive, &QAction::toggled, this, [](bool on) { training::setAdaptivePuzzles(on); });
+    menu->addAction(tr("Reset puzzle &rating..."), this, [this] {
+        if (QMessageBox::question(this, tr("Puzzle rating"),
+                                  tr("Start the puzzle rating again at 1500? Solved puzzles stay solved."))
+            == QMessageBox::Yes)
+            training::resetPuzzleRating();
+    });
+    menu->addSeparator();
 }
 
 void MainWindow::fillBoardTrainingMenu()
@@ -2063,6 +2190,13 @@ void MainWindow::fillTacticsMenu()
     }
     QApplication::restoreOverrideCursor();
     m_tacticsMenu->addSeparator();
+    {
+        const int retry = Trainer::retryCount();
+        QAction *a = m_tacticsMenu->addAction(tr("Repeat &mistakes (%n puzzle(s))", nullptr, retry), this,
+                                              [this] { startTacticsTraining(QLatin1String(training::RetryTheme)); });
+        a->setEnabled(retry > 0);
+    }
+    addPuzzleRatingActions(m_tacticsMenu);
     m_tacticsMenu->addAction(tr("&Reset progress..."), this, [this] {
         if (QMessageBox::question(this, tr("Tactics"),
                                   tr("Mark all tactics puzzles as unsolved and start again with the easiest ones?"))
@@ -2088,15 +2222,42 @@ void MainWindow::fillOpeningMenu()
         sub->addAction(tr("&Explain and play through"), this,
                        [this, path, viewColor] { showOpening(path, viewColor); });
         sub->addSeparator();
+        QVector<Color> colors;
         if (r.color >= 0) {
             const Color c = Color(r.color);
+            colors << c;
             sub->addAction(Trainer::openingMenuText(c == White ? tr("&Practise as White") : tr("&Practise as Black"), path, c),
                            this, [this, path, c] { startOpeningTraining(path, c); });
-            continue;
+        } else {
+            colors << White << Black;
+            for (const Color c : { White, Black })
+                sub->addAction(Trainer::openingMenuText(c == White ? tr("Practise as &White") : tr("Practise as &Black"), path, c),
+                               this, [this, path, c] { startOpeningTraining(path, c); });
         }
-        for (const Color c : { White, Black })
-            sub->addAction(Trainer::openingMenuText(c == White ? tr("Practise as &White") : tr("Practise as &Black"), path, c),
-                           this, [this, path, c] { startOpeningTraining(path, c); });
+        // repertoire from the own mistakes
+        for (const Color c : colors) {
+            const int total = int(review::items(path, c).size());
+            if (total == 0)
+                continue;
+            const int due = review::dueCount(path, c);
+            const QString side = colors.size() > 1 ? (c == White ? tr(" as White") : tr(" as Black")) : QString();
+            QAction *a = sub->addAction(tr("Repeat my &mistakes%1 (%2 due, %3 in all)").arg(side).arg(due).arg(total),
+                                        this, [this, path, c] { startOpeningReview(path, c); });
+            a->setEnabled(due > 0);
+            if (due == 0) {
+                QDate next;
+                for (const review::Item &i : review::items(path, c))
+                    if (!next.isValid() || i.due < next)
+                        next = i.due;
+                a->setToolTip(tr("Next practice on %1.").arg(QLocale(LanguageManager::activeLanguage() == QLatin1String("de") ? QLocale::German : QLocale::English).toString(next, QLocale::ShortFormat)));
+            }
+            sub->addAction(tr("Forget my mistakes%1").arg(side), this, [this, path, c] {
+                if (QMessageBox::question(this, tr("Openings"), tr("Forget the positions noted for practice?"))
+                    == QMessageBox::Yes)
+                    review::clear(path, c);
+            });
+        }
+        sub->setToolTipsVisible(true);
     }
     QAction *folder = m_openingMenu->addAction(tr("Own repertoires (folder)..."), this, [this] {
         const QString dir = training::repertoireFolder();
@@ -2274,6 +2435,21 @@ void MainWindow::startOpeningTraining(const QString &source, Color color)
     startTraining(s, start, error, ok);
 }
 
+void MainWindow::startOpeningReview(const QString &source, Color color)
+{
+    if (m_benchmark && m_benchmark->isRunning()) {
+        showStatus(tr("Not possible while the benchmark runs."), 5000);
+        return;
+    }
+    if (!m_trainer->isOnBoard() && !confirmEndGame(tr("Training"), tr("A training task ends this game.")))
+        return;
+    GameSettings s;
+    Position start;
+    QString error;
+    const bool ok = m_trainer->prepareOpeningReview(source, color, &s, &start, &error);
+    startTraining(s, start, error, ok);
+}
+
 void MainWindow::startTacticsTraining(const QString &theme)
 {
     if (m_benchmark && m_benchmark->isRunning()) {
@@ -2412,6 +2588,9 @@ void MainWindow::trainingNext()
         startTacticsTraining(m_trainer->tacticTheme());
     else if (m_trainer->kind() == Trainer::Kind::Endgame)
         startEndgameTraining(m_trainer->endgame());
+    else if (m_trainer->kind() == Trainer::Kind::Opening && m_trainer->isReview()
+             && review::dueCount(m_trainer->openingSource(), m_trainer->openingColor()) > 0)
+        startOpeningReview(m_trainer->openingSource(), m_trainer->openingColor());
     else if (m_trainer->kind() == Trainer::Kind::Opening)
         startOpeningTraining(m_trainer->openingSource(), m_trainer->openingColor());
     else if (m_trainer->kind() == Trainer::Kind::Resistance)
@@ -2803,6 +2982,111 @@ void MainWindow::setFenDialog()
         QMessageBox::warning(this, tr("Invalid FEN"), tr("The FEN could not be read:\n%1").arg(error));
 }
 
+namespace {
+diagram::Style diagramStyle(const BoardWidget *board, bool coordinates)
+{
+    diagram::Style st;
+    st.boardTheme = board->boardTheme();
+    st.pieceSet = board->pieceSet();
+    st.flipped = board->isFlipped();
+    st.coordinates = coordinates;
+    return st;
+}
+} // namespace
+
+void MainWindow::copyDiagram()
+{
+    const QImage img = diagram::render(m_game.position(), m_game.lastMove(),
+                                       diagramStyle(m_board, m_coordinatesAction->isChecked()), 640,
+                                       m_game.comment(m_game.currentNode()));
+    QGuiApplication::clipboard()->setImage(img);
+    statusBar()->showMessage(tr("The diagram is on the clipboard."), 4000);
+}
+
+void MainWindow::saveDiagram()
+{
+    QSettings s;
+    const QString dir = s.value(QStringLiteral("files/lastDir"), QDir::homePath()).toString();
+    QString file = QFileDialog::getSaveFileName(this, tr("Save diagram"), QDir(dir).filePath(QStringLiteral("diagram.png")),
+                                                tr("PNG pictures (*.png)"));
+    if (file.isEmpty())
+        return;
+    if (!file.endsWith(QLatin1String(".png"), Qt::CaseInsensitive))
+        file += QLatin1String(".png");
+    s.setValue(QStringLiteral("files/lastDir"), QFileInfo(file).absolutePath());
+    const QImage img = diagram::render(m_game.position(), m_game.lastMove(),
+                                       diagramStyle(m_board, m_coordinatesAction->isChecked()), 800,
+                                       m_game.comment(m_game.currentNode()));
+    if (!img.save(file, "PNG"))
+        QMessageBox::warning(this, tr("Save diagram"), tr("Could not write %1.").arg(QDir::toNativeSeparators(file)));
+    else
+        statusBar()->showMessage(tr("Diagram saved: %1").arg(QDir::toNativeSeparators(file)), 5000);
+}
+
+void MainWindow::exportPdf()
+{
+    QSettings s;
+    QDialog dlg(this);
+    dlg.setWindowTitle(tr("Export the game as PDF"));
+    auto *form = new QFormLayout(&dlg);
+    auto *every = new QSpinBox(&dlg);
+    every->setRange(0, 60);
+    every->setSpecialValueText(tr("never"));
+    every->setValue(s.value(QStringLiteral("pdf/every"), 10).toInt());
+    form->addRow(tr("Diagram every n moves:"), every);
+    auto *graphics = new QCheckBox(tr("Diagram after comments with arrows or coloured squares"), &dlg);
+    graphics->setChecked(s.value(QStringLiteral("pdf/commentDiagrams"), true).toBool());
+    form->addRow(graphics);
+    auto *final = new QCheckBox(tr("Diagram of the final position"), &dlg);
+    final->setChecked(s.value(QStringLiteral("pdf/final"), true).toBool());
+    form->addRow(final);
+    auto *variations = new QCheckBox(tr("Variations"), &dlg);
+    variations->setChecked(s.value(QStringLiteral("pdf/variations"), true).toBool());
+    form->addRow(variations);
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg);
+    connect(buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+    form->addRow(buttons);
+    if (dlg.exec() != QDialog::Accepted)
+        return;
+    s.setValue(QStringLiteral("pdf/every"), every->value());
+    s.setValue(QStringLiteral("pdf/commentDiagrams"), graphics->isChecked());
+    s.setValue(QStringLiteral("pdf/final"), final->isChecked());
+    s.setValue(QStringLiteral("pdf/variations"), variations->isChecked());
+
+    const QString white = m_game.tag(QStringLiteral("White")), black = m_game.tag(QStringLiteral("Black"));
+    QString name = QStringLiteral("%1-%2.pdf").arg(white.isEmpty() ? QStringLiteral("Weiss") : white,
+                                                    black.isEmpty() ? QStringLiteral("Schwarz") : black);
+    name.replace(QRegularExpression(QStringLiteral("[\\\\/:*?\"<>|,]")), QStringLiteral("_"));
+    name.replace(QLatin1Char(' '), QLatin1Char('_'));
+    const QString dir = s.value(QStringLiteral("files/lastDir"), QDir::homePath()).toString();
+    QString file = QFileDialog::getSaveFileName(this, tr("Export the game as PDF"), QDir(dir).filePath(name),
+                                                tr("PDF documents (*.pdf)"));
+    if (file.isEmpty())
+        return;
+    if (!file.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive))
+        file += QLatin1String(".pdf");
+    s.setValue(QStringLiteral("files/lastDir"), QFileInfo(file).absolutePath());
+
+    diagram::PdfOptions opt;
+    opt.every = every->value();
+    opt.commentDiagrams = graphics->isChecked();
+    opt.finalDiagram = final->isChecked();
+    opt.variations = variations->isChecked();
+    opt.pieceLetters = m_languages->pieceLetters();
+    QString error;
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    const bool ok = diagram::exportPdf(m_game, file, diagramStyle(m_board, true), opt, &error);
+    QApplication::restoreOverrideCursor();
+    if (!ok) {
+        QMessageBox::warning(this, tr("Export the game as PDF"),
+                             tr("Could not write %1:\n%2").arg(QDir::toNativeSeparators(file), error));
+        return;
+    }
+    statusBar()->showMessage(tr("PDF written: %1").arg(QDir::toNativeSeparators(file)), 5000);
+    QDesktopServices::openUrl(QUrl::fromLocalFile(file));
+}
+
 void MainWindow::copyFen()
 {
     QApplication::clipboard()->setText(m_game.position().toFen());
@@ -2932,7 +3216,7 @@ void MainWindow::showAbout()
     text->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     text->setMinimumWidth(300);
     text->setText(tr("<h3>mbChess %1</h3>"
-                     "<p>A chess program for Windows, Linux, macOS and Android.</p>"
+                     "<p>A chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android.</p>"
                      "<p>&copy; Michael Bergmann 2026</p>"
                      "<p>Licensed under the GNU General Public License, version 3 or later.</p>"
                      "<p>Chess pieces: \"cburnett\" by Colin M.L. Burnett (GPL-2.0-or-later).</p>"
@@ -2975,7 +3259,8 @@ void MainWindow::updateBenchmarkActions()
     m_benchmarkResultsAction->setEnabled(running || !m_benchmark->games().isEmpty());
     // While the benchmark runs the board and the engines belong to it: everything that would
     // start or load another game, or change the engines, is greyed out until it is over.
-    for (QAction *action : { m_newGameAction, m_engineVsEngineAction, m_openAction, m_setFenAction,
+    for (QAction *action : { m_newGameAction, m_engineVsEngineAction, m_tournamentAction, m_chess960Action,
+                             m_gameAnalysisAction, m_openAction, m_setFenAction,
                              m_setupPositionAction, m_mateSearchAction, m_manageEnginesAction }) {
         if (action)
             action->setEnabled(!running);
@@ -3007,29 +3292,51 @@ void MainWindow::updateBenchmarkStatus()
     m_benchmarkProgress->setToolTip(tip);
 }
 
+void MainWindow::startTournament()
+{
+    startBenchmarkOrTournament(true);
+}
+
 void MainWindow::startBenchmark()
 {
+    startBenchmarkOrTournament(false);
+}
+
+void MainWindow::startBenchmarkOrTournament(bool tournament)
+{
+    const QString title = tournament ? tr("Engine tournament") : tr("Engine benchmark");
     if (m_benchmark->isRunning())
         return;
     if (enginemanager::engines().size() < 2) {
-        QMessageBox::information(this, tr("Engine benchmark"),
-                                 tr("The benchmark needs at least two engines (menu Engines > Manage engines)."));
+        QMessageBox::information(this, title,
+                                 tournament ? tr("A tournament needs at least two engines (menu Engines > Manage engines).")
+                                            : tr("The benchmark needs at least two engines (menu Engines > Manage engines)."));
         return;
     }
-    BenchmarkDialog dialog(this);
+    BenchmarkDialog dialog(this, tournament);
     if (dialog.exec() != QDialog::Accepted)
         return;
     const BenchmarkSettings settings = dialog.settings();
     // following the benchmark takes the board: a running game ends (warn first)
     if (settings.followOnBoard
-        && !confirmEndGame(tr("Engine benchmark"),
-                           tr("If you follow the benchmark on the board, this game is <b>ended</b>: the board "
-                              "shows the benchmark games from the initial position.")))
+        && !confirmEndGame(title,
+                           tournament
+                               ? tr("If you follow the tournament on the board, this game is <b>ended</b>: the board "
+                                    "shows the tournament games.")
+                               : tr("If you follow the benchmark on the board, this game is <b>ended</b>: the board "
+                                    "shows the benchmark games from the initial position.")))
         return;
     const QString duration = BenchmarkDialog::durationText(BenchmarkRunner::estimatedMs(settings));
-    const auto answer = QMessageBox::question(
-        this, tr("Engine benchmark"),
-        tr("<p>The benchmark plays %1 games and can take a long time: up to about <b>%2</b> "
+    const QString question = tournament
+        ? tr("<p>The tournament plays %1 games and can take a long time: up to about <b>%2</b> "
+             "(finished about %3).</p>"
+             "<p>The engines use the computer heavily meanwhile. You follow the progress in the status "
+             "bar and can cancel the tournament at any time (the button next to the progress bar).</p>"
+             "<p><b>While the tournament runs</b> you cannot start a new game, open games, set up a "
+             "position, paste a FEN, search for mates, take the position from the DGT board or manage "
+             "the engines. These menu items are greyed out until the tournament is finished or "
+             "cancelled. The DGT board pauses meanwhile.</p><p>Start the tournament now?</p>")
+        : tr("<p>The benchmark plays %1 games and can take a long time: up to about <b>%2</b> "
            "(finished about %3).</p>"
            "<p>The engines use the computer heavily meanwhile. You follow the progress in the status "
            "bar and can cancel the benchmark at any time (menu File > Benchmarks or the button next "
@@ -3037,8 +3344,10 @@ void MainWindow::startBenchmark()
            "<p><b>While the benchmark runs</b> you cannot start a new game, open games, set up a "
            "position, paste a FEN, search for mates, take the position from the DGT board or manage "
            "the engines. These menu items are greyed out until the benchmark is finished or "
-           "cancelled. The DGT board pauses meanwhile.</p><p>Start the benchmark now?</p>")
-            .arg(BenchmarkRunner::gameCount(settings))
+           "cancelled. The DGT board pauses meanwhile.</p><p>Start the benchmark now?</p>");
+    const auto answer = QMessageBox::question(
+        this, title,
+        question.arg(BenchmarkRunner::gameCount(settings))
             .arg(duration, BenchmarkDialog::endTimeText(BenchmarkRunner::estimatedMs(settings))),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
     if (answer != QMessageBox::Yes)
@@ -3327,6 +3636,120 @@ void MainWindow::onAnalysisUpdated()
     m_graph->refresh();
 }
 
+// ---------------------------------------------------------------------------
+// Game analysis (menu Engines > Analyse game)
+
+void MainWindow::analyseGame()
+{
+    if (m_gameAnalyzer && m_gameAnalyzer->isRunning())
+        return;
+    if (!analysisAllowed()) {
+        QMessageBox::information(this, tr("Analyse game"),
+                                 tr("No game analysis during a game: resign or finish it first."));
+        return;
+    }
+    int plies = 0;
+    for (const Game::NodeId id : m_game.mainLine())
+        plies += id == Game::RootNode ? 0 : 1;
+    if (plies == 0) {
+        QMessageBox::information(this, tr("Analyse game"),
+                                 tr("There are no moves to analyse. Open a game (File > Open) or play one first."));
+        return;
+    }
+    if (enginemanager::engines().isEmpty()) {
+        QMessageBox::information(this, tr("Analyse game"), tr("There is no engine (menu Engines > Manage engines)."));
+        return;
+    }
+    GameAnalysisDialog dialog(analysisEnginePath(), plies, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    GameAnalysisSettings settings = dialog.settings();
+    settings.hashMb = m_gm->settings().hashMb;
+    settings.save();
+    if (m_analysisAction->isChecked())
+        m_analysisAction->setChecked(false); // one engine at a time
+    if (m_gm->isPlayingMode() || m_gm->isWaitingForGame())
+        m_gm->stopPlaying(); // the finished game becomes an analysis board
+
+    if (!m_gameAnalyzer) {
+        m_gameAnalyzer = new GameAnalyzer(this);
+        connect(m_gameAnalyzer, &GameAnalyzer::errorOccurred, this, [this](const QString &message) {
+            QMessageBox::warning(this, tr("Analyse game"), message);
+        });
+    }
+    auto *progress = new QProgressDialog(tr("Analysing the game..."), tr("Cancel"), 0, plies + 1, this);
+    progress->setWindowTitle(tr("Analyse game"));
+    progress->setWindowModality(Qt::WindowModal);
+    progress->setMinimumDuration(0);
+    progress->setAttribute(Qt::WA_DeleteOnClose);
+    const Game::NodeId startNode = m_game.currentNode();
+    const QString letters = m_languages->pieceLetters();
+    QMetaObject::Connection c1 = connect(m_gameAnalyzer, &GameAnalyzer::progress, this,
+                                         [this, progress](int index, int total, Game::NodeId node) {
+        progress->setMaximum(total);
+        progress->setValue(index);
+        progress->setLabelText(tr("Analysing move %1 of %2...").arg(qMax(1, index)).arg(total - 1));
+        if (m_game.isValidNode(node)) {
+            m_game.goToNode(node); // the board follows the analysis
+            updateView();
+        }
+    });
+    connect(progress, &QProgressDialog::canceled, m_gameAnalyzer, &GameAnalyzer::cancel);
+    auto c2 = std::make_shared<QMetaObject::Connection>();
+    *c2 = connect(m_gameAnalyzer, &GameAnalyzer::finished, this,
+                  [this, progress, c1, c2, startNode, letters](bool cancelled) {
+        disconnect(c1);
+        disconnect(*c2);
+        progress->close();
+        if (cancelled) {
+            if (m_game.isValidNode(startNode))
+                m_game.goToNode(startNode);
+            updateView();
+            showStatus(tr("Game analysis cancelled."), 5000);
+            return;
+        }
+        GameAnalyzer::SideSummary sum[2];
+        const Game::NodeId oldEnd = m_gm->mainLineEnd();
+        m_gameAnalyzer->apply(&m_game, letters, sum);
+        m_game.setTag(QStringLiteral("Annotator"), QStringLiteral("mbChess"));
+        m_gm->afterTreeChange(oldEnd);
+        m_game.goToStart();
+        updateView();
+        m_graph->refresh();
+        if (QWidget *dock = m_graph->parentWidget())
+            if (auto *d = qobject_cast<QDockWidget *>(dock)) {
+                d->show();
+                d->raise();
+            }
+        auto row = [this](const QString &name, const GameAnalyzer::SideSummary &s) {
+            if (s.moves == 0)
+                return QString();
+            return tr("<tr><td><b>%1</b></td><td align=right>%2</td><td align=right>%3</td><td align=right>%4</td>"
+                      "<td align=right>%5</td><td align=right>%6 %</td></tr>")
+                .arg(name.toHtmlEscaped())
+                .arg(s.inaccuracies)
+                .arg(s.mistakes)
+                .arg(s.blunders)
+                .arg(qRound(s.averageLoss))
+                .arg(s.accuracy, 0, 'f', 1);
+        };
+        const QString white = m_game.tag(QStringLiteral("White")).isEmpty() ? tr("White") : m_game.tag(QStringLiteral("White"));
+        const QString black = m_game.tag(QStringLiteral("Black")).isEmpty() ? tr("Black") : m_game.tag(QStringLiteral("Black"));
+        const QString table = tr("<table cellspacing=6><tr><th></th><th>?!</th><th>?</th><th>?\?</th>"
+                                 "<th>%1</th><th>%2</th></tr>")
+                                  .arg(tr("Avg. loss (cp)"), tr("Accuracy"))
+            + row(white, sum[0]) + row(black, sum[1]) + QStringLiteral("</table>");
+        QMessageBox::information(this, tr("Analyse game"),
+                                 tr("<p>The analysis is finished. Inaccuracies (?!), mistakes (?) and blunders (?\?) are "
+                                    "marked in the move list, with the better move as comment%1. The evaluation "
+                                    "graph shows the course of the game.</p>")
+                                         .arg(GameAnalysisSettings::load().variations ? tr(" and variation") : QString())
+                                     + table
+                                     + tr("<p>Save the game (File > Save) to keep the analysis.</p>"));
+    });
+    m_gameAnalyzer->start(m_game, settings);
+}
+
 void MainWindow::tablebaseDialog()
 {
     TablebaseDialog dialog(this);
@@ -3367,6 +3790,12 @@ void MainWindow::updateOpeningName()
                     m_openingNamesDe.insert(line.left(tab), line.mid(tab + 1).trimmed());
             }
         }
+    }
+    if (m_game.startPosition().isChess960()) {
+        const int number = Position::chess960Number(m_game.startPosition());
+        m_openingLabel->setText(number >= 0 ? tr("Chess960 no. %1").arg(number) : tr("Chess960"));
+        m_openingLabel->setToolTip(QString());
+        return;
     }
     // the last named position on the way to the current move
     book::Opening opening;
@@ -3428,9 +3857,22 @@ void MainWindow::showCommentGraphics()
     // ChessBase courses have them. Only outside games against the engine.
     m_board->clearMarks();
     m_board->clearOverlays();
-    if (m_gm->isPlayingMode())
-        return;
-    const mbc::pgn::CommentGraphics g = mbc::pgn::commentGraphics(m_game.comment(m_game.currentNode()));
+    showAnnotations();
+}
+
+void MainWindow::showAnnotations()
+{
+    // Analysis and replay: the comment's graphics; playing and training: what the user
+    // drew on this position (not saved).
+    const bool temporary = m_gm->isPlayingMode() || (m_trainer && m_trainer->isRunning());
+    QString source;
+    if (temporary) {
+        if (m_tempGraphicsKey == m_game.position().toFen())
+            source = m_tempGraphics;
+    } else {
+        source = m_game.comment(m_game.currentNode());
+    }
+    const mbc::pgn::CommentGraphics g = mbc::pgn::commentGraphics(source);
     auto color = [](QChar c, int alpha) {
         QColor col;
         switch (c.unicode()) {
@@ -3444,10 +3886,33 @@ void MainWindow::showCommentGraphics()
         col.setAlpha(alpha);
         return col;
     };
+    QVector<QPair<int, QColor>> squares;
+    QVector<QPair<QPair<int, int>, QColor>> arrows;
     for (const mbc::pgn::Mark &m : g.squares)
-        m_board->setMark(m.square, color(m.color, 120));
+        squares.append({ m.square, color(m.color, 120) });
     for (const mbc::pgn::Mark &m : g.arrows)
-        m_board->addArrow(m.square, m.to, color(m.color, 200));
+        arrows.append({ { m.square, m.to }, color(m.color, 200) });
+    m_board->setAnnotations(squares, arrows);
+}
+
+void MainWindow::onAnnotationDrawn(int from, int to, QChar color)
+{
+    // Right mouse button: in analysis and replay the marks go into the comment of the
+    // current move ([%csl]/[%cal], saved with the game); while playing or training they
+    // only stay until the position changes.
+    if (m_gm->isPlayingMode() || (m_trainer && m_trainer->isRunning())) {
+        const QString key = m_game.position().toFen();
+        if (m_tempGraphicsKey != key) {
+            m_tempGraphicsKey = key;
+            m_tempGraphics.clear();
+        }
+        m_tempGraphics = mbc::pgn::toggleCommentMark(m_tempGraphics, from, to, color);
+        showAnnotations();
+        return;
+    }
+    const Game::NodeId id = m_game.currentNode();
+    m_game.setComment(id, mbc::pgn::toggleCommentMark(m_game.comment(id), from, to, color));
+    updateView();
 }
 
 void MainWindow::updateView()
@@ -3475,6 +3940,9 @@ void MainWindow::updateView()
     // Notation and evaluation graph
     m_notation->setPieceLetters(m_languages->pieceLetters());
     m_notation->setEditable(!m_gm->isPlayingMode() && !m_watching);
+    // the opening tree helps only outside a game (as the analysis)
+    if (m_explorer && !m_explorerDock->isHidden())
+        m_explorer->setPosition(analysisAllowed() ? m_game.position() : Position(), m_languages->pieceLetters());
     m_notation->refresh();
     m_graph->refresh();
 

@@ -21,6 +21,7 @@ mbchessLinkLib(pgn)
 mbchessLinkLib(book)
 mbchessLinkLib(engine)
 mbchessLinkLib(gaviota)
+mbchessLinkLib(syzygy)
 mbchessLinkLib(chesscore)
 
 HEADERS += \
@@ -44,12 +45,18 @@ HEADERS += \
     trainer.h \
     trainingpanel.h \
     openingexplainer.h \
+    openingexplorer.h \
+    diagramexport.h \
+    updatecheck.h \
+    databaseeditor.h \
+    repertoirereview.h \
     tutor.h \
     tutordialog.h \
     guitheme.h \
     soundplayer.h \
     tablebasedialog.h \
     engineanalysis.h \
+    gameanalyzer.h \
     boardeditordialog.h \
     boardtrainingdialog.h \
     mastergamesdialog.h \
@@ -94,12 +101,18 @@ SOURCES += \
     trainer.cpp \
     trainingpanel.cpp \
     openingexplainer.cpp \
+    openingexplorer.cpp \
+    diagramexport.cpp \
+    updatecheck.cpp \
+    databaseeditor.cpp \
+    repertoirereview.cpp \
     tutor.cpp \
     tutordialog.cpp \
     guitheme.cpp \
     soundplayer.cpp \
     tablebasedialog.cpp \
     engineanalysis.cpp \
+    gameanalyzer.cpp \
     boardeditordialog.cpp \
     boardtrainingdialog.cpp \
     mastergamesdialog.cpp \

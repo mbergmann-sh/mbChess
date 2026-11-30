@@ -7,31 +7,40 @@ title.de: Der Springer
 title.en: The knight
 intro.de: Der Springer ist die besondere Figur: Er zieht in Form eines L und ist die einzige Figur, die über andere springen kann.
 intro.en: The knight is the special piece: it moves in the shape of an L and is the only piece that can jump over others.
-summary.de: **Merke:** Der Springer zieht zwei Felder geradeaus und eins zur Seite. Dabei springt er über alle Figuren. Er wechselt bei jedem Zug die Feldfarbe.
-summary.en: **Remember:** the knight moves two squares straight and one to the side. It jumps over all pieces. With every move it changes the colour of its square.
+summary.de: **Merke:** Der Springer zieht wie ein L: zwei Felder geradeaus und eins zur Seite oder ein Feld geradeaus und zwei zur Seite, in alle Richtungen. Dabei springt er über alle Figuren. Er wechselt bei jedem Zug die Feldfarbe.
+summary.en: **Remember:** the knight moves like an L: two squares straight and one to the side, or one square straight and two to the side, in every direction. It jumps over all pieces. With every move it changes the colour of its square.
 
 [lesson]
 title.de: Das L
 title.en: The L
-text.de: Der Springer zieht zwei Felder gerade und dann eins zur Seite. Das sieht aus wie ein **L**.
-text.en: The knight moves two squares straight and then one to the side. That looks like an **L**.
+text.de: Der Springer zieht in Form eines **L**, und zwar auf zwei Arten: **zwei Felder geradeaus und eins zur Seite** oder **ein Feld geradeaus und zwei zur Seite**. Beides geht in alle Richtungen: nach vorn, nach hinten, nach links und nach rechts.
+text.en: The knight moves in the shape of an **L**, in two ways: **two squares straight and one to the side** or **one square straight and two to the side**. Both work in every direction: forwards, backwards, left and right.
 card.title.de: Farbwechsel
 card.title.en: Change of colour
 card.de: Steht der Springer auf einem weißen Feld, landet er immer auf einem schwarzen, und umgekehrt.
 card.en: If the knight is on a light square, it always lands on a dark one, and the other way round.
 fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
 frame: arrow d4e6 blue; frame e6 green
-caption.de: Zwei nach oben, eins nach rechts: Se6.
-caption.en: Two up, one to the right: Ne6.
-frame: frame c2 e2 b3 f3 b5 f5 c6 e6 green
-caption.de: In der Mitte hat der Springer acht Felder.
-caption.en: In the middle the knight has eight squares.
-frame: move d4b5
-caption.de: Sb5 ...
-caption.en: Nb5 ...
-frame: move b5a7
-caption.de: ... und Sa7: Am Rand hat er nur noch wenige Felder.
-caption.en: ... and Na7: near the edge it has only a few squares left.
+caption.de: Zwei nach vorn, eins zur Seite: Se6. Das L steht hochkant.
+caption.en: Two forwards, one to the side: Ne6. The L stands upright.
+frame: arrow d4f5 green; frame f5 green
+caption.de: Das L kann auch quer liegen: eins nach vorn und zwei zur Seite (oder zwei zur Seite und eins nach vorn, das ist dasselbe Feld): Sf5.
+caption.en: The L can also lie on its side: one forwards and two to the side (or two to the side and one forwards, it is the same square): Nf5.
+frame: frame c6 e6 c2 e2 blue
+caption.de: Blau: zwei vor oder zurück und eins zur Seite. Diese vier Felder erreicht das hochkant stehende L.
+caption.en: Blue: two forwards or backwards and one to the side. The upright L reaches these four squares.
+frame: frame b5 f5 b3 f3 green
+caption.de: Grün: eins vor oder zurück und zwei zur Seite. Diese vier Felder erreicht das liegende L.
+caption.en: Green: one forwards or backwards and two to the side. The lying L reaches these four squares.
+frame: frame c6 e6 c2 e2 blue; frame b5 f5 b3 f3 green
+caption.de: Zusammen sind das acht Felder: In der Mitte hat der Springer acht Zugmöglichkeiten.
+caption.en: Together that makes eight squares: in the middle the knight has eight possible moves.
+frame: move d4b5; arrow d4b5 green
+caption.de: Sb5: zwei nach links, eins nach vorn (liegendes L) ...
+caption.en: Nb5: two to the left, one forwards (lying L) ...
+frame: move b5a7; arrow b5a7 blue
+caption.de: ... und Sa7: zwei nach vorn, eins nach links (stehendes L). Am Rand hat er nur noch wenige Felder.
+caption.en: ... and Na7: two forwards, one to the left (upright L). Near the edge it has only a few squares left.
 frame: frame b5 c6 c8 orange
 caption.de: Merksatz: Springer am Rand bringt Kummer und Schand!
 caption.en: Rule of thumb: a knight on the rim is dim!
@@ -118,3 +127,14 @@ task.en: Catch the black pawn before it becomes a queen.
 hint.de: Der König hilft mit! Und Vorsicht: Der Bauer kann den Springer schlagen.
 hint.en: The king helps! And careful: the pawn can capture the knight.
 fen: 7k/8/8/6p1/8/8/8/1N4K1 w - - 0 1
+
+[exercise]
+type: squares
+title.de: Alle acht Sprünge
+title.en: All eight jumps
+task.de: Klick alle Felder an, auf die der Springer ziehen kann. Denk an beide Formen des L!
+task.en: Click on all squares the knight can move to. Remember both shapes of the L!
+hint.de: Vier Felder liegen zwei Reihen über oder unter dem Springer, vier Felder zwei Linien links oder rechts von ihm.
+hint.en: Four squares are two ranks above or below the knight, four squares are two files to its left or right.
+fen: 8/8/8/4N3/8/8/8/8 w - - 0 1
+squares: d7 f7 c6 g6 c4 g4 d3 f3

@@ -32,6 +32,9 @@ public:
     // Which colours the user may move (e.g. only White when playing against an engine).
     void setMovableColors(bool white, bool black);
     void setShowCoordinates(bool show);
+    // Blindfold chess: the pieces (and hints that give them away) are not drawn.
+    void setBlind(bool on);
+    bool isBlind() const { return m_blind; }
     // Promotions become a queen without asking.
     void setAutoQueen(bool on) { m_autoQueen = on; }
 
@@ -60,6 +63,10 @@ public:
     void addRect(int corner1, int corner2, const QColor &color);
     void setBubble(int sq, const QString &text);   // empty text: no bubble
     void clearOverlays();
+    // Drawings of the user (right mouse button) or of PGN comments ([%csl]/[%cal]): an
+    // own layer that clearMarks()/clearOverlays() leave alone.
+    void setAnnotations(const QVector<QPair<int, QColor>> &squares,
+                        const QVector<QPair<QPair<int, int>, QColor>> &arrows);
     // Slides the piece of the move (and the rook of a castling) to its target; the board
     // shows the position after the move. An illegal move (lesson pictures without kings)
     // simply carries the piece over. ms <= 0: no animation.
@@ -87,6 +94,9 @@ signals:
     void animationFinished();
     // Edit mode: the position was changed by the user.
     void positionEdited(const mbc::Position &position);
+    // Drawn with the right mouse button (like Lichess): a square (from == to) or an
+    // arrow. color: 'G' (no modifier), 'R' (Shift or Ctrl), 'B' (Alt), 'Y' (Alt + Shift/Ctrl).
+    void annotationDrawn(int from, int to, QChar color);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -125,6 +135,7 @@ private:
     bool m_movable[2] = { true, true };
     bool m_showCoordinates = true;
     bool m_autoQueen = false;
+    bool m_blind = false;
 
     int m_selected = mbc::NoSquare;
     mbc::MoveList m_selectedMoves;
@@ -140,6 +151,8 @@ private:
     struct Arrow { int from; int to; QColor color; bool dashed; };
     struct Block { int a; int b; QColor color; };
     QVector<Arrow> m_arrows;
+    QVector<QPair<int, QColor>> m_annSquares;
+    QVector<Arrow> m_annArrows;
     QVector<Block> m_blocks;
     int m_bubbleSquare = mbc::NoSquare;
     QString m_bubbleText;
@@ -150,6 +163,10 @@ private:
     class QVariantAnimation *m_animation = nullptr;
     qreal m_animProgress = 1.0;
     void stopAnimation();
+    int m_drawFrom = mbc::NoSquare;   // right button: square where drawing started
+    int m_drawTo = mbc::NoSquare;
+    QChar m_drawColor;
+    static QChar drawColor(Qt::KeyboardModifiers mods);
     void drawArrow(QPainter &p, const Arrow &a);
     void drawBubble(QPainter &p);
     mbc::Piece m_placePiece = mbc::NoPiece;

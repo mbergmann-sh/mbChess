@@ -45,20 +45,6 @@ const Zobrist &zobrist()
     return z;
 }
 
-// Castling rights that survive a move touching the given square.
-constexpr int castlingMask(int sq)
-{
-    switch (sq) {
-    case 0:  return AllCastling & ~WhiteQueenSide;                  // a1
-    case 7:  return AllCastling & ~WhiteKingSide;                   // h1
-    case 4:  return AllCastling & ~(WhiteKingSide | WhiteQueenSide); // e1
-    case 56: return AllCastling & ~BlackQueenSide;                  // a8
-    case 63: return AllCastling & ~BlackKingSide;                   // h8
-    case 60: return AllCastling & ~(BlackKingSide | BlackQueenSide); // e8
-    default: return AllCastling;
-    }
-}
-
 const char kPieceChars[] = "PNBRQKpnbrqk";
 
 Piece pieceFromChar(QChar c)
@@ -209,19 +195,125 @@ void Position::setMoveCounters(int halfmove, int fullmove)
 int Position::possibleCastlingRights() const
 {
     int r = NoCastling;
-    if (m_board[4] == WhiteKing) {
-        if (m_board[7] == WhiteRook)
-            r |= WhiteKingSide;
-        if (m_board[0] == WhiteRook)
-            r |= WhiteQueenSide;
-    }
-    if (m_board[60] == BlackKing) {
-        if (m_board[63] == BlackRook)
-            r |= BlackKingSide;
-        if (m_board[56] == BlackRook)
-            r |= BlackQueenSide;
+    for (int i = 0; i < 4; ++i) {
+        const Color c = Color(i / 2);
+        if (m_board[m_castleKing[c]] == makePiece(c, King) && m_board[m_castleRook[i]] == makePiece(c, Rook))
+            r |= 1 << i;
     }
     return r;
+}
+
+int Position::castlingKeep(int sq) const
+{
+    int keep = AllCastling;
+    for (int i = 0; i < 4; ++i)
+        if (sq == m_castleRook[i])
+            keep &= ~(1 << i);
+    if (sq == m_castleKing[White])
+        keep &= ~(WhiteKingSide | WhiteQueenSide);
+    if (sq == m_castleKing[Black])
+        keep &= ~(BlackKingSide | BlackQueenSide);
+    return keep;
+}
+
+void Position::setChess960(bool on)
+{
+    m_chess960 = on;
+    if (!on) {
+        // normal chess: only e1/e8 and a/h rooks can castle
+        for (int i = 0; i < 4; ++i) {
+            const Color c = Color(i / 2);
+            const int king = c == White ? 4 : 60;
+            const int rook = (c == White ? 0 : 56) + (i % 2 == 0 ? 7 : 0);
+            if (m_castleKing[c] != king || m_castleRook[i] != rook)
+                m_castling &= ~(1 << i);
+        }
+        m_castleKing[0] = 4;
+        m_castleKing[1] = 60;
+        m_castleRook[0] = 7;
+        m_castleRook[1] = 0;
+        m_castleRook[2] = 63;
+        m_castleRook[3] = 56;
+    }
+    computeHash();
+}
+
+namespace {
+int castlingIndex(Color c, Move m)
+{
+    return int(c) * 2 + (m.flag() == Move::CastleQueenSide ? 1 : 0);
+}
+} // namespace
+
+int Position::castlingRookSquare(Move m) const
+{
+    return m.isCastling() ? m_castleRook[castlingIndex(colorOf(m_board[m.from()]), m)] : NoSquare;
+}
+
+int Position::castlingKingTarget(Move m) const
+{
+    if (!m.isCastling())
+        return m.to();
+    const int rank = rankOf(m.from());
+    return makeSquare(m.flag() == Move::CastleKingSide ? 6 : 2, rank);
+}
+
+int Position::castlingRookTarget(Move m) const
+{
+    if (!m.isCastling())
+        return NoSquare;
+    const int rank = rankOf(m.from());
+    return makeSquare(m.flag() == Move::CastleKingSide ? 5 : 3, rank);
+}
+
+Position Position::chess960Start(int number)
+{
+    if (number < 0 || number > 959) {
+        static std::uint64_t seed = 0x3960ULL ^ std::uint64_t(reinterpret_cast<std::uintptr_t>(&seed));
+        seed = seed * 6364136223846793005ULL + 1442695040888963407ULL;
+        number = int((seed >> 33) % 960);
+    }
+    // Scharnagl numbering: bishops, queen, knights, then R K R in the free squares
+    char rank[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    int n = number;
+    rank[(n % 4) * 2 + 1] = 'B';
+    n /= 4;
+    rank[(n % 4) * 2] = 'B';
+    n /= 4;
+    auto freeSquare = [&rank](int index) {
+        for (int f = 0; f < 8; ++f)
+            if (!rank[f] && index-- == 0)
+                return f;
+        return -1;
+    };
+    rank[freeSquare(n % 6)] = 'Q';
+    n /= 6;
+    static const int knights[10][2] = { { 0, 1 }, { 0, 2 }, { 0, 3 }, { 0, 4 }, { 1, 2 },
+                                        { 1, 3 }, { 1, 4 }, { 2, 3 }, { 2, 4 }, { 3, 4 } };
+    const int k1 = freeSquare(knights[n][0]);
+    const int k2 = freeSquare(knights[n][1]);
+    rank[k1] = 'N';
+    rank[k2] = 'N';
+    const char rest[] = "RKR";
+    for (int i = 0; i < 3; ++i)
+        rank[freeSquare(0)] = rest[i];
+    QString white = QString::fromLatin1(rank, 8);
+    const QString fen = white.toLower() + QStringLiteral("/pppppppp/8/8/8/8/PPPPPPPP/") + white
+        + QStringLiteral(" w KQkq - 0 1");
+    Position p;
+    p.setFromFen(fen);
+    p.setChess960(true);
+    return p;
+}
+
+int Position::chess960Number(const Position &pos)
+{
+    for (int n = 0; n < 960; ++n) {
+        Position s = chess960Start(n);
+        if (s.toFen().section(QLatin1Char(' '), 0, 0) == pos.toFen().section(QLatin1Char(' '), 0, 0))
+            return n;
+    }
+    return -1;
 }
 
 bool Position::isValid(QString *error) const
@@ -282,30 +374,52 @@ bool Position::setFromFen(const QString &fen, QString *error)
     else
         return fail(QStringLiteral("Side to move must be 'w' or 'b'"));
 
-    // 3. Castling rights (rights without king/rook on their squares are dropped)
+    // 3. Castling rights: KQkq (the outermost rook on that side), or the rook's file
+    //    (Shredder-FEN / X-FEN, Chess960). Rights without king or rook are dropped.
     if (f.at(2) != QLatin1String("-")) {
+        bool detected960 = false;
         for (const QChar c : f.at(2)) {
-            switch (c.unicode()) {
-            case 'K': p.m_castling |= WhiteKingSide; break;
-            case 'Q': p.m_castling |= WhiteQueenSide; break;
-            case 'k': p.m_castling |= BlackKingSide; break;
-            case 'q': p.m_castling |= BlackQueenSide; break;
-            default: return fail(QStringLiteral("Invalid castling field"));
+            const char ch = char(c.unicode());
+            const Color color = (ch >= 'a' && ch <= 'z') ? Black : White;
+            const char up = char(QChar(c).toUpper().unicode());
+            const int backRank = color == White ? 0 : 7;
+            const int king = p.kingSquare(color);
+            if (king == NoSquare || rankOf(king) != backRank)
+                continue;
+            const Piece rook = makePiece(color, Rook);
+            int rookSq = NoSquare;
+            bool kingSide = true;
+            if (up == 'K' || up == 'Q') {
+                kingSide = up == 'K';
+                if (kingSide) {
+                    for (int file = 7; file > fileOf(king); --file)
+                        if (p.m_board[makeSquare(file, backRank)] == rook) { rookSq = makeSquare(file, backRank); break; }
+                } else {
+                    for (int file = 0; file < fileOf(king); ++file)
+                        if (p.m_board[makeSquare(file, backRank)] == rook) { rookSq = makeSquare(file, backRank); break; }
+                }
+            } else if (up >= 'A' && up <= 'H') {
+                const int file = up - 'A';
+                if (p.m_board[makeSquare(file, backRank)] == rook && file != fileOf(king)) {
+                    rookSq = makeSquare(file, backRank);
+                    kingSide = file > fileOf(king);
+                }
+                detected960 = true;
+            } else if (c != QLatin1Char('-')) {
+                return fail(QStringLiteral("Invalid castling field"));
             }
+            if (rookSq == NoSquare)
+                continue;
+            const int index = int(color) * 2 + (kingSide ? 0 : 1);
+            p.m_castling |= 1 << index;
+            p.m_castleRook[index] = std::int8_t(rookSq);
+            p.m_castleKing[color] = std::int8_t(king);
+            if (fileOf(king) != 4 || fileOf(rookSq) != (kingSide ? 7 : 0))
+                detected960 = true;
         }
+        if (detected960)
+            p.m_chess960 = true;
     }
-    if (p.m_board[4] != WhiteKing)
-        p.m_castling &= ~(WhiteKingSide | WhiteQueenSide);
-    if (p.m_board[7] != WhiteRook)
-        p.m_castling &= ~WhiteKingSide;
-    if (p.m_board[0] != WhiteRook)
-        p.m_castling &= ~WhiteQueenSide;
-    if (p.m_board[60] != BlackKing)
-        p.m_castling &= ~(BlackKingSide | BlackQueenSide);
-    if (p.m_board[63] != BlackRook)
-        p.m_castling &= ~BlackKingSide;
-    if (p.m_board[56] != BlackRook)
-        p.m_castling &= ~BlackQueenSide;
 
     // 4. En passant square
     if (f.at(3) != QLatin1String("-")) {
@@ -357,10 +471,21 @@ QString Position::toFen() const
     }
     s += m_side == White ? QLatin1String(" w ") : QLatin1String(" b ");
     QString c;
-    if (m_castling & WhiteKingSide) c += QLatin1Char('K');
-    if (m_castling & WhiteQueenSide) c += QLatin1Char('Q');
-    if (m_castling & BlackKingSide) c += QLatin1Char('k');
-    if (m_castling & BlackQueenSide) c += QLatin1Char('q');
+    for (int i = 0; i < 4; ++i) {
+        if (!(m_castling & (1 << i)))
+            continue;
+        const Color color = Color(i / 2);
+        QChar letter = QLatin1Char(i % 2 == 0 ? 'K' : 'Q');
+        if (m_chess960) {
+            // X-FEN: the rook's file if another rook stands further out on that side
+            const int rook = m_castleRook[i];
+            const int step = i % 2 == 0 ? 1 : -1;
+            for (int file = fileOf(rook) + step; file >= 0 && file < 8; file += step)
+                if (m_board[makeSquare(file, rankOf(rook))] == makePiece(color, Rook))
+                    letter = QLatin1Char(char('A' + fileOf(rook)));
+        }
+        c += color == White ? letter : letter.toLower();
+    }
     s += c.isEmpty() ? QStringLiteral("-") : c;
     s += QLatin1Char(' ') + squareName(m_epSquare);
     s += QStringLiteral(" %1 %2").arg(m_halfmove).arg(m_fullmove);
@@ -447,19 +572,42 @@ void Position::generatePseudoLegal(MoveList &moves) const
         }
     }
 
-    // Castling (king and rook on their original squares, see setFromFen/castlingMask)
-    const int kingFrom = us == White ? 4 : 60;
-    const int ks = us == White ? WhiteKingSide : BlackKingSide;
-    const int qs = us == White ? WhiteQueenSide : BlackQueenSide;
-    if ((m_castling & (ks | qs)) && !isSquareAttacked(kingFrom, them)) {
-        if ((m_castling & ks)
-            && !(occ & (squareBB(kingFrom + 1) | squareBB(kingFrom + 2)))
-            && !isSquareAttacked(kingFrom + 1, them) && !isSquareAttacked(kingFrom + 2, them))
-            moves.emplace_back(kingFrom, kingFrom + 2, NoPieceType, Move::CastleKingSide);
-        if ((m_castling & qs)
-            && !(occ & (squareBB(kingFrom - 1) | squareBB(kingFrom - 2) | squareBB(kingFrom - 3)))
-            && !isSquareAttacked(kingFrom - 1, them) && !isSquareAttacked(kingFrom - 2, them))
-            moves.emplace_back(kingFrom, kingFrom - 2, NoPieceType, Move::CastleQueenSide);
+    // Castling: king and rook go to g/f (c/d); all squares between their start and end
+    // squares must be free (but for these two pieces), the king's squares not attacked.
+    for (int side = 0; side < 2; ++side) {
+        const int index = int(us) * 2 + side;
+        if (!(m_castling & (1 << index)))
+            continue;
+        const int kingFrom = m_castleKing[us];
+        const int rookFrom = m_castleRook[index];
+        if (m_board[kingFrom] != makePiece(us, King) || m_board[rookFrom] != makePiece(us, Rook))
+            continue;
+        const int rank = rankOf(kingFrom);
+        const int kingTo = makeSquare(side == 0 ? 6 : 2, rank);
+        const int rookTo = makeSquare(side == 0 ? 5 : 3, rank);
+        const Bitboard others = occ & ~(squareBB(kingFrom) | squareBB(rookFrom));
+        bool ok = true;
+        auto span = [](int a, int b) {
+            Bitboard bb = 0;
+            for (int sq = qMin(a, b); sq <= qMax(a, b); ++sq)
+                bb |= squareBB(sq);
+            return bb;
+        };
+        if (others & (span(kingFrom, kingTo) | span(rookFrom, rookTo)))
+            ok = false;
+        if (ok && isSquareAttacked(kingFrom, them))
+            ok = false;
+        if (ok) {
+            Position tmp(*this);
+            tmp.removePiece(rookFrom);
+            tmp.removePiece(kingFrom);
+            for (int sq = qMin(kingFrom, kingTo); sq <= qMax(kingFrom, kingTo) && ok; ++sq)
+                if (tmp.isSquareAttacked(sq, them))
+                    ok = false;
+        }
+        if (ok)
+            moves.emplace_back(kingFrom, m_chess960 ? rookFrom : kingTo, NoPieceType,
+                               side == 0 ? Move::CastleKingSide : Move::CastleQueenSide);
     }
 }
 
@@ -500,10 +648,28 @@ void Position::makeMove(Move m)
     if (typeOf(moving) == Pawn)
         m_halfmove = 0;
 
+    if (m.isCastling()) {
+        const int rookFrom = m_castleRook[int(us) * 2 + (m.flag() == Move::CastleQueenSide ? 1 : 0)];
+        const int kingTo = castlingKingTarget(m);
+        const int rookTo = castlingRookTarget(m);
+        const Piece rook = m_board[rookFrom];
+        removePiece(from);
+        removePiece(rookFrom);
+        putPiece(moving, kingTo);
+        putPiece(rook, rookTo);
+        m_castling &= castlingKeep(from) & castlingKeep(rookFrom);
+        m_epSquare = NoSquare;
+        if (us == Black)
+            ++m_fullmove;
+        m_side = ~us;
+        computeHash();
+        return;
+    }
+
     if (m.isEnPassant()) {
         removePiece(us == White ? to - 8 : to + 8);
         m_halfmove = 0;
-    } else if (!m.isCastling() && m_board[to] != NoPiece) {
+    } else if (m_board[to] != NoPiece) {
         removePiece(to);
         m_halfmove = 0;
     }
@@ -511,17 +677,7 @@ void Position::makeMove(Move m)
     removePiece(from);
     putPiece(m.isPromotion() ? makePiece(us, m.promotion()) : moving, to);
 
-    if (m.flag() == Move::CastleKingSide) {
-        const Piece rook = m_board[from + 3];
-        removePiece(from + 3);
-        putPiece(rook, from + 1);
-    } else if (m.flag() == Move::CastleQueenSide) {
-        const Piece rook = m_board[from - 4];
-        removePiece(from - 4);
-        putPiece(rook, from - 1);
-    }
-
-    m_castling &= castlingMask(from) & castlingMask(to);
+    m_castling &= castlingKeep(from) & castlingKeep(to);
     m_epSquare = m.flag() == Move::DoublePush ? (from + to) / 2 : NoSquare;
     if (us == Black)
         ++m_fullmove;

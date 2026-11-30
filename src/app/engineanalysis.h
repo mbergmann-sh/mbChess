@@ -67,6 +67,7 @@ private:
     int m_multiPv = 3;
     bool m_running = false;
     bool m_ready = false;
+    bool m_chess960 = false;         // UCI_Chess960 sent to the engine
     mbc::Position m_startPosition;
     QStringList m_moves;
     mbc::Position m_position;        // position analysed

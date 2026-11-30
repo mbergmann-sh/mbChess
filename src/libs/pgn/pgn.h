@@ -43,6 +43,12 @@ struct CommentGraphics
 CommentGraphics commentGraphics(const QString &comment);
 // The comment without such commands ([%csl], [%cal], [%evp], [%clk], ...), for showing it.
 QString commentText(const QString &comment);
+// Toggles a coloured square (from == to) or arrow in the comment's [%csl]/[%cal]
+// commands, as drawing with the right mouse button does: the same mark again removes
+// it, another colour replaces it. The rest of the comment is kept.
+QString toggleCommentMark(const QString &comment, int from, int to, QChar color);
+// The comment without [%csl]/[%cal] (other commands and text stay).
+QString removeCommentGraphics(const QString &comment);
 
 bool readFile(const QString &fileName, QVector<Game> *games, QString *error);
 bool appendToFile(const QString &fileName, const Game &game, QString *error);

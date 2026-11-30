@@ -5,6 +5,7 @@
 
 #include <engine/uciengine.h>
 #include <gaviota/gaviotatb.h>
+#include <syzygy/syzygytb.h>
 
 #include <QCoreApplication>
 
@@ -157,13 +158,60 @@ void openGaviotaForGui()
         mbc::gaviota::close();
     else
         mbc::gaviota::open(QDir::fromNativeSeparators(path));
+    // Syzygy: the program probes the same tables as the engines (analysis, opening tree)
+    const QString syzygy = activePath();
+    if (syzygy.isEmpty())
+        mbc::syzygy::close();
+    else
+        mbc::syzygy::open(QDir::fromNativeSeparators(syzygy));
+}
+
+QString wdlText(int wdl, bool whiteToMove)
+{
+    // wdl from the side to move's view -> text from the board's view
+    const bool whiteWins = (wdl > 0) == whiteToMove;
+    switch (wdl) {
+    case mbc::syzygy::Win:
+    case mbc::syzygy::Loss:
+        return whiteWins ? QCoreApplication::translate("tablebases", "White wins")
+                         : QCoreApplication::translate("tablebases", "Black wins");
+    case mbc::syzygy::CursedWin:
+    case mbc::syzygy::BlessedLoss:
+        return whiteWins ? QCoreApplication::translate("tablebases", "White wins, but draw by the 50-move rule")
+                         : QCoreApplication::translate("tablebases", "Black wins, but draw by the 50-move rule");
+    default:
+        return QCoreApplication::translate("tablebases", "Draw");
+    }
+}
+
+QString syzygyText(const mbc::Position &pos)
+{
+    if (!mbc::syzygy::canProbe(pos))
+        return QString();
+    QVector<mbc::syzygy::MoveResult> moves;
+    int wdl = 0, dtz = 0;
+    if (!mbc::syzygy::probeRoot(pos, &moves, &wdl, &dtz)) {
+        if (!mbc::syzygy::probeWdl(pos, &wdl))
+            return QString();
+        dtz = 0;
+    }
+    QString s = wdlText(wdl, pos.sideToMove() == mbc::White);
+    if (wdl != 0 && dtz > 0)
+        //: DTZ = distance to zeroing (half moves to the next capture or pawn move)
+        s += QCoreApplication::translate("tablebases", " (DTZ %1)").arg(dtz);
+    return s;
+}
+
+int syzygyLargest()
+{
+    return mbc::syzygy::largest();
 }
 
 QString gaviotaText(const mbc::Position &pos)
 {
     mbc::gaviota::Result r;
     if (!mbc::gaviota::isOpen() || !mbc::gaviota::probe(pos, &r))
-        return QString();
+        return syzygyText(pos);
     switch (r.kind) {
     case mbc::gaviota::Result::Draw:
         return QCoreApplication::translate("tablebases", "Draw");

@@ -1,15 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "benchmarkdialog.h"
 
+#include "datafolders.h"
 #include "tablebases.h"
 
 #include <QCheckBox>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QFileInfo>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLineEdit>
+#include <QRegularExpression>
 #include <QListWidget>
 #include <QLocale>
 #include <QDateTime>
@@ -19,12 +23,24 @@
 #include <QThread>
 #include <QVBoxLayout>
 
-BenchmarkDialog::BenchmarkDialog(QWidget *parent)
-    : QDialog(parent)
+namespace {
+QString tournamentFile(const QString &title)
 {
-    setWindowTitle(tr("Engine benchmark"));
+    QString name = title.trimmed();
+    name.replace(QRegularExpression(QStringLiteral("[\\\\/:*?\"<>|]")), QStringLiteral("_"));
+    if (name.isEmpty())
+        name = QStringLiteral("Tournament");
+    return QDir(datafolders::baseFolder() + QStringLiteral("/Tournaments")).filePath(name + QStringLiteral(".pgn"));
+}
+} // namespace
+
+BenchmarkDialog::BenchmarkDialog(QWidget *parent, bool tournament)
+    : QDialog(parent)
+    , m_tournament(tournament)
+{
+    setWindowTitle(tournament ? tr("Engine tournament") : tr("Engine benchmark"));
     QSettings s;
-    s.beginGroup(QStringLiteral("benchmark"));
+    s.beginGroup(tournament ? QStringLiteral("tournament") : QStringLiteral("benchmark"));
 
     auto *layout = new QVBoxLayout(this);
     auto *intro = new QLabel(tr("The selected engines play a tournament against each other: every engine "
@@ -32,6 +48,27 @@ BenchmarkDialog::BenchmarkDialog(QWidget *parent)
                                 "for both colours and the same conditions for all."), this);
     intro->setWordWrap(true);
     layout->addWidget(intro);
+
+    if (tournament) {
+        auto *tBox = new QGroupBox(tr("Tournament"), this);
+        auto *tForm = new QFormLayout(tBox);
+        m_title = new QLineEdit(tBox);
+        m_title->setText(tr("Engine tournament %1").arg(QDate::currentDate().toString(QStringLiteral("yyyy-MM-dd"))));
+        tForm->addRow(tr("&Name:"), m_title);
+        m_chess960 = new QCheckBox(tr("Chess&960: random start positions (each with both colours)"), tBox);
+        m_chess960->setToolTip(tr("Only engines that know Chess960 (UCI_Chess960) can take part, e.g. Stockfish, "
+                                  "Viridithas, Patricia. Others lose their games by illegal moves."));
+        m_chess960->setChecked(s.value(QStringLiteral("chess960"), false).toBool());
+        tForm->addRow(QString(), m_chess960);
+        m_pgnLabel = new QLabel(tBox);
+        m_pgnLabel->setWordWrap(true);
+        m_pgnLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        tForm->addRow(tr("Games are saved in:"), m_pgnLabel);
+        auto updateFile = [this] { m_pgnLabel->setText(QDir::toNativeSeparators(tournamentFile(m_title->text()))); };
+        connect(m_title, &QLineEdit::textChanged, this, updateFile);
+        updateFile();
+        layout->addWidget(tBox);
+    }
 
     auto *engineBox = new QGroupBox(tr("Participants"), this);
     auto *engineLayout = new QVBoxLayout(engineBox);
@@ -137,8 +174,14 @@ BenchmarkDialog::BenchmarkDialog(QWidget *parent)
     m_estimate->setWordWrap(true);
     layout->addWidget(m_estimate);
 
+    if (tournament) {
+        m_follow->setText(tr("&Follow the games on the board (clocks and evaluation included)"));
+        m_showResults->setText(tr("Show the &table when the tournament is complete"));
+        m_follow->setChecked(s.value(QStringLiteral("follow"), true).toBool());
+    }
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Cancel, this);
-    m_startButton = buttons->addButton(tr("&Start benchmark"), QDialogButtonBox::AcceptRole);
+    m_startButton = buttons->addButton(tournament ? tr("&Start tournament") : tr("&Start benchmark"),
+                                       QDialogButtonBox::AcceptRole);
     m_startButton->setDefault(true);
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
@@ -175,6 +218,12 @@ BenchmarkSettings BenchmarkDialog::settings() const
     }
     s.followOnBoard = m_follow->isChecked();
     s.showResultsAtEnd = m_showResults->isChecked();
+    if (m_tournament) {
+        s.tournament = true;
+        s.title = m_title->text().trimmed();
+        s.chess960 = m_chess960->isChecked();
+        s.pgnFile = tournamentFile(s.title);
+    }
     return s;
 }
 
@@ -220,7 +269,12 @@ void BenchmarkDialog::updateEstimate()
 void BenchmarkDialog::accept()
 {
     QSettings s;
-    s.beginGroup(QStringLiteral("benchmark"));
+    s.beginGroup(m_tournament ? QStringLiteral("tournament") : QStringLiteral("benchmark"));
+    if (m_tournament) {
+        s.setValue(QStringLiteral("chess960"), m_chess960->isChecked());
+        const QString file = tournamentFile(m_title->text());
+        QDir().mkpath(QFileInfo(file).absolutePath());
+    }
     s.setValue(QStringLiteral("minutes"), m_minutes->value());
     s.setValue(QStringLiteral("increment"), m_increment->value());
     s.setValue(QStringLiteral("games"), m_games->value());

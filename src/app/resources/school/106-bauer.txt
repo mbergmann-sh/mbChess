@@ -69,18 +69,30 @@ text.de: Eine Sonderregel: Zieht ein Bauer mit dem Doppelschritt neben einen geg
 text.en: A special rule: when a pawn makes a double step and lands next to an enemy pawn, that pawn may capture it **in passing** (en passant), but only immediately on the next move.
 card.title.de: Im Vorbeigehen
 card.title.en: In passing
-card.de: Der schlagende Bauer zieht dabei auf das Feld, das der andere übersprungen hat.
-card.en: The capturing pawn moves to the square the other one skipped.
+card.de: Der schlagende Bauer zieht dabei auf das Feld, das der andere übersprungen hat. Der übersprungene Bauer verschwindet vom Brett. Wer nicht sofort schlägt, verliert das Recht dazu.
+card.en: The capturing pawn moves to the square the other one skipped. The pawn that skipped it disappears from the board. If you do not capture at once, you lose the right to do so.
 fen: 4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1
-frame: arrow d7d5 blue
-caption.de: Schwarz zieht d7-d5 und will am weißen Bauern vorbei.
-caption.en: Black plays d7-d5 and wants to slip past the white pawn.
-frame: move d7d5; mark d6 orange
-caption.de: Das Feld d6 wurde übersprungen.
-caption.en: The square d6 was skipped.
-frame: move e5d6
-caption.de: exd6 e.p.: Der Bauer auf d5 ist geschlagen.
-caption.en: exd6 e.p.: the pawn on d5 has been captured.
+frame: frame e5 blue; frame d7 orange
+caption.de: Der weiße Bauer steht schon auf e5. Schwarz ist am Zug, sein Bauer steht noch auf d7.
+caption.en: The white pawn is already on e5. Black is to move; the black pawn is still on d7.
+frame: move d7d5; darrow d7d5 grey; mark d6 orange
+caption.de: Schwarz zieht d7-d5 mit dem Doppelschritt und will am weißen Bauern vorbei. Dabei überspringt er das Feld d6.
+caption.en: Black plays d7-d5 with the double step and wants to slip past the white pawn. It skips the square d6.
+frame: arrow e5d6 green; frame d6 green; frame d5 red
+caption.de: Jetzt darf Weiß so tun, als wäre der Bauer nur bis d6 gezogen: Der Bauer e5 schlägt schräg nach d6.
+caption.en: Now White may act as if the pawn had only moved to d6: the pawn on e5 captures diagonally to d6.
+frame: move e5d6; frame d5 red
+caption.de: exd6 e.p.: Der weiße Bauer landet auf d6, der schwarze Bauer auf d5 ist geschlagen und verschwindet.
+caption.en: exd6 e.p.: the white pawn lands on d6; the black pawn on d5 is captured and disappears.
+frame: fen 4k3/8/8/8/3p4/8/4P3/4K3 w - - 0 1; frame d4 blue; frame e2 orange
+caption.de: Das gilt auch für Schwarz: Hier steht der schwarze Bauer auf d4, und Weiß ist am Zug.
+caption.en: It works for Black as well: here the black pawn is on d4 and White is to move.
+frame: move e2e4; darrow e2e4 grey; mark e3 orange
+caption.de: Weiß zieht e2-e4 am schwarzen Bauern vorbei und überspringt e3.
+caption.en: White plays e2-e4 past the black pawn and skips e3.
+frame: move d4e3; frame e4 red
+caption.de: dxe3 e.p.: Der schwarze Bauer schlägt im Vorbeigehen, der Bauer e4 verschwindet.
+caption.en: dxe3 e.p.: the black pawn captures in passing; the pawn on e4 disappears.
 
 [exercise]
 type: reach

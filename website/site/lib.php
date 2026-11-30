@@ -19,10 +19,11 @@ const MB_PLATFORMS = [
     ],
     'linux' => [
         'label' => 'Linux',
-        'hint'  => 'Debian 12+, Ubuntu und Derivate, 64 Bit, mit Qt 6 aus der Distribution',
+        'hint'  => 'Debian 12+, Ubuntu und Derivate, 64 Bit, mit Qt 6 aus der Distribution; auch Raspberry Pi 4/400/5 (Raspberry Pi OS 64 Bit)',
         'steps' => [
-            'Debian/Ubuntu: das .deb für dein System nehmen (z. B. `~debian13` oder `~ubuntu24.04` im Namen).',
-            'Im Terminal im Download-Ordner: `sudo apt install ./mbchess_<Version>~<System>_amd64.deb` '
+            'Debian/Ubuntu: das .deb für dein System nehmen (z. B. `~debian13` oder `~ubuntu24.04` im Namen). '
+            . 'Raspberry Pi: das Paket mit `arm64` im Namen (`_amd64` ist für PCs).',
+            'Im Terminal im Download-Ordner: `sudo apt install ./mbchess_<Version>~<System>_<amd64|arm64>.deb` '
             . '(apt holt die Qt-6-Bibliotheken mit).',
             'Starten über das Anwendungsmenü (Spiele) oder mit `mbchess`. '
             . 'Entfernen: `sudo apt remove mbchess`.',

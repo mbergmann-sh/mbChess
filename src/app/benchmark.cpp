@@ -5,9 +5,12 @@
 #include "tablebases.h"
 
 #include <chesscore/notation.h>
+#include <pgn/pgn.h>
 
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QFile>
+#include <QRandomGenerator>
 #include <QTimer>
 
 using namespace mbc;
@@ -136,12 +139,18 @@ void BenchmarkRunner::start(const BenchmarkSettings &settings)
         ring.insert(1, ring.takeLast());
     }
     int opening = 0;
-    for (int g = 0; g < m_settings.gamesPerPairing; g += 2) {
-        for (const auto &p : pairs) {
-            const int o = opening++ % OpeningCount;
-            m_schedule.push_back({ p.first, p.second, o });
-            if (g + 1 < m_settings.gamesPerPairing)
-                m_schedule.push_back({ p.second, p.first, o }); // same opening, colours swapped
+    const int roundsPerCycle = m - 1;
+    const int pairsPerRound = roundsPerCycle > 0 ? int(pairs.size()) / roundsPerCycle : 1;
+    int cycle = 0;
+    for (int g = 0; g < m_settings.gamesPerPairing; g += 2, ++cycle) {
+        for (int i = 0; i < pairs.size(); ++i) {
+            const auto &p = pairs.at(i);
+            const int o = m_settings.chess960 ? int(QRandomGenerator::global()->bounded(960))
+                                              : opening++ % OpeningCount;
+            const int round = cycle * roundsPerCycle * 2 + i / qMax(1, pairsPerRound) + 1;
+            m_schedule.push_back({ p.first, p.second, o, round });
+            if (g + 1 < m_settings.gamesPerPairing) // same opening, colours swapped
+                m_schedule.push_back({ p.second, p.first, o, round + roundsPerCycle });
         }
     }
 
@@ -190,12 +199,18 @@ void BenchmarkRunner::startGame()
     m_current = BenchmarkGame();
     m_current.white = pairing.white;
     m_current.black = pairing.black;
-    m_current.opening = trB(Openings[pairing.opening].name);
-
+    m_current.round = pairing.round;
     Game &game = m_current.game;
-    game.reset();
+    QStringList moves;
+    if (m_settings.chess960) {
+        m_current.opening = trB(QT_TRANSLATE_NOOP("Benchmark", "Chess960 no. %1")).arg(pairing.opening);
+        game.reset(Position::chess960Start(pairing.opening));
+    } else {
+        m_current.opening = trB(Openings[pairing.opening].name);
+        game.reset();
+        moves = QString::fromLatin1(Openings[pairing.opening].moves).split(QLatin1Char(' '));
+    }
     m_openingPlies = 0;
-    const QStringList moves = QString::fromLatin1(Openings[pairing.opening].moves).split(QLatin1Char(' '));
     for (const QString &u : moves) {
         const Move mv = parseUci(game.position(), u);
         if (mv.isNull() || !game.addMove(mv))
@@ -205,10 +220,12 @@ void BenchmarkRunner::startGame()
 
     const EngineEntry &we = m_settings.engines.at(pairing.white);
     const EngineEntry &be = m_settings.engines.at(pairing.black);
-    game.setTag(QStringLiteral("Event"), QStringLiteral("mbChess Benchmark"));
+    game.setTag(QStringLiteral("Event"), m_settings.tournament && !m_settings.title.isEmpty()
+                                             ? m_settings.title : QStringLiteral("mbChess Benchmark"));
     game.setTag(QStringLiteral("Site"), QStringLiteral("mbChess"));
     game.setTag(QStringLiteral("Date"), QDate::currentDate().toString(QStringLiteral("yyyy.MM.dd")));
-    game.setTag(QStringLiteral("Round"), QString::number(m_index + 1));
+    game.setTag(QStringLiteral("Round"), m_settings.tournament ? QString::number(pairing.round)
+                                                               : QString::number(m_index + 1));
     game.setTag(QStringLiteral("White"), we.name);
     game.setTag(QStringLiteral("Black"), be.name);
     game.setTag(QStringLiteral("TimeControl"),
@@ -269,6 +286,7 @@ void BenchmarkRunner::applyOptions(UciEngine *e, const EngineEntry &entry)
     set("Ponder", QStringLiteral("false"));
     set("MultiPV", QStringLiteral("1"));
     set("UCI_AnalyseMode", QStringLiteral("false"));
+    set("UCI_Chess960", m_settings.chess960 ? QStringLiteral("true") : QStringLiteral("false"));
     tablebases::applyToEngine(e, m_settings.tablebasePath, m_settings.gaviotaPath);
 
     const int elo = m_settings.elo;
@@ -317,7 +335,9 @@ void BenchmarkRunner::requestMove()
     m_searching = true;
     m_lastEval = Evaluation();
     m_flagTimer->start(int(qMin<qint64>(m_remaining[side] + FlagGraceMs, 24LL * 3600 * 1000)));
-    m_players[side].engine->go(QString(), game.uciMoves(), p);
+    const QString startFen = game.startPosition().toFen() == QLatin1String(Position::StartFen)
+        ? QString() : game.startPosition().toFen();
+    m_players[side].engine->go(startFen, game.uciMoves(), p);
     emit positionChanged();
 }
 
@@ -409,6 +429,15 @@ void BenchmarkRunner::endGame(Result result, const QString &reason)
     m_current.game.setTag(QStringLiteral("Result"), resultToString(result));
     m_current.game.setTag(QStringLiteral("Termination"), reason);
     stopEngines();
+    if (!m_settings.pgnFile.isEmpty()) {
+        // the tournament file grows with every game (nothing lost if mbChess is closed)
+        QFile f(m_settings.pgnFile);
+        if (f.open(QIODevice::Append | QIODevice::Text)) {
+            if (f.size() > 0)
+                f.write("\n");
+            f.write(pgn::write(m_current.game).toUtf8());
+        }
+    }
     m_games.push_back(m_current);
     emit gameFinished(m_current);
     QTimer::singleShot(m_pauseMs, this, &BenchmarkRunner::startGame);

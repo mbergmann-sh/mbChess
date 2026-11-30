@@ -54,7 +54,7 @@ MAINTAINER = "Michael Bergmann <23148422+mbergmann-sh@users.noreply.github.com>"
 HOMEPAGE = "https://github.com/mbergmann-sh/mbChess"
 
 # Folders the user fills; writable for everyone (sticky, as /tmp).
-DATA_FOLDERS = ["Openings", "Chessbooks", "Syzygy", "Gaviota", "Training"]
+DATA_FOLDERS = ["Openings", "Chessbooks", "Syzygy", "Gaviota", "Training", "Tournaments"]
 
 # Used when dpkg-shlibdeps is not installed. Qt 6.4 is the oldest Qt 6 mbChess builds with.
 FALLBACK_DEPENDS = [
@@ -96,7 +96,8 @@ The manual (PDF) is in /usr/share/doc/mbchess and in the Help menu of mbChess.
 MANPAGES = {
     "mbchess": ("chess program with free UCI engines",
                 "mbChess plays and analyses chess with free UCI engines, reads and writes PGN "
-                "game databases and offers training and DGT e-board support."),
+                "game databases and offers training and DGT e-board support. It runs on Windows 10/11, "
+                "Linux (also Raspberry Pi), macOS and Android."),
     "mbchess-voicerecorder": ("records the spoken move announcements for mbChess",
                               "The voice recorder of mbChess records your own voice for the "
                               "spoken moves and messages of mbChess."),
@@ -110,7 +111,9 @@ chess program with free UCI engines (Schachprogramm)
  PolyGlot opening books and endgame tablebases (Syzygy, Gaviota), offers
  opponents for every level, rated games, training (mates, tactics,
  endgames, openings, master games), a tutor and DGT e-board support.
- The program speaks German and English."""
+ The program speaks German and English and runs on Windows 10/11, Linux
+ (also Raspberry Pi), macOS and Android. DGT boards (USB) were tested on
+ Windows, Linux, macOS and a Raspberry Pi 400."""
 
 POSTINST = """#!/bin/sh
 set -e

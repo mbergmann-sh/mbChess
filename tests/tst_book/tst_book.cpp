@@ -2,6 +2,7 @@
 #include <book/bookbuilder.h>
 #include <book/ctgbook.h>
 #include <book/openings.h>
+#include <book/openingtree.h>
 #include <book/polyglot.h>
 #include <chesscore/notation.h>
 
@@ -20,6 +21,7 @@ private slots:
     void castlingEncoding();
     void openings();
     void builder();
+    void openingTree();
     void ctgEncoding();
 };
 
@@ -122,6 +124,39 @@ void TestBook::builder()
     const Position afterE4 = play(QStringLiteral("e4"));
     QVERIFY(book.moves(afterE4).isEmpty()); // scored 0 %: left out
     QCOMPARE(book.moves(play(QStringLiteral("e4 e5"))).size(), 1); // Nf3
+}
+
+void TestBook::openingTree()
+{
+    OpeningTree tree;
+    tree.addPgnText(QByteArrayLiteral(
+        "[White \"A\"]\n[Black \"B\"]\n[WhiteElo \"2000\"]\n[BlackElo \"1800\"]\n[Date \"2020.01.01\"]\n[Result \"1-0\"]\n\n"
+        "1. e4 e5 2. Nf3 {comment} Nc6 (2... d6) 3. Bb5 1-0\n\n"
+        "[White \"C\"]\n[Black \"D\"]\n[WhiteElo \"2200\"]\n[Date \"2023.05.05\"]\n[Result \"1/2-1/2\"]\n\n"
+        "1. e4 c5 1/2-1/2\n\n"
+        "[Result \"0-1\"]\n\n1. d4 d5 0-1\n\n"
+        "[Result \"*\"]\n\n1. c4 *\n\n"
+        "[FEN \"8/8/8/8/8/2k5/8/KQ6 w - - 0 1\"]\n[Result \"1-0\"]\n\n1. Qb2+ 1-0\n"));
+    QCOMPARE(tree.gameCount(), 4); // games from a FEN do not count, unfinished ones without result
+    const Position start = Position::startPosition();
+    const QVector<TreeMove> first = tree.moves(start);
+    QCOMPARE(first.size(), 3);
+    QCOMPARE(toSan(start, first.at(0).move), QStringLiteral("e4"));
+    QCOMPARE(first.at(0).games, 2);
+    QCOMPARE(first.at(0).whiteWins, 1);
+    QCOMPARE(first.at(0).draws, 1);
+    QCOMPARE(first.at(0).averageElo, 2100);
+    QCOMPARE(first.at(0).lastYear, 2023);
+    QCOMPARE(first.at(1).blackWins + first.at(2).blackWins, 1); // d4 (0-1) and c4 (*), one game each
+    const Position afterE4 = start.after(parseSan(start, QStringLiteral("e4")));
+    const QVector<TreeMove> replies = tree.moves(afterE4);
+    QCOMPARE(replies.size(), 2);
+    QCOMPARE(replies.at(0).averageElo + replies.at(1).averageElo, 1800); // e5 by the player with 1800; c5 without rating
+    // variations are not counted
+    Position p = afterE4.after(parseSan(afterE4, QStringLiteral("e5")));
+    p.makeMove(parseSan(p, QStringLiteral("Nf3")));
+    QCOMPARE(tree.moves(p).size(), 1);
+    QCOMPARE(tree.gamesThrough(p), 1);
 }
 
 void TestBook::ctgEncoding()

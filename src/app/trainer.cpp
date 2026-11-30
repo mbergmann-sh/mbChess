@@ -6,6 +6,7 @@
 #include "gamemanager.h"
 #include "languagemanager.h"
 #include "opponents.h"
+#include "repertoirereview.h"
 
 #include <book/polyglot.h>
 #include <chesscore/kpk.h>
@@ -22,6 +23,8 @@
 #include <QRandomGenerator>
 #include <QSet>
 #include <QSettings>
+#include <climits>
+#include <cmath>
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QTextStream>
@@ -191,6 +194,18 @@ const QVector<Puzzle> &tacticPuzzles()
 
 QVector<int> tacticIndexes(const QString &theme)
 {
+    if (theme == QLatin1String(RetryTheme)) {
+        const QStringList retry = QSettings().value(QStringLiteral("training/tactics/retry")).toStringList();
+        const QVector<Puzzle> &list = tacticPuzzles();
+        QHash<QString, int> byId;
+        for (int i = 0; i < list.size(); ++i)
+            byId.insert(list.at(i).id, i);
+        QVector<int> out;
+        for (const QString &id : retry)
+            if (byId.contains(id))
+                out << byId.value(id);
+        return out;
+    }
     static QHash<QString, QVector<int>> cache;
     auto it = cache.find(theme);
     if (it != cache.end())
@@ -233,10 +248,38 @@ const QVector<TacticTheme> &tacticThemes()
     return themes;
 }
 
+int puzzleRating()
+{
+    return QSettings().value(QStringLiteral("training/rating/value"), 1500).toInt();
+}
+
+int ratedPuzzleCount()
+{
+    return QSettings().value(QStringLiteral("training/rating/count"), 0).toInt();
+}
+
+bool adaptivePuzzles()
+{
+    return QSettings().value(QStringLiteral("training/rating/adaptive"), true).toBool();
+}
+
+void setAdaptivePuzzles(bool on)
+{
+    QSettings().setValue(QStringLiteral("training/rating/adaptive"), on);
+}
+
+void resetPuzzleRating()
+{
+    QSettings s;
+    s.remove(QStringLiteral("training/rating"));
+}
+
 QString tacticThemeName(const QString &id)
 {
     if (id.isEmpty())
         return QCoreApplication::translate("Trainer", "Mixed");
+    if (id == QLatin1String(RetryTheme))
+        return QCoreApplication::translate("Trainer", "Repeat mistakes");
     for (const TacticTheme &t : tacticThemes())
         if (id == QLatin1String(t.id))
             return QCoreApplication::translate("Trainer", t.name);
@@ -431,15 +474,32 @@ bool Trainer::prepareMate(int n, GameSettings *settings, Position *start, QStrin
     if (m_kind == Kind::Mate && m_mateMoves == n)
         index = m_puzzleIndex;
     int pick = -1;
-    for (int k = 1; k <= list.size(); ++k) {
-        const int i = (index + k) % list.size();
-        if (!solved.contains(list.at(i).id)) {
-            pick = i;
-            break;
-        }
+    // a puzzle that went wrong comes again after three others
+    const QStringList retry = s.value(mateKey(n, "retry")).toStringList();
+    if (m_sinceRetry >= 3 && !retry.isEmpty()) {
+        for (int i = 0; i < list.size() && pick < 0; ++i)
+            if (list.at(i).id == retry.constFirst())
+                pick = i;
     }
-    if (pick < 0)
-        pick = (index + 1) % list.size(); // all solved: once more from the start
+    if (pick >= 0) {
+        m_sinceRetry = 0;
+    } else {
+        ++m_sinceRetry;
+        if (training::adaptivePuzzles()) {
+            QVector<int> candidates;
+            for (int i = 0; i < list.size(); ++i)
+                if (!solved.contains(list.at(i).id) && !retry.contains(list.at(i).id) && i != index)
+                    candidates << i;
+            pick = pickNear(candidates, [&list](int i) { return list.at(i).rating; });
+        }
+        for (int k = 1; k <= list.size() && pick < 0; ++k) {
+            const int i = (index + k) % list.size();
+            if (!solved.contains(list.at(i).id))
+                pick = i;
+        }
+        if (pick < 0)
+            pick = (index + 1) % list.size(); // all solved: once more from the start
+    }
     const training::Puzzle &p = list.at(pick);
     Position pos;
     if (!pos.setFromFen(p.fen)) {
@@ -452,6 +512,7 @@ bool Trainer::prepareMate(int n, GameSettings *settings, Position *start, QStrin
     s.setValue(mateKey(n, "index"), pick);
 
     m_kind = Kind::Mate;
+    m_ratingShown = false;
     m_mateMoves = n;
     m_puzzleIndex = pick;
     m_puzzle = p;
@@ -514,16 +575,25 @@ bool Trainer::prepareTactics(const QString &theme, GameSettings *settings, Posit
                 break;
         }
     }
-    if (pick >= 0) {
+    if (theme == QLatin1String(training::RetryTheme)) {
+        pick = 0; // the oldest mistake first
+    } else if (pick >= 0) {
         m_sinceRetry = 0;
     } else {
         ++m_sinceRetry;
-        for (int k = 1; k <= idx.size(); ++k) {
-            const int i = (index + k) % idx.size();
-            if (!solved.contains(all.at(idx.at(i)).id) && !retry.contains(all.at(idx.at(i)).id)) {
-                pick = i;
-                break;
+        if (training::adaptivePuzzles()) {
+            QVector<int> candidates;
+            for (int k = 0; k < idx.size(); ++k) {
+                const QString &id = all.at(idx.at(k)).id;
+                if (!solved.contains(id) && !retry.contains(id) && k != index)
+                    candidates << k;
             }
+            pick = pickNear(candidates, [&all, &idx](int k) { return all.at(idx.at(k)).rating; });
+        }
+        for (int k = 1; k <= idx.size() && pick < 0; ++k) {
+            const int i = (index + k) % idx.size();
+            if (!solved.contains(all.at(idx.at(i)).id) && !retry.contains(all.at(idx.at(i)).id))
+                pick = i;
         }
         if (pick < 0)
             pick = (index + 1) % idx.size();
@@ -540,6 +610,7 @@ bool Trainer::prepareTactics(const QString &theme, GameSettings *settings, Posit
         task.makeMove(parseUci(pos, p.firstMove));
 
     m_kind = Kind::Tactics;
+    m_ratingShown = false;
     m_theme = theme;
     m_puzzleIndex = pick;
     m_puzzle = p;
@@ -635,6 +706,8 @@ bool Trainer::prepareOpening(const QString &source, Color color, GameSettings *s
     }
 
     m_kind = Kind::Opening;
+    m_reviewKey.clear();
+    m_reviewAnswered = false;
     m_openingSource = source;
     m_openingName = name;
     m_openingTree = tree;
@@ -650,6 +723,30 @@ bool Trainer::prepareOpening(const QString &source, Color color, GameSettings *s
     g.opponentName = name;
     *settings = g;
     *start = m_start;
+    return true;
+}
+
+bool Trainer::prepareOpeningReview(const QString &source, Color color, GameSettings *settings, Position *start,
+                                   QString *error)
+{
+    const review::Item item = review::nextDue(source, color);
+    Position pos;
+    if (item.fen.isEmpty() || !pos.setFromFen(item.fen)) {
+        *error = tr("No position of this repertoire is due for practice today.");
+        return false;
+    }
+    if (!prepareOpening(source, color, settings, start, error))
+        return false;
+    if (openingMoves(pos).isEmpty()) { // the repertoire was changed: the position is no longer in it
+        review::remove(source, color, pos);
+        *error = tr("The position is no longer part of the repertoire.");
+        return false;
+    }
+    m_start = pos;
+    m_taskPosition = pos;
+    m_reviewKey = positionKey(pos);
+    m_reviewAnswered = false;
+    *start = pos;
     return true;
 }
 
@@ -794,12 +891,27 @@ bool Trainer::userMove(Move move)
         return true;
     if (m_kind == Kind::Opening) {
         const QString uci = toUci(move);
+        const bool asked = !m_reviewKey.isEmpty() && !m_reviewAnswered && positionKey(pos) == m_reviewKey;
+        bool correct = false;
         for (const auto &m : openingMoves(pos))
-            if (m.first == uci) {
-                m_message = tr("Correct! Go on.");
-                emit changed();
-                return true;
+            correct = correct || m.first == uci;
+        if (asked) {
+            // the first answer counts for the spaced repetition
+            m_reviewAnswered = true;
+            review::recordAnswer(m_openingSource, m_userColor, pos, correct);
+        } else if (!correct && m_openingSource != QLatin1String("book")) {
+            review::recordMistake(m_openingSource, m_userColor, pos, uci);
+        }
+        if (correct) {
+            m_message = tr("Correct! Go on.");
+            if (asked) {
+                const int left = review::dueCount(m_openingSource, m_userColor);
+                m_message = left > 0 ? tr("Correct! This position comes again later. Still due: %1.").arg(left)
+                                     : tr("Correct! This position comes again later.");
             }
+            emit changed();
+            return true;
+        }
         ++m_mistakes;
         m_message = m_openingSource == QLatin1String("book")
             ? tr("%1 is not in the book here. Try again.").arg(san(pos, move))
@@ -818,6 +930,8 @@ bool Trainer::userMove(Move move)
             return true;
         }
         ++m_mistakes;
+        ratePuzzle(false);
+        rememberMistake(); // the first wrong move counts as not solved (as on Lichess)
         m_message = tr("%1 is not the best move. Try again.").arg(san(pos, move));
         emit changed();
         return false;
@@ -831,6 +945,8 @@ bool Trainer::userMove(Move move)
         return true;
     }
     ++m_mistakes;
+    ratePuzzle(false);
+    rememberMistake();
     m_message = tr("%1 does not mate in time. Try again.").arg(san(pos, move));
     emit changed();
     return false;
@@ -1012,6 +1128,8 @@ QString Trainer::solution()
                                                         : tr("Moves of the repertoire: %1").arg(list.join(QStringLiteral(", ")));
     }
     if (m_kind == Kind::Tactics) {
+        ratePuzzle(false);
+        rememberMistake();
         m_message = tr("The puzzle comes again later.");
         emit changed();
         if (pos.sideToMove() != m_userColor)
@@ -1024,9 +1142,75 @@ QString Trainer::solution()
     const QStringList line = mainLine(pos, qMax(1, left));
     if (line.isEmpty())
         return tr("There is no mate any more: take the last move back.");
+    ratePuzzle(false);
+    rememberMistake();
     m_message = tr("The puzzle comes again later.");
     emit changed();
     return sanLine(pos, line);
+}
+
+int Trainer::pickNear(const QVector<int> &candidates, const std::function<int(int)> &ratingOf) const
+{
+    // a puzzle close to the learner's rating, a little random so that it varies
+    if (candidates.isEmpty())
+        return -1;
+    const int target = training::puzzleRating() + int(QRandomGenerator::global()->bounded(201)) - 100;
+    int best = -1;
+    int bestDiff = INT_MAX;
+    for (const int c : candidates) {
+        const int r = ratingOf(c);
+        const int diff = r > 0 ? qAbs(r - target) : 5000; // unrated puzzles last
+        if (diff < bestDiff) {
+            bestDiff = diff;
+            best = c;
+        }
+    }
+    return best;
+}
+
+int Trainer::retryCount()
+{
+    return training::tacticIndexes(QLatin1String(training::RetryTheme)).size();
+}
+
+// A puzzle with a mistake or the solution shown comes again (Repeat mistakes), even if the
+// user moves on to the next puzzle without finishing it.
+void Trainer::rememberMistake()
+{
+    if (m_puzzle.id.isEmpty() || (m_kind != Kind::Mate && m_kind != Kind::Tactics))
+        return;
+    QSettings s;
+    const QString key = m_kind == Kind::Mate ? mateKey(m_mateMoves, "retry") : tacticsKey("retry");
+    QStringList retry = s.value(key).toStringList();
+    if (!retry.contains(m_puzzle.id)) {
+        retry << m_puzzle.id;
+        s.setValue(key, retry);
+    }
+}
+
+void Trainer::ratePuzzle(bool solved)
+{
+    if (m_ratingShown || (m_kind != Kind::Mate && m_kind != Kind::Tactics))
+        return; // rated already (first mistake or solution shown): keep that change
+    m_ratingChange = 0;
+    m_ratingShown = true;
+    if (m_puzzle.rating <= 0)
+        return; // own puzzles without rating
+    QSettings s;
+    // only the first try of a puzzle counts (as on lichess)
+    QStringList done = s.value(QStringLiteral("training/rating/done")).toStringList();
+    if (done.contains(m_puzzle.id))
+        return;
+    done << m_puzzle.id;
+    s.setValue(QStringLiteral("training/rating/done"), done);
+    const int rating = training::puzzleRating();
+    const int count = training::ratedPuzzleCount();
+    const double expected = 1.0 / (1.0 + std::pow(10.0, (m_puzzle.rating - rating) / 400.0));
+    const double k = count < 30 ? 40 : 20;   // faster at the start
+    const int change = int(std::lround(k * ((solved ? 1.0 : 0.0) - expected)));
+    s.setValue(QStringLiteral("training/rating/value"), qBound(400, rating + change, 3200));
+    s.setValue(QStringLiteral("training/rating/count"), count + 1);
+    m_ratingChange = change;
 }
 
 void Trainer::finish(bool solved, const QString &message)
@@ -1036,11 +1220,20 @@ void Trainer::finish(bool solved, const QString &message)
     m_state = solved ? State::Solved : State::Failed;
     m_message = message;
     QSettings s;
-    if (m_kind == Kind::Mate && solved && !m_helped && m_mistakes == 0) {
-        QStringList list = s.value(mateKey(m_mateMoves, "solved")).toStringList();
-        if (!list.contains(m_puzzle.id))
-            list << m_puzzle.id;
-        s.setValue(mateKey(m_mateMoves, "solved"), list);
+    if (m_kind == Kind::Mate || m_kind == Kind::Tactics)
+        ratePuzzle(solved && !m_helped && m_mistakes == 0);
+    if (m_kind == Kind::Mate) {
+        QStringList retry = s.value(mateKey(m_mateMoves, "retry")).toStringList();
+        retry.removeAll(m_puzzle.id);
+        if (solved && !m_helped && m_mistakes == 0) {
+            QStringList list = s.value(mateKey(m_mateMoves, "solved")).toStringList();
+            if (!list.contains(m_puzzle.id))
+                list << m_puzzle.id;
+            s.setValue(mateKey(m_mateMoves, "solved"), list);
+        } else {
+            retry << m_puzzle.id; // comes again after a few others
+        }
+        s.setValue(mateKey(m_mateMoves, "retry"), retry);
     }
     if (m_kind == Kind::Tactics) {
         QStringList solved_ = s.value(tacticsKey("solved")).toStringList();
@@ -1612,6 +1805,20 @@ QString Trainer::source() const
 }
 
 QString Trainer::progress() const
+{
+    QString text = progressText();
+    if (m_kind == Kind::Mate || m_kind == Kind::Tactics) {
+        QString rating = tr("Your puzzle rating: %1").arg(training::puzzleRating());
+        if (m_ratingShown && m_ratingChange != 0)
+            rating += QStringLiteral(" (%1%2)").arg(m_ratingChange > 0 ? QStringLiteral("+") : QString()).arg(m_ratingChange);
+        else if (training::ratedPuzzleCount() == 0)
+            rating += QLatin1Char(' ') + tr("(start value)");
+        text += QStringLiteral("<br>") + rating;
+    }
+    return text;
+}
+
+QString Trainer::progressText() const
 {
     QSettings s;
     if (m_kind == Kind::Mate) {

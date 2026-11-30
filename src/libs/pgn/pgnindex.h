@@ -37,6 +37,7 @@ public:
     int size() const { return m_games.size(); }
     const GameInfo &info(int i) const { return m_games.at(i); }
     const QVector<GameInfo> &games() const { return m_games; }
+    const QByteArray &rawText() const { return m_text; } // only for scanText()
 
     // Reads and parses game i from the file (or the scanned text).
     bool load(int i, Game *game, QString *error = nullptr) const;

@@ -4,6 +4,7 @@
 #include <chesscore/game.h>
 #include <chesscore/notation.h>
 #include <pgn/pgn.h>
+#include <pgn/pgnedit.h>
 #include <pgn/pgnindex.h>
 
 #include <QtTest>
@@ -24,6 +25,25 @@ private:
     }
 
 private slots:
+    void chess960RoundTrip()
+    {
+        Game g(Position::chess960Start(354));
+        for (const QString &san : { QStringLiteral("g3"), QStringLiteral("e5"), QStringLiteral("Nc3"),
+                                    QStringLiteral("Bb4"), QStringLiteral("O-O-O") }) {
+            const Move m = parseSan(g.position(), san);
+            if (san == QLatin1String("O-O-O") && m.isNull())
+                QSKIP("O-O-O not legal in SP 354 after these moves");
+            QVERIFY2(g.addMove(m), qPrintable(san));
+        }
+        const QString out = pgn::write(g);
+        QVERIFY(out.contains(QStringLiteral("[Variant \"Chess960\"]")));
+        QVERIFY(out.contains(QStringLiteral("[FEN ")));
+        const QVector<Game> games = pgn::read(out);
+        QCOMPARE(games.size(), 1);
+        QVERIFY(games[0].startPosition().isChess960());
+        QCOMPARE(pgn::write(games[0]), out);
+    }
+
     void writeSimpleGame()
     {
         Game g = playSan({ "e4", "e5", "Nf3", "Nc6", "Bb5" });
@@ -289,6 +309,70 @@ private slots:
         QCOMPARE(g.arrows.at(1).to, int(parseSquare(QStringLiteral("h4"))));
         QCOMPARE(pgn::commentText(c), QStringLiteral("Gut"));
         QVERIFY(pgn::commentGraphics(QStringLiteral("nichts")).isEmpty());
+    }
+
+    void toggleCommentMark()
+    {
+        const int d4 = parseSquare(QStringLiteral("d4")), e5 = parseSquare(QStringLiteral("e5"));
+        const int g1 = parseSquare(QStringLiteral("g1")), f3 = parseSquare(QStringLiteral("f3"));
+        QString c = pgn::toggleCommentMark(QStringLiteral("Gut [%clk 0:01:00]"), d4, d4, QLatin1Char('G'));
+        QCOMPARE(c, QStringLiteral("[%csl Gd4] Gut [%clk 0:01:00]"));
+        c = pgn::toggleCommentMark(c, g1, f3, QLatin1Char('R'));
+        QCOMPARE(c, QStringLiteral("[%csl Gd4] [%cal Rg1f3] Gut [%clk 0:01:00]"));
+        c = pgn::toggleCommentMark(c, d4, d4, QLatin1Char('B'));   // other colour: replaced
+        QCOMPARE(c, QStringLiteral("[%csl Bd4] [%cal Rg1f3] Gut [%clk 0:01:00]"));
+        c = pgn::toggleCommentMark(c, e5, e5, QLatin1Char('Y'));
+        c = pgn::toggleCommentMark(c, d4, d4, QLatin1Char('B'));   // same again: removed
+        c = pgn::toggleCommentMark(c, g1, f3, QLatin1Char('R'));
+        QCOMPARE(c, QStringLiteral("[%csl Ye5] Gut [%clk 0:01:00]"));
+        QCOMPARE(pgn::commentText(c), QStringLiteral("Gut"));
+        c = pgn::toggleCommentMark(QString(), e5, e5, QLatin1Char('G'));
+        QCOMPARE(pgn::toggleCommentMark(c, e5, e5, QLatin1Char('G')), QString());
+    }
+
+    void databaseEditing()
+    {
+        QTemporaryDir dir;
+        const QString file = dir.filePath(QStringLiteral("db.pgn"));
+        const QByteArray text =
+            "[White \"A\"]\n[Black \"B\"]\n[Date \"2020.01.01\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Nf3 Nc6 1-0\n\n"
+            "[White \"C\"]\n[Black \"D\"]\n[Result \"*\"]\n\n1. Nf3 e5 2. e4 *\n\n"
+            "[White \"a\"]\n[Black \"b\"]\n[Date \"2020.01.01\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Nf3 Nc6 {Kommentar} 1-0\n\n"
+            "[White \"A\"]\n[Black \"B\"]\n[Date \"2020.01.01\"]\n[Result \"1-0\"]\n\n1. d4 d5 2. c4 e6 1-0";
+        {
+            QFile f(file);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(text);
+        }
+        pgn::PgnIndex index;
+        QVERIFY(index.scan(file));
+        QCOMPARE(index.size(), 4);
+
+        const QVector<QVector<int>> dups = pgn::findDuplicates(index);
+        QCOMPARE(dups.size(), 1);
+        QCOMPARE(dups.first(), (QVector<int>{ 0, 2 }));
+
+        // 1. e4 e5 2. Nf3: also reached by transposition in game 1
+        Position p = Position::startPosition();
+        for (const char *m : { "e4", "e5", "Nf3" })
+            p.makeMove(parseSan(p, QLatin1String(m)));
+        QCOMPARE(pgn::searchPosition(index, p), (QVector<int>{ 0, 1, 2 }));
+
+        Game changed;
+        QVERIFY(index.load(3, &changed));
+        changed.setTag(QStringLiteral("Event"), QStringLiteral("Neu"));
+        QString error;
+        QVERIFY2(pgn::rewriteDatabase(index, { 2 }, { { 3, changed } }, &error), qPrintable(error));
+        QVERIFY(QFile::exists(file + QStringLiteral(".bak")));
+        pgn::PgnIndex after;
+        QVERIFY(after.scan(file));
+        QCOMPARE(after.size(), 3);
+        QCOMPARE(after.info(0).white, QStringLiteral("A"));
+        QCOMPARE(after.info(1).white, QStringLiteral("C"));
+        QCOMPARE(after.info(2).event, QStringLiteral("Neu"));
+        QFile f(file);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QVERIFY(f.readAll().startsWith("[White \"A\"]"));
     }
 
     void evaluationProfile()

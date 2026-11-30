@@ -51,7 +51,12 @@ Status gaviotaStatus(const QString &folder);
 void openGaviotaForGui();
 // "White mates in 5", "Draw" ... for a position with up to 5 pieces, empty if the
 // tables do not know it.
-QString gaviotaText(const mbc::Position &pos);
+QString gaviotaText(const mbc::Position &pos);   // Gaviota (mate distance), else Syzygy
+// Syzygy probed by the program: "White wins (DTZ 12)", "Draw"; empty if not in the tables.
+QString syzygyText(const mbc::Position &pos);
+// wdl from the side to move's view (mbc::syzygy::Wdl) as text from the board's view.
+QString wdlText(int wdl, bool whiteToMove);
+int syzygyLargest();              // pieces of the largest table the program opened (0: none)
 
 // True for the engine options mbChess sets itself.
 bool isTablebaseOption(const QString &name);
