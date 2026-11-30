@@ -270,6 +270,43 @@ private slots:
         QVERIFY(!index.load(3, &g));
     }
 
+    void windows1252()
+    {
+        // € (0x80), ä (0xe4), „ (0x84): ChessBase texts are often in this code page
+        QCOMPARE(pgn::fromWindows1252(QByteArray("\x80 J\xe4ger \x84x\x93")), QString::fromUtf8("€ Jäger „x“"));
+    }
+
+    void commentGraphics()
+    {
+        const QString c = QStringLiteral("[%csl Gd4,Re5][%cal Gg1f3,Yd8h4,xx] Gut [%clk 0:01:00]");
+        const pgn::CommentGraphics g = pgn::commentGraphics(c);
+        QCOMPARE(g.squares.size(), 2);
+        QCOMPARE(g.squares.at(0).color, QChar(QLatin1Char('G')));
+        QCOMPARE(g.squares.at(0).square, int(parseSquare(QStringLiteral("d4"))));
+        QCOMPARE(g.arrows.size(), 2);
+        QCOMPARE(g.arrows.at(1).color, QChar(QLatin1Char('Y')));
+        QCOMPARE(g.arrows.at(1).square, int(parseSquare(QStringLiteral("d8"))));
+        QCOMPARE(g.arrows.at(1).to, int(parseSquare(QStringLiteral("h4"))));
+        QCOMPARE(pgn::commentText(c), QStringLiteral("Gut"));
+        QVERIFY(pgn::commentGraphics(QStringLiteral("nichts")).isEmpty());
+    }
+
+    void evaluationProfile()
+    {
+        // [%evp first,last,values...]: value k belongs to ply first+k (0 = start position)
+        const QVector<Game> games = pgn::read(QStringLiteral(
+            "[Event \"E\"]\n[Result \"*\"]\n\n{[%evp 0,3,20,35,-10,40] Kurs} 1. e4 e5 2. Nf3 *\n"));
+        QCOMPARE(games.size(), 1);
+        const Game &g = games.first();
+        QCOMPARE(g.comment(Game::RootNode), QStringLiteral("Kurs"));
+        const QVector<Game::NodeId> line = g.mainLine();
+        QCOMPARE(line.size(), 3);
+        QVERIFY(g.evaluation(line.at(0)).valid);
+        QCOMPARE(g.evaluation(line.at(0)).value, 35);
+        QCOMPARE(g.evaluation(line.at(1)).value, -10);
+        QCOMPARE(g.evaluation(line.at(2)).value, 40);
+    }
+
     void indexFile()
     {
         QTemporaryDir dir;

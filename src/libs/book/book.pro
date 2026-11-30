@@ -9,6 +9,6 @@ CONFIG  += staticlib
 QT       = core
 DESTDIR  = $$MBCHESS_LIB_DIR
 
-HEADERS += polyglot.h openings.h bookbuilder.h
-SOURCES += polyglot.cpp openings.cpp bookbuilder.cpp
-OTHER_FILES += polyglotkeys.inc
+HEADERS += polyglot.h openings.h bookbuilder.h ctgbook.h
+SOURCES += polyglot.cpp openings.cpp bookbuilder.cpp ctgbook.cpp
+OTHER_FILES += polyglotkeys.inc ctgmoves.inc

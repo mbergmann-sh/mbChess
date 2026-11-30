@@ -151,7 +151,7 @@ Anordnung speichert mbChess selbst.
 | Menü | Inhalt |
 | --- | --- |
 | **Datei** | Spieler und Visitenkarte, Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
-| **Spielen** | Neue Partie, fertige Gegner, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere |
+| **Spielen** | Neue Partie, fertige Gegner, Blitzschach, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere |
 | **Training** | Schachschule, Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Mattsuche |
 | **Online** | Fernpartien auf FICS, Lichess und gegen ein anderes mbChess (eigener Server, WLAN oder Internet), Einladung per E-Mail, Online-Fenster, Kamera-Fenster, Verbindung trennen |
 | **Partie** | Zug zurücknehmen, Sofort ziehen, Aufgeben, durch die Partie blättern, Stellung aufbauen |
@@ -295,6 +295,14 @@ der Bedenkzeit und den Büchern aus „Neue Partie“.
 | Positionsspieler | etwa 1800 Elo | spielt ruhig, verbessert seine Figuren und wartet auf Ihre Fehler (Arasan) |
 | Materialist | etwa 1800 Elo | schnappt sich jeden Bauern, den er bekommen kann, und verteidigt ihn (Texel) |
 | Klassiker | etwa 2600 Elo | eine klassische Engine der 2000er-Jahre ohne neuronales Netz, mit voller Stärke: klares, prinzipientreues Schach (Fruit, Toga II oder Glaurung) |
+
+## Blitzschach
+
+**Spielen → Blitzschach** startet sofort eine Blitzpartie mit 3+0, 3+2, 5+0 oder 5+3 (Minuten
+pro Spieler + Sekunden Zuschlag pro Zug), entweder **gegen den Computer** oder für **zwei
+Spieler an einem Brett**. Gegen den Computer übernimmt mbChess Engine, Spielstärke, Farbe und
+Bücher aus den letzten Einstellungen von „Neue Partie“. **Andere Bedenkzeit…** öffnet den
+Dialog „Neue Partie“ für eine eigene Zeitvorgabe.
 
 ## Engine gegen Engine
 
@@ -583,13 +591,18 @@ der Aufgabe.
 **Training → Eröffnungen** übt Eröffnungen Zug für Zug. Der Gegner wählt jedes Mal eine
 andere Fortsetzung, die häufigeren öfter.
 
-- **Repertoire**: Eingebaut sind „Italienisch für Weiß“ und „Caro-Kann für Schwarz“. Sie spielen
+- **Repertoire**: Eingebaut sind für Weiß Italienisch, Londoner System, Damengambit, Spanisch
+  und Wiener Partie, für Schwarz Caro-Kann, Fort-Knox-Variante, Französisch,
+  Nimzowitsch-Sizilianer, Sizilianisch (Najdorf) und Slawisch. Sie spielen
   die Züge Ihres Repertoires, bis die Linie endet. Ein Zug, der nicht im Repertoire steht, wird
   abgelehnt. Das Menü zeigt, wie viele Linien Sie schon ohne Fehler gespielt haben.
 - **Eigene Repertoires (Ordner) …** öffnet den Ordner `Training/Repertoire` neben dem Programm.
   Legen Sie dort PGN-Dateien mit Ihrem Repertoire ab, gern mit Varianten. Die Angabe
   `[Repertoire "White"]` oder `[Repertoire "Black"]` in der PGN sagt, für welche Seite es ist;
-  ohne sie bietet das Menü beide Farben an.
+  ohne sie bietet das Menü beide Farben an. Auch die PGN-Dateien von Eröffnungskursen
+  (etwa von ChessBase oder Chessable) eignen sich: alle Partien und Varianten einer Datei
+  werden zu einem Repertoire zusammengefügt. Schreiben Sie bei Bedarf `[Repertoire "White"]`
+  bzw. `"Black"` in die erste Partie, damit nur die richtige Farbe angeboten wird.
 - **Eröffnungsbuch**: **Buchzüge als Weiß** und **Buchzüge als Schwarz** üben die Züge des
   Eröffnungsbuchs aus „Neue Partie“, bis zu der dort eingestellten Zugnummer.
 
@@ -873,13 +886,22 @@ E-Mail-Programm legt es die Einladung in die Zwischenablage und zeigt sie an.
 
 ## PGN-Dateien
 
-**Datei → Partie öffnen (PGN)** (Strg+O) liest eine PGN-Datei mit Varianten, Kommentaren,
-Symbolen ($1, $2 …) und Bewertungen (`[%eval]`). **Datei → Partie als PGN speichern** (Strg+S)
+**Datei → Partie öffnen (PGN, ChessBase)** (Strg+O) liest eine PGN-Datei mit Varianten,
+Kommentaren, Symbolen ($1, $2 …) und Bewertungen (`[%eval]`). **Datei → Partie als PGN speichern** (Strg+S)
 schreibt die Partie samt Varianten, Kommentaren und den Bewertungen der Engine.
 
 Enthält die Partie Züge, Varianten oder Kommentare, die noch nicht gespeichert sind, fragt
 mbChess nach, bevor sie verloren gehen (beim Beenden, bei einer neuen Partie, beim Öffnen einer
 anderen Partie, einer neuen Stellung), und bietet **Partie speichern…** an.
+
+### Pfeile, Felder und Bewertungen in Kommentaren
+
+PGN-Dateien aus ChessBase, Lichess und vielen Schachkursen enthalten in den Kommentaren Befehle
+für farbige Felder (`[%csl Gd4,Re5]`) und Pfeile (`[%cal Gg1f3]`). mbChess zeichnet sie auf
+das Brett, sobald Sie zu dem Zug gehen (grün, gelb, rot, blau); in der Notation erscheint nur
+der Text. Ein ChessBase-Bewertungsprofil (`[%evp …]`) wird zu den Bewertungen der Hauptvariante
+und damit zum Bewertungsgraphen. Umlaute stimmen auch in älteren Dateien, die nicht in UTF-8,
+sondern im Windows-Zeichensatz gespeichert sind.
 
 ## Partiedatenbanken
 
@@ -891,6 +913,23 @@ Doppelklick oder Enter lädt eine Partie. **Datei → Vorherige Partie** (Strg+B
 
 Große Dateien (60.000 Partien und mehr) liest mbChess im Hintergrund ein; Sie können
 währenddessen weiterarbeiten.
+
+## ChessBase-Datenbanken
+
+mbChess öffnet auch ChessBase-Datenbanken im Format `.cbh` (mit den Begleitdateien `.cbg`,
+`.cba`, `.cbp`, `.cbt` … im selben Ordner). Wählen Sie bei **Datei → Partie öffnen** einfach die
+`.cbh`-Datei. Beim ersten Öffnen wandelt mbChess die Datenbank einmal in eine PGN-Kopie um
+(mit Fortschrittsanzeige); danach öffnet sie sofort. Ändert sich die Datenbank in ChessBase,
+wird die Kopie neu gemacht. Übernommen werden Spieler, Elo, Turnier, Ort, Datum, Runde, ECO,
+Varianten, Textkommentare (in der Sprache des Programms, sonst englisch oder deutsch), Symbole sowie farbige Felder und
+Pfeile.
+
+**Datei → ChessBase → ChessBase-Datenbank (.cbh) in PGN umwandeln…** schreibt die Partien als
+PGN-Datei, die Sie behalten und weitergeben können; vorgeschlagen wird der Ordner `Chessbooks`.
+Gelöschte Partien, reine Texteinträge und Chess960-Partien werden übersprungen; ist eine Partie
+beschädigt oder enthält sie einen Nullzug, wird sie bis zu dieser Stelle übernommen. Das neuere ChessBase-Format
+`.cbv` (Archiv) und `.cbone` liest mbChess nicht; speichern Sie solche Datenbanken in ChessBase
+als `.cbh`.
 
 ## FEN
 
@@ -1031,6 +1070,24 @@ Im Dialog „Neue Partie“ legen Sie fest, woher die Engine ihre Eröffnungszü
 
 Spielt die Engine einen Buchzug, steht „Buchzug: …“ im Engine-Fenster.
 
+## ChessBase-Bücher
+
+Eröffnungsbücher von ChessBase und Fritz (`.ctg` mit `.ctb` und `.cto` daneben) liest mbChess
+direkt: Legen Sie alle drei Dateien in den Ordner `Openings` oder wählen Sie die `.ctg` im
+Dialog „Neue Partie“; in der Liste steht dann „Name (ChessBase)“. Die Engine wählt die Züge nach
+den Ergebnissen im Buch und nach den Markierungen: Hauptzüge und mit ! oder !! bewertete Züge
+kommen öfter, rot markierte („nicht spielen“) und mit ?, ?? oder ?! bewertete nie. Im
+Engine-Fenster steht, wie viele Partien das Buch zu dem Zug kennt und wie viel Prozent er
+erzielt hat. Auch **Training → Eröffnungen → Eröffnungsbuch** übt mit einem ChessBase-Buch, dort
+nur mit den Hauptzügen.
+
+**Datei → ChessBase → ChessBase-Buch (.ctg) in PolyGlot umwandeln…** schreibt das Buch als
+PolyGlot-Buch (`.bin`) bis zum 40. Halbzug, zum Beispiel für Engines, die ein eigenes
+PolyGlot-Buch verwenden. Große Bücher brauchen dafür eine Minute und ergeben Dateien um 50 MB.
+
+ChessBase-Datenbanken (`.cbh`) im Ordner `Chessbooks` oder im Dialog „Neue Partie“ dienen wie
+PGN-Dateien als Chessbook; sie werden beim ersten Mal in eine PGN-Kopie umgewandelt.
+
 # Endspiel-Datenbanken
 
 Syzygy-Endspiel-Datenbanken enthalten das perfekte Ergebnis jeder Stellung mit wenigen
@@ -1162,7 +1219,7 @@ Notation (K D T L S oder K Q R B N).
 | Strg+N | Spielen → Neue Partie |
 | Strg+Umschalt+P | Datei → Spieler und Visitenkarte |
 | Strg+Umschalt+S | Training → Schachschule |
-| Strg+O | Partie öffnen (PGN) |
+| Strg+O | Partie öffnen (PGN, ChessBase) |
 | Strg+S | Partie als PGN speichern |
 | Strg+Q | Beenden |
 | Strg+Bild↑ / Strg+Bild↓ | Vorherige / nächste Partie der Datenbank |
@@ -1186,8 +1243,8 @@ Neben dem Programm (unter Windows meist `C:\mbChess`) liegen diese Ordner:
 | Ordner | Inhalt |
 | --- | --- |
 | `engines` | die Engines, je eine pro Unterordner; neue Engines hier ablegen |
-| `Openings` | Eröffnungsbücher im PolyGlot-Format (`*.bin`) |
-| `Chessbooks` | Partiedatenbanken (`*.pgn`) für die Chessbooks |
+| `Openings` | Eröffnungsbücher im PolyGlot-Format (`*.bin`) und von ChessBase (`*.ctg`) |
+| `Chessbooks` | Partiedatenbanken (`*.pgn`, ChessBase `*.cbh`) für die Chessbooks |
 | `Syzygy` | Endspiel-Datenbanken (Syzygy) |
 | `Gaviota` | Endspiel-Datenbanken (Gaviota) |
 | `Training` | eigene Matt- und Taktikaufgaben, Lichess-CSV-Dateien |

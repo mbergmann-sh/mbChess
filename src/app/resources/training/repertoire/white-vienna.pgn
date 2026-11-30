@@ -1,0 +1,13 @@
+[Event "Vienna Game for White"]
+[Name_en "Vienna Game for White"]
+[Name_de "Wiener Partie für Weiß"]
+[Site "mbChess"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "Repertoire"]
+[Black "?"]
+[Result "*"]
+[Repertoire "White"]
+[Annotator "mbChess (GPL-3.0-or-later)"]
+
+1. e4 e5 2. Nc3 Nf6 (2... Nc6 3. Bc4 Nf6 (3... Bc5 4. Qg4 Qf6 5. Nd5 Qxf2+ 6. Kd1 Kf8 7. Nh3) 4. d3 Bb4 5. Bg5 h6 6. Bxf6 Bxc3+ 7. bxc3 Qxf6 8. Ne2) (2... Bc5 3. Nf3 d6 4. d4 exd4 5. Nxd4 Nf6 6. Be2 O-O 7. O-O) 3. f4 d5 (3... exf4 4. e5 Ng8 5. Nf3 d6 6. d4 dxe5 7. dxe5 Qxd1+ 8. Kxd1 Bg4 9. Bxf4) (3... d6 4. Nf3 Nc6 5. Bb5 Bd7 6. d3) (3... Nc6 4. fxe5 Nxe5 5. d4 Ng6 6. e5 Ng8 7. Nf3) 4. fxe5 Nxe4 5. Nf3 Be7 (5... Bc5 6. d4 Bb4 7. Bd2) (5... Bg4 6. Qe2 Nxc3 7. dxc3) 6. d4 O-O 7. Bd3 f5 8. exf6 Bxf6 9. O-O *

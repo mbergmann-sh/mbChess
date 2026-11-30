@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <book/bookbuilder.h>
+#include <book/ctgbook.h>
 #include <book/openings.h>
 #include <book/polyglot.h>
 #include <chesscore/notation.h>
@@ -19,6 +20,7 @@ private slots:
     void castlingEncoding();
     void openings();
     void builder();
+    void ctgEncoding();
 };
 
 void TestBook::keys_data()
@@ -120,6 +122,25 @@ void TestBook::builder()
     const Position afterE4 = play(QStringLiteral("e4"));
     QVERIFY(book.moves(afterE4).isEmpty()); // scored 0 %: left out
     QCOMPARE(book.moves(play(QStringLiteral("e4 e5"))).size(), 1); // Nf3
+}
+
+void TestBook::ctgEncoding()
+{
+    // ChessBase books store a position with Black to move as the colour-flipped one
+    // with White to move: 1. e4 (Black) is the same as 1. Nf3 e6 2. Ng1 e5 (White).
+    const QByteArray a = CtgBook::encode(play(QStringLiteral("e4")));
+    const QByteArray b = CtgBook::encode(play(QStringLiteral("Nf3 e6 Ng1 e5")));
+    QCOMPARE(a, b);
+    QCOMPARE(int(uchar(a.at(0)) & 0x1f), a.size());
+    QVERIFY(uchar(a.at(0)) & 0x40);              // castling rights present
+    QCOMPARE(CtgBook::hash(a), CtgBook::hash(b));
+    const QByteArray start = CtgBook::encode(Position::startPosition());
+    QVERIFY(start != a);
+    QVERIFY(CtgBook::hash(start) != CtgBook::hash(a));
+    CtgBook book;
+    QString error;
+    QVERIFY(!book.open(QStringLiteral("/nonexistent/book.ctg"), &error));
+    QVERIFY(!error.isEmpty());
 }
 
 QTEST_APPLESS_MAIN(TestBook)

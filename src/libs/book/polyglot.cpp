@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "polyglot.h"
 
+#include "ctgbook.h"
+
 #include <QFile>
 #include <QtEndian>
 
@@ -72,6 +74,15 @@ quint16 encodeMove(const Position &pos, Move m)
 
 bool PolyglotBook::open(const QString &path, QString *error)
 {
+    if (path.endsWith(QLatin1String(".ctg"), Qt::CaseInsensitive)) {
+        close();
+        auto ctg = std::make_shared<CtgBook>();
+        if (!ctg->open(path, error))
+            return false;
+        m_ctg = ctg;
+        m_path = path;
+        return true;
+    }
     QFile f(path);
     if (!f.open(QIODevice::ReadOnly)) {
         if (error)
@@ -93,6 +104,7 @@ bool PolyglotBook::setData(const QByteArray &data, QString *error)
     }
     m_data = data;
     m_path.clear();
+    m_ctg.reset();
     return true;
 }
 
@@ -100,11 +112,26 @@ void PolyglotBook::close()
 {
     m_data.clear();
     m_path.clear();
+    m_ctg.reset();
 }
 
 QVector<BookMove> PolyglotBook::moves(const Position &pos) const
 {
     QVector<BookMove> result;
+    if (m_ctg) {
+        for (const CtgMove &c : m_ctg->moves(pos)) {
+            BookMove b;
+            b.move = c.move;
+            b.weight = c.weight();
+            b.games = c.games();
+            b.perMille = c.perMille();
+            b.nag = c.nag;
+            b.mainMove = c.after.mainMove;
+            b.dontPlay = c.after.dontPlay;
+            result.append(b);
+        }
+        return result; // already sorted by weight
+    }
     if (m_data.isEmpty())
         return result;
     const quint64 key = polyglotKey(pos);
@@ -144,8 +171,8 @@ Move PolyglotBook::pick(const Position &pos, quint32 random) const
         total += b.weight;
     if (list.isEmpty())
         return Move::null();
-    if (total <= 0)
-        return list.at(int(random % quint32(list.size()))).move;
+    if (total <= 0) // a ChessBase book marks such moves as not to be played
+        return m_ctg ? Move::null() : list.at(int(random % quint32(list.size()))).move;
     qint64 r = qint64(random % quint32(total));
     for (const BookMove &b : list) {
         r -= b.weight;

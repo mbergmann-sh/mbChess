@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // mbChess - reading and writing PGN (Portable Game Notation).
-// Phase 1: main line only; comments, NAGs and variations are skipped when reading.
+// Comments, NAGs and variations are read and written; [%eval] becomes the evaluation,
+// a ChessBase [%evp] profile the evaluations of the main line.
 #pragma once
 
 #include <chesscore/game.h>
@@ -21,7 +22,27 @@ QString write(const Game &game);
 QVector<Game> read(const QString &text, QStringList *errors = nullptr);
 
 // PGN files are UTF-8 or Latin-1 in practice: decode as UTF-8 if valid, else as Latin-1.
+// Not UTF-8: Windows-1252 (as written by ChessBase and Fritz; Latin-1 apart from 0x80..0x9f).
 QString decode(const QByteArray &bytes);
+QString fromWindows1252(const QByteArray &bytes);
+
+// Coloured squares and arrows in comments, as ChessBase and Lichess write them:
+// "[%csl Gd4,Re5]" and "[%cal Gg1f3,Rd8h4]"; colour letters R, G, Y, B (also C, O).
+struct Mark
+{
+    int square = -1;
+    int to = -1;      // arrows only
+    QChar color;
+};
+struct CommentGraphics
+{
+    QVector<Mark> squares;
+    QVector<Mark> arrows;
+    bool isEmpty() const { return squares.isEmpty() && arrows.isEmpty(); }
+};
+CommentGraphics commentGraphics(const QString &comment);
+// The comment without such commands ([%csl], [%cal], [%evp], [%clk], ...), for showing it.
+QString commentText(const QString &comment);
 
 bool readFile(const QString &fileName, QVector<Game> *games, QString *error);
 bool appendToFile(const QString &fileName, const Game &game, QString *error);

@@ -579,10 +579,9 @@ bool Trainer::prepareOpening(const QString &source, Color color, GameSettings *s
     if (source == QLatin1String("book")) {
         const GameSettings g = GameSettings::load();
         const QString file = g.bookFile.isEmpty() ? QStringLiteral(":/books/mbchess.bin") : g.bookFile;
-        QFile f(file);
         mbc::book::PolyglotBook book;
         QString err;
-        if (!f.open(QIODevice::ReadOnly) || !book.setData(f.readAll(), &err)) {
+        if (!book.open(file, &err)) {
             *error = tr("The opening book %1 cannot be read. %2").arg(QDir::toNativeSeparators(file), err);
             return false;
         }
@@ -597,8 +596,16 @@ bool Trainer::prepareOpening(const QString &source, Color color, GameSettings *s
                 continue;
             seen.insert(key);
             QVector<QPair<QString, int>> moves;
-            for (const mbc::book::BookMove &b : book.moves(pos)) {
+            const QVector<mbc::book::BookMove> bookMoves = book.moves(pos);
+            // Big books (ChessBase) have far too many lines: there only the main moves,
+            // at most 30000 positions.
+            const int best = bookMoves.isEmpty() ? 0 : bookMoves.first().weight;
+            if (book.isChessBase() && seen.size() > 30000)
+                break;
+            for (const mbc::book::BookMove &b : bookMoves) {
                 if (b.weight <= 0 || !pos.isLegal(b.move))
+                    continue;
+                if (book.isChessBase() && b.weight * 8 < best)
                     continue;
                 moves.append({ toUci(b.move), b.weight });
                 todo.append(pos.after(b.move));

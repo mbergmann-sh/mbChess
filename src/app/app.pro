@@ -25,6 +25,7 @@ mbchessLinkLib(chesscore)
 
 HEADERS += \
     benchmark.h \
+    chessbaseimport.h \
     betaexpiry.h \
     benchmarkdialog.h \
     benchmarkwindow.h \
@@ -73,6 +74,7 @@ HEADERS += \
     ../libs/compat/compat.h
 
 SOURCES += \
+    chessbaseimport.cpp \
     benchmark.cpp \
     betaexpiry.cpp \
     benchmarkdialog.cpp \

@@ -148,6 +148,41 @@ void addComment(Game *game, QString text)
     game->setComment(id, old.isEmpty() ? text : old + QLatin1Char(' ') + text);
 }
 
+// ChessBase writes the evaluations of a game as one profile in the first comment:
+// "[%evp first,last,v1,v2,...]", centipawns from White's point of view, one value per
+// position from ply `first` on. They become the evaluations of the main line.
+void applyEvaluationProfile(Game *game)
+{
+    static const QRegularExpression evpRx(QStringLiteral("\\[%evp\\s+([-0-9,\\s]+)\\]"));
+    QString comment = game->comment(Game::RootNode);
+    const QRegularExpressionMatch m = evpRx.match(comment);
+    if (!m.hasMatch())
+        return;
+    const QStringList parts = m.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
+    comment.remove(m.capturedStart(), m.capturedLength());
+    game->setComment(Game::RootNode, comment.simplified());
+    if (parts.size() < 3)
+        return;
+    const int first = parts.at(0).trimmed().toInt();
+    const QVector<Game::NodeId> line = game->mainLine();
+    for (int k = 2; k < parts.size(); ++k) {
+        const int ply = first + k - 2; // 0 = start position
+        if (ply < 1 || ply > line.size())
+            continue;
+        const Game::NodeId id = line.at(ply - 1);
+        if (game->evaluation(id).valid)
+            continue;
+        bool ok = false;
+        const int value = parts.at(k).trimmed().toInt(&ok);
+        if (!ok)
+            continue;
+        Evaluation e;
+        e.valid = true;
+        e.value = qBound(-30000, value, 30000);
+        game->setEvaluation(id, e);
+    }
+}
+
 } // namespace
 
 QString write(const Game &game)
@@ -202,6 +237,7 @@ QVector<Game> read(const QString &text, QStringList *errors)
     auto finish = [&]() {
         if (b.hasContent) {
             b.begin(errors, games.size() + 1);
+            applyEvaluationProfile(&b.game);
             b.game.goToStart();
             b.game.goToLineEnd();
             games.push_back(b.game);
@@ -396,10 +432,62 @@ QString decode(const QByteArray &bytes)
     if (data.startsWith("\xEF\xBB\xBF"))
         data.remove(0, 3);
     const QString utf8 = QString::fromUtf8(data);
-    // Invalid UTF-8 shows up as U+FFFD; then the file is most likely Latin-1.
+    // Invalid UTF-8 shows up as U+FFFD; then the file is most likely Windows-1252
+    // (ChessBase, Fritz) or Latin-1.
     if (utf8.contains(QChar::ReplacementCharacter) && !data.contains("\xEF\xBF\xBD"))
-        return QString::fromLatin1(data);
+        return fromWindows1252(data);
     return utf8;
+}
+
+QString fromWindows1252(const QByteArray &bytes)
+{
+    static const ushort high[32] = {
+        0x20ac, 0x0081, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008d,
+        0x017d, 0x008f, 0x0090, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014, 0x02dc, 0x2122, 0x0161, 0x203a,
+        0x0153, 0x009d, 0x017e, 0x0178,
+    };
+    QString s = QString::fromLatin1(bytes);
+    for (QChar &c : s)
+        if (c.unicode() >= 0x80 && c.unicode() < 0xa0)
+            c = QChar(high[c.unicode() - 0x80]);
+    return s;
+}
+
+CommentGraphics commentGraphics(const QString &comment)
+{
+    CommentGraphics g;
+    if (!comment.contains(QLatin1String("[%")))
+        return g;
+    static const QRegularExpression rx(QStringLiteral("\\[%(csl|cal)\\s+([^\\]]*)\\]"));
+    auto it = rx.globalMatch(comment);
+    while (it.hasNext()) {
+        const QRegularExpressionMatch m = it.next();
+        const bool arrows = m.captured(1) == QLatin1String("cal");
+        for (const QString &item : m.captured(2).split(QLatin1Char(','), Qt::SkipEmptyParts)) {
+            const QString t = item.trimmed();
+            if (t.size() != (arrows ? 5 : 3))
+                continue;
+            Mark mark;
+            mark.color = t.at(0).toUpper();
+            mark.square = parseSquare(t.mid(1, 2));
+            if (arrows)
+                mark.to = parseSquare(t.mid(3, 2));
+            if (mark.square == NoSquare || (arrows && mark.to == NoSquare))
+                continue;
+            (arrows ? g.arrows : g.squares).append(mark);
+        }
+    }
+    return g;
+}
+
+QString commentText(const QString &comment)
+{
+    if (!comment.contains(QLatin1String("[%")))
+        return comment;
+    static const QRegularExpression rx(QStringLiteral("\\[%\\w+[^\\]]*\\]"));
+    QString s = comment;
+    s.remove(rx);
+    return s.simplified();
 }
 
 bool readFile(const QString &fileName, QVector<Game> *games, QString *error)

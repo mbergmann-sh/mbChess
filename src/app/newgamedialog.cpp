@@ -264,7 +264,7 @@ NewGameDialog::NewGameDialog(const GameSettings &settings, QWidget *parent)
     m_useBook->setChecked(settings.useBook);
     bookForm->addRow(m_useBook);
     m_bookCombo = new QComboBox(bookBox);
-    fillFileCombo(m_bookCombo, datafolders::openingsFolder(), QStringLiteral("*.bin"),
+    fillFileCombo(m_bookCombo, datafolders::openingsFolder(), QStringLiteral("*.bin *.ctg"),
                   tr("built-in book (mbChess)"), QString(), settings.bookFile);
     m_bookDepth = new QSpinBox(bookBox);
     m_bookDepth->setRange(1, 60);
@@ -273,7 +273,7 @@ NewGameDialog::NewGameDialog(const GameSettings &settings, QWidget *parent)
     auto *bookRow = new QHBoxLayout;
     bookRow->addWidget(m_bookCombo, 1);
     bookRow->addWidget(m_bookDepth);
-    auto *bookLabel = new QLabel(tr("&Book (PolyGlot):"), bookBox);
+    auto *bookLabel = new QLabel(tr("&Book (PolyGlot, ChessBase):"), bookBox);
     bookLabel->setBuddy(m_bookCombo);
     bookForm->addRow(bookLabel, bookRow);
 
@@ -281,7 +281,7 @@ NewGameDialog::NewGameDialog(const GameSettings &settings, QWidget *parent)
     m_useChessbook->setChecked(settings.useChessbook);
     bookForm->addRow(m_useChessbook);
     m_chessbookCombo = new QComboBox(bookBox);
-    fillFileCombo(m_chessbookCombo, datafolders::chessbooksFolder(), QStringLiteral("*.pgn"),
+    fillFileCombo(m_chessbookCombo, datafolders::chessbooksFolder(), QStringLiteral("*.pgn *.cbh"),
                   tr("all databases in the folder \"Chessbooks\""), QStringLiteral("*"), settings.chessbookFile);
     m_chessbookDepth = new QSpinBox(bookBox);
     m_chessbookDepth->setRange(1, 60);
@@ -290,7 +290,7 @@ NewGameDialog::NewGameDialog(const GameSettings &settings, QWidget *parent)
     auto *chessbookRow = new QHBoxLayout;
     chessbookRow->addWidget(m_chessbookCombo, 1);
     chessbookRow->addWidget(m_chessbookDepth);
-    auto *chessbookLabel = new QLabel(tr("&Chessbook (PGN):"), bookBox);
+    auto *chessbookLabel = new QLabel(tr("&Chessbook (PGN, ChessBase):"), bookBox);
     chessbookLabel->setBuddy(m_chessbookCombo);
     bookForm->addRow(chessbookLabel, chessbookRow);
     m_chessbookHint = new QLabel(bookBox);
@@ -352,22 +352,29 @@ void NewGameDialog::fillFileCombo(QComboBox *combo, const QString &folder, const
 {
     // first entry, the files of the folder, an earlier chosen file, "Other file..."
     combo->addItem(firstText, firstData);
-    const QFileInfoList files = QDir(folder).entryInfoList({ pattern }, QDir::Files, QDir::Name | QDir::IgnoreCase);
+    // ChessBase books get their type after the name, a PolyGlot book of the same name may exist
+    auto label = [](const QFileInfo &f) {
+        return f.suffix().compare(QLatin1String("ctg"), Qt::CaseInsensitive) == 0
+            ? tr("%1 (ChessBase)").arg(f.completeBaseName()) : f.completeBaseName();
+    };
+    const QFileInfoList files = QDir(folder).entryInfoList(pattern.split(QLatin1Char(' ')), QDir::Files,
+                                                           QDir::Name | QDir::IgnoreCase);
     for (const QFileInfo &f : files)
-        combo->addItem(f.completeBaseName(), f.absoluteFilePath());
+        combo->addItem(label(f), f.absoluteFilePath());
     if (!current.isEmpty() && combo->findData(current) < 0 && QFileInfo(current).isFile())
-        combo->addItem(QFileInfo(current).completeBaseName(), current);
+        combo->addItem(label(QFileInfo(current)), current);
     combo->addItem(tr("Other file..."), QStringLiteral("?"));
     const int index = combo->findData(current);
     combo->setCurrentIndex(index >= 0 ? index : 0);
     combo->setProperty("lastIndex", combo->currentIndex());
-    connect(combo, QOverload<int>::of(&QComboBox::activated), this, [this, combo, folder, pattern](int index) {
+    connect(combo, QOverload<int>::of(&QComboBox::activated), this, [this, combo, folder, pattern, label](int index) {
         if (combo->itemData(index).toString() != QLatin1String("?")) {
             combo->setProperty("lastIndex", index);
             return;
         }
-        const QString filter = pattern == QLatin1String("*.bin") ? tr("Opening books (*.bin);;All files (*)")
-                                                                 : tr("Game databases (*.pgn);;All files (*)");
+        const QString filter = pattern.contains(QLatin1String("*.bin"))
+            ? tr("Opening books (*.bin *.ctg);;All files (*)")
+            : tr("Game databases (*.pgn *.cbh);;All files (*)");
         const QString file = QFileDialog::getOpenFileName(this, tr("Choose a file"), folder, filter);
         if (file.isEmpty()) {
             combo->setCurrentIndex(combo->property("lastIndex").toInt());
@@ -375,7 +382,7 @@ void NewGameDialog::fillFileCombo(QComboBox *combo, const QString &folder, const
         }
         int found = combo->findData(file);
         if (found < 0) {
-            combo->insertItem(combo->count() - 1, QFileInfo(file).completeBaseName(), file);
+            combo->insertItem(combo->count() - 1, label(QFileInfo(file)), file);
             found = combo->count() - 2;
         }
         combo->setCurrentIndex(found);

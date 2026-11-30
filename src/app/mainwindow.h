@@ -119,6 +119,8 @@ private:
     // Menu Play: the opponents' submenus, filled when they open (engines may have changed)
     void fillOpponentMenu(QMenu *menu, int group);
     void startOpponent(int group, int index);
+    void fillBlitzMenu();
+    void startBlitz(int minutes, int increment, bool againstComputer);
     void startGame(const GameSettings &settings, const mbc::Position &start);
     void onBoardMove(mbc::Move move);
     void onEngineError(const QString &message);
@@ -199,6 +201,7 @@ private:
     void showManual();   // F1: .chm on Windows if there, else the PDF in the system viewer
     QString manualFile() const;
     void updateView();
+    void showCommentGraphics();
     QString statusText() const;
     void restoreWindowState();
     void saveWindowState();
@@ -228,6 +231,7 @@ private:
     QMenu *m_fileMenu = nullptr;
     QMenu *m_playMenu = nullptr;
     QMenu *m_beginnerMenu = nullptr;
+    QMenu *m_blitzMenu = nullptr;
     QMenu *m_computerMenu = nullptr;
     QMenu *m_characterMenu = nullptr;
     QAction *m_engineVsEngineAction = nullptr;
@@ -251,6 +255,9 @@ private:
     QAction *m_newGameAction = nullptr;
     QAction *m_openAction = nullptr;
     QAction *m_saveAction = nullptr;
+    QMenu *m_chessBaseMenu = nullptr;
+    QAction *m_convertCtgAction = nullptr;
+    QAction *m_convertCbhAction = nullptr;
     QAction *m_setFenAction = nullptr;
     QAction *m_copyFenAction = nullptr;
     QAction *m_quitAction = nullptr;

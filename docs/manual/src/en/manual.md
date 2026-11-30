@@ -144,7 +144,7 @@ size, position and layout by itself.
 | Menu | Contents |
 | --- | --- |
 | **File** | players and business card, open and save games, step through a database, FEN, benchmarks, quit |
-| **Play** | New game, ready-made opponents, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments |
+| **Play** | New game, ready-made opponents, blitz, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments |
 | **Training** | Chess school, Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Mate search |
 | **Online** | games on FICS, Lichess and against another mbChess (own server, WLAN or internet), invitation by email, online panel, camera window, disconnect |
 | **Game** | take back, move now, resign, step through the game, set up a position |
@@ -282,6 +282,14 @@ control and books of "New game".
 | Positional player | about 1800 Elo | plays calmly, improves its pieces and waits for your mistakes (Arasan) |
 | Materialist | about 1800 Elo | grabs every pawn it can get and defends it (Texel) |
 | Classic | about 2600 Elo | a classic engine of the 2000s without a neural network, at full strength: clear, principled chess (Fruit, Toga II or Glaurung) |
+
+## Blitz
+
+**Play → Blitz** starts a blitz game at once with 3+0, 3+2, 5+0 or 5+3 (minutes per player +
+seconds added per move), either **against the computer** or for **two players at one board**.
+Against the computer mbChess takes engine, strength, colour and books from the last settings
+of "New game". **Other time control…** opens the "New game" dialog for a time control of your
+own.
 
 ## Engine against engine
 
@@ -557,13 +565,18 @@ themes.
 **Training → Openings** trains openings move by move. The opponent picks a different
 continuation each time, the more common ones more often.
 
-- **Repertoire**: built in are "Italian Game for White" and "Caro-Kann for Black". You play
+- **Repertoire**: built in are, for White, the Italian Game, London System, Queen's Gambit,
+  Ruy Lopez and Vienna Game, and for Black the Caro-Kann, Fort Knox Variation, French Defence,
+  Nimzowitsch Sicilian, Sicilian Najdorf and Slav Defence. You play
   the moves of your repertoire until the line ends. A move that is not in the repertoire is
   refused. The menu shows how many lines you have already played without a mistake.
 - **Own repertoires (folder)…** opens the folder `Training/Repertoire` next to the program.
   Put PGN files with your repertoire there, variations welcome. The tag `[Repertoire "White"]`
   or `[Repertoire "Black"]` in the PGN says which side it is for; without it the menu offers
-  both colours.
+  both colours. The PGN files of opening courses (from ChessBase or Chessable, say) work too:
+  all games and variations of a file are joined into one repertoire. If needed, write
+  `[Repertoire "White"]` or `"Black"` into the first game so that only the right colour is
+  offered.
 - **Opening book**: **Book moves as White** and **Book moves as Black** train the moves of the
   opening book chosen in "New game", up to the move number set there.
 
@@ -836,13 +849,22 @@ invitation into the clipboard and shows it.
 
 ## PGN files
 
-**File → Open game (PGN)** (Ctrl+O) reads a PGN file with variations, comments, symbols ($1,
-$2 …) and evaluations (`[%eval]`). **File → Save game as PGN** (Ctrl+S) writes the game with
+**File → Open game (PGN, ChessBase)** (Ctrl+O) reads a PGN file with variations, comments,
+symbols ($1, $2 …) and evaluations (`[%eval]`). **File → Save game as PGN** (Ctrl+S) writes the game with
 its variations, comments and the engine's evaluations.
 
 If the game holds moves, variations or comments that are not saved yet, mbChess asks before
 they are lost (on quitting, a new game, opening another game, a new position) and offers
 **Save game…**.
+
+### Arrows, squares and evaluations in comments
+
+PGN files from ChessBase, Lichess and many chess courses hold commands for coloured squares
+(`[%csl Gd4,Re5]`) and arrows (`[%cal Gg1f3]`) in their comments. mbChess draws them on the
+board when you go to the move (green, yellow, red, blue); the notation shows only the text. A
+ChessBase evaluation profile (`[%evp …]`) becomes the evaluations of the main line and so the
+evaluation graph. Accented letters also come out right in older files that are saved in the
+Windows code page instead of UTF-8.
 
 ## Game databases
 
@@ -854,6 +876,22 @@ field filters by player, event, site, ECO or year. Double click or Enter loads a
 
 mbChess reads large files (60,000 games and more) in the background; you can go on working
 meanwhile.
+
+## ChessBase databases
+
+mbChess also opens ChessBase databases in the `.cbh` format (with the companion files `.cbg`,
+`.cba`, `.cbp`, `.cbt` … in the same folder). Simply choose the `.cbh` file in **File → Open
+game**. The first time, mbChess converts the database once into a PGN copy (with a progress
+dialog); after that it opens at once. If the database changes in ChessBase, the copy is made
+again. Players, Elo, event, site, date, round, ECO, variations, text comments (the program's
+language preferred, else English or German), symbols and coloured squares and arrows are taken
+over.
+
+**File → ChessBase → Convert a ChessBase database (.cbh) to PGN…** writes the games to a PGN
+file you can keep and pass on; the folder `Chessbooks` is suggested. Deleted games, plain text
+entries and Chess960 games are skipped; a damaged game, or one with a null move, is taken over up to that spot.
+mbChess does not read the newer ChessBase formats `.cbv` (archive) and `.cbone`; save such
+databases as `.cbh` in ChessBase.
 
 ## FEN
 
@@ -992,6 +1030,23 @@ In the "New game" dialog you decide where the engine takes its opening moves fro
 
 When the engine plays a book move, "Book move: …" is shown in the engine window.
 
+## ChessBase books
+
+mbChess reads opening books from ChessBase and Fritz (`.ctg` with `.ctb` and `.cto` next to it)
+directly: put all three files into the folder `Openings` or choose the `.ctg` in the "New game"
+dialog; the list then says "Name (ChessBase)". The engine picks moves by their results in the
+book and by their marks: main moves and moves marked ! or !! come more often, moves marked red
+("don't play") or ?, ?? or ?! never. The engine window shows how many games the book knows for
+the move and how many percent it scored. **Training → Openings → Opening book** also trains with
+a ChessBase book, there with the main moves only.
+
+**File → ChessBase → Convert a ChessBase book (.ctg) to PolyGlot…** writes the book as a
+PolyGlot book (`.bin`) up to the 40th half move, for example for engines that use their own
+PolyGlot book. Big books take about a minute and give files of around 50 MB.
+
+ChessBase databases (`.cbh`) in the folder `Chessbooks` or in the "New game" dialog serve as a
+chessbook just like PGN files; they are converted into a PGN copy the first time.
+
 # Endgame tablebases
 
 Syzygy endgame tablebases hold the perfect result of every position with few pieces. Engines
@@ -1119,7 +1174,7 @@ K D T L S).
 | Ctrl+N | Play → New game |
 | Ctrl+Shift+P | File → Players and business card |
 | Ctrl+Shift+S | Training → Chess school |
-| Ctrl+O | Open game (PGN) |
+| Ctrl+O | Open game (PGN, ChessBase) |
 | Ctrl+S | Save game as PGN |
 | Ctrl+Q | Quit |
 | Ctrl+PgUp / Ctrl+PgDn | Previous / next game of the database |
@@ -1143,8 +1198,8 @@ Next to the program (on Windows usually `C:\mbChess`) are these folders:
 | Folder | Contents |
 | --- | --- |
 | `engines` | the engines, one per subfolder; put new engines here |
-| `Openings` | opening books in PolyGlot format (`*.bin`) |
-| `Chessbooks` | game databases (`*.pgn`) for the chessbooks |
+| `Openings` | opening books in PolyGlot format (`*.bin`) and from ChessBase (`*.ctg`) |
+| `Chessbooks` | game databases (`*.pgn`, ChessBase `*.cbh`) for the chessbooks |
 | `Syzygy` | endgame tablebases (Syzygy) |
 | `Gaviota` | endgame tablebases (Gaviota) |
 | `Training` | your own mate and tactics puzzles, Lichess CSV files |

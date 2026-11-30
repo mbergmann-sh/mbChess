@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mainwindow.h"
 
+#include "chessbaseimport.h"
 #include "online.h"
 #include "onlinepanel.h"
 #include "camera.h"
@@ -83,6 +84,7 @@
 #include <QLocale>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QRandomGenerator>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QStyle>
@@ -264,6 +266,14 @@ void MainWindow::createUi()
     m_openAction->setShortcut(QKeySequence::Open);
     m_saveAction = m_fileMenu->addAction(QString(), this, &MainWindow::savePgn);
     m_saveAction->setShortcut(QKeySequence::Save);
+    m_chessBaseMenu = m_fileMenu->addMenu(QString());
+    m_convertCtgAction = m_chessBaseMenu->addAction(QString(), this, [this] { chessbaseimport::convertBook(this); });
+    m_convertCbhAction = m_chessBaseMenu->addAction(QString(), this, [this] {
+        const QString pgn = chessbaseimport::convertDatabase(this);
+        if (!pgn.isEmpty() && QMessageBox::question(this, tr("Open game"), tr("Open the converted games now?"))
+                                  == QMessageBox::Yes && confirmEndGame(tr("Open game"), tr("Opening another game ends this game.")))
+            openPgnFile(pgn);
+    });
     m_fileMenu->addSeparator();
     m_prevGameAction = m_fileMenu->addAction(QString(), this, [this] { stepDatabaseGame(-1); });
     m_prevGameAction->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_PageUp));
@@ -308,6 +318,10 @@ void MainWindow::createUi()
         connect(menu, &QMenu::aboutToShow, this, [this, menu, group] { fillOpponentMenu(menu, group); });
         fillOpponentMenu(menu, group);
     }
+    // Blitz: a game with a short clock at once, against the computer or two players
+    m_blitzMenu = m_playMenu->addMenu(QString());
+    connect(m_blitzMenu, &QMenu::aboutToShow, this, &MainWindow::fillBlitzMenu);
+    fillBlitzMenu();
     m_playMenu->addSeparator();
     m_engineVsEngineAction = m_playMenu->addAction(QString(), this, [this] { newGameDialog(true); });
 
@@ -886,6 +900,8 @@ void MainWindow::retranslateUi()
     m_beginnerMenu->setTitle(tr("&Beginners"));
     m_computerMenu->setTitle(tr("Against the &computer"));
     m_characterMenu->setTitle(tr("Opponents with c&haracter"));
+    m_blitzMenu->setTitle(tr("B&litz"));
+    fillBlitzMenu();
     m_engineVsEngineAction->setText(tr("&Engine against engine..."));
     m_tutorGameAction->setText(tr("Game with &tutor..."));
     m_tutorAction->setText(tr("T&utor helps"));
@@ -904,7 +920,10 @@ void MainWindow::retranslateUi()
     m_tutorLevelActions.at(2)->setText(tr("&Blunders only"));
     for (QMenu *menu : { m_beginnerMenu, m_computerMenu, m_characterMenu })
         menu->clear(); // refilled in the new language when opened
-    m_openAction->setText(tr("&Open game (PGN)..."));
+    m_openAction->setText(tr("&Open game (PGN, ChessBase)..."));
+    m_chessBaseMenu->setTitle(tr("C&hessBase"));
+    m_convertCtgAction->setText(tr("Convert a ChessBase &book (.ctg) to PolyGlot..."));
+    m_convertCbhAction->setText(tr("Convert a ChessBase &database (.cbh) to PGN..."));
     m_saveAction->setText(tr("&Save game as PGN..."));
     m_setFenAction->setText(tr("Set position from &FEN..."));
     m_copyFenAction->setText(tr("&Copy FEN"));
@@ -1060,6 +1079,55 @@ void MainWindow::startOpponent(int group, int index)
     const GameSettings s = opponents::quickSettings(opponents::Group(group), o);
     startGame(s, Position::startPosition());
     showStatus(tr("New game against \"%1\".").arg(opponents::displayName(o)), 5000);
+}
+
+void MainWindow::fillBlitzMenu()
+{
+    m_blitzMenu->clear();
+    static const int kTimes[][2] = { { 3, 0 }, { 3, 2 }, { 5, 0 }, { 5, 3 } };
+    for (const bool computer : { true, false }) {
+        m_blitzMenu->addSection(computer ? tr("Against the computer") : tr("Two players at one board"));
+        for (const auto &t : kTimes) {
+            const int minutes = t[0], increment = t[1];
+            QAction *a = m_blitzMenu->addAction(tr("Blitz %1+%2").arg(minutes).arg(increment), this,
+                                                [this, minutes, increment, computer] {
+                                                    startBlitz(minutes, increment, computer);
+                                                });
+            a->setEnabled(!(m_benchmark && m_benchmark->isRunning()));
+        }
+    }
+    m_blitzMenu->addSeparator();
+    m_blitzMenu->addAction(tr("Other time control..."), this, [this] { newGameDialog(); });
+}
+
+void MainWindow::startBlitz(int minutes, int increment, bool againstComputer)
+{
+    if (m_benchmark && m_benchmark->isRunning())
+        return;
+    // the settings of the last new game (engine, strength, colour, book), with the blitz clock
+    GameSettings s = GameSettings::load();
+    if (againstComputer) {
+        if (s.enginePath.isEmpty() || !QFileInfo::exists(s.enginePath))
+            s.enginePath = GameSettings::detectEngine();
+        if (s.enginePath.isEmpty()) {
+            QMessageBox::warning(this, tr("Blitz"), tr("No engine found. Choose one under Play > New game."));
+            return;
+        }
+        bool white = s.colorChoice != GameSettings::PlayBlack;
+        if (s.colorChoice == GameSettings::PlayRandom)
+            white = QRandomGenerator::global()->bounded(2) == 0;
+        s.mode = white ? GameSettings::HumanWhiteVsEngine : GameSettings::HumanBlackVsEngine;
+    } else {
+        s.mode = GameSettings::HumanVsHuman;
+    }
+    s.timeControl.baseMs = qint64(minutes) * 60000;
+    s.timeControl.incrementMs = qint64(increment) * 1000;
+    s.moveTimeMs = 0;
+    if (!confirmEndGame(tr("New game"), tr("A new game ends this game.")))
+        return;
+    s.extraTags.insert(QStringLiteral("Event"), tr("Blitz %1+%2").arg(minutes).arg(increment));
+    startGame(s, Position::startPosition());
+    showStatus(tr("Blitz game %1, good luck!").arg(s.timeControl.label()), 5000);
 }
 
 void MainWindow::newGameDialog(bool engineVsEngine, bool againstEngine)
@@ -1710,7 +1778,8 @@ void MainWindow::openPgn()
     QSettings s;
     const QString file = QFileDialog::getOpenFileName(this, tr("Open game"),
                                                       s.value(QStringLiteral("files/lastDir"), QDir::homePath()).toString(),
-                                                      tr("PGN files (*.pgn);;All files (*)"));
+                                                      tr("Games (*.pgn *.cbh);;PGN files (*.pgn);;"
+                                                         "ChessBase databases (*.cbh);;All files (*)"));
     if (file.isEmpty())
         return;
     s.setValue(QStringLiteral("files/lastDir"), QFileInfo(file).absolutePath());
@@ -1724,8 +1793,15 @@ bool MainWindow::openPgnFile(const QString &file)
         QMessageBox::warning(this, tr("Open game"), tr("The file could not be opened:\n%1").arg(file));
         return false;
     }
+    QString path = file;
+    if (file.endsWith(QLatin1String(".cbh"), Qt::CaseInsensitive)) {
+        // ChessBase: converted once to PGN in the cache, then opened like any PGN file
+        path = chessbaseimport::cachedPgn(this, file);
+        if (path.isEmpty())
+            return false;
+    }
     showStatus(tr("Reading \"%1\"...").arg(QFileInfo(file).fileName()));
-    m_gameList->openFile(file);
+    m_gameList->openFile(path);
     return true;
 }
 
@@ -1980,7 +2056,12 @@ void MainWindow::fillOpeningMenu()
 {
     m_openingMenu->clear();
     m_openingMenu->addSection(tr("Repertoire"));
-    for (const training::Repertoire &r : training::repertoires()) {
+    // White first, then Black, then those for both colours
+    QVector<training::Repertoire> list = training::repertoires();
+    std::stable_sort(list.begin(), list.end(), [](const training::Repertoire &a, const training::Repertoire &b) {
+        return (a.color < 0 ? 2 : a.color) < (b.color < 0 ? 2 : b.color);
+    });
+    for (const training::Repertoire &r : list) {
         const QString path = r.path;
         if (r.color >= 0) {
             const Color c = Color(r.color);
@@ -3171,6 +3252,34 @@ QString MainWindow::statusText() const
     return s;
 }
 
+void MainWindow::showCommentGraphics()
+{
+    // Coloured squares and arrows of the current move's comment ([%csl], [%cal]), as
+    // ChessBase courses have them. Only outside games against the engine.
+    m_board->clearMarks();
+    m_board->clearOverlays();
+    if (m_gm->isPlayingMode())
+        return;
+    const mbc::pgn::CommentGraphics g = mbc::pgn::commentGraphics(m_game.comment(m_game.currentNode()));
+    auto color = [](QChar c, int alpha) {
+        QColor col;
+        switch (c.unicode()) {
+        case 'R': col = QColor(220, 40, 40); break;
+        case 'Y': col = QColor(230, 190, 20); break;
+        case 'B': col = QColor(40, 110, 230); break;
+        case 'C': col = QColor(20, 190, 200); break;
+        case 'O': col = QColor(240, 140, 20); break;
+        default: col = QColor(30, 160, 60); break; // G
+        }
+        col.setAlpha(alpha);
+        return col;
+    };
+    for (const mbc::pgn::Mark &m : g.squares)
+        m_board->setMark(m.square, color(m.color, 120));
+    for (const mbc::pgn::Mark &m : g.arrows)
+        m_board->addArrow(m.square, m.to, color(m.color, 200));
+}
+
 void MainWindow::updateView()
 {
     if (!m_board)
@@ -3185,6 +3294,7 @@ void MainWindow::updateView()
         black = !m_gm->settings().isEngineSide(Black);
     }
     m_board->setMovableColors(white, black);
+    showCommentGraphics();
     const bool tutorChecking = m_tutor && m_tutor->isChecking();
     if (tutorChecking) { // the move waits for the tutor
         m_board->setPosition(m_game.position().after(m_tutorMove));

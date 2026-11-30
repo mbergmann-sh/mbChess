@@ -2,6 +2,7 @@
 #include "notationwidget.h"
 
 #include <chesscore/notation.h>
+#include <pgn/pgn.h>
 
 #include <QContextMenuEvent>
 #include <QKeyEvent>
@@ -104,7 +105,8 @@ QString NotationWidget::moveHtml(Game::NodeId id, bool bold) const
 
 QString NotationWidget::commentHtml(Game::NodeId id) const
 {
-    const QString comment = m_game->comment(id).trimmed();
+    // without [%cal], [%csl] and the like: those are shown on the board
+    const QString comment = mbc::pgn::commentText(m_game->comment(id)).trimmed();
     if (comment.isEmpty())
         return QString();
     return QStringLiteral("<span style=\"color:%1;\"><i>%2</i></span>")
@@ -133,7 +135,7 @@ void NotationWidget::writeLine(QString &html, Game::NodeId first) const
     bool forceNumber = true;
     for (;;) {
         writeMove(html, n, forceNumber);
-        forceNumber = !m_game->comment(n).trimmed().isEmpty();
+        forceNumber = !mbc::pgn::commentText(m_game->comment(n)).trimmed().isEmpty();
 
         const QVector<Game::NodeId> &siblings = m_game->children(m_game->parent(n));
         if (siblings.size() > 1 && siblings.first() == n) {
@@ -171,7 +173,7 @@ void NotationWidget::refresh()
     // list then goes on with "12. | ... | e5".
     const int numberWidth = fontMetrics().horizontalAdvance(QStringLiteral("000.")) + 8;
     QString html;
-    const QString rootComment = m_game->comment(Game::RootNode).trimmed();
+    const QString rootComment = mbc::pgn::commentText(m_game->comment(Game::RootNode)).trimmed();
     if (!rootComment.isEmpty())
         html += QStringLiteral("<p style=\"margin:0;\"><i>%1</i></p>").arg(rootComment.toHtmlEscaped());
     html += QStringLiteral("<table width=\"100%\" cellspacing=\"0\" cellpadding=\"2\">");

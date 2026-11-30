@@ -9,6 +9,8 @@
 #include "tablebases.h"
 
 #include <book/bookbuilder.h>
+
+#include "chessbaseimport.h"
 #include <chesscore/notation.h>
 #include <pgn/pgn.h>
 
@@ -858,7 +860,8 @@ void GameManager::loadChessbook()
     if (m_settings.hasEngine() && m_settings.useChessbook) {
         if (m_settings.chessbookFile == QLatin1String("*")) {
             const QFileInfoList list = QDir(datafolders::chessbooksFolder())
-                                           .entryInfoList({ QStringLiteral("*.pgn") }, QDir::Files, QDir::Name);
+                                           .entryInfoList({ QStringLiteral("*.pgn"), QStringLiteral("*.cbh") },
+                                                          QDir::Files, QDir::Name);
             for (const QFileInfo &f : list)
                 files << f.absoluteFilePath();
         } else if (QFileInfo(m_settings.chessbookFile).isFile()) {
@@ -900,10 +903,23 @@ void GameManager::loadChessbook()
         for (const QString &f : files)
             total += QFileInfo(f).size();
         int lastPercent = -1;
-        for (const QString &f : files) {
+        for (const QString &file : files) {
+            QString f = file;
+            if (f.endsWith(QLatin1String(".cbh"), Qt::CaseInsensitive)) {
+                // a ChessBase database: read as PGN, converted once into the cache
+                QMetaObject::invokeMethod(qApp, [self, cache] {
+                    if (self && self->m_chessbookKey == cache)
+                        emit self->chessbookProgress(tr("reading ChessBase database..."));
+                }, Qt::QueuedConnection);
+                if (!chessbaseimport::convertToCache(f, nullptr))
+                    continue;
+                f = chessbaseimport::cacheFileFor(f);
+                if (*cancel)
+                    return;
+            }
             const qint64 before = done;
             const bool ok = builder.addPgnFile(f, nullptr, [&](qint64 pos, qint64) {
-                const int percent = total > 0 ? int((before + pos) * 100 / total) : 100;
+                const int percent = total > 0 ? qMin(99, int((before + pos) * 100 / total)) : 100;
                 if (percent != lastPercent) {
                     lastPercent = percent;
                     QMetaObject::invokeMethod(qApp, [self, percent, cache] {
@@ -916,7 +932,7 @@ void GameManager::loadChessbook()
             if (*cancel)
                 return;
             if (ok)
-                done += QFileInfo(f).size();
+                done += QFileInfo(file).size();
         }
         QDir().mkpath(QFileInfo(cache).absolutePath());
         QSaveFile out(cache);
@@ -948,8 +964,15 @@ bool GameManager::playBookMove()
     // first the opening book, then the chessbook
     Move m;
     QString source;
-    if (m_book.isOpen() && pos.fullmoveNumber() <= m_settings.bookDepth)
+    if (m_book.isOpen() && pos.fullmoveNumber() <= m_settings.bookDepth) {
         m = m_book.pick(pos, QRandomGenerator::global()->generate());
+        if (!m.isNull() && m_book.isChessBase()) {
+            for (const book::BookMove &b : m_book.moves(pos)) {
+                if (b.move == m && b.games > 0)
+                    source = tr("ChessBase book: %n game(s), %1 %", nullptr, b.games).arg((b.perMille + 5) / 10);
+            }
+        }
+    }
     if (m.isNull() && m_chessbook.isOpen() && pos.fullmoveNumber() <= m_settings.chessbookDepth) {
         m = m_chessbook.pick(pos, QRandomGenerator::global()->generate());
         for (const book::BookMove &b : m_chessbook.moves(pos)) {

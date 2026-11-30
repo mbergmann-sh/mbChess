@@ -9,6 +9,15 @@
         <file>training/tactics.txt</file>
         <file>training/repertoire/white-italian.pgn</file>
         <file>training/repertoire/black-caro-kann.pgn</file>
+        <file>training/repertoire/white-vienna.pgn</file>
+        <file>training/repertoire/white-ruy-lopez.pgn</file>
+        <file>training/repertoire/white-queens-gambit.pgn</file>
+        <file>training/repertoire/white-london.pgn</file>
+        <file>training/repertoire/black-nimzowitsch-sicilian.pgn</file>
+        <file>training/repertoire/black-sicilian.pgn</file>
+        <file>training/repertoire/black-french.pgn</file>
+        <file>training/repertoire/black-slav.pgn</file>
+        <file>training/repertoire/black-fort-knox.pgn</file>
         <file>training/masters/classics.pgn</file>
         <file>openings/a.tsv</file>
         <file>openings/b.tsv</file>

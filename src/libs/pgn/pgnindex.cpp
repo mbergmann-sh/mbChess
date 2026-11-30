@@ -14,7 +14,7 @@ QString decodeValue(const QByteArray &bytes)
 {
     const QString s = QString::fromUtf8(bytes);
     if (s.contains(QChar::ReplacementCharacter) && !bytes.contains("\xEF\xBF\xBD"))
-        return QString::fromLatin1(bytes);
+        return fromWindows1252(bytes);
     return s;
 }
 
