@@ -43,6 +43,7 @@ HEADERS += \
     opponents.h \
     trainer.h \
     trainingpanel.h \
+    openingexplainer.h \
     tutor.h \
     tutordialog.h \
     guitheme.h \
@@ -92,6 +93,7 @@ SOURCES += \
     opponents.cpp \
     trainer.cpp \
     trainingpanel.cpp \
+    openingexplainer.cpp \
     tutor.cpp \
     tutordialog.cpp \
     guitheme.cpp \

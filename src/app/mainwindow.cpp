@@ -8,6 +8,7 @@
 
 #include "trainer.h"
 #include "trainingpanel.h"
+#include "openingexplainer.h"
 
 #include "gamemanager.h"
 
@@ -158,6 +159,7 @@ MainWindow::MainWindow(LanguageManager *languages, QWidget *parent)
     retranslateUi();
     restoreWindowState();
     m_trainingDock->hide(); // shown with a training task
+    m_explainDock->hide();  // shown with Training > Openings > Explain
     m_onlineDock->hide();   // shown when connecting (menu Online)
     m_cameraDock->hide();   // shown with menu Online or when the opponent's camera goes on
 
@@ -693,6 +695,17 @@ void MainWindow::createUi()
 
     m_trainingPanel = new TrainingPanel(m_trainer, this);
     m_trainingDock = makeDock("trainingDock", m_trainingPanel);
+    m_explainer = new OpeningExplainer(this);
+    m_explainDock = makeDock("explainDock", m_explainer);
+    connect(m_explainer, &OpeningExplainer::backRequested, this, &MainWindow::goBack);
+    connect(m_explainer, &OpeningExplainer::forwardRequested, this, &MainWindow::goForward);
+    connect(m_explainer, &OpeningExplainer::practiseRequested, this, [this] {
+        const QString source = m_explainSource;
+        const Color color = m_explainColor;
+        m_explainDock->hide();
+        showStatus(QString());
+        startOpeningTraining(source, color);
+    });
     connect(m_trainer, &Trainer::changed, m_trainingPanel, &TrainingPanel::refresh);
     connect(m_trainer, &Trainer::finished, this, [this](bool solved) {
         showStatus(m_trainer->message(), 8000);
@@ -706,6 +719,8 @@ void MainWindow::createUi()
     connect(m_trainingPanel, &TrainingPanel::againRequested, this, &MainWindow::trainingAgain);
     connect(m_trainingPanel, &TrainingPanel::nextRequested, this, &MainWindow::trainingNext);
     connect(m_trainingPanel, &TrainingPanel::stopRequested, this, &MainWindow::trainingStop);
+    connect(m_trainingPanel, &TrainingPanel::showOpeningRequested, this,
+            [this] { showOpening(m_trainer->openingSource(), m_trainer->openingColor()); });
 
     m_onlineDock = makeDock("onlineDock", m_online->panel());
     m_online->confirmEndGame = [this](const QString &title, const QString &what) { return confirmEndGame(title, what); };
@@ -744,6 +759,8 @@ void MainWindow::createUi()
     // The training panel shares the place of the engine panel; shown with a task.
     tabifyDockWidget(m_engineDock, m_trainingDock);
     m_trainingDock->hide();
+    tabifyDockWidget(m_engineDock, m_explainDock);
+    m_explainDock->hide();
     // The online panel too; shown when connecting.
     tabifyDockWidget(m_engineDock, m_onlineDock);
     m_onlineDock->hide();
@@ -758,7 +775,7 @@ void MainWindow::createUi()
     m_saveStateTimer->setSingleShot(true);
     m_saveStateTimer->setInterval(1000);
     connect(m_saveStateTimer, &QTimer::timeout, this, &MainWindow::saveWindowState);
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock, m_cameraDock }) {
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_onlineDock, m_cameraDock }) {
         connect(dock, &QDockWidget::dockLocationChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::visibilityChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
         connect(dock, &QDockWidget::topLevelChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
@@ -766,7 +783,7 @@ void MainWindow::createUi()
     createToolBar();
 
     m_viewMenu->addAction(m_toolBar->toggleViewAction());
-    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_onlineDock, m_cameraDock })
+    for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_onlineDock, m_cameraDock })
         m_viewMenu->addAction(dock->toggleViewAction());
     m_viewMenu->addSeparator();
     m_guiThemeMenu = m_viewMenu->addMenu(QString());
@@ -787,7 +804,7 @@ void MainWindow::createUi()
         });
     }
     m_resetLayoutAction = m_viewMenu->addAction(QString(), this, [this] {
-        for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock })
+        for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock })
             dock->setFloating(false);
         restoreState(m_defaultLayout, kLayoutVersion);
         m_toolBar->show();
@@ -953,6 +970,8 @@ void MainWindow::retranslateUi()
     m_resistanceMenu->setTitle(tr("&Hold out"));
     m_boardTrainingMenu->setTitle(tr("&Board and memory"));
     m_trainingDock->setWindowTitle(tr("Training"));
+    m_explainDock->setWindowTitle(tr("Explanation"));
+    m_explainer->retranslate();
     m_trainingPanel->retranslate();
     m_onlineDock->setWindowTitle(tr("Online"));
     m_cameraDock->setWindowTitle(tr("Camera"));
@@ -2063,16 +2082,21 @@ void MainWindow::fillOpeningMenu()
     });
     for (const training::Repertoire &r : list) {
         const QString path = r.path;
+        // each repertoire: first explained on the board, then practised
+        QMenu *sub = m_openingMenu->addMenu(r.name);
+        const Color viewColor = r.color == 1 ? Black : White;
+        sub->addAction(tr("&Explain and play through"), this,
+                       [this, path, viewColor] { showOpening(path, viewColor); });
+        sub->addSeparator();
         if (r.color >= 0) {
             const Color c = Color(r.color);
-            m_openingMenu->addAction(Trainer::openingMenuText(r.name, path, c), this,
-                                     [this, path, c] { startOpeningTraining(path, c); });
+            sub->addAction(Trainer::openingMenuText(c == White ? tr("&Practise as White") : tr("&Practise as Black"), path, c),
+                           this, [this, path, c] { startOpeningTraining(path, c); });
             continue;
         }
-        QMenu *sub = m_openingMenu->addMenu(r.name);
         for (const Color c : { White, Black })
-            sub->addAction(Trainer::openingMenuText(c == White ? tr("as White") : tr("as Black"), path, c), this,
-                           [this, path, c] { startOpeningTraining(path, c); });
+            sub->addAction(Trainer::openingMenuText(c == White ? tr("Practise as &White") : tr("Practise as &Black"), path, c),
+                           this, [this, path, c] { startOpeningTraining(path, c); });
     }
     QAction *folder = m_openingMenu->addAction(tr("Own repertoires (folder)..."), this, [this] {
         const QString dir = training::repertoireFolder();
@@ -2090,6 +2114,149 @@ void MainWindow::fillOpeningMenu()
                                                                      : tr("Book moves as &Black"),
                                                           QStringLiteral("book"), c),
                                  this, [this, c] { startOpeningTraining(QStringLiteral("book"), c); });
+}
+
+namespace {
+// Comments of the built-in repertoires hold both languages: "[%de] Text [%en] Text".
+// Keeps the text of the program's language (else English, else the first one).
+QString localizedComment(const QString &comment, const QString &language)
+{
+    static const QRegularExpression marker(QStringLiteral("\\[%([a-z]{2})\\]"));
+    if (!comment.contains(QLatin1String("[%")))
+        return comment;
+    QMap<QString, QString> parts;
+    QString first;
+    QRegularExpressionMatchIterator it = marker.globalMatch(comment);
+    QRegularExpressionMatch prev;
+    QString head;
+    int headEnd = -1;
+    while (it.hasNext()) {
+        const QRegularExpressionMatch m = it.next();
+        if (headEnd < 0)
+            headEnd = m.capturedStart();
+        if (prev.hasMatch()) {
+            const QString text = comment.mid(prev.capturedEnd(), m.capturedStart() - prev.capturedEnd()).trimmed();
+            parts.insert(prev.captured(1), text);
+            if (first.isEmpty())
+                first = text;
+        }
+        prev = m;
+    }
+    if (!prev.hasMatch())
+        return comment;
+    const QString last = comment.mid(prev.capturedEnd()).trimmed();
+    parts.insert(prev.captured(1), last);
+    if (first.isEmpty())
+        first = last;
+    head = comment.left(headEnd).trimmed();
+    QString text = parts.value(language, parts.value(QStringLiteral("en"), first));
+    return head.isEmpty() ? text : head + QLatin1Char(' ') + text;
+}
+
+void localizeComments(Game *game, const QString &language)
+{
+    QVector<Game::NodeId> todo { Game::RootNode };
+    while (!todo.isEmpty()) {
+        const Game::NodeId id = todo.takeLast();
+        const QString c = game->comment(id);
+        if (!c.isEmpty())
+            game->setComment(id, localizedComment(c, language));
+        todo += game->children(id);
+    }
+}
+} // namespace
+
+void MainWindow::showOpening(const QString &source, Color color)
+{
+    if (source.isEmpty() || source == QLatin1String("book"))
+        return;
+    if (m_benchmark && m_benchmark->isRunning()) {
+        showStatus(tr("Not possible while the benchmark runs."), 5000);
+        return;
+    }
+    QVector<Game> games;
+    QString error;
+    if (!mbc::pgn::readFile(source, &games, &error) || games.isEmpty()) {
+        QMessageBox::warning(this, tr("Openings"), tr("The repertoire %1 cannot be read. %2")
+                                                       .arg(QDir::toNativeSeparators(source), error));
+        return;
+    }
+    // a running training ends without asking (the repertoire is what it trains)
+    if (m_trainer->isOnBoard()) {
+        if (m_trainer->isRunning())
+            toAnalysisBoard();
+        m_trainer->stop();
+        m_trainingDock->hide();
+    } else if (!confirmEndGame(tr("Openings"), tr("Showing the opening ends this game."))) {
+        return;
+    }
+    if (games.size() > 1 && !source.startsWith(QLatin1Char(':'))) {
+        // an own file with several games: as a database, like File > Open
+        m_board->setFlipped(color == Black);
+        openPgnFile(source);
+        return;
+    }
+    QString name = QFileInfo(source).completeBaseName();
+    for (const training::Repertoire &r : training::repertoires())
+        if (r.path == source)
+            name = r.name;
+    Game g = games.first();
+    localizeComments(&g, LanguageManager::activeLanguage());
+    g.setTag(QStringLiteral("White"), QStringLiteral("?"));
+    g.setTag(QStringLiteral("Black"), QStringLiteral("?"));
+    g.goToStart();
+    m_board->setFlipped(color == Black);
+    m_board->setAutoQueen(m_gm->settings().autoQueen);
+    m_gm->loadGame(g);
+    m_explainSource = source;
+    m_explainColor = color;
+    m_explainSerial = m_gm->gameSerial();
+    m_explainer->setOpening(name);
+    m_explainDock->show();
+    m_explainDock->raise();
+    goToStart();
+    m_notationDock->show();
+    showStatus(tr("%1: step through the moves and variations with the arrow keys or by clicking them. "
+                  "Then practise it under Training > Openings.")
+                   .arg(name),
+               20000);
+}
+
+void MainWindow::updateExplainer()
+{
+    if (!m_explainer || m_explainSerial < 0)
+        return;
+    if (m_explainSerial != m_gm->gameSerial()) {
+        // another game came on the board
+        m_explainSerial = -1;
+        m_explainer->setEnded();
+        m_explainDock->hide();
+        return;
+    }
+    const QString letters = m_languages->pieceLetters();
+    QString moves;
+    const std::vector<Game::NodeId> &line = m_game.currentLine();
+    for (std::size_t i = 1; i < line.size(); ++i) {
+        const int ply = m_game.nodePly(line[i]);
+        if (ply % 2 == 1)
+            moves += QString::number((ply + 1) / 2) + QStringLiteral(". ");
+        moves += mbc::localizeSan(m_game.nodeSan(line[i]), letters) + QLatin1Char(' ');
+    }
+    const Game::NodeId id = m_game.currentNode();
+    QString text = mbc::pgn::commentText(m_game.comment(id));
+    // the other continuations here: variations the player can click in the notation
+    const QVector<Game::NodeId> &next = m_game.children(id);
+    if (next.size() > 1) {
+        const int ply = m_game.nodePly(next.first());
+        const QString number = QString::number((ply + 1) / 2) + (ply % 2 == 1 ? QStringLiteral(". ") : QStringLiteral("... "));
+        QStringList others;
+        for (int i = 1; i < next.size(); ++i)
+            others << number + mbc::localizeSan(m_game.nodeSan(next.at(i)), letters);
+        const QString line = tr("Main move: %1. The repertoire also covers %2 (click it in the notation).")
+                                 .arg(number + mbc::localizeSan(m_game.nodeSan(next.first()), letters), others.join(QStringLiteral(", ")));
+        text += (text.isEmpty() ? QString() : QStringLiteral("\n\n")) + line;
+    }
+    m_explainer->setPosition(moves.trimmed(), text, id == Game::RootNode, m_game.isAtLineEnd());
 }
 
 void MainWindow::startOpeningTraining(const QString &source, Color color)
@@ -3374,4 +3541,5 @@ void MainWindow::updateView()
     updateAnalysis();
     updateTutor();
     updateDgtStatus();
+    updateExplainer();
 }

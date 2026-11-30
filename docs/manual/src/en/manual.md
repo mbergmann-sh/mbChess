@@ -567,8 +567,19 @@ continuation each time, the more common ones more often.
 
 - **Repertoire**: built in are, for White, the Italian Game, London System, Queen's Gambit,
   Ruy Lopez and Vienna Game, and for Black the Caro-Kann, Fort Knox Variation, French Defence,
-  Nimzowitsch Sicilian, Sicilian Najdorf and Slav Defence. You play
-  the moves of your repertoire until the line ends. A move that is not in the repertoire is
+  Nimzowitsch Sicilian, Sicilian Najdorf and Slav Defence. Each repertoire has a submenu
+  of its own:
+  - **Explain and play through** puts the opening on the board. The window **Explanation**
+    shows the idea of the opening and, for the important moves, why they are played. Step
+    through the main line with **Forward** and **Back** (or the arrow keys); where the
+    repertoire covers other replies of the opponent, the explanation names them, and a click on
+    the move in the notation follows that variation. **Practise this opening now** starts the
+    training.
+  - **Practise as White** or **Practise as Black** starts the training at once. During the
+    training, too, the button **Explain the opening** in the window Training shows the
+    explanations.
+
+  When practising you play the moves of your repertoire until the line ends. A move that is not in the repertoire is
   refused. The menu shows how many lines you have already played without a mistake.
 - **Own repertoires (folder)…** opens the folder `Training/Repertoire` next to the program.
   Put PGN files with your repertoire there, variations welcome. The tag `[Repertoire "White"]`

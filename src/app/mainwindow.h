@@ -120,6 +120,8 @@ private:
     void fillOpponentMenu(QMenu *menu, int group);
     void startOpponent(int group, int index);
     void fillBlitzMenu();
+    void showOpening(const QString &source, mbc::Color color);
+    void updateExplainer();
     void startBlitz(int minutes, int increment, bool againstComputer);
     void startGame(const GameSettings &settings, const mbc::Position &start);
     void onBoardMove(mbc::Move move);
@@ -328,6 +330,11 @@ private:
     QDockWidget *m_onlineDock = nullptr;
     QDockWidget *m_cameraDock = nullptr;
     QDockWidget *m_trainingDock = nullptr;
+    class OpeningExplainer *m_explainer = nullptr;
+    QDockWidget *m_explainDock = nullptr;
+    QString m_explainSource;          // the repertoire shown with "Explain and play through"
+    mbc::Color m_explainColor = mbc::White;
+    int m_explainSerial = -1;         // its game on the board (GameManager::gameSerial), -1: none
     QAction *m_manageEnginesAction = nullptr;
     QAction *m_tablebaseAction = nullptr;
     QAction *m_analysisAction = nullptr;

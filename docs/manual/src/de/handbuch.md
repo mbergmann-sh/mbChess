@@ -593,8 +593,18 @@ andere Fortsetzung, die häufigeren öfter.
 
 - **Repertoire**: Eingebaut sind für Weiß Italienisch, Londoner System, Damengambit, Spanisch
   und Wiener Partie, für Schwarz Caro-Kann, Fort-Knox-Variante, Französisch,
-  Nimzowitsch-Sizilianer, Sizilianisch (Najdorf) und Slawisch. Sie spielen
-  die Züge Ihres Repertoires, bis die Linie endet. Ein Zug, der nicht im Repertoire steht, wird
+  Nimzowitsch-Sizilianer, Sizilianisch (Najdorf) und Slawisch. Jedes Repertoire hat ein
+  eigenes Untermenü:
+  - **Erklären und durchspielen** stellt die Eröffnung auf das Brett. Im Fenster **Erklärung**
+    stehen die Idee der Eröffnung und zu den wichtigen Zügen, warum sie gespielt werden. Mit
+    **Vor** und **Zurück** (oder den Pfeiltasten) blättern Sie durch die Hauptvariante; wo das
+    Repertoire weitere Antworten des Gegners behandelt, nennt die Erklärung sie, und ein Klick
+    auf den Zug in der Notation folgt dieser Variante. **Diese Eröffnung jetzt üben** startet
+    das Training.
+  - **Als Weiß üben** bzw. **Als Schwarz üben** startet das Training sofort. Auch während des
+    Trainings zeigt der Knopf **Eröffnung erklären** im Fenster Training die Erklärungen.
+
+  Beim Üben spielen Sie die Züge Ihres Repertoires, bis die Linie endet. Ein Zug, der nicht im Repertoire steht, wird
   abgelehnt. Das Menü zeigt, wie viele Linien Sie schon ohne Fehler gespielt haben.
 - **Eigene Repertoires (Ordner) …** öffnet den Ordner `Training/Repertoire` neben dem Programm.
   Legen Sie dort PGN-Dateien mit Ihrem Repertoire ab, gern mit Varianten. Die Angabe

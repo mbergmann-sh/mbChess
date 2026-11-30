@@ -25,6 +25,7 @@ signals:
     void againRequested();
     void nextRequested();
     void stopRequested();
+    void showOpeningRequested();
 
 private:
     Trainer *m_trainer;
@@ -39,4 +40,5 @@ private:
     QPushButton *m_again;
     QPushButton *m_next;
     QPushButton *m_stop;
+    QPushButton *m_showOpening;
 };
