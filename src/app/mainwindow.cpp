@@ -2940,6 +2940,9 @@ void MainWindow::showAbout()
                       .arg(tr("%1 \"%2\"", "version number and version name")
                                .arg(QApplication::applicationVersion(), QStringLiteral(MBCHESS_CODENAME)),
                            QString::fromLatin1(qVersion())));
+    text->setText(text->text() + QStringLiteral("<p>")
+                  + tr("DGT smart board support by kind courtesy of Digital Game Technology, the Netherlands.")
+                  + QStringLiteral("</p>"));
     const QString betaText = beta::aboutText();
     if (!betaText.isEmpty())
         text->setText(text->text() + QStringLiteral("<p><b>") + betaText.toHtmlEscaped() + QStringLiteral("</b></p>"));
