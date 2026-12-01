@@ -3,6 +3,9 @@
 #   install/output/mbchess_<version>~<system>_<arch>.deb   (in the source folder, not in
 #   the build folder), e.g. mbchess_0.1.34~debian13_amd64.deb, mbchess_0.1.34~ubuntu24.04_amd64.deb,
 #   on a Raspberry Pi 4/400 mbchess_0.1.65~debian12+rpi4+400_arm64.deb
+# and, if docs/school-book holds the book of the chess school (tools/school-book/run.sh),
+# the optional package with the book for all systems:
+#   install/output/mbchess-schoolbook_<version>_all.deb
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Usage:
@@ -23,6 +26,8 @@
 #   /usr/share/applications/mbchess.desktop, icons in /usr/share/icons/hicolor
 #   /usr/share/doc/mbchess/          copyright, changelog, manuals (links)
 #   /usr/share/man/man6/             mbchess.6, mbchess-voicerecorder.6
+# mbchess-schoolbook (optional, suggested by mbchess; Help > Book opens it):
+#   /usr/share/doc/mbchess-schoolbook/Lerne-Schach-mit-mbChess.pdf, Learn-Chess-with-mbChess.pdf
 # The data folders in /opt/mbChess (Openings, Chessbooks, ...) are writable for all
 # users (like /tmp, mode 1777), so that books can be copied there and tablebases can be
 # downloaded without root.
@@ -49,6 +54,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PACKAGE = "mbchess"
+BOOK_PACKAGE = "mbchess-schoolbook"
+BOOK_FILES = ["Lerne-Schach-mit-mbChess.pdf", "Learn-Chess-with-mbChess.pdf"]
 PREFIX = "opt/mbChess"
 # GitHub no-reply address; put your own address here if you like
 MAINTAINER = "Michael Bergmann <23148422+mbergmann-sh@users.noreply.github.com>"
@@ -245,6 +252,9 @@ def skip(rel):
     if len(parts) >= 2 and parts[0] == "engines" and parts[1].lower().startswith("crafty"):
         return True
     if rel.name.endswith((".o", ".a", ".part")) or rel.name.startswith("Makefile"):
+        return True
+    # the book of the chess school has a package of its own (mbchess-schoolbook)
+    if rel.name in BOOK_FILES:
         return True
     return False
 
@@ -447,6 +457,7 @@ def build(upstream, build_dir, out_dir, keep, distro=True):
                    f"Installed-Size: {size_kb}\n"
                    f"Depends: {', '.join(depends)}\n"
                    f"Recommends: {', '.join(RECOMMENDS)}\n"
+                   f"Suggests: {BOOK_PACKAGE}\n"
                    f"Section: games\n"
                    f"Priority: optional\n"
                    f"Homepage: {HOMEPAGE}\n"
@@ -484,6 +495,69 @@ def build(upstream, build_dir, out_dir, keep, distro=True):
             shutil.rmtree(work, ignore_errors=True)
 
 
+BOOK_DESCRIPTION = """\
+book of the mbChess chess school (Lerne Schach mit mbChess, PDF)
+ The beginners' course of the mbChess chess school as a book to read and
+ print, in German ("Lerne Schach mit mbChess") and English ("Learn chess
+ with mbChess"): all chapters with diagrams, exercises and solutions, from
+ how the pieces move to reading chess notation, tactics and endgames.
+ mbChess opens it from the Help menu."""
+
+
+def build_schoolbook(upstream, out_dir):
+    """The optional package with the book of the chess school (Architecture: all)."""
+    src = ROOT / "docs" / "school-book"
+    books = [src / f for f in BOOK_FILES if (src / f).is_file()]
+    if not books:
+        say("no book in docs/school-book (tools/school-book/run.sh): no mbchess-schoolbook package")
+        return
+    ver = upstream.replace("-", "~")
+    name = f"{BOOK_PACKAGE}_{ver}_all.deb"
+    work = Path(tempfile.mkdtemp(prefix="mbchess-book-"))
+    try:
+        os.umask(0o022)
+        pkg = work / "pkg"
+        doc = pkg / "usr" / "share" / "doc" / BOOK_PACKAGE
+        doc.mkdir(parents=True)
+        for b in books:
+            shutil.copyfile(b, doc / b.name)
+        (doc / "copyright").write_text(COPYRIGHT.format(homepage=HOMEPAGE), encoding="utf-8")
+        stamp = time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime())
+        write_gz(doc / "changelog.gz",
+                 f"{BOOK_PACKAGE} ({ver}) unstable; urgency=medium\n\n"
+                 f"  * Book of the mbChess chess school {upstream}.\n\n -- {MAINTAINER}  {stamp}\n")
+        for p in pkg.rglob("*"):
+            p.chmod(0o755 if p.is_dir() else 0o644)
+        size_kb = sum(p.stat().st_size for p in pkg.rglob("*") if p.is_file()) // 1024
+        control_dir = pkg / "DEBIAN"
+        control_dir.mkdir()
+        (control_dir / "control").write_text(
+            f"Package: {BOOK_PACKAGE}\n"
+            f"Version: {ver}\n"
+            f"Architecture: all\n"
+            f"Maintainer: {MAINTAINER}\n"
+            f"Installed-Size: {size_kb}\n"
+            f"Enhances: {PACKAGE}\n"
+            f"Section: doc\n"
+            f"Priority: optional\n"
+            f"Homepage: {HOMEPAGE}\n"
+            f"Description: {BOOK_DESCRIPTION}\n", encoding="utf-8")
+        (control_dir / "control").chmod(0o644)
+        tmp = out_dir / (name + ".part")
+        cmd = ["dpkg-deb", "--root-owner-group", "-Zxz", "--build", str(pkg), str(tmp)]
+        res = subprocess.run(cmd)
+        if res.returncode != 0:
+            res = subprocess.run([c for c in cmd if c != "--root-owner-group"])
+        if res.returncode != 0:
+            sys.exit("mbChess-Debian-Paket: dpkg-deb failed (school book)")
+        tmp.replace(out_dir / name)
+        final = (out_dir / name).resolve()
+        print(f"mbChess-Debian-Paket: Lehrbuch / school book (optional):\n  {final}\n"
+              f"  sudo apt install {final}\n", flush=True)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def png_size(path):
     with open(path, "rb") as f:
         head = f.read(24)
@@ -501,12 +575,16 @@ def main():
     ap.add_argument("--keep", action="store_true", help="keep the package tree (for checks)")
     ap.add_argument("--no-distro", action="store_true",
                     help="no system name (e.g. ~debian13) in the version and file name")
+    ap.add_argument("--no-schoolbook", action="store_true",
+                    help="no mbchess-schoolbook package with the book of the chess school")
     ap.add_argument("--install-deps", action="store_true",
                     help="first install missing build packages (tools/install-build-deps.sh)")
     args = ap.parse_args()
     if args.install_deps and not install_deps():
         sys.exit("mbChess-Debian-Paket: build packages are missing, see above")
     build(version(), args.build_dir, Path(args.out), args.keep, not args.no_distro)
+    if not args.no_schoolbook:
+        build_schoolbook(version(), Path(args.out))
 
 
 if __name__ == "__main__":

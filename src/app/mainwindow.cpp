@@ -24,6 +24,8 @@
 #include "benchmarkwindow.h"
 #include "boardeditordialog.h"
 #include "boardtrainingdialog.h"
+#include "notationexplain.h"
+#include "notationtrainerdialog.h"
 #include "mastergamesdialog.h"
 #include "chessschooldialog.h"
 #include "ratedgame.h"
@@ -488,6 +490,8 @@ void MainWindow::createUi()
     });
     m_boardTrainingMenu = m_trainingMenu->addMenu(QString());
     connect(m_boardTrainingMenu, &QMenu::aboutToShow, this, &MainWindow::fillBoardTrainingMenu);
+    m_notationMenu = m_trainingMenu->addMenu(QString());
+    connect(m_notationMenu, &QMenu::aboutToShow, this, &MainWindow::fillNotationMenu);
     m_trainingMenu->addSeparator();
 
     // Online: games over the network (FICS, Lichess, another mbChess)
@@ -608,6 +612,7 @@ void MainWindow::createUi()
     m_helpMenu = menuBar()->addMenu(QString());
     m_manualAction = m_helpMenu->addAction(QString(), this, &MainWindow::showManual);
     m_manualAction->setShortcut(QKeySequence::HelpContents); // F1
+    m_schoolBookAction = m_helpMenu->addAction(QString(), this, &MainWindow::showSchoolBook);
     m_helpMenu->addSeparator();
     m_updateAction = m_helpMenu->addAction(QString(), this, [this] { updatecheck::checkNow(this); });
     m_updateAutoAction = m_helpMenu->addAction(QString());
@@ -1271,6 +1276,7 @@ void MainWindow::retranslateUi()
     m_schoolAction->setText(tr("&Chess school..."));
     m_resistanceMenu->setTitle(tr("&Hold out"));
     m_boardTrainingMenu->setTitle(tr("&Board and memory"));
+    m_notationMenu->setTitle(tr("Reading &notation"));
     m_trainingDock->setWindowTitle(tr("Training"));
     m_explainDock->setWindowTitle(tr("Explanation"));
     m_explainer->retranslate();
@@ -1331,6 +1337,7 @@ void MainWindow::retranslateUi()
     m_helpMenu->setTitle(tr("&Help"));
     m_aboutAction->setText(tr("&About mbChess"));
     m_manualAction->setText(tr("&Manual"));
+    m_schoolBookAction->setText(tr("&Book \"Learn chess with mbChess\" (PDF)"));
     m_updateAction->setText(tr("Check for &updates..."));
     m_updateAutoAction->setText(tr("Check for updates at &start"));
     m_aboutQtAction->setText(tr("About &Qt"));
@@ -2430,6 +2437,31 @@ void MainWindow::fillBoardTrainingMenu()
     });
 }
 
+void MainWindow::fillNotationMenu()
+{
+    m_notationMenu->clear();
+    auto open = [this](int mode) {
+        NotationTrainerDialog dialog(NotationTrainerDialog::Mode(mode), m_board->boardTheme(), m_board->pieceSet(),
+                                     m_languages->pieceLetters(), this);
+        dialog.exec();
+    };
+    m_notationMenu->addAction(NotationTrainerDialog::menuText(NotationTrainerDialog::Examples), this,
+                              [open] { open(NotationTrainerDialog::Examples); });
+    m_notationMenu->addAction(tr("The &chapter in the chess school..."), this, [this] {
+        QSettings().setValue(QStringLiteral("school/last"), QStringLiteral("readingnotation/-1"));
+        m_schoolAction->trigger();
+    });
+    m_notationMenu->addSeparator();
+    for (int mode = NotationTrainerDialog::PlayMove; mode < NotationTrainerDialog::ModeCount; ++mode)
+        m_notationMenu->addAction(NotationTrainerDialog::menuText(mode), this, [open, mode] { open(mode); });
+    m_notationMenu->addSeparator();
+    m_notationMenu->addAction(tr("&Reset results..."), this, [this] {
+        if (QMessageBox::question(this, tr("Reading notation"), tr("Forget all best times of the notation drills?"))
+            == QMessageBox::Yes)
+            NotationTrainerDialog::resetResults();
+    });
+}
+
 void MainWindow::fillTacticsMenu()
 {
     m_tacticsMenu->clear();
@@ -2533,55 +2565,6 @@ void MainWindow::fillOpeningMenu()
                                  this, [this, c] { startOpeningTraining(QStringLiteral("book"), c); });
 }
 
-namespace {
-// Comments of the built-in repertoires hold both languages: "[%de] Text [%en] Text".
-// Keeps the text of the program's language (else English, else the first one).
-QString localizedComment(const QString &comment, const QString &language)
-{
-    static const QRegularExpression marker(QStringLiteral("\\[%([a-z]{2})\\]"));
-    if (!comment.contains(QLatin1String("[%")))
-        return comment;
-    QMap<QString, QString> parts;
-    QString first;
-    QRegularExpressionMatchIterator it = marker.globalMatch(comment);
-    QRegularExpressionMatch prev;
-    QString head;
-    int headEnd = -1;
-    while (it.hasNext()) {
-        const QRegularExpressionMatch m = it.next();
-        if (headEnd < 0)
-            headEnd = m.capturedStart();
-        if (prev.hasMatch()) {
-            const QString text = comment.mid(prev.capturedEnd(), m.capturedStart() - prev.capturedEnd()).trimmed();
-            parts.insert(prev.captured(1), text);
-            if (first.isEmpty())
-                first = text;
-        }
-        prev = m;
-    }
-    if (!prev.hasMatch())
-        return comment;
-    const QString last = comment.mid(prev.capturedEnd()).trimmed();
-    parts.insert(prev.captured(1), last);
-    if (first.isEmpty())
-        first = last;
-    head = comment.left(headEnd).trimmed();
-    QString text = parts.value(language, parts.value(QStringLiteral("en"), first));
-    return head.isEmpty() ? text : head + QLatin1Char(' ') + text;
-}
-
-void localizeComments(Game *game, const QString &language)
-{
-    QVector<Game::NodeId> todo { Game::RootNode };
-    while (!todo.isEmpty()) {
-        const Game::NodeId id = todo.takeLast();
-        const QString c = game->comment(id);
-        if (!c.isEmpty())
-            game->setComment(id, localizedComment(c, language));
-        todo += game->children(id);
-    }
-}
-} // namespace
 
 void MainWindow::showOpening(const QString &source, Color color)
 {
@@ -2618,7 +2601,7 @@ void MainWindow::showOpening(const QString &source, Color color)
         if (r.path == source)
             name = r.name;
     Game g = games.first();
-    localizeComments(&g, LanguageManager::activeLanguage());
+    notationexplain::localizeComments(&g, LanguageManager::activeLanguage());
     g.setTag(QStringLiteral("White"), QStringLiteral("?"));
     g.setTag(QStringLiteral("Black"), QStringLiteral("?"));
     g.goToStart();
@@ -3399,20 +3382,39 @@ QString MainWindow::manualFile() const
     const QStringList bases = german
         ? QStringList{ QStringLiteral("Handbuch/mbChess-Handbuch"), QStringLiteral("Manual/mbChess-Manual") }
         : QStringList{ QStringLiteral("Manual/mbChess-Manual"), QStringLiteral("Handbuch/mbChess-Handbuch") };
-    QStringList folders{ QCoreApplication::applicationDirPath() };
+    return documentFile(bases, true);
+}
+
+QString MainWindow::schoolBookFile() const
+{
+    // The book of the chess school (tools/school-book), next to the manual of its language
+    const bool german = m_languages->language() == QLatin1String("de");
+    const QStringList bases = german
+        ? QStringList{ QStringLiteral("Handbuch/Lerne-Schach-mit-mbChess"), QStringLiteral("Manual/Learn-Chess-with-mbChess") }
+        : QStringList{ QStringLiteral("Manual/Learn-Chess-with-mbChess"), QStringLiteral("Handbuch/Lerne-Schach-mit-mbChess") };
+    return documentFile(bases, false);
+}
+
+QString MainWindow::documentFile(const QStringList &bases, bool chm) const
+{
+    // next to the program, and in the folder of the data folders (macOS: Application Support)
+    QStringList folders{ QCoreApplication::applicationDirPath(), datafolders::baseFolder() };
 #ifdef Q_OS_MACOS
     folders << QCoreApplication::applicationDirPath() + QStringLiteral("/../Resources")
             << QCoreApplication::applicationDirPath() + QStringLiteral("/../../.."); // next to the bundle
 #endif
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
-    folders << QStringLiteral("/usr/share/doc/mbchess");
+    folders << QStringLiteral("/usr/share/doc/mbchess") << QStringLiteral("/usr/share/doc/mbchess-schoolbook");
 #endif
 #ifdef Q_OS_ANDROID
     folders = QStringList{ datafolders::baseFolder() }; // copied there from the APK at the start
 #endif
     QStringList suffixes;
 #ifdef Q_OS_WIN
-    suffixes << QStringLiteral(".chm"); // the compiled help comes first on Windows
+    if (chm)
+        suffixes << QStringLiteral(".chm"); // the compiled help comes first on Windows
+#else
+    Q_UNUSED(chm)
 #endif
     suffixes << QStringLiteral(".pdf");
     for (const QString &suffix : suffixes)
@@ -3447,6 +3449,24 @@ void MainWindow::showManual()
 #endif
     if (!QDesktopServices::openUrl(QUrl::fromLocalFile(file)))
         QMessageBox::warning(this, tr("Manual"),
+                             tr("No program to show \"%1\" was found. Please install a PDF viewer.")
+                                 .arg(QDir::toNativeSeparators(file)));
+}
+
+void MainWindow::showSchoolBook()
+{
+    const QString file = schoolBookFile();
+    if (file.isEmpty()) {
+        QMessageBox::information(this, tr("Learn chess with mbChess"),
+                                 tr("The book of the chess school is not installed. It belongs in the folder \"%1\" "
+                                    "next to the program (installer: component \"Book\"). The same course is in "
+                                    "Training > Chess school.")
+                                     .arg(m_languages->language() == QLatin1String("de") ? QStringLiteral("Handbuch")
+                                                                                          : QStringLiteral("Manual")));
+        return;
+    }
+    if (!QDesktopServices::openUrl(QUrl::fromLocalFile(file)))
+        QMessageBox::warning(this, tr("Learn chess with mbChess"),
                              tr("No program to show \"%1\" was found. Please install a PDF viewer.")
                                  .arg(QDir::toNativeSeparators(file)));
 }

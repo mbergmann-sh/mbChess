@@ -24,7 +24,7 @@ Das Wichtigste in Kürze:
 - **Partie mit Tutor**: Ein Tutor schaut sich jeden Ihrer Züge an und meldet sich, bevor ein
   schlechter Zug gespielt wird.
 - **Wertungspartien** mit einer eigenen Elo-Zahl, die mit Ihnen wächst.
-- **Schachschule**: ein animierter Grundkurs in 46 Kapiteln für Einsteiger, von der Gangart des
+- **Schachschule**: ein animierter Grundkurs in 47 Kapiteln für Einsteiger, von der Gangart des
   Königs bis zu Gabel, Fesselung, Opposition und ersten Übungspartien.
 - **Training**: Matt in 1 bis 3, über 2.300 Taktikaufgaben nach 22 Themen, Eröffnungs-Repertoire,
   Partien von Meistern nachraten, Durchhalten gegen die stärkste Engine, Endspiele und
@@ -187,7 +187,7 @@ weil es eingeschlafen ist. Nach der Partie gilt wieder die normale Energiesparre
 | --- | --- |
 | **Datei** | Spieler und Visitenkarte, Rangliste der Spieler, Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
 | **Spielen** | Neue Partie, fertige Gegner, Blitzschach, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere, Rangliste der Spieler |
-| **Training** | Schachschule, Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Mattsuche |
+| **Training** | Schachschule, Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Notation lesen, Mattsuche |
 | **Online** | Fernpartien auf FICS, Lichess und gegen ein anderes mbChess (eigener Server, WLAN oder Internet), Einladung per E-Mail, Online-Fenster, Kamera-Fenster, Verbindung trennen |
 | **Partie** | Zug zurücknehmen, Sofort ziehen, Aufgeben, durch die Partie blättern, Stellung aufbauen |
 | **Engines** | Engine-Analyse, Analyse-Engine und -Zeilen, Engines verwalten, Endspiel-Datenbanken |
@@ -644,7 +644,7 @@ Netzwerk.
 
 Im Menü **Training** finden Sie Aufgaben, mit denen Sie gezielt besser werden. Die meisten
 laufen auf dem Hauptbrett: Eine Trainingsaufgabe beendet daher eine laufende Partie (mbChess
-fragt vorher). „Partien von Meistern“ und „Brett und Gedächtnis“ öffnen ein eigenes Fenster und
+fragt vorher). „Partien von Meistern“, „Brett und Gedächtnis“ und „Notation lesen“ öffnen ein eigenes Fenster und
 lassen die Partie auf dem Hauptbrett in Ruhe.
 
 Während einer Aufgabe hilft keine Engine: Die Engine-Analyse wird abgeschaltet. Falsche Züge
@@ -654,11 +654,11 @@ einfach noch einmal.
 ## Die Schachschule
 
 **Training → Schachschule …** (Strg+Umschalt+S) öffnet einen Grundkurs für alle, die Schach
-lernen oder auffrischen wollen. Er spricht Sie mit „du“ an und hat 46 Kapitel in vier Teilen:
+lernen oder auffrischen wollen. Er spricht Sie mit „du“ an und hat 47 Kapitel in vier Teilen:
 
 | Teil | Kapitel |
 | --- | --- |
-| 1. Die Figuren und die Regeln | König, Turm, Läufer, Dame, Springer, Bauer, Brett und Grundstellung, Notation, Figurenwert, Schlagen, Schach, Rochade, Matt, Patt, Remisregeln, Eröffnung, Schäfer- und Narrenmatt, Regeln am Brett |
+| 1. Die Figuren und die Regeln | König, Turm, Läufer, Dame, Springer, Bauer, Brett und Grundstellung, Notation, Figurenwert, Schlagen, Schach, Rochade, Matt, Patt, Remisregeln, Eröffnung, Schäfer- und Narrenmatt, Regeln am Brett, Notation lesen |
 | 2. Angriff, Verteidigung und Mattbilder | Angreifen und verteidigen (mit Übungen), Mattbilder mit Dame, Turm, Läufer, Springer und Bauer, Matt mit König und Dame, Matt mit zwei Türmen |
 | 3. Taktik und Endspiele | Doppelangriff, Fesselung, Spieß, Abzugsschach und Doppelschach, Abzugsangriff, Überlastung, Ablenkung, ersticktes Matt, Opposition, Matt mit dem Turm, Bauernendspiele gewinnen und remis halten, Quadratregel, Zwischenzug |
 | 4. Übungspartien | Vorgabepartien gegen den Computer, Bauernschach, Gladiatorenkampf (Dame gegen Bauern) |
@@ -894,6 +894,43 @@ fehlende mit rotem Rahmen; Sie können zwischen Ihrer Stellung und dem Original 
 
 Bei den beiden Zug-Übungen führen Sie die Züge auf dem Brett aus; sie werden nicht gespielt,
 nur gezählt. **Aufgeben und Rest zeigen** zeigt die fehlenden Züge in Rot.
+
+## Notation lesen
+
+**Training → Notation lesen** zeigt, wie man die Kurzschrift der Schachbücher und der Analyse
+liest, etwa **16.Ld3?! (16.dxc5 Sxc5 17.Sf1 Lg6 =)**. Alle Übungen öffnen ein eigenes Fenster;
+die Partie auf dem Hauptbrett bleibt, wie sie ist. Was die Zeichen bedeuten, steht im Kapitel
+„Schachnotation lesen“.
+
+![Notation lesen: Erklärte Beispiele](images/notation.png)
+
+| Eintrag | Was geschieht |
+| --- | --- |
+| **Erklärte Beispiele …** | kurze kommentierte Partien (Italienisch, Legals Matt, Schäfermatt mit Variante, die Elefantenfalle, Sonderzüge im Endspiel) |
+| **Das Kapitel in der Schachschule …** | öffnet die Schachschule beim Kapitel „Notation lesen“ |
+| **Zug ausführen …** | ein Zug steht in Notation da, Sie führen ihn auf dem Brett aus |
+| **Zug aufschreiben …** | ein Zug wird auf dem Brett gespielt, Sie schreiben ihn auf |
+| **Zeichen deuten …** | was bedeutet ?!, ∓, #3 oder 16…? Vier Antworten zur Auswahl |
+| **Ergebnisse zurücksetzen …** | vergisst die Bestzeiten |
+
+Bei den **erklärten Beispielen** wählen Sie oben ein Beispiel. Mit den Pfeilknöpfen (oder den
+Pfeiltasten) gehen Sie Zug für Zug durch die Notation, und zwar in der Reihenfolge, in der ein
+Buch sie druckt: Nach einem Zug kommt die Variante in Klammern, danach geht die Partie weiter.
+Jeder Zug wird auf dem Brett vorgeführt, bei einer Variante geht das Brett zuerst zur Stellung
+davor zurück. Darunter nimmt mbChess den Zug in seine Teile auseinander: Zugnummer, Figur,
+Zusatzangabe (welcher Springer?), Schlagen, Zielfeld, Umwandlung, Schach oder Matt, dazu die
+Bewertungszeichen, die Zahl der Engine und den Kommentar. **Abspielen** (Leertaste) geht von
+selbst weiter. Mit **Figurinen** sehen Sie ♘f3 statt Sf3.
+
+Die drei Übungen laufen gegen die Uhr: zehn Fragen, jeder Fehler kostet 5 Sekunden, mbChess
+merkt sich die Bestzeit. Die Stellungen stammen aus echten Partien. Bei **Zug aufschreiben**
+tippen Sie den Zug mit Ihren Figurbuchstaben (Sf3, Txe4+, O-O, e8=D) und drücken Enter; die
+Zugnummer brauchen Sie nicht zu schreiben. Fehlt ein x, + oder #, zählt das als Fehler, und
+mbChess sagt, was fehlt. Nach jedem Fehler wird der richtige Zug Stück für Stück erklärt.
+
+Eigene Beispiele legen Sie als PGN-Dateien in den Ordner `Training/Notation` neben dem
+Programm. Kommentare dürfen zweisprachig sein: `{[%de] deutscher Text [%en] English text}`;
+die Kopfzeilen `Name_de`, `Name_en`, `Intro_de` und `Intro_en` geben Titel und Einleitung.
 
 ## Mattsuche
 
@@ -1207,6 +1244,47 @@ Das Kontextmenü (rechte Maustaste) eines Zuges bietet:
 - **Ab hier löschen**: entfernt den Zug und alles danach.
 - **Kommentar bearbeiten…**: Kommentar nach dem Zug schreiben oder ändern.
 
+## Schachnotation lesen
+
+Ein Zug in Kurzschrift besteht aus der **Figur** und dem **Zielfeld**: **Sf3** heißt, ein
+Springer zieht nach f3. Bei Bauern fehlt der Buchstabe: **e4**. Woher die Figur kommt, steht
+nur dabei, wenn zwei gleiche Figuren auf das Feld ziehen könnten.
+
+| Zeichen | Bedeutung |
+| --- | --- |
+| **K D T L S** | König, Dame, Turm, Läufer, Springer (englisch **K Q R B N**, als Figurinen **♔ ♕ ♖ ♗ ♘**) |
+| **e4** | ein Bauer zieht nach e4 (Bauern haben keinen Buchstaben) |
+| **16.** / **16…** | der 16. Zug von Weiß / von Schwarz; **16.Ld3 Lg6** ist der ganze 16. Zug |
+| **x** | schlägt: **Lxf7**; ein Bauer nennt seine Linie: **exd5** |
+| **Sbd7**, **T1e2** | Zusatzangabe: der Springer von der b-Linie, der Turm von der 1. Reihe |
+| **+** / **#** | Schach / Matt |
+| **O-O** / **O-O-O** | kurze / lange Rochade (auch 0-0, 0-0-0) |
+| **e8=D** | Umwandlung: der Bauer wird auf e8 zur Dame |
+| **e.p.** | en passant, Schlagen im Vorbeigehen (oft weggelassen) |
+
+Hinter einem Zug bewerten Zeichen den Zug, am Ende einer Zugfolge die Stellung:
+
+| Zug | Bedeutung | Stellung | Bedeutung |
+| --- | --- | --- | --- |
+| **!!** | glänzender Zug | **=** | ausgeglichen |
+| **!** | guter Zug | **⩲** / **⩱** | Weiß / Schwarz steht etwas besser |
+| **!?** | interessanter Zug | **±** / **∓** | Weiß / Schwarz steht deutlich besser |
+| **?!** | zweifelhafter Zug, Ungenauigkeit | **+−** / **−+** | Weiß / Schwarz gewinnt |
+| **?** | Fehler | **∞** | unklar |
+| **??** | grober Fehler, Patzer | **□** | der einzige gute Zug |
+
+Was in **runden Klammern** steht, ist eine **Variante**: ein Zug, der nicht gespielt wurde, und
+wie es danach weitergegangen wäre. Ein Beispiel aus der Partieanalyse:
+
+> **16.Ld3?!** Ungenauigkeit: Stellung danach: leichter Vorteil für Schwarz (−0.70). Besser
+> war 16.dxc5 (+0.00). **(16.dxc5 Sxc5 17.Sf1 Lg6 18.Le3 a6 19.Sh4 Le4 =)**
+
+Gelesen: Im 16. Zug zog Weiß den Läufer nach d3, ein zweifelhafter Zug. Danach sieht die Engine
+Schwarz um etwa 0,7 Bauern vorn. Besser wäre 16.dxc5 gewesen (der d-Bauer schlägt auf c5), danach ist die Stellung ausgeglichen; die Klammer zeigt, wie es
+weitergehen könnte, und endet mit **=**. Wie man die Zahlen der Engine liest, steht unter
+„Bewertungen lesen“. Zum Üben gibt es **Training → Notation lesen** und in der Schachschule das
+Kapitel „Notation lesen“.
+
 # Analyse
 
 ## Engine-Analyse
@@ -1327,6 +1405,13 @@ Partie und in Chess960 bleibt der Baum leer.
 Bewertungen gelten aus der Sicht von Weiß und werden in Bauerneinheiten angegeben: +1.00
 heißt, Weiß steht etwa einen Bauern besser; −0.50 heißt, Schwarz steht etwas besser. „#3“
 bedeutet Matt in drei Zügen für Weiß, „#−3“ für Schwarz.
+
+| Zahl | Bedeutung |
+| --- | --- |
+| 0.00 bis ±0.30 | ausgeglichen (=) |
+| ±0.30 bis ±0.70 | leichter Vorteil (⩲ / ⩱) |
+| ±0.70 bis ±2.00 | deutlicher Vorteil (± / ∓) |
+| über ±2.00 | meist gewonnen (+− / −+) |
 
 # Stellung aufbauen
 

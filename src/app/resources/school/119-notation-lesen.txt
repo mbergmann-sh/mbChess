@@ -1,0 +1,475 @@
+# mbChess Schachschule / chess school - part 1, chapter 19
+# Texte und Stellungen: mbChess (GPL); Legals Matt (1750) ist gemeinfrei
+id: readingnotation
+part: 1
+order: 19
+title.de: Notation lesen
+title.en: Reading notation
+intro.de: In Büchern, Zeitschriften und in der Analyse von mbChess stehen Züge in Kurzschrift, zum Beispiel **16.Ld3?! (16.dxc5 Sxc5 17.Sf1 Lg6 =)**. Nach diesem Kapitel kannst du so etwas lesen wie einen ganz normalen Satz: welche Figur zieht, wohin, ob sie schlägt oder Schach gibt, wie gut der Zug war und was man stattdessen hätte spielen können.
+intro.en: Books, magazines and the analysis in mbChess write moves in shorthand, for example **16.Bd3?! (16.dxc5 Nxc5 17.Nf1 Bg6 =)**. After this chapter you can read that like an ordinary sentence: which piece moves, where to, whether it captures or gives check, how good the move was and what could have been played instead.
+summary.de: **Merke:** Figur + Zielfeld (**Sf3**), Bauern nur mit dem Feld (**e4**). **x** schlägt, **+** Schach, **#** matt, **O-O** kurze und **O-O-O** lange Rochade, **e8=D** Umwandlung, **e.p.** en passant. **16.** ist ein Zug von Weiß, **16...** einer von Schwarz. **!! ! !? ?! ? ??** bewerten den Zug, **= ⩲ ± +− ⩱ ∓ −+** die Stellung. Engine-Zahlen zählen in Bauern aus Sicht von Weiß (**+0.70** Weiß besser, **−0.70** Schwarz besser, **#3** Matt in 3). Was in **Klammern** steht, ist eine Variante: ein Zug, der nicht gespielt wurde.
+summary.en: **Remember:** piece + target square (**Nf3**), pawns only with the square (**e4**). **x** captures, **+** check, **#** mate, **O-O** short and **O-O-O** long castling, **e8=Q** promotion, **e.p.** en passant. **16.** is a move by White, **16...** one by Black. **!! ! !? ?! ? ??** judge the move, **= ⩲ ± +− ⩱ ∓ −+** the position. Engine numbers count in pawns from White's point of view (**+0.70** White is better, **−0.70** Black is better, **#3** mate in 3). Whatever stands in **brackets** is a variation: a move that was not played.
+
+[lesson]
+title.de: Ein Zug ist ein kurzer Satz
+title.en: A move is a short sentence
+text.de: Jeder Zug besteht aus zwei Teilen: **wer** zieht (der Buchstabe der Figur) und **wohin** (das Zielfeld). **Sf3** heißt also: ein **S**pringer zieht nach **f3**. Bei einem Bauern lässt man den Buchstaben weg: **e4** heißt, ein Bauer zieht nach e4. Woher die Figur kommt, steht nicht da. Das sieht man auf dem Brett, denn meist kann nur eine Figur dieser Art auf das Feld ziehen.
+text.en: Every move has two parts: **who** moves (the letter of the piece) and **where to** (the target square). So **Nf3** means: a k**n**ight moves to **f3**. For a pawn the letter is left out: **e4** means a pawn moves to e4. Where the piece comes from is not written. You see that on the board, because usually only one piece of that kind can go to the square.
+card.title.de: Die Buchstaben
+card.title.en: The letters
+card.de: **K** König, **D** Dame, **T** Turm, **L** Läufer, **S** Springer, Bauer: kein Buchstabe.\nIn englischen Büchern: **K** king, **Q** queen, **R** rook, **B** bishop, **N** knight.
+card.en: **K** king, **Q** queen, **R** rook, **B** bishop, **N** knight, pawn: no letter.\nIn German books: **K** König, **D** Dame, **T** Turm, **L** Läufer, **S** Springer.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: move e2e4; frame e4 green
+caption.de: 1.e4: kein Buchstabe, also ein Bauer. Er zieht nach e4.
+caption.en: 1.e4: no letter, so a pawn. It moves to e4.
+frame: move e7e5; frame e5 green
+caption.de: 1...e5: Schwarz antwortet ebenfalls mit einem Bauern.
+caption.en: 1...e5: Black also answers with a pawn.
+frame: move g1f3; frame f3 green; bubble f3
+bubble.de: S = Springer
+bubble.en: N = knight
+caption.de: 2.Sf3: S wie Springer, Zielfeld f3.
+caption.en: 2.Nf3: N for knight, target square f3.
+frame: move b8c6; frame c6 green
+caption.de: 2...Sc6: der schwarze Springer zieht nach c6.
+caption.en: 2...Nc6: Black's knight moves to c6.
+frame: move f1c4; frame c4 green; bubble c4
+bubble.de: L = Läufer
+bubble.en: B = bishop
+caption.de: 3.Lc4: L wie Läufer, Zielfeld c4.
+caption.en: 3.Bc4: B for bishop, target square c4.
+
+[lesson]
+title.de: Figurinen: Bilder statt Buchstaben
+title.en: Figurines: pictures instead of letters
+text.de: Weil jede Sprache andere Buchstaben hat (der Springer heißt im Englischen *knight* und wird mit **N** geschrieben), drucken viele Bücher kleine Figurenbilder, die **Figurinen**: **♘f3** ist dasselbe wie Sf3 oder Nf3. Diese Schreibweise versteht man in jedem Land.
+text.en: Because every language has its own letters (the knight is a *Springer* in German and written **S**), many books print little piece pictures, the **figurines**: **♘f3** is the same as Nf3 or Sf3. Everyone understands this notation, in every country.
+card.title.de: Drei Schreibweisen, ein Zug
+card.title.en: Three notations, one move
+card.de: ♔ K = K\n♕ D = Q\n♖ T = R\n♗ L = B\n♘ S = N\nDie Figurinen sind immer weiß gezeichnet, auch für die Züge von Schwarz.
+card.en: ♔ K = K\n♕ Q = D\n♖ R = T\n♗ B = L\n♘ N = S\nThe figurines are always drawn in white, also for Black's moves.
+fen: 8/8/8/8/8/8/8/4K3 w - - 0 1
+frame: fen 4k3/8/8/8/8/8/8/4K3 w - - 0 1; mark e1 green; bubble e1
+bubble.de: ♔ K König
+bubble.en: ♔ K king
+frame: fen 4k3/8/8/8/8/8/8/3QK3 w - - 0 1; mark d1 green; bubble d1
+bubble.de: ♕ D Dame
+bubble.en: ♕ Q queen
+frame: fen 4k3/8/8/8/8/8/8/R2QK3 w - - 0 1; mark a1 green; bubble a1
+bubble.de: ♖ T Turm
+bubble.en: ♖ R rook
+frame: fen 4k3/8/8/8/8/8/8/R1BQKB2 w - - 0 1; mark c1 green; mark f1 green; bubble c1
+bubble.de: ♗ L Läufer
+bubble.en: ♗ B bishop
+frame: fen 4k3/8/8/8/8/8/8/RNBQKBNR w - - 0 1; mark b1 green; mark g1 green; bubble g1
+bubble.de: ♘ S Springer
+bubble.en: ♘ N knight
+frame: fen 4k3/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1; rect a2 h2 green; bubble e2
+bubble.de: Bauer: kein Zeichen
+bubble.en: pawn: no sign
+caption.de: Für Bauern gibt es weder Buchstaben noch Figurine.
+caption.en: Pawns get neither a letter nor a figurine.
+
+[lesson]
+title.de: Zugnummern und die drei Punkte
+title.en: Move numbers and the three dots
+text.de: Ein **Zug** in der Notation besteht aus einem weißen und einem schwarzen Halbzug. **1.e4 e5** ist also der erste Zug: zuerst Weiß, dann Schwarz. Steht ein schwarzer Zug allein, bekommt er **drei Punkte** nach der Zahl: **16...Lg6** heißt, Schwarz spielt in seinem 16. Zug den Läufer nach g6. Das kommt oft vor, zum Beispiel nach einem Kommentar oder am Anfang einer Variante.
+text.en: A **move** in the notation consists of a white and a black half move. So **1.e4 e5** is the first move: first White, then Black. When a black move stands on its own, it gets **three dots** after the number: **16...Bg6** means Black plays the bishop to g6 on his 16th move. That happens often, for example after a comment or at the start of a variation.
+card.title.de: Punkt oder drei Punkte?
+card.title.en: One dot or three?
+card.de: **5.d3** Weiß zieht (5. Zug)\n**5...d6** Schwarz zieht (5. Zug)\n**5.d3 d6** beide zusammen
+card.en: **5.d3** White moves (5th move)\n**5...d6** Black moves (5th move)\n**5.d3 d6** both together
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+frame: move e1g1
+caption.de: 4.O-O: Weiß macht seinen 4. Zug.
+caption.en: 4.O-O: White makes his 4th move.
+frame: move g8f6
+caption.de: 4...Sf6: die drei Punkte zeigen: das ist der 4. Zug von Schwarz.
+caption.en: 4...Nf6: the three dots show: this is Black's 4th move.
+frame: move d2d3
+caption.de: 5.d3
+caption.en: 5.d3
+frame: move d7d6
+caption.de: 5...d6 — zusammen geschrieben: 5.d3 d6
+caption.en: 5...d6 — written together: 5.d3 d6
+
+[lesson]
+title.de: Schlagen: das x
+title.en: Capturing: the x
+text.de: Schlägt eine Figur, steht ein **x** zwischen Figur und Zielfeld: **Lxf7** heißt, der Läufer schlägt auf f7. Welche Figur dort geschlagen wird, steht nicht da. Schlägt ein **Bauer**, schreibt man die **Linie**, von der er kommt: **exd5** heißt, der Bauer von der e-Linie schlägt auf d5.
+text.en: When a piece captures, an **x** stands between the piece and the target square: **Bxf7** means the bishop captures on f7. Which piece is captured there is not written. When a **pawn** captures, you write the **file** it comes from: **exd5** means the pawn from the e-file captures on d5.
+card.title.de: Manchmal ohne x
+card.title.en: Sometimes without x
+card.de: Ältere Bücher schreiben auch **L:f7** oder **Lf7:**. In der langen Notation steht das Startfeld dabei: **Lc4xf7**.
+card.en: Older books also write **B:f7** or **Bf7:**. The long notation adds the starting square: **Bc4xf7**.
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: move e2e4; move d7d5
+caption.de: 1.e4 d5: die Bauern stehen sich schräg gegenüber.
+caption.en: 1.e4 d5: the pawns face each other diagonally.
+frame: arrow e4d5 red
+caption.de: Der e-Bauer kann auf d5 schlagen ...
+caption.en: The e-pawn can capture on d5 ...
+frame: move e4d5; frame d5 red
+caption.de: 2.exd5: der e-Bauer schlägt auf d5.
+caption.en: 2.exd5: the e-pawn captures on d5.
+frame: move d8d5; frame d5 red
+caption.de: 2...Dxd5: die Dame schlägt zurück.
+caption.en: 2...Qxd5: the queen captures back.
+
+[lesson]
+title.de: En passant: e.p.
+title.en: En passant: e.p.
+text.de: Beim Schlagen im Vorbeigehen landet der Bauer auf einem leeren Feld, der geschlagene Bauer steht daneben. Man schreibt es wie ein normales Bauernschlagen, manchmal mit **e.p.** dahinter: **exd6 e.p.**
+text.en: When capturing en passant the pawn lands on an empty square, the captured pawn stands next to it. It is written like an ordinary pawn capture, sometimes with **e.p.** after it: **exd6 e.p.**
+fen: rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2
+frame: move d7d5
+caption.de: 2...d5: der schwarze Bauer zieht zwei Felder, direkt neben den Bauern e5.
+caption.en: 2...d5: Black's pawn moves two squares, right next to the pawn on e5.
+frame: arrow e5d6 red; frame d5 red
+caption.de: Weiß darf ihn jetzt so schlagen, als wäre er nur ein Feld gezogen.
+caption.en: White may now capture it as if it had moved only one square.
+frame: move e5d6
+caption.de: 3.exd6 e.p.: der Bauer landet auf d6, der Bauer auf d5 verschwindet.
+caption.en: 3.exd6 e.p.: the pawn lands on d6, the pawn on d5 disappears.
+
+[lesson]
+title.de: Welcher Springer? Zusätze
+title.en: Which knight? Extra letters
+text.de: Können zwei gleiche Figuren auf dasselbe Feld ziehen, sagt ein Zusatz, welche gemeint ist: zuerst die **Linie** (Buchstabe), wenn das nicht reicht die **Reihe** (Zahl). **Sbd7** heißt: der Springer von der b-Linie zieht nach d7. **T1e2** heißt: der Turm von der ersten Reihe zieht nach e2.
+text.en: When two pieces of the same kind can go to the same square, an extra sign tells which one is meant: first the **file** (letter), if that is not enough the **rank** (number). **Nbd7** means: the knight from the b-file moves to d7. **R1e2** means: the rook from the first rank moves to e2.
+card.title.de: Beispiele
+card.title.en: Examples
+card.de: **Sbd7** Springer von der b-Linie\n**Sfd7** Springer von der f-Linie\n**Tae1** Turm von der a-Linie\n**T1e2** Turm von der 1. Reihe
+card.en: **Nbd7** knight from the b-file\n**Nfd7** knight from the f-file\n**Rae1** rook from the a-file\n**R1e2** rook from the 1st rank
+fen: rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4
+flip: 1
+frame: arrow b8d7 blue; arrow f6d7 green
+caption.de: Beide schwarzen Springer könnten nach d7 ziehen. Sd7 allein wäre unklar.
+caption.en: Both black knights could go to d7. Nd7 alone would be unclear.
+frame: move b8d7; frame d7 blue
+caption.de: 4...Sbd7: der Springer von b8 ist gemeint.
+caption.en: 4...Nbd7: the knight from b8 is meant.
+
+[lesson]
+title.de: Schach und Matt: + und #
+title.en: Check and mate: + and #
+text.de: Gibt ein Zug **Schach**, steht dahinter ein **+**. Setzt er **matt**, steht dahinter ein **#** (in älteren Büchern auch **++** oder **‡**). **Lxf7+** heißt also: der Läufer schlägt auf f7 und gibt Schach.
+text.en: When a move gives **check**, a **+** follows it. When it gives **mate**, a **#** follows it (in older books also **++** or **‡**). So **Bxf7+** means: the bishop captures on f7 and gives check.
+fen: rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6
+frame: move c4f7; frame e8 red
+caption.de: 6.Lxf7+: x schlägt, + Schach.
+caption.en: 6.Bxf7+: x captures, + check.
+frame: move e8e7
+caption.de: 6...Ke7: der König muss ausweichen.
+caption.en: 6...Ke7: the king has to move.
+frame: move c3d5; frame e7 red
+caption.de: 7.Sd5#: der Springer setzt matt.
+caption.en: 7.Nd5#: the knight gives mate.
+
+[lesson]
+title.de: Rochade und Umwandlung
+title.en: Castling and promotion
+text.de: Die kurze Rochade schreibt man **O-O**, die lange **O-O-O** (in deutschen Büchern oft mit Nullen: 0-0, 0-0-0). Bei der **Umwandlung** folgt dem Zielfeld die neue Figur: **e8=D** heißt, der Bauer zieht nach e8 und wird eine Dame. Manche schreiben das Gleichheitszeichen nicht: **e8D**.
+text.en: Short castling is written **O-O**, long castling **O-O-O** (often with zeros: 0-0, 0-0-0). For a **promotion** the new piece follows the target square: **e8=Q** means the pawn moves to e8 and becomes a queen. Some leave out the equals sign: **e8Q**.
+fen: r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1
+frame: move e1c1; frame c1 green; frame d1 green
+caption.de: O-O-O: die lange Rochade, drei Felder zwischen König und Turm (Damenflügel).
+caption.en: O-O-O: long castling, three squares between king and rook (queenside).
+frame: move e8g8; frame g8 green; frame f8 green
+caption.de: ...O-O: die kurze Rochade, zwei Felder (Königsflügel).
+caption.en: ...O-O: short castling, two squares (kingside).
+frame: fen 8/4P1k1/8/8/8/8/5K2/8 w - - 0 1; arrow e7e8 green
+caption.de: Jetzt eine Umwandlung: der Bauer auf e7 ist fast am Ziel.
+caption.en: Now a promotion: the pawn on e7 is almost there.
+frame: fen 4Q3/6k1/8/8/8/8/5K2/8 b - - 0 1; frame e8 green
+caption.de: e8=D: der Bauer wird zur Dame.
+caption.en: e8=Q: the pawn becomes a queen.
+frame: fen 4N3/6k1/8/8/8/8/5K2/8 b - - 0 1; frame e8 green; frame g7 red
+caption.de: e8=S+: er kann auch ein Springer werden, hier sogar mit Schach.
+caption.en: e8=N+: it may also become a knight, here even with check.
+
+[lesson]
+title.de: Wie gut war der Zug? !! ! !? ?! ? ??
+title.en: How good was the move? !! ! !? ?! ? ??
+text.de: Hinter einem Zug stehen oft Zeichen, die ihn bewerten. In mbChess sind sie farbig: gute Züge grün, schlechte orange oder rot.
+text.en: Signs after a move often judge it. In mbChess they are coloured: good moves green, bad ones orange or red.
+card.title.de: Bewertung des Zuges
+card.title.en: Judging the move
+card.de: **!!** glänzender Zug\n**!** guter Zug\n**!?** interessanter Zug, ein Versuch\n**?!** zweifelhafter Zug, eine Ungenauigkeit\n**?** Fehler\n**??** grober Fehler, ein Patzer\n**□** der einzige gute Zug
+card.en: **!!** brilliant move\n**!** good move\n**!?** interesting move, worth a try\n**?!** dubious move, an inaccuracy\n**?** mistake\n**??** blunder\n**□** the only good move
+fen: rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 3 4
+frame: move g7g6
+caption.de: 4...g6? Schwarz übersieht eine Falle (das ? sagt: Fehler).
+caption.en: 4...g6? Black misses a trap (the ? says: mistake).
+frame: move f3e5; arrow g4d1 orange
+caption.de: 5.Sxe5! Weiß gibt scheinbar die Dame weg (das ! sagt: guter Zug).
+caption.en: 5.Nxe5! White seems to give away the queen (the ! says: good move).
+frame: move g4d1
+caption.de: 5...Lxd1?? Schwarz nimmt die Dame. Das ?? sagt: ein grober Fehler.
+caption.en: 5...Bxd1?? Black takes the queen. The ?? says: a blunder.
+frame: move c4f7; move e8e7
+caption.de: 6.Lxf7+ Ke7
+caption.en: 6.Bxf7+ Ke7
+frame: move c3d5; frame e7 red
+caption.de: 7.Sd5#: Legals Matt (1750) — drei leichte Figuren schlagen die Dame.
+caption.en: 7.Nd5#: Légal's mate (1750) — three minor pieces beat the queen.
+
+[lesson]
+title.de: Wer steht besser? = ± ∓
+title.en: Who is better? = ± ∓
+text.de: Am Ende einer Zugfolge sagt ein Zeichen, wie die **Stellung** danach ist. Die Seite mit dem Strich oben ist die Seite, die besser steht: bei **±** ist das Plus oben, also Weiß.
+text.en: At the end of a line of moves a sign tells how the **position** is afterwards. The side drawn on top is the side that is better: in **±** the plus is on top, so White.
+card.title.de: Bewertung der Stellung
+card.title.en: Judging the position
+card.de: **=** ausgeglichen\n**⩲** Weiß steht etwas besser\n**±** Weiß steht deutlich besser\n**+−** Weiß gewinnt\n**⩱** Schwarz steht etwas besser\n**∓** Schwarz steht deutlich besser\n**−+** Schwarz gewinnt\n**∞** unklar
+card.en: **=** equal\n**⩲** White is slightly better\n**±** White is clearly better\n**+−** White is winning\n**⩱** Black is slightly better\n**∓** Black is clearly better\n**−+** Black is winning\n**∞** unclear
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+frame: move e2e4; move e7e5
+caption.de: 1.e4 e5 =  — beide Seiten stehen gleich.
+caption.en: 1.e4 e5 =  — both sides are equal.
+frame: fen r1bqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1; rect a1 h2 green
+caption.de: Weiß hat eine Figur mehr: Weiß gewinnt, +−.
+caption.en: White has a piece more: White is winning, +−.
+frame: fen rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1; rect a7 h8 green
+caption.de: Schwarz hat einen Bauern mehr: Schwarz steht etwas bis deutlich besser, ⩱ oder ∓.
+caption.en: Black has a pawn more: Black is slightly to clearly better, ⩱ or ∓.
+
+[lesson]
+title.de: Die Zahlen der Engine
+title.en: The engine's numbers
+text.de: Eine Schach-Engine bewertet die Stellung mit einer Zahl in **Bauerneinheiten**, immer aus der Sicht von **Weiß**: **+1.00** heißt, Weiß steht so gut, als hätte es einen Bauern mehr. **−0.70** heißt, Schwarz steht etwas besser. **0.00** ist ausgeglichen. **#3** heißt: Weiß setzt in 3 Zügen matt, **#−2**: Schwarz setzt in 2 Zügen matt.
+text.en: A chess engine judges the position with a number in **pawn units**, always from **White's** point of view: **+1.00** means White stands as well as with a pawn more. **−0.70** means Black is slightly better. **0.00** is equal. **#3** means White mates in 3 moves, **#−2**: Black mates in 2 moves.
+card.title.de: So liest du die Zahl
+card.title.en: How to read the number
+card.de: **0 bis ±0.30** ausgeglichen\n**±0.30 bis ±0.70** leichter Vorteil (⩲ ⩱)\n**±0.70 bis ±2.00** klarer Vorteil (± ∓)\n**über ±2.00** meist gewonnen (+− −+)\n\nIn der Analyse liest du dann: *„Ungenauigkeit: Stellung danach: leichter Vorteil für Schwarz (−0.70). Besser war 16.dxc5 (+0.00).“*
+card.en: **0 to ±0.30** equal\n**±0.30 to ±0.70** slight advantage (⩲ ⩱)\n**±0.70 to ±2.00** clear advantage (± ∓)\n**over ±2.00** usually winning (+− −+)\n\nIn the analysis you then read: *"Inaccuracy: position afterwards: slight advantage for Black (−0.70). Better was 16.dxc5 (+0.00)."*
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+flip: 1
+frame: arrow h5f7 red; arrow c4f7 red
+caption.de: Weiß droht Dxf7#. Die Engine zeigt jetzt etwa 0.00: Schwarz kann sich noch gut verteidigen.
+caption.en: White threatens Qxf7#. The engine now shows about 0.00: Black can still defend well.
+frame: move g8f6; bubble f7
+bubble.de: #1
+bubble.en: #1
+caption.de: 3...Sf6?? Jetzt zeigt die Engine #1: Weiß setzt im nächsten Zug matt.
+caption.en: 3...Nf6?? Now the engine shows #1: White mates on the next move.
+frame: move h5f7
+caption.de: 4.Dxf7#
+caption.en: 4.Qxf7#
+
+[lesson]
+title.de: Varianten in Klammern
+title.en: Variations in brackets
+text.de: Was in **runden Klammern** steht, wurde **nicht gespielt**. Es ist eine **Variante**: ein anderer Zug an dieser Stelle und wie es danach weitergegangen wäre. Nach der Klammer geht die Partie weiter. In **16.Ld3?! (16.dxc5 Sxc5 17.Sf1 Lg6 =)** wurde 16.Ld3 gespielt, besser war 16.dxc5 mit ausgeglichener Stellung.
+text.en: Whatever stands in **round brackets** was **not played**. It is a **variation**: another move at this point and how the game would have gone on. After the bracket the game goes on. In **16.Bd3?! (16.dxc5 Nxc5 17.Nf1 Bg6 =)** the move 16.Bd3 was played, better was 16.dxc5 with an equal position.
+card.title.de: So liest du die Klammer
+card.title.en: How to read the bracket
+card.de: **3...Sf6??** gespielt\n**(3...g6! 4.Df3 Sf6 =)** besser gewesen\n**4.Dxf7#** die Partie geht weiter\n\nIn mbChess sind Varianten eingerückt und grau, ein Klick auf einen Zug zeigt die Stellung.
+card.en: **3...Nf6??** played\n**(3...g6! 4.Qf3 Nf6 =)** would have been better\n**4.Qxf7#** the game goes on\n\nIn mbChess variations are indented and grey, a click on a move shows its position.
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+flip: 1
+frame: move g8f6
+caption.de: In der Partie: 3...Sf6??
+caption.en: In the game: 3...Nf6??
+frame: fen r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3; move g7g6
+caption.de: Die Klammer geht zurück vor 3...Sf6 und zeigt: (3...g6! ...
+caption.en: The bracket goes back to before 3...Nf6 and shows: (3...g6! ...
+frame: move h5f3; move g8f6
+caption.de: ... 4.Df3 Sf6 =) Schwarz hätte sich verteidigt.
+caption.en: ... 4.Qf3 Nf6 =) Black would have defended.
+frame: fen r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4; move h5f7
+caption.de: Nach der Klammer geht die Partie weiter: 4.Dxf7#
+caption.en: After the bracket the game goes on: 4.Qxf7#
+
+[exercise]
+type: quiz
+title.de: Ein schwarzer Zug
+title.en: A black move
+question.de: Was bedeutet **16...Sxe4**?
+question.en: What does **16...Nxe4** mean?
+option.de: Im 16. Zug schlägt ein schwarzer Springer auf e4
+option.de: Im 16. Zug zieht ein weißer Springer nach e4
+option.de: Schwarz hat 16 Springerzüge gemacht
+option.en: On move 16 a black knight captures on e4
+option.en: On move 16 a white knight moves to e4
+option.en: Black has made 16 knight moves
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Bauern schlagen
+title.en: Pawn captures
+question.de: Was bedeutet **cxd5**?
+question.en: What does **cxd5** mean?
+option.de: Ein Turm schlägt auf d5
+option.de: Der Bauer von der c-Linie schlägt auf d5
+option.de: Der Bauer auf d5 schlägt auf c-Linie
+option.en: A rook captures on d5
+option.en: The pawn from the c-file captures on d5
+option.en: The pawn on d5 captures on the c-file
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Das Fragezeichen mit Ausrufezeichen
+title.en: Question mark and exclamation mark
+question.de: Was bedeutet **?!** hinter einem Zug?
+question.en: What does **?!** after a move mean?
+option.de: Ein glänzender Zug
+option.de: Ein zweifelhafter Zug, eine Ungenauigkeit
+option.de: Ein grober Fehler
+option.en: A brilliant move
+option.en: A dubious move, an inaccuracy
+option.en: A blunder
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Andersherum
+title.en: The other way round
+question.de: Und was bedeutet **!?**?
+question.en: And what does **!?** mean?
+option.de: Ein interessanter Zug, einen Versuch wert
+option.de: Ein Fehler
+option.de: Der einzige Zug
+option.en: An interesting move, worth a try
+option.en: A mistake
+option.en: The only move
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Wer steht besser?
+title.en: Who is better?
+question.de: Am Ende einer Variante steht **∓**. Was heißt das?
+question.en: A variation ends with **∓**. What does that mean?
+option.de: Weiß steht deutlich besser
+option.de: Die Stellung ist ausgeglichen
+option.de: Schwarz steht deutlich besser
+option.en: White is clearly better
+option.en: The position is equal
+option.en: Black is clearly better
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 3
+
+[exercise]
+type: quiz
+title.de: Die Engine sagt −1.50
+title.en: The engine says −1.50
+question.de: Die Engine zeigt **−1.50**. Was bedeutet das?
+question.en: The engine shows **−1.50**. What does that mean?
+option.de: Weiß steht um etwa anderthalb Bauern besser
+option.de: Schwarz steht um etwa anderthalb Bauern besser
+option.de: Schwarz setzt in anderthalb Zügen matt
+option.en: White is about one and a half pawns better
+option.en: Black is about one and a half pawns better
+option.en: Black mates in one and a half moves
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: quiz
+title.de: Die Engine sagt #3
+title.en: The engine says #3
+question.de: Die Engine zeigt **#3**. Was bedeutet das?
+question.en: The engine shows **#3**. What does that mean?
+option.de: Weiß setzt in 3 Zügen matt
+option.de: Es ist der 3. Zug der Partie
+option.de: Weiß steht um 3 Bauern besser
+option.en: White mates in 3 moves
+option.en: It is the 3rd move of the game
+option.en: White is 3 pawns better
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 1
+
+[exercise]
+type: quiz
+title.de: Die Klammer
+title.en: The bracket
+question.de: **16.Ld3?! (16.dxc5 Sxc5 =) 16...Lg6** — was steht in der Klammer?
+question.en: **16.Bd3?! (16.dxc5 Nxc5 =) 16...Bg6** — what stands in the bracket?
+option.de: Die Züge, die danach in der Partie gespielt wurden
+option.de: Ein besserer Zug, der nicht gespielt wurde, und wie es weitergegangen wäre
+option.de: Die Züge, die Schwarz verboten sind
+option.en: The moves played in the game afterwards
+option.en: A better move that was not played, and how the game would have gone on
+option.en: The moves Black is not allowed to play
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+answer: 2
+
+[exercise]
+type: line
+title.de: Spiel die Notation nach
+title.en: Replay the notation
+task.de: Spiel mit Weiß nach: **1.e4 e5 2.Sf3 Sc6 3.Lb5** (Schwarz antwortet von selbst).
+task.en: Replay with White: **1.e4 e5 2.Nf3 Nc6 3.Bb5** (Black answers by itself).
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+solution: e4 e5 Nf3 Nc6 Bb5
+
+[exercise]
+type: line
+title.de: 5...d6
+title.en: 5...d6
+task.de: Die drei Punkte sagen: Schwarz ist am Zug. Spiel **5...d6**.
+task.en: The three dots say: Black is to move. Play **5...d6**.
+fen: r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5
+flip: 1
+solution: d6
+
+[exercise]
+type: line
+title.de: Welcher Springer?
+title.en: Which knight?
+task.de: Spiel **3.Sbd2**.
+task.en: Play **3.Nbd2**.
+hint.de: Der Springer von der b-Linie.
+hint.en: The knight from the b-file.
+fen: rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3
+solution: Nbd2
+
+[exercise]
+type: line
+title.de: Im Vorbeigehen
+title.en: In passing
+task.de: Spiel **3.exd6 e.p.**
+task.en: Play **3.exd6 e.p.**
+hint.de: Der Bauer e5 schlägt schräg nach d6, der Bauer d5 verschwindet.
+hint.en: The pawn on e5 captures diagonally to d6, the pawn on d5 disappears.
+fen: rnbqkb1r/ppp1pppp/5n2/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3
+solution: exd6
+
+[exercise]
+type: line
+title.de: Lange Rochade
+title.en: Long castling
+task.de: Spiel **O-O-O**.
+task.en: Play **O-O-O**.
+hint.de: Drei O: zum Damenflügel. Zieh den König zwei Felder nach links.
+hint.en: Three O's: to the queenside. Move the king two squares to the left.
+fen: r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1
+solution: O-O-O
+
+[exercise]
+type: line
+title.de: Umwandlung mit Schach
+title.en: Promotion with check
+task.de: Spiel **e8=S+**.
+task.en: Play **e8=N+**.
+hint.de: S heißt Springer: wähle nach dem Zug den Springer.
+hint.en: N means knight: choose the knight after the move.
+fen: 8/4P1k1/8/8/8/8/5K2/8 w - - 0 1
+solution: e8=N+
+
+[exercise]
+type: line
+title.de: Eine Partie aus dem Buch
+title.en: A game from the book
+task.de: Spiel mit Weiß nach: **5.Sxe5! Lxd1?? 6.Lxf7+ Ke7 7.Sd5#**
+task.en: Replay with White: **5.Nxe5! Bxd1?? 6.Bxf7+ Ke7 7.Nd5#**
+fen: rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5
+solution: Nxe5 Bxd1 Bxf7+ Ke7 Nd5#

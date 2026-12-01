@@ -62,6 +62,8 @@ HEADERS += \
     variationboard.h \
     boardeditordialog.h \
     boardtrainingdialog.h \
+    notationexplain.h \
+    notationtrainerdialog.h \
     mastergamesdialog.h \
     chessschooldialog.h \
     schoollesson.h \
@@ -126,6 +128,8 @@ SOURCES += \
     variationboard.cpp \
     boardeditordialog.cpp \
     boardtrainingdialog.cpp \
+    notationexplain.cpp \
+    notationtrainerdialog.cpp \
     mastergamesdialog.cpp \
     chessschooldialog.cpp \
     schoollesson.cpp \
@@ -269,6 +273,17 @@ android {
         android_manual_en.path  = /assets/Manual
         INSTALLS += android_manual_en
     }
+    # the book of the chess school (about 14 MB each; CONFIG+=no_schoolbook leaves it out)
+    !no_schoolbook:exists($$MBCHESS_ROOT/docs/school-book/Lerne-Schach-mit-mbChess.pdf) {
+        android_book_de.files = $$MBCHESS_ROOT/docs/school-book/Lerne-Schach-mit-mbChess.pdf
+        android_book_de.path  = /assets/Handbuch
+        INSTALLS += android_book_de
+    }
+    !no_schoolbook:exists($$MBCHESS_ROOT/docs/school-book/Learn-Chess-with-mbChess.pdf) {
+        android_book_en.files = $$MBCHESS_ROOT/docs/school-book/Learn-Chess-with-mbChess.pdf
+        android_book_en.path  = /assets/Manual
+        INSTALLS += android_book_en
+    }
 }
 
 unix:!macx:!android {
@@ -304,4 +319,16 @@ lupdate_only {
         manual_en.files += $$MBCHESS_ROOT/docs/manual/mbChess-Manual.chm
     manual_en.path  = $$MBCHESS_BIN_DIR/Manual
     COPIES += manual_en
+}
+# The book of the chess school (docs/school-book, built by tools/school-book/run.sh) next to
+# the manual of its language: Help > Book "Learn chess with mbChess" opens it.
+!android:exists($$MBCHESS_ROOT/docs/school-book/Lerne-Schach-mit-mbChess.pdf) {
+    schoolbook_de.files = $$MBCHESS_ROOT/docs/school-book/Lerne-Schach-mit-mbChess.pdf
+    schoolbook_de.path  = $$MBCHESS_BIN_DIR/Handbuch
+    COPIES += schoolbook_de
+}
+!android:exists($$MBCHESS_ROOT/docs/school-book/Learn-Chess-with-mbChess.pdf) {
+    schoolbook_en.files = $$MBCHESS_ROOT/docs/school-book/Learn-Chess-with-mbChess.pdf
+    schoolbook_en.path  = $$MBCHESS_BIN_DIR/Manual
+    COPIES += schoolbook_en
 }

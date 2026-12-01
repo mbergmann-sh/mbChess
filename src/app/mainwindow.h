@@ -161,6 +161,7 @@ private:
     void startOpeningTraining(const QString &source, mbc::Color color);
     void fillTacticsMenu();
     void fillBoardTrainingMenu();
+    void fillNotationMenu();
     void fillResistanceMenu();
     bool ratedGameActive() const;
     void startRatedGame();
@@ -213,6 +214,9 @@ private:
     void showAbout();
     void showManual();   // F1: .chm on Windows if there, else the PDF in the system viewer
     QString manualFile() const;
+    void showSchoolBook();  // the book of the chess school (PDF) in the system viewer
+    QString schoolBookFile() const;
+    QString documentFile(const QStringList &bases, bool chm) const;
     void updateView();
     void showCommentGraphics();
     void showAnnotations();
@@ -316,6 +320,7 @@ private:
     QAction *m_englishAction = nullptr;
     QAction *m_aboutAction = nullptr;
     QAction *m_manualAction = nullptr;
+    QAction *m_schoolBookAction = nullptr;
     QAction *m_aboutQtAction = nullptr;
     QActionGroup *m_languageGroup = nullptr;
 
@@ -344,6 +349,7 @@ private:
     QAction *m_schoolAction = nullptr;
     QMenu *m_resistanceMenu = nullptr;
     QMenu *m_boardTrainingMenu = nullptr;
+    QMenu *m_notationMenu = nullptr;
     Trainer *m_trainer = nullptr;
     // Right-button drawings that do not go into the game (games against the engine,
     // training): kept for this position only.

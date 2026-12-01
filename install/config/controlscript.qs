@@ -6,6 +6,7 @@
 //   var MB_LANG = "de";                                  (or "en")
 //   var MB_MANUAL = "Handbuch/mbChess-Handbuch.pdf";     ("" without manual)
 //   var MB_HELP = "Handbuch/mbChess-Handbuch.chm";       (the help for F1, "" without it)
+//   var MB_SCHOOLBOOK = "Handbuch/Lerne-Schach-mit-mbChess.pdf"; (the school book, "" without it)
 //   var MB_PHOTO = "data:image/png;base64,...";          (images/photo.png, the About picture)
 // "@VERSION@" below is replaced with the program version.
 
@@ -72,6 +73,7 @@ function Controller()
     installer.setValue("MbLanguage", MB_LANG);
     installer.setValue("MbManualFile", MB_MANUAL);
     installer.setValue("MbHelpFile", (typeof MB_HELP === "string") ? MB_HELP : "");
+    installer.setValue("MbSchoolBookFile", (typeof MB_SCHOOLBOOK === "string") ? MB_SCHOOLBOOK : "");
     installer.installationStarted.connect(removeOldInstallation);
 }
 

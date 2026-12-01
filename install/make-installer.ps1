@@ -9,7 +9,7 @@
 # Steps:
 #   1. stage mbchess.exe and run windeployqt (Qt libraries, plugins, MinGW runtime)
 #   2. stage the built UCI engines (bin\engines\<name>) with their licence files
-#   3. stage the manual (docs\manual\*.pdf), if there is one
+#   3. stage the manual (docs\manual\*.pdf) and the school book (docs\school-book\*.pdf), if there are
 #   4. write config.xml and package.xml for each language
 #   5. run binarycreator: install\output\mbChess-<version>-Setup-de.exe / -en.exe
 #
@@ -210,6 +210,14 @@ function Find-Manual([string]$lang) {
     return ""
 }
 
+# the book of the chess school, built by tools/school-book/run.sh
+function Find-SchoolBook([string]$lang) {
+    $wanted = if ($lang -eq "de") { "Lerne-Schach-mit-mbChess.pdf" } else { "Learn-Chess-with-mbChess.pdf" }
+    $file = Join-Path $Root "docs\school-book\$wanted"
+    if (Test-Path $file) { return $file }
+    return ""
+}
+
 # texts per language ----------------------------------------------------------------
 $Texts = @{  # not $T: PowerShell names ignore case, $t below would overwrite it
     de = @{
@@ -219,6 +227,8 @@ $Texts = @{  # not $T: PowerShell names ignore case, $t below would overwrite it
         engines = "UCI-Schach-Engines"; enginesDesc = "Fertig gebaute Schach-Engines als Gegner und für die Analyse."
         engineDesc = "UCI-Engine {0} (Lizenz: {1})"
         manual = "Handbuch (PDF)"; manualDesc = "Das Benutzerhandbuch von mbChess als PDF-Datei."
+        book = "Lehrbuch " + [char]0x201E + "Lerne Schach mit mbChess" + [char]0x201C + " (PDF)"
+        bookDesc = "Der Grundkurs der Schachschule als Buch zum Lesen und Ausdrucken: alle Kapitel mit Diagrammen, Aufgaben und Lösungen."
         recorder = "Sprachaufnahme"; recorderDesc = "Werkzeug, um die Ansagen (Züge, Begrüßung) selbst einzusprechen."
         manualDir = "Handbuch"; license = "Lizenz von mbChess (GNU GPL 3)"; engineLicense = "Lizenz von {0}"
     }
@@ -229,6 +239,8 @@ $Texts = @{  # not $T: PowerShell names ignore case, $t below would overwrite it
         engines = "UCI chess engines"; enginesDesc = "Ready-built chess engines to play against and for analysis."
         engineDesc = "UCI engine {0} (licence: {1})"
         manual = "Manual (PDF)"; manualDesc = "The mbChess user manual as a PDF file."
+        book = "Book `"Learn chess with mbChess`" (PDF)"
+        bookDesc = "The beginners' course of the chess school as a book to read and print: all chapters with diagrams, exercises and solutions."
         recorder = "Voice recorder"; recorderDesc = "Tool to record the announcements (moves, greeting) in your own voice."
         manualDir = "Manual"; license = "mbChess licence (GNU GPL 3)"; engineLicense = "{0} licence"
     }
@@ -340,6 +352,20 @@ foreach ($lang in $Languages) {
         Write-Host "mbChess-Installer: no manual in docs\manual\*.pdf - the installer gets no manual" -ForegroundColor Yellow
     }
 
+    # --- school book (optional, default: yes), in the folder of the manual
+    $book = Find-SchoolBook $lang
+    $bookTarget = ""
+    if ($book -ne "") {
+        $meta = Write-Package $packages "mbchess.schoolbook" $t.book $t.bookDesc "true" $false 75 "    <Script>installscript.qs</Script>`r`n"
+        Copy-Item (Join-Path $InstallDir "packages\mbchess.schoolbook\meta\installscript.qs") $meta
+        $data = Join-Path $packages "mbchess.schoolbook\data\$($t.manualDir)"
+        New-Dir $data
+        Copy-Item $book $data
+        $bookTarget = "$($t.manualDir)/" + (Split-Path -Leaf $book)
+    } else {
+        Write-Host "mbChess-Installer: no docs\school-book\*.pdf for $lang - the installer gets no school book (tools/school-book/run.sh)" -ForegroundColor Yellow
+    }
+
     # --- config.xml + control script
     Copy-Item (Join-Path $InstallDir "images\watermark.png") $config
     Copy-Item (Join-Path $InstallDir "images\logo.png") $config
@@ -349,6 +375,7 @@ foreach ($lang in $Languages) {
     # PNG: QtIFW has no JPEG plugin, a JPEG shows only a broken-image symbol.
     $photo = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $InstallDir "images\photo.png")))
     $script = "var MB_LANG = `"$lang`";`r`nvar MB_MANUAL = `"$manualTarget`";`r`nvar MB_HELP = `"$helpTarget`";`r`n" +
+              "var MB_SCHOOLBOOK = `"$bookTarget`";`r`n" +
               "var MB_PHOTO = `"data:image/png;base64,$photo`";`r`n" + $ControlTemplate.Replace("@VERSION@", $Version)
     Write-Utf8 (Join-Path $config "controlscript.qs") $script
     $configXml = @"

@@ -14,8 +14,9 @@
 #   4. macdeployqt: Qt frameworks and plug-ins into the bundle
 #   5. ad-hoc signature (no paid Apple developer account: the app stays "unsigned"
 #      for Gatekeeper; on Apple Silicon an ad-hoc signature is required to run at all)
-#   6. hdiutil: compressed disk image with mbChess.app, a link to /Applications and
-#      a short read-me (German and English)
+#   6. hdiutil: compressed disk image with mbChess.app, a link to /Applications,
+#      a short read-me (German and English) and, in the folder Extras, the voice recorder
+#      and the book of the chess school (docs/school-book, optional: copy it if you like)
 #
 # Upload the .dmg by hand into builds/macos/ of the beta download website (website/).
 # The oldest macOS is 10.15 Catalina (common.pri: QMAKE_MACOSX_DEPLOYMENT_TARGET); build
@@ -59,6 +60,10 @@ Eigene Dateien (Eröffnungsbücher, Partiesammlungen, Endspiel-Datenbanken, Them
       themes      eigene Bretter, Figuren, Stimmen
   Im Finder: Gehe zu > Gehe zum Ordner... (Umschalt+Cmd+G) und den Pfad eingeben.
 
+Lehrbuch „Lerne Schach mit mbChess“ (PDF, wahlweise):
+  liegt im Ordner Extras. Wer es aus dem Hilfe-Menü öffnen möchte, kopiert es nach
+  ~/Library/Application Support/mbChess/ (sonst einfach irgendwohin, wo man es findet).
+
 Die Schach-Engines liegen in der App und werden automatisch gefunden.
 Diese Beta-Version läuft 6 Wochen nach dem ersten Start ab.
 Benötigt macOS {minos} (Catalina) oder neuer.
@@ -76,7 +81,9 @@ app is "damaged", run once in Terminal:
 
 Your own files (opening books, game collections, tablebases, themes) go into
 ~/Library/Application Support/mbChess/ (folders Openings, Chessbooks, Syzygy, Gaviota,
-Training, themes). The engines are inside the app. This beta expires 6 weeks after the
+Training, themes). The book "Learn chess with mbChess" (PDF, optional) is in the folder
+Extras; copy it into ~/Library/Application Support/mbChess/ to open it from the Help
+menu. The engines are inside the app. This beta expires 6 weeks after the
 first start. Requires macOS {minos} (Catalina) or newer.
 """
 
@@ -224,6 +231,19 @@ def main():
             run([macdeployqt, extras / recorder.name, "-always-overwrite", "-verbose=1"])
             if not args.no_sign:
                 sign_adhoc(extras / recorder.name, extras / recorder.name / "Contents")
+
+        # the book of the chess school, optional: the user copies it if wanted
+        books = [ROOT / "docs" / "school-book" / f for f in ("Lerne-Schach-mit-mbChess.pdf",
+                                                             "Learn-Chess-with-mbChess.pdf")]
+        books = [b for b in books if b.is_file()]
+        if books:
+            extras = staging / "Extras"
+            extras.mkdir(exist_ok=True)
+            for b in books:
+                shutil.copy2(b, extras / b.name)
+                say(f"school book {b.name}")
+        else:
+            say("no book in docs/school-book (tools/school-book/run.sh): disk image without it")
 
         if not args.no_sign:
             sign_adhoc(app, contents)

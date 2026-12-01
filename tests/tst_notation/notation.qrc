@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="examples.pgn">../../src/app/resources/training/notation/examples.pgn</file>
+    </qresource>
+</RCC>

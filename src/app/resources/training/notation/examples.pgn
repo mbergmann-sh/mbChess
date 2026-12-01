@@ -1,0 +1,71 @@
+[Event "Reading notation: first moves"]
+[Name_de "Die ersten Züge lesen"]
+[Name_en "Reading the first moves"]
+[Intro_de "Eine ruhige Italienische Partie: Figurbuchstaben, Zielfelder, Zugnummern und die drei Punkte für die Züge von Schwarz."]
+[Intro_en "A quiet Italian Game: piece letters, target squares, move numbers and the three dots for Black's moves."]
+[Site "mbChess"]
+[Date "2026.12.01"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[Annotator "mbChess (GPL-3.0-or-later)"]
+
+1. e4 {[%eval 0.24] [%de] Kein Buchstabe: ein Bauer zieht nach e4. [%en] No letter: a pawn moves to e4.} e5 {[%eval 0.24] [%de] Schwarz antwortet ebenso. 1.e4 e5 ist zusammen der erste Zug. [%en] Black answers the same way. Together 1.e4 e5 is the first move.} 2. Nf3 {[%de] S wie Springer, Zielfeld f3. Der Springer greift e5 an. [%en] N for knight, target square f3. The knight attacks e5.} Nc6 {[%de] Der schwarze Springer deckt e5. [%en] The black knight protects e5.} 3. Bc4 {[%de] L wie Läufer: er zielt auf f7. [%en] B for bishop: it aims at f7.} Bc5 4. O-O {[%eval 0.20] [%de] O-O: die kurze Rochade. [%en] O-O: short castling.} Nf6 {[%de] Nach einem Kommentar wird der schwarze Zug mit drei Punkten geschrieben: 4...Sf6. [%en] After a comment Black's move is written with three dots: 4...Nf6.} 5. d3 d6 {[%eval 0.20] [%de] Die Engine zeigt etwa +0.20: beide stehen gleich gut, Weiß hat nur den kleinen Vorteil des ersten Zuges. [%en] The engine shows about +0.20: both sides are equal, White only has the small advantage of the first move.} $10 *
+
+[Event "Reading notation: Legal's mate"]
+[Name_de "Schlagen, Schach und Matt: Legals Matt"]
+[Name_en "Captures, check and mate: Légal's mate"]
+[Intro_de "Eine berühmte Falle aus dem Jahr 1750. Achte auf x, +, # und auf die Zeichen ! ? ?? hinter den Zügen."]
+[Intro_en "A famous trap from 1750. Watch the x, +, # and the signs ! ? ?? after the moves."]
+[Site "Paris"]
+[Date "1750.??.??"]
+[White "Legal"]
+[Black "Saint Brie"]
+[Result "1-0"]
+[Annotator "mbChess (GPL-3.0-or-later)"]
+
+1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 {[%eval 0.73] [%de] Der Läufer fesselt den Springer an die Dame. [%en] The bishop pins the knight to the queen.} 4. Nc3 g6? {[%eval 1.78] [%de] Ein Fehler: Die Engine springt von +0.58 auf +1.78. [%en] A mistake: the engine jumps from +0.58 to +1.78.} 5. Nxe5! {[%de] x: der Springer schlägt auf e5, obwohl er gefesselt ist. [%en] x: the knight captures on e5 although it is pinned.} Bxd1?? {[%eval #2] [%de] Schwarz nimmt die Dame. #2 heißt: jetzt setzt Weiß in zwei Zügen matt. [%en] Black takes the queen. #2 means: now White mates in two moves.} (5... dxe5 {[%de] Die Klammer zeigt, was besser gewesen wäre. [%en] The bracket shows what would have been better.} 6. Qxg4 {[%eval 1.91] [%de] Weiß hat einen Bauern gewonnen und steht deutlich besser. [%en] White has won a pawn and is clearly better.} $16) 6. Bxf7+ {[%de] x schlägt, + Schach. [%en] x captures, + check.} Ke7 7. Nd5# {[%de] #: Matt! Drei leichte Figuren haben die Dame besiegt. [%en] #: mate! Three minor pieces have beaten the queen.} 1-0
+
+[Event "Reading notation: variations and engine numbers"]
+[Name_de "Varianten und Engine-Zahlen: Schäfermatt"]
+[Name_en "Variations and engine numbers: scholar's mate"]
+[Intro_de "Was in Klammern steht, wurde nicht gespielt. Die Zahlen zeigen, was eine Engine von der Stellung hält."]
+[Intro_en "Whatever stands in brackets was not played. The numbers show what an engine thinks of the position."]
+[Site "mbChess"]
+[Date "2026.12.01"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[Annotator "mbChess (GPL-3.0-or-later)"]
+
+1. e4 e5 2. Qh5?! {[%eval -0.25] [%de] Ungenau: die Dame kommt zu früh heraus. Aus Sicht von Weiß ist die Zahl jetzt negativ: Schwarz steht etwas besser. [%en] Inaccurate: the queen comes out too early. From White's point of view the number is now negative: Black is slightly better.} Nc6 3. Bc4 {[%de] Weiß droht Dxf7#. [%en] White threatens Qxf7#.} Nf6?? {[%eval #1] [%de] Ein Patzer: #1 heißt Matt im nächsten Zug. [%en] A blunder: #1 means mate on the next move.} (3... g6! {[%de] Hier beginnt eine Variante: so hätte Schwarz spielen sollen. [%en] A variation starts here: this is how Black should have played.} 4. Qf3 Nf6 5. Ne2 Bg7 {[%eval -0.36] [%de] Schwarz hat sich verteidigt und steht etwas besser. [%en] Black has defended and is slightly better.} $15) 4. Qxf7# {[%de] Nach der Klammer geht die Partie weiter: Matt. [%en] After the bracket the game goes on: mate.} 1-0
+
+[Event "Reading notation: which knight?"]
+[Name_de "Welcher Springer? Die Elefantenfalle"]
+[Name_en "Which knight? The Elephant Trap"]
+[Intro_de "Im Damengambit zeigt Sbd7, welcher Springer zieht. Danach tappt Weiß in eine Falle. Achte auf die negativen Zahlen und −+."]
+[Intro_en "In the Queen's Gambit Nbd7 shows which knight moves. Then White falls into a trap. Watch the negative numbers and −+."]
+[Site "mbChess"]
+[Date "2026.12.01"]
+[White "?"]
+[Black "?"]
+[Result "0-1"]
+[Annotator "mbChess (GPL-3.0-or-later)"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 {[%eval 0.33] [%de] Beide Springer könnten nach d7: Sbd7 sagt, dass der von der b-Linie gemeint ist. [%en] Both knights could go to d7: Nbd7 says the one from the b-file is meant.} 5. cxd5 {[%de] Der c-Bauer schlägt auf d5. [%en] The c-pawn captures on d5.} exd5 6. Nxd5?? {[%eval -3.95] [%de] Weiß glaubt, einen Bauern zu gewinnen, weil der Springer f6 gefesselt scheint. −3.95: Schwarz steht fast vier Bauern besser! [%en] White thinks he wins a pawn because the knight on f6 seems pinned. −3.95: Black is almost four pawns better!} (6. e3 {[%eval 0.39] [%de] Ruhig und gut. [%en] Calm and good.} $10) 6... Nxd5! {[%de] Schwarz gibt die Dame. [%en] Black gives up the queen.} 7. Bxd8 Bb4+ {[%de] Läufer nach b4 mit Schach. [%en] Bishop to b4 with check.} 8. Qd2 Bxd2+ 9. Kxd2 Kxd8 {[%eval -3.52] [%de] Schwarz hat eine Figur mehr: −+, Schwarz gewinnt. [%en] Black has a piece more: −+, Black is winning.} $19 0-1
+
+[Event "Reading notation: special moves"]
+[Name_de "Sonderzüge: en passant, Umwandlung, Rochade"]
+[Name_en "Special moves: en passant, promotion, castling"]
+[Intro_de "Ein Endspiel, das nicht bei Zug 1 beginnt: e.p., =D, O-O-O und Engine-Zahlen mit #."]
+[Intro_en "An endgame that does not start at move 1: e.p., =Q, O-O-O and engine numbers with #."]
+[Site "mbChess"]
+[Date "2026.12.01"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "4k3/1P6/8/3pP3/8/8/8/R3K2R w KQ d6 0 30"]
+[Annotator "mbChess (GPL-3.0-or-later)"]
+
+{[%de] Schwarz hat gerade d7-d5 gezogen. Die Partie beginnt bei Zug 30. [%en] Black has just played d7-d5. The game starts at move 30.} 30. exd6 {[%eval #6] [%de] En passant: der Bauer e5 schlägt den Bauern d5 im Vorbeigehen und landet auf d6. #6: Weiß setzt in sechs Zügen matt. [%en] En passant: the pawn on e5 captures the pawn on d5 in passing and lands on d6. #6: White mates in six moves.} Kd7 31. b8=Q {[%de] =D: Der Bauer wird zur Dame. [%en] =Q: the pawn becomes a queen.} Ke6 32. O-O-O {[%de] O-O-O: die lange Rochade. Der Turm steht jetzt auf d1 und schützt den Bauern. [%en] O-O-O: long castling. The rook now stands on d1 and protects the pawn.} Kf5 33. d7 Kg4 34. d8=Q {[%eval #2] [%de] Die zweite Dame. #2: Matt in zwei Zügen. [%en] The second queen. #2: mate in two moves.} $18 1-0

@@ -40,7 +40,9 @@ Oder als letzter Build-Schritt in Qt Creator: unter *Projekte → Build → qmak
    mit eigenem `windeployqt`-Lauf übernehmen; in ihre Komponente kommen nur die Dateien, die
    mbChess nicht schon mitbringt. Fehlt sie, hat der Installer keine Sprachaufnahme-Komponente.
 4. Das Handbuch aus `docs/manual` übernehmen (`mbChess-Handbuch.pdf` bzw. `mbChess-Manual.pdf`).
-   Fehlt es, hat der Installer keine Handbuch-Komponente.
+   Fehlt es, hat der Installer keine Handbuch-Komponente. Ebenso das Lehrbuch aus
+   `docs/school-book` (`Lerne-Schach-mit-mbChess.pdf` bzw. `Learn-Chess-with-mbChess.pdf`,
+   gebaut mit `tools/school-book/run.sh`).
 5. Pro Sprache `config.xml`, die `package.xml`-Dateien und das Steuerskript erzeugen.
 6. `binarycreator --offline-only` aufrufen.
 
@@ -58,7 +60,8 @@ nicht versioniert.
   - UCI-Schach-Engines (Vorgabe: ja), darunter jede Engine einzeln abwählbar
   - Sprachaufnahme (Vorgabe: nein)
   - Handbuch (PDF) (Vorgabe: nein)
-- Verknüpfungen im Startmenü (mbChess, Sprachaufnahme, Handbuch, Deinstallieren) und auf dem Desktop.
+  - Lehrbuch „Lerne Schach mit mbChess“ (PDF) (Vorgabe: ja)
+- Verknüpfungen im Startmenü (mbChess, Sprachaufnahme, Handbuch, Lehrbuch, Deinstallieren) und auf dem Desktop.
 - Deinstallation: `mbChess-Deinstallation.exe` bzw. `mbChess-Uninstall.exe` im Programmordner,
   auch über *Einstellungen → Apps*.
 - Ist mbChess im Zielordner schon installiert, entfernt der Installer die alte Installation

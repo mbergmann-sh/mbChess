@@ -46,5 +46,6 @@ OTHER_FILES += \
     config/controlscript.qs \
     packages/mbchess.app/meta/installscript.qs \
     packages/mbchess.manual/meta/installscript.qs \
+    packages/mbchess.schoolbook/meta/installscript.qs \
     license/license_de.txt \
     license/license_en.txt

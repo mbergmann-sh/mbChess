@@ -23,7 +23,7 @@ At a glance:
 - **Game with tutor**: a tutor looks at each of your moves and speaks up before a bad one is
   played.
 - **Rated games** with an Elo rating of your own that grows with you.
-- **Chess school**: an animated beginners' course in 46 chapters, from how the king moves to
+- **Chess school**: an animated beginners' course in 47 chapters, from how the king moves to
   fork, pin, opposition and the first practice games.
 - **Training**: mate in 1 to 3, more than 2,300 tactics puzzles in 22 themes, opening
   repertoire, guessing the moves of master games, holding out against the strongest engine,
@@ -178,7 +178,7 @@ the game the normal power saving applies again.
 | --- | --- |
 | **File** | players and business card, ranking list of the players, open and save games, step through a database, FEN, benchmarks, quit |
 | **Play** | New game, ready-made opponents, blitz, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments, ranking list of the players |
-| **Training** | Chess school, Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Mate search |
+| **Training** | Chess school, Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Reading notation, Mate search |
 | **Online** | games on FICS, Lichess and against another mbChess (own server, WLAN or internet), invitation by email, online panel, camera window, disconnect |
 | **Game** | take back, move now, resign, step through the game, set up a position |
 | **Engines** | engine analysis, analysis engine and lines, manage engines, endgame tablebases |
@@ -612,8 +612,8 @@ firewall asks when it is switched on the first time, allow mbChess in the privat
 # The Training menu
 
 The **Training** menu holds tasks that make you better step by step. Most of them run on the
-main board, so a training task ends a running game (mbChess asks first). "Master games" and
-"Board and memory" open a window of their own and leave the game on the main board alone.
+main board, so a training task ends a running game (mbChess asks first). "Master games",
+"Board and memory" and "Reading notation" open a window of their own and leave the game on the main board alone.
 
 During a task no engine helps: the engine analysis is switched off. mbChess does not accept
 wrong moves at all; it says why the move does not fit, and you simply try again.
@@ -621,11 +621,11 @@ wrong moves at all; it says why the move does not fit, and you simply try again.
 ## The chess school
 
 **Training → Chess school…** (Ctrl+Shift+S) opens a beginners' course for everyone who wants to
-learn chess or brush it up. It has 46 chapters in four parts:
+learn chess or brush it up. It has 47 chapters in four parts:
 
 | Part | Chapters |
 | --- | --- |
-| 1. The pieces and the rules | King, rook, bishop, queen, knight, pawn, board and starting position, notation, piece values, capturing, check, castling, mate, stalemate, draw rules, the opening, scholar's and fool's mate, rules at the board |
+| 1. The pieces and the rules | King, rook, bishop, queen, knight, pawn, board and starting position, notation, piece values, capturing, check, castling, mate, stalemate, draw rules, the opening, scholar's and fool's mate, rules at the board, reading notation |
 | 2. Attack, defence and mating patterns | Attacking and defending (with exercises), mating patterns with queen, rook, bishop, knight and pawn, mate with king and queen, mate with two rooks |
 | 3. Tactics and endgames | Double attack, pin, skewer, discovered and double check, discovered attack, overloading, deflection, smothered mate, opposition, mate with the rook, winning and drawing pawn endgames, rule of the square, in-between move |
 | 4. Practice games | Games at odds against the computer, pawn chess, gladiator fight (queen against pawns) |
@@ -851,6 +851,42 @@ with a red frame; you can switch between your position and the original.
 
 In the two move exercises you make the moves on the board; they are not played, only counted.
 **Give up and show the rest** shows the missing moves in red.
+
+## Reading notation
+
+**Training → Reading notation** shows how to read the shorthand of chess books and of the
+analysis, for example **16.Bd3?! (16.dxc5 Nxc5 17.Nf1 Bg6 =)**. All exercises open a window of
+their own; the game on the main board stays as it is. What the signs mean is explained in the
+chapter "Reading chess notation".
+
+![Reading notation: explained examples](images/notation.png)
+
+| Item | What happens |
+| --- | --- |
+| **Explained examples …** | short annotated games (Italian, Légal's mate, scholar's mate with a variation, the Elephant Trap, special moves in an endgame) |
+| **The chapter in the chess school …** | opens the chess school at the chapter "Reading notation" |
+| **Play the move …** | a move is given in notation, you play it on the board |
+| **Write the move …** | a move is played on the board, you write it down |
+| **Read the signs …** | what do ?!, ∓, #3 or 16… mean? Four answers to choose from |
+| **Reset results …** | forgets the best times |
+
+In the **explained examples** you pick an example at the top. With the arrow buttons (or the
+arrow keys) you go through the notation move by move, in the order a book prints it: after a
+move comes the variation in brackets, then the game goes on. Every move is shown on the board;
+for a variation the board first goes back to the position before it. Below, mbChess takes the
+move apart: move number, piece, extra sign (which knight?), capture, target square, promotion,
+check or mate, then the assessment signs, the engine's number and the comment. **Play** (space
+bar) goes on by itself. With **figurines** you see ♘f3 instead of Nf3.
+
+The three drills run against the clock: ten questions, every mistake costs 5 seconds, mbChess
+keeps the best time. The positions come from real games. In **Write the move** you type the
+move with your piece letters (Nf3, Rxe4+, O-O, e8=Q) and press Enter; you do not need to write
+the move number. A missing x, + or # counts as a mistake, and mbChess says what is missing.
+After every mistake the right move is explained part by part.
+
+Put examples of your own as PGN files into the folder `Training/Notation` next to the program.
+Comments may hold both languages: `{[%de] deutscher Text [%en] English text}`; the tags
+`Name_de`, `Name_en`, `Intro_de` and `Intro_en` give the title and the introduction.
 
 ## Mate search
 
@@ -1151,6 +1187,47 @@ menu (right mouse button) of a move offers:
 - **Delete from here**: removes the move and everything after it.
 - **Edit comment…**: write or change the comment after the move.
 
+## Reading chess notation
+
+A move in shorthand consists of the **piece** and the **target square**: **Nf3** means a knight
+moves to f3. Pawns have no letter: **e4**. Where the piece comes from is only written when two
+pieces of the same kind could go to the square.
+
+| Sign | Meaning |
+| --- | --- |
+| **K Q R B N** | king, queen, rook, bishop, knight (German **K D T L S**, as figurines **♔ ♕ ♖ ♗ ♘**) |
+| **e4** | a pawn moves to e4 (pawns have no letter) |
+| **16.** / **16…** | White's / Black's 16th move; **16.Bd3 Bg6** is the whole 16th move |
+| **x** | captures: **Bxf7**; a pawn names its file: **exd5** |
+| **Nbd7**, **R1e2** | extra sign: the knight from the b-file, the rook from the 1st rank |
+| **+** / **#** | check / mate |
+| **O-O** / **O-O-O** | short / long castling (also 0-0, 0-0-0) |
+| **e8=Q** | promotion: the pawn becomes a queen on e8 |
+| **e.p.** | en passant, capturing in passing (often left out) |
+
+Signs after a move judge the move, at the end of a line of moves the position:
+
+| Move | Meaning | Position | Meaning |
+| --- | --- | --- | --- |
+| **!!** | brilliant move | **=** | equal |
+| **!** | good move | **⩲** / **⩱** | White / Black is slightly better |
+| **!?** | interesting move | **±** / **∓** | White / Black is clearly better |
+| **?!** | dubious move, inaccuracy | **+−** / **−+** | White / Black is winning |
+| **?** | mistake | **∞** | unclear |
+| **??** | blunder | **□** | the only good move |
+
+Whatever stands in **round brackets** is a **variation**: a move that was not played and how the
+game would have gone on. An example from the game analysis:
+
+> **16.Bd3?!** Inaccuracy: position afterwards: slight advantage for Black (−0.70). Better was
+> 16.dxc5 (+0.00). **(16.dxc5 Nxc5 17.Nf1 Bg6 18.Be3 a6 19.Nh4 Be4 =)**
+
+Read: on move 16 White played the bishop to d3, a dubious move. Afterwards the engine sees Black
+about 0.7 pawns ahead. 16.dxc5 would have been better (the d-pawn captures on c5), after which
+the position is equal; the bracket shows how the game could go on and ends with **=**. How to
+read the engine's numbers is explained under "Reading evaluations". For practice there is
+**Training → Reading notation** and the chapter "Reading notation" in the chess school.
+
 # Analysis
 
 ## Engine analysis
@@ -1267,6 +1344,13 @@ stays empty.
 Evaluations are from White's point of view, in pawn units: +1.00 means White is about a pawn
 better; −0.50 means Black is slightly better. "#3" means mate in three moves for White, "#−3"
 for Black.
+
+| Number | Meaning |
+| --- | --- |
+| 0.00 to ±0.30 | equal (=) |
+| ±0.30 to ±0.70 | slight advantage (⩲ / ⩱) |
+| ±0.70 to ±2.00 | clear advantage (± / ∓) |
+| over ±2.00 | usually winning (+− / −+) |
 
 # Setting up a position
 

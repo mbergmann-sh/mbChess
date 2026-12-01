@@ -45,9 +45,11 @@ DGT-Brett hängt per USB-OTG dran.*
   Diagramme als PNG/PDF.
 - **Eröffnungen**: PolyGlot-Bücher (`.bin`), ein eingebautes Buch, „Chessbooks“ aus eigenen
   PGN-Sammlungen, 11 mitgelieferte Repertoires zum Erklären und Üben.
-- **Lernen und Trainieren**: Schachschule mit 46 animierten Kapiteln und rund 300 Übungen,
+- **Lernen und Trainieren**: Schachschule mit 47 animierten Kapiteln und rund 300 Übungen,
   Matt in 1 bis 3, über 2.300 Taktikaufgaben in 22 Themen, Endspiele, Partien von Meistern,
-  Durchhalten, Brett und Gedächtnis, Blindschach, Fehler-Repertoire, Aufgaben-Wertung.
+  Durchhalten, Brett und Gedächtnis, Notation lesen (animierte Beispiele und Übungen),
+  Blindschach, Fehler-Repertoire, Aufgaben-Wertung. Den Kurs gibt es auch als Buch
+  „Lerne Schach mit mbChess“ (PDF, deutsch und englisch).
 - **Online** auf FICS und Lichess (Board API), gegen ein anderes mbChess im WLAN oder Internet,
   Einladung per E-Mail.
 - **DGT SmartBoard** über USB oder Bluetooth Classic, mit automatischer Erkennung und
@@ -125,7 +127,7 @@ Raspberry Pi 400 and on Android (Lenovo Tab M10 tablet, Motorola moto g67 phone)
 > Rochaderechte, En passant, Zugnummer, FEN-Zeile, Laden/Speichern als .fen, laufende Prüfung
 > der Stellung. Die übernommene Stellung steht als Analysebrett im Hauptfenster; „Neue Partie“
 > bietet dann „Von der Stellung auf dem Brett aus spielen“.
-> „Training → Schachschule“ (Strg+Umschalt+S): animierter Grundkurs für Einsteiger in 46 Kapiteln
+> „Training → Schachschule“ (Strg+Umschalt+S): animierter Grundkurs für Einsteiger in 47 Kapiteln
 > (Figuren und Regeln, Angriff und Verteidigung, Mattbilder, Taktik, Endspiele, Übungspartien)
 > mit Lektionen, rund 300 Übungen und Fortschritt; eigene Kapitel im Ordner `Training/School`,
 > geprüft mit `tools/check-school.py`. Der Tutor nennt taktische Motive mit Fachbegriffen
@@ -149,6 +151,11 @@ Raspberry Pi 400 and on Android (Lenovo Tab M10 tablet, Motorola moto g67 phone)
 > nennen, Hell oder dunkel? (je 20 Felder gegen die Uhr, Bestzeit), Stellung merken (echte
 > Stellungen in sechs Stufen von 3 bis 32 Figuren, aus dem Gedächtnis nachbauen), alle Schachs und
 > Schläge finden, alle Züge finden.
+> „Training → Notation lesen“ (eigenes Fenster): erklärte Beispiele (kommentierte Partien mit
+> Varianten werden in Buchreihenfolge animiert vorgeführt, jeder Zug wird in Figur, Schlagen,
+> Zielfeld, Schach, Bewertungszeichen und Engine-Zahl zerlegt), Zug ausführen, Zug aufschreiben,
+> Zeichen deuten (je 10 Fragen gegen die Uhr, Bestzeit); eigene Beispiele im Ordner
+> `Training/Notation`.
 > „Training → Eröffnungen“: Repertoire üben (mitgeliefert: Italienisch mit Weiß, Caro-Kann mit
 > Schwarz; eigene PGN-Dateien mit Varianten im Ordner `Training/Repertoire`) oder mit dem
 > Eröffnungsbuch üben (eingestelltes PolyGlot-Buch oder das eingebaute). Der Gegner wählt seine
