@@ -155,6 +155,11 @@ windows can be moved, docked at another edge, left floating or closed. Switch th
 the **View** menu; **View → Reset window layout** restores the original layout. mbChess saves
 size, position and layout by itself.
 
+**View → Keep the device awake during a game** (on unless you switch it off): while mbChess
+plays, against the computer, over the network or in a benchmark, the screen stays on and the
+device does not go to sleep. So a tablet no longer falls asleep in the middle of a game. After
+the game the normal power saving applies again.
+
 | Window | Contents |
 | --- | --- |
 | **Board** | the position; below it the state of the game and the FEN of the position |
@@ -549,8 +554,60 @@ three places are marked gold, silver and bronze, the player logged in is shown i
   picture or a PDF page (A4), for example for the notice board of the club.
 - **Players…** opens "Players and business card" to add players or to enter club and Elo/DWZ.
 
-If a club runs mbChess on several computers, each ranking list shows the players and games of
-its own computer.
+If a club runs mbChess on several computers, the club server (next section) keeps the players
+the same: then every ranking list shows all members of the club.
+
+## Club server and sync
+
+When a club runs mbChess on several computers, each with its own player signed in, all members
+with their ratings, statistics, matches and tournaments (league games too) should be the same on
+all computers. The **club server** does this: one computer in the club network (WLAN or cable)
+is the server, all others sync with it by themselves. **File → Club server and sync…** or a
+click on "Club" in the status bar opens the settings.
+
+![Club server and sync](images/club.png)
+
+- **Club name** and **Password** must be the same on all computers of the club. Computers with
+  another name or password do not see each other (a second club in the same network, for
+  example). The password is optional.
+- **This computer**:
+  - **No sync**: mbChess only works with its own players (the default).
+  - **Sync with the club server (client)**: mbChess looks for the server in the network and
+    syncs automatically: at the start, after every change and as soon as another computer
+    changed something. If mbChess does not find the server by itself (some networks block the
+    search), enter its **Server address**, e.g. `192.168.178.20`.
+  - **This computer is the club server**: the club's server. It only has to run while the
+    computers are to sync; no extra hardware is needed.
+- **State**: what the computer is connected to, when it synced last and how many members and
+  tournaments the club data hold. **Sync now** syncs at once. The status bar shows "Club:
+  synced", "offline" or, on the server, the number of connected computers.
+
+**Only one server.** A club has exactly one club server. Switching on the server on a computer
+while it already runs on another one asks first: **Become a client** (recommended) or **Take
+over**. On a takeover the old server becomes a client by itself and passes all its data on. A
+computer that was the server before and finds that another computer has become the server in
+the meantime also becomes a client by itself and says so.
+
+**Fail-safe.** Every computer has the complete club data and keeps a backup for each of the
+last 14 days as well. If the server breaks down, switch on **This computer is the club server**
+on any other computer: the others find it by themselves and send it everything they have.
+Without a network every computer works on as usual and catches up as soon as the server can be
+reached again.
+
+**How it syncs.** Every change (a new member, an edited business card, a rated game, a
+tournament result) carries the time it was made. If the same member was changed on two
+computers, the later change wins. A member deleted on one computer disappears on all of them.
+Players that a computer had before its first sync are joined with club members of the same name
+(the data with more rated games stay). The settings of each player on one computer (tutor,
+strength of the opponent, time control) are not synced.
+
+**Sync file and backups.** Without a network it works by hand too: **Export…** writes the club
+data into a sync file (`.mbclub`) that you take to another computer on a USB stick or by e-mail
+and read there with **Import…**. Importing only takes over what is new or newer and makes a
+backup first. **Restore backup…** reads one of the daily backups the same way.
+
+The club server uses the ports 16018 (TCP, sync) and 16019 (UDP, search in the network). If the
+firewall asks when it is switched on the first time, allow mbChess in the private network.
 
 # The Training menu
 
@@ -1508,9 +1565,15 @@ best times and records are kept there too.
 The players' photos and the matches and tournaments (one `.json` file with the pairings and one
 `.pgn` file with the games each) are kept in the program data: `%APPDATA%\mbChess\mbChess` on
 Windows, `~/.local/share/mbChess/mbChess` on Linux, `~/Library/Application Support/mbChess/mbChess`
-on macOS (subfolders `players` and `events`).
+on macOS (subfolders `players` and `events`). The subfolder `club` holds the data of the club
+server (`store.json`) and the daily backups (`backups`).
 
 # Troubleshooting
+
+**The club server is not found.** All computers have to be in the same network and use the same
+club name and password. Some routers (guest WLAN) and firewalls block the search in the network:
+allow mbChess the ports 16018 and 16019, or enter the server's address on the clients (**File →
+Club server and sync**).
 
 **The engine does not start.** Check in **Engines → Manage engines** whether the engine
 answers. An engine has to speak the UCI protocol; engines that only speak XBoard are not

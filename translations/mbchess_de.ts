@@ -2032,6 +2032,217 @@ Wählen Sie es im Dialog „Neue Partie“ (Eröffnungsbuch) oder als Engine-Buc
     </message>
 </context>
 <context>
+    <name>ClubDialog</name>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="36"/>
+        <source>Club server and sync</source>
+        <translation>Vereinsserver und Abgleich</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="42"/>
+        <source>The computers of a club keep their players (with ratings and statistics) and their matches and tournaments the same. One computer in the club network is the club server, the others sync with it by themselves. Every computer keeps all club data, works on without the network and can become the server if the old one breaks down.</source>
+        <translation>Die Rechner eines Vereins halten ihre Spieler (mit Wertungen und Statistik) sowie ihre Matches und Turniere gleich. Ein Rechner im Vereinsnetz ist der Vereinsserver, die anderen gleichen sich von selbst mit ihm ab. Jeder Rechner hat alle Vereinsdaten, arbeitet ohne Netz weiter und kann Server werden, wenn der alte ausfällt.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="58"/>
+        <source>Club</source>
+        <translation>Verein</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="61"/>
+        <source>e.g. SC Springer 1920</source>
+        <translation>z. B. SC Springer 1920</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="62"/>
+        <source>Club &amp;name:</source>
+        <translation>Vereins&amp;name:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="65"/>
+        <source>optional, the same on all computers</source>
+        <translation>optional, auf allen Rechnern gleich</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="66"/>
+        <source>&amp;Password:</source>
+        <translation>&amp;Passwort:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="69"/>
+        <source>This computer</source>
+        <translation>Dieser Rechner</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="72"/>
+        <source>&amp;No sync</source>
+        <translation>&amp;Kein Abgleich</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="73"/>
+        <source>&amp;Sync with the club server (client)</source>
+        <translation>Mit dem Vereinsserver &amp;abgleichen (Client)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="74"/>
+        <source>This computer is the club &amp;server</source>
+        <translation>Dieser Rechner ist der Vereins&amp;server</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="85"/>
+        <source>empty: search in the network</source>
+        <translation>leer: im Netzwerk suchen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="86"/>
+        <source>Only needed if the server is not found by itself (networks that block the search): its address, e.g. 192.168.178.20 or 192.168.178.20:16018</source>
+        <translation>Nur nötig, wenn der Server nicht von selbst gefunden wird (Netze, die die Suche sperren): seine Adresse, z. B. 192.168.178.20 oder 192.168.178.20:16018</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="88"/>
+        <source>Server &amp;address:</source>
+        <translation>Server-A&amp;dresse:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="92"/>
+        <source>P&amp;ort:</source>
+        <translation>P&amp;ort:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="97"/>
+        <source>State</source>
+        <translation>Zustand</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="104"/>
+        <source>Sync &amp;now</source>
+        <translation>&amp;Jetzt abgleichen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="111"/>
+        <source>Sync file and backups</source>
+        <translation>Abgleich-Datei und Sicherungen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="113"/>
+        <source>Without a network: export a sync file on one computer and import it on the other (USB stick, e-mail). Importing only adds what is new or newer. Every computer keeps a backup of the club data for each of the last 14 days.</source>
+        <translation>Ohne Netzwerk: Auf einem Rechner eine Abgleich-Datei exportieren und auf dem anderen importieren (USB-Stick, E-Mail). Der Import übernimmt nur, was neu oder neuer ist. Jeder Rechner hebt für jeden der letzten 14 Tage eine Sicherung der Vereinsdaten auf.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="120"/>
+        <source>&amp;Export...</source>
+        <translation>&amp;Exportieren...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="121"/>
+        <source>&amp;Import...</source>
+        <translation>&amp;Importieren...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="122"/>
+        <source>&amp;Restore backup...</source>
+        <translation>Sicherung &amp;wiederherstellen...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="177"/>
+        <source>Looking for a club server in the network...</source>
+        <translation>Suche nach einem Vereinsserver im Netzwerk...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="200"/>
+        <source>Club server</source>
+        <translation>Vereinsserver</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="201"/>
+        <source>The club server of &quot;%1&quot; already runs on the computer &quot;%2&quot; (%3). A club can only have one server.</source>
+        <translation>Der Vereinsserver von „%1“ läuft bereits auf dem Rechner „%2“ (%3). Ein Verein kann nur einen Server haben.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="205"/>
+        <source>Shall this computer take over as the club server? The other computer then becomes a client by itself and passes all its club data on. Only do this if the other computer is to be replaced.</source>
+        <translation>Soll dieser Rechner den Vereinsserver übernehmen? Der andere Rechner wird dann von selbst zum Client und gibt alle seine Vereinsdaten weiter. Tun Sie das nur, wenn der andere Rechner ersetzt werden soll.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="208"/>
+        <source>&amp;Take over</source>
+        <translation>&amp;Übernehmen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="209"/>
+        <source>Become a &amp;client</source>
+        <translation>&amp;Client werden</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="233"/>
+        <source>Please enter the name of the club: all computers of the club use the same name.</source>
+        <translation>Bitte geben Sie den Namen des Vereins ein: Alle Rechner des Vereins benutzen denselben Namen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="246"/>
+        <source>Switch off the club server? The other computers keep their data and sync again as soon as a computer of the club is the server.</source>
+        <translation>Den Vereinsserver ausschalten? Die anderen Rechner behalten ihre Daten und gleichen sich wieder ab, sobald ein Rechner des Vereins Server ist.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="252"/>
+        <source>The club server cannot start: %1</source>
+        <translation>Der Vereinsserver kann nicht starten: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="269"/>
+        <source>Export sync file</source>
+        <translation>Abgleich-Datei exportieren</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="271"/>
+        <source>mbChess club files (*.mbclub);;All files (*)</source>
+        <translation>mbChess-Vereinsdateien (*.mbclub);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="277"/>
+        <source>The file could not be written: %1</source>
+        <translation>Die Datei konnte nicht geschrieben werden: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="282"/>
+        <source>%1 members and %2 matches and tournaments were exported to &quot;%3&quot;.</source>
+        <translation>%1 Mitglieder und %2 Matches und Turniere wurden nach „%3“ exportiert.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="296"/>
+        <source>Import sync file</source>
+        <translation>Abgleich-Datei importieren</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="296"/>
+        <source>Restore backup</source>
+        <translation>Sicherung wiederherstellen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="297"/>
+        <source>mbChess club files (*.mbclub *.json);;All files (*)</source>
+        <translation>mbChess-Vereinsdateien (*.mbclub *.json);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="306"/>
+        <source>The file could not be imported: %1</source>
+        <translation>Die Datei konnte nicht importiert werden: %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/app/clubdialog.cpp" line="309"/>
+        <source>%n entry(s) were new or newer and have been taken over.</source>
+        <translation>
+            <numerusform>%n Eintrag war neu oder neuer und wurde übernommen.</numerusform>
+            <numerusform>%n Einträge waren neu oder neuer und wurden übernommen.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubdialog.cpp" line="313"/>
+        <source>Note: the file comes from the club &quot;%1&quot;.</source>
+        <translation>Hinweis: Die Datei stammt vom Verein „%1“.</translation>
+    </message>
+</context>
+<context>
     <name>DatabaseEditor</name>
     <message>
         <location filename="../src/app/databaseeditor.cpp" line="44"/>
@@ -3622,152 +3833,164 @@ Die alte Datei bleibt als .bak erhalten.</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1132"/>
+        <source>&amp;Keep the device awake during a game</source>
+        <translation>Gerät während einer Partie &amp;wach halten</translation>
+    </message>
+    <message>
+        <source>While mbChess plays (against the computer, over the network or a benchmark) the screen stays on and the computer does not go to sleep.</source>
+        <translation>Solange mbChess spielt (gegen den Computer, über das Netz oder ein Benchmark), bleibt der Bildschirm an und das Gerät schläft nicht ein.</translation>
+    </message>
+    <message>
+        <source>mbChess is playing a game</source>
+        <translation>mbChess spielt gerade eine Partie</translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1162"/>
         <source>mbChess</source>
         <translation>mbChess</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1133"/>
+        <location filename="../src/app/mainwindow.cpp" line="1163"/>
         <source>&amp;File</source>
         <translation>&amp;Datei</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1178"/>
+        <location filename="../src/app/mainwindow.cpp" line="1210"/>
         <source>&amp;Copy FEN</source>
         <translation>FEN &amp;kopieren</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="254"/>
-        <location filename="../src/app/mainwindow.cpp" line="1183"/>
+        <location filename="../src/app/mainwindow.cpp" line="276"/>
+        <location filename="../src/app/mainwindow.cpp" line="1215"/>
         <source>&amp;Quit</source>
         <translation>&amp;Beenden</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1236"/>
+        <location filename="../src/app/mainwindow.cpp" line="1269"/>
         <source>&amp;Board</source>
         <translation>&amp;Brett</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1233"/>
+        <location filename="../src/app/mainwindow.cpp" line="1266"/>
         <source>&amp;Take back move</source>
         <translation>Zug &amp;zurücknehmen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1135"/>
+        <location filename="../src/app/mainwindow.cpp" line="1165"/>
         <source>&amp;New game...</source>
         <translation>&amp;Neue Partie...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1176"/>
+        <location filename="../src/app/mainwindow.cpp" line="1208"/>
         <source>&amp;Save game as PGN...</source>
         <translation>Partie als PGN &amp;speichern...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1177"/>
+        <location filename="../src/app/mainwindow.cpp" line="1209"/>
         <source>Set position from &amp;FEN...</source>
         <translation>Stellung aus &amp;FEN setzen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1204"/>
+        <location filename="../src/app/mainwindow.cpp" line="1237"/>
         <source>&amp;Game</source>
         <translation>&amp;Partie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1234"/>
+        <location filename="../src/app/mainwindow.cpp" line="1267"/>
         <source>&amp;Move now!</source>
         <translation>Sofort &amp;ziehen!</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1235"/>
+        <location filename="../src/app/mainwindow.cpp" line="1268"/>
         <source>&amp;Resign</source>
         <translation>&amp;Aufgeben</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1237"/>
+        <location filename="../src/app/mainwindow.cpp" line="1270"/>
         <source>&amp;Flip board</source>
         <translation>Brett &amp;drehen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1238"/>
+        <location filename="../src/app/mainwindow.cpp" line="1271"/>
         <source>Show &amp;coordinates</source>
         <translation>&amp;Koordinaten anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1257"/>
+        <location filename="../src/app/mainwindow.cpp" line="1290"/>
         <source>Window &amp;theme</source>
         <translation>Fenster-&amp;Design</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1262"/>
+        <location filename="../src/app/mainwindow.cpp" line="1295"/>
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1267"/>
+        <location filename="../src/app/mainwindow.cpp" line="1300"/>
         <source>&amp;Language</source>
         <translation>&amp;Sprache</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1268"/>
+        <location filename="../src/app/mainwindow.cpp" line="1301"/>
         <source>&amp;Help</source>
         <translation>&amp;Hilfe</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1269"/>
+        <location filename="../src/app/mainwindow.cpp" line="1302"/>
         <source>&amp;About mbChess</source>
         <translation>Ü&amp;ber mbChess</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1273"/>
+        <location filename="../src/app/mainwindow.cpp" line="1306"/>
         <source>About &amp;Qt</source>
         <translation>Über &amp;Qt</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1274"/>
+        <location filename="../src/app/mainwindow.cpp" line="1307"/>
         <source>e.g. e4, Nf3, O-O or g1f3</source>
         <translation>z. B. e4, Sf3, O-O oder g1f3</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1279"/>
+        <location filename="../src/app/mainwindow.cpp" line="1312"/>
         <source>Move with the mouse (click the piece, then the target square, or drag it), or type a move in algebraic or UCI notation.</source>
         <translation>Mit der Maus ziehen (Figur anklicken, dann das Zielfeld, oder die Figur ziehen) oder einen Zug in algebraischer oder UCI-Notation eingeben.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1276"/>
+        <location filename="../src/app/mainwindow.cpp" line="1309"/>
         <source>Tap the piece, then the target square (or drag the piece with your finger), or type a move in algebraic or UCI notation.</source>
         <translation>Figur antippen, dann das Zielfeld (oder die Figur mit dem Finger ziehen) oder einen Zug in algebraischer oder UCI-Notation eingeben.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1281"/>
+        <location filename="../src/app/mainwindow.cpp" line="1314"/>
         <source>&amp;Move</source>
         <translation>&amp;Ziehen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3793"/>
+        <location filename="../src/app/mainwindow.cpp" line="3849"/>
         <source>%1 kN/s</source>
         <translation>%1 kN/s</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1249"/>
-        <location filename="../src/app/mainwindow.cpp" line="1485"/>
+        <location filename="../src/app/mainwindow.cpp" line="1282"/>
+        <location filename="../src/app/mainwindow.cpp" line="1522"/>
         <source>Engine</source>
         <translation>Engine</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="200"/>
+        <location filename="../src/app/mainwindow.cpp" line="202"/>
         <source>DGT board connected on %1.</source>
         <translation>DGT-Brett an %1 verbunden.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2837"/>
-        <location filename="../src/app/mainwindow.cpp" line="2950"/>
-        <location filename="../src/app/mainwindow.cpp" line="3113"/>
-        <location filename="../src/app/mainwindow.cpp" line="3117"/>
+        <location filename="../src/app/mainwindow.cpp" line="2893"/>
+        <location filename="../src/app/mainwindow.cpp" line="3006"/>
+        <location filename="../src/app/mainwindow.cpp" line="3169"/>
+        <location filename="../src/app/mainwindow.cpp" line="3173"/>
         <source>DGT board</source>
         <translation>DGT-Brett</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2951"/>
+        <location filename="../src/app/mainwindow.cpp" line="3007"/>
         <source>No DGT board was found. Is it connected and switched on?
 
 Open the DGT board settings?</source>
@@ -3776,1111 +3999,1136 @@ Open the DGT board settings?</source>
 Die Einstellungen für das DGT-Brett öffnen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="241"/>
+        <location filename="../src/app/mainwindow.cpp" line="263"/>
         <source>&lt;p&gt;A game is running. If you quit now, it is ended (save it first with File &gt; Save game as PGN if you want to keep it).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Eine Partie läuft. Wenn Sie jetzt beenden, ist sie vorbei (vorher mit Datei &gt; Partie als PGN speichern sichern, wenn Sie sie behalten möchten).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="160"/>
+        <location filename="../src/app/mainwindow.cpp" line="162"/>
         <source>Window, board styles and piece sets</source>
         <translation>Fenster, Brettoptiken und Figurensätze</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="180"/>
+        <location filename="../src/app/mainwindow.cpp" line="182"/>
         <source>Engines, opening book and chessbooks</source>
         <translation>Engines, Eröffnungsbuch und Chessbooks</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="188"/>
+        <location filename="../src/app/mainwindow.cpp" line="190"/>
         <source>Texts and window layout</source>
         <translation>Texte und Fensteranordnung</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="208"/>
+        <location filename="../src/app/mainwindow.cpp" line="210"/>
         <source>mbChess connects again as soon as the board answers.</source>
         <translation>mbChess verbindet sich wieder, sobald das Brett antwortet.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="244"/>
+        <location filename="../src/app/mainwindow.cpp" line="266"/>
         <source>&lt;p&gt;Your game may contain unsaved data: moves, variations or comments that are not saved in a PGN file yet. After quitting they cannot be saved any more.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ihre Partie könnte ungesicherte Daten enthalten: Züge, Varianten oder Kommentare, die noch nicht in einer PGN-Datei gespeichert sind. Nach dem Beenden lassen sie sich nicht mehr speichern.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="247"/>
+        <location filename="../src/app/mainwindow.cpp" line="269"/>
         <source>&lt;p&gt;The engine benchmark is still running (game %1 of %2). It is &lt;b&gt;cancelled&lt;/b&gt; now; the results are lost unless you save the games in the results window first.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Der Engine-Benchmark läuft noch (Partie %1 von %2). Er wird jetzt &lt;b&gt;abgebrochen&lt;/b&gt;; die Ergebnisse gehen verloren, wenn Sie die Partien nicht vorher im Ergebnisfenster speichern.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="251"/>
+        <location filename="../src/app/mainwindow.cpp" line="273"/>
         <source>&lt;p&gt;Quit mbChess anyway?&lt;/p&gt;</source>
         <translation>&lt;p&gt;mbChess trotzdem beenden?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="252"/>
+        <location filename="../src/app/mainwindow.cpp" line="274"/>
         <source>Quit mbChess</source>
         <translation>mbChess beenden</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="253"/>
-        <location filename="../src/app/mainwindow.cpp" line="2211"/>
+        <location filename="../src/app/mainwindow.cpp" line="275"/>
+        <location filename="../src/app/mainwindow.cpp" line="2267"/>
         <source>&amp;Save game...</source>
         <translation>Partie &amp;speichern...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="255"/>
-        <location filename="../src/app/mainwindow.cpp" line="2213"/>
+        <location filename="../src/app/mainwindow.cpp" line="277"/>
+        <location filename="../src/app/mainwindow.cpp" line="2269"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="382"/>
+        <location filename="../src/app/mainwindow.cpp" line="406"/>
         <source>Tutor: %1</source>
         <translation>Tutor: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="489"/>
-        <location filename="../src/app/mainwindow.cpp" line="3725"/>
+        <location filename="../src/app/mainwindow.cpp" line="513"/>
+        <location filename="../src/app/mainwindow.cpp" line="3781"/>
         <source>Engine analysis</source>
         <translation>Engine-Analyse</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="668"/>
+        <location filename="../src/app/mainwindow.cpp" line="698"/>
         <source>Benchmark cancelled.</source>
         <translation>Benchmark abgebrochen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="757"/>
-        <location filename="../src/app/mainwindow.cpp" line="1532"/>
-        <location filename="../src/app/mainwindow.cpp" line="1596"/>
-        <location filename="../src/app/mainwindow.cpp" line="1634"/>
-        <location filename="../src/app/mainwindow.cpp" line="2505"/>
-        <location filename="../src/app/mainwindow.cpp" line="2596"/>
-        <location filename="../src/app/mainwindow.cpp" line="2611"/>
-        <location filename="../src/app/mainwindow.cpp" line="2626"/>
-        <location filename="../src/app/mainwindow.cpp" line="2662"/>
-        <location filename="../src/app/mainwindow.cpp" line="2713"/>
-        <location filename="../src/app/mainwindow.cpp" line="2728"/>
+        <location filename="../src/app/mainwindow.cpp" line="787"/>
+        <location filename="../src/app/mainwindow.cpp" line="1569"/>
+        <location filename="../src/app/mainwindow.cpp" line="1652"/>
+        <location filename="../src/app/mainwindow.cpp" line="1690"/>
+        <location filename="../src/app/mainwindow.cpp" line="2561"/>
+        <location filename="../src/app/mainwindow.cpp" line="2652"/>
+        <location filename="../src/app/mainwindow.cpp" line="2667"/>
+        <location filename="../src/app/mainwindow.cpp" line="2682"/>
+        <location filename="../src/app/mainwindow.cpp" line="2718"/>
+        <location filename="../src/app/mainwindow.cpp" line="2769"/>
+        <location filename="../src/app/mainwindow.cpp" line="2784"/>
         <source>Not possible while the benchmark runs.</source>
         <translation>Nicht möglich, solange der Benchmark läuft.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="315"/>
-        <location filename="../src/app/mainwindow.cpp" line="760"/>
-        <location filename="../src/app/mainwindow.cpp" line="2067"/>
-        <location filename="../src/app/mainwindow.cpp" line="2148"/>
+        <location filename="../src/app/mainwindow.cpp" line="339"/>
+        <location filename="../src/app/mainwindow.cpp" line="790"/>
+        <location filename="../src/app/mainwindow.cpp" line="2123"/>
+        <location filename="../src/app/mainwindow.cpp" line="2204"/>
         <source>Opening another game ends this game.</source>
         <translation>Das Öffnen einer anderen Partie beendet diese Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="314"/>
+        <location filename="../src/app/mainwindow.cpp" line="239"/>
+        <source>Club server</source>
+        <translation>Vereinsserver</translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="245"/>
+        <source>Club data of other computers arrived.</source>
+        <translation>Vereinsdaten anderer Rechner sind eingetroffen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="338"/>
         <source>Open the converted games now?</source>
         <translation>Die umgewandelten Partien jetzt öffnen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1099"/>
+        <location filename="../src/app/mainwindow.cpp" line="1129"/>
         <source>Blindfold chess off: the pieces are shown again.</source>
         <translation>Blindschach aus: Die Figuren werden wieder gezeigt.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1105"/>
+        <location filename="../src/app/mainwindow.cpp" line="1135"/>
         <source>Blindfold chess: the pieces are hidden and moves are announced. Type your moves into the input field (e.g. Nf3).</source>
         <translation>Blindschach: Figuren ausgeblendet, Züge werden angesagt. Ihre Züge im Eingabefeld eingeben (z. B. Sf3).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1107"/>
+        <location filename="../src/app/mainwindow.cpp" line="1137"/>
         <source>Blindfold chess: the pieces are hidden. Type your moves into the input field (e.g. Nf3).</source>
         <translation>Blindschach: Die Figuren sind ausgeblendet. Geben Sie Ihre Züge im Eingabefeld ein (z. B. Sf3).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1124"/>
+        <location filename="../src/app/mainwindow.cpp" line="1154"/>
         <source>Move sounds are on (click to switch off)</source>
         <translation>Zuggeräusche sind an (Klick schaltet sie aus)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1125"/>
+        <location filename="../src/app/mainwindow.cpp" line="1155"/>
         <source>Move sounds are off (click to switch on)</source>
         <translation>Zuggeräusche sind aus (Klick schaltet sie ein)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1126"/>
+        <location filename="../src/app/mainwindow.cpp" line="1156"/>
         <source>Moves are announced (click to switch off)</source>
         <translation>Züge werden angesagt (Klick schaltet die Ansage aus)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1127"/>
+        <location filename="../src/app/mainwindow.cpp" line="1157"/>
         <source>Moves are not announced (click to switch on)</source>
         <translation>Züge werden nicht angesagt (Klick schaltet die Ansage ein)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1134"/>
+        <location filename="../src/app/mainwindow.cpp" line="1164"/>
         <source>&amp;Play</source>
         <translation>Sp&amp;ielen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1136"/>
+        <location filename="../src/app/mainwindow.cpp" line="1166"/>
         <source>&amp;Beginners</source>
         <translation>&amp;Einsteiger-Gegner</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1137"/>
+        <location filename="../src/app/mainwindow.cpp" line="1167"/>
         <source>Against the &amp;computer</source>
         <translation>Gegen den &amp;Computer</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1138"/>
+        <location filename="../src/app/mainwindow.cpp" line="1168"/>
         <source>Opponents with c&amp;haracter</source>
         <translation>Gegner mit C&amp;harakter</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1139"/>
+        <location filename="../src/app/mainwindow.cpp" line="1169"/>
         <source>B&amp;litz</source>
         <translation>B&amp;litzschach</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1141"/>
+        <location filename="../src/app/mainwindow.cpp" line="1171"/>
         <source>&amp;Engine against engine...</source>
         <translation>Engine &amp;gegen Engine …</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1145"/>
+        <location filename="../src/app/mainwindow.cpp" line="1175"/>
         <source>Replay alternative on a &amp;separate board...</source>
         <translation>Alternative auf eigenem &amp;Brett nachspielen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1146"/>
+        <location filename="../src/app/mainwindow.cpp" line="1176"/>
         <source>The variation at the current move (e.g. the better move of the game analysis) on a board of its own (Ctrl+Shift+R)</source>
         <translation>Die Variante am aktuellen Zug (z. B. den besseren Zug der Partie-Analyse) auf einem eigenen Brett nachspielen (Strg+Umschalt+R)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1148"/>
+        <location filename="../src/app/mainwindow.cpp" line="1178"/>
         <source>Game with &amp;tutor...</source>
         <translation>Partie mit &amp;Tutor...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1149"/>
+        <location filename="../src/app/mainwindow.cpp" line="1179"/>
         <source>T&amp;utor helps</source>
         <translation>Tutor &amp;hilft</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1150"/>
+        <location filename="../src/app/mainwindow.cpp" line="1180"/>
         <source>&amp;Rated game...</source>
         <translation>&amp;Wertungspartie...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1151"/>
+        <location filename="../src/app/mainwindow.cpp" line="1181"/>
         <source>C&amp;hallenge a player...</source>
         <translation>Spieler &amp;herausfordern...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1152"/>
+        <location filename="../src/app/mainwindow.cpp" line="1182"/>
         <source>A game, a rated game or a match between two players of this computer</source>
         <translation>Eine Partie, eine Wertungspartie oder ein Match zwischen zwei Spielern dieses Computers</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1153"/>
+        <location filename="../src/app/mainwindow.cpp" line="1183"/>
         <source>Matches and t&amp;ournaments...</source>
         <translation>Matches und T&amp;urniere...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1154"/>
+        <location filename="../src/app/mainwindow.cpp" line="1184"/>
         <source>&amp;Players and business card...</source>
         <translation>&amp;Spieler und Visitenkarte...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1155"/>
+        <location filename="../src/app/mainwindow.cpp" line="1185"/>
         <source>&amp;Ranking list of the players...</source>
         <translation>&amp;Rangliste der Spieler...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1156"/>
+        <location filename="../src/app/mainwindow.cpp" line="1186"/>
         <source>The players as a bar chart: mbChess rating, Elo/DWZ, points in club games and tournaments</source>
         <translation>Die Spieler als Balkengrafik: mbChess-Wertung, Elo/DWZ, Punkte in Vereinspartien und Turnieren</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1157"/>
+        <location filename="../src/app/mainwindow.cpp" line="1187"/>
         <source>Ran&amp;king list of the players...</source>
         <translation>R&amp;angliste der Spieler...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1159"/>
+        <location filename="../src/app/mainwindow.cpp" line="1189"/>
         <source>Player</source>
         <translation>Spieler</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1160"/>
+        <location filename="../src/app/mainwindow.cpp" line="1190"/>
         <source>Click to change the player (File &gt; Players and business card)</source>
         <translation>Klicken, um den Spieler zu wechseln (Datei &gt; Spieler und Visitenkarte)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1161"/>
+        <location filename="../src/app/mainwindow.cpp" line="1191"/>
+        <source>&amp;Club server and sync...</source>
+        <translation>&amp;Vereinsserver und Abgleich...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1192"/>
+        <source>Club</source>
+        <translation>Verein</translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1193"/>
         <source>In games against the computer the tutor looks at each of your moves and speaks up before a bad one is played</source>
         <translation>In Partien gegen den Computer schaut sich der Tutor jeden Ihrer Züge an und meldet sich, bevor ein schlechter gespielt wird</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1163"/>
+        <location filename="../src/app/mainwindow.cpp" line="1195"/>
         <source>Tutor speaks &amp;up at</source>
         <translation>Tutor meldet sich &amp;bei</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1164"/>
+        <location filename="../src/app/mainwindow.cpp" line="1196"/>
         <source>&amp;Inaccuracies</source>
         <translation>&amp;Ungenauigkeiten</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1165"/>
+        <location filename="../src/app/mainwindow.cpp" line="1197"/>
         <source>&amp;Mistakes</source>
         <translation>&amp;Fehlern</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1166"/>
+        <location filename="../src/app/mainwindow.cpp" line="1198"/>
         <source>&amp;Blunders only</source>
         <translation>nur &amp;groben Fehlern</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1169"/>
+        <location filename="../src/app/mainwindow.cpp" line="1201"/>
         <source>&amp;Open game (PGN, ChessBase)...</source>
         <translation>Partie ö&amp;ffnen (PGN, ChessBase)...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1170"/>
+        <location filename="../src/app/mainwindow.cpp" line="1202"/>
         <source>C&amp;hessBase</source>
         <translation>C&amp;hessBase</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1171"/>
+        <location filename="../src/app/mainwindow.cpp" line="1203"/>
         <source>Data&amp;base</source>
         <translation>&amp;Datenbank</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1174"/>
+        <location filename="../src/app/mainwindow.cpp" line="1206"/>
         <source>Convert a ChessBase &amp;book (.ctg) to PolyGlot...</source>
         <translation>ChessBase-&amp;Buch (.ctg) in PolyGlot umwandeln...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1175"/>
+        <location filename="../src/app/mainwindow.cpp" line="1207"/>
         <source>Convert a ChessBase &amp;database (.cbh) to PGN...</source>
         <translation>ChessBase-&amp;Datenbank (.cbh) in PGN umwandeln...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1179"/>
+        <location filename="../src/app/mainwindow.cpp" line="1211"/>
         <source>&amp;Diagram and PDF</source>
         <translation>Dia&amp;gramm und PDF</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1180"/>
+        <location filename="../src/app/mainwindow.cpp" line="1212"/>
         <source>&amp;Copy diagram as picture</source>
         <translation>Diagramm als Bild &amp;kopieren</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1181"/>
+        <location filename="../src/app/mainwindow.cpp" line="1213"/>
         <source>&amp;Save diagram as picture...</source>
         <translation>Diagramm als Bild &amp;speichern...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1182"/>
+        <location filename="../src/app/mainwindow.cpp" line="1214"/>
         <source>Export the game as &amp;PDF...</source>
         <translation>Partie als &amp;PDF exportieren...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1184"/>
+        <location filename="../src/app/mainwindow.cpp" line="1216"/>
         <source>&amp;Benchmarks</source>
         <translation>&amp;Benchmarks</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1186"/>
+        <location filename="../src/app/mainwindow.cpp" line="1218"/>
         <source>&amp;Cancel benchmark</source>
         <translation>Benchmark a&amp;bbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1187"/>
+        <location filename="../src/app/mainwindow.cpp" line="1219"/>
         <source>Show &amp;results</source>
         <translation>&amp;Ergebnisse anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1188"/>
+        <location filename="../src/app/mainwindow.cpp" line="1220"/>
         <source>&amp;Follow the games on the board</source>
         <translation>Partien auf dem Brett &amp;verfolgen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1189"/>
+        <location filename="../src/app/mainwindow.cpp" line="1221"/>
         <source>Benchmark:</source>
         <translation>Benchmark:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1190"/>
+        <location filename="../src/app/mainwindow.cpp" line="1222"/>
         <source>Status:</source>
         <translation>Status:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1193"/>
+        <location filename="../src/app/mainwindow.cpp" line="1225"/>
         <source>Chessbook:</source>
         <translation>Chessbook:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1194"/>
+        <location filename="../src/app/mainwindow.cpp" line="1226"/>
         <source>Opening:</source>
         <translation>Eröffnung:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1195"/>
+        <location filename="../src/app/mainwindow.cpp" line="1227"/>
         <source>DGT:</source>
         <translation>DGT:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1202"/>
+        <location filename="../src/app/mainwindow.cpp" line="1235"/>
         <source>Cancel the benchmark</source>
         <translation>Benchmark abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1205"/>
+        <location filename="../src/app/mainwindow.cpp" line="1238"/>
         <source>&amp;Training</source>
         <translation>&amp;Training</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1206"/>
+        <location filename="../src/app/mainwindow.cpp" line="1239"/>
         <source>Find the &amp;mate</source>
         <translation>&amp;Matt finden</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1207"/>
+        <location filename="../src/app/mainwindow.cpp" line="1240"/>
         <source>&amp;Endgames</source>
         <translation>&amp;Endspiele</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1208"/>
+        <location filename="../src/app/mainwindow.cpp" line="1241"/>
         <source>&amp;Tactics</source>
         <translation>&amp;Taktik</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1209"/>
+        <location filename="../src/app/mainwindow.cpp" line="1242"/>
         <source>&amp;Openings</source>
         <translation>Er&amp;öffnungen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1210"/>
+        <location filename="../src/app/mainwindow.cpp" line="1243"/>
         <source>Master &amp;games...</source>
         <translation>&amp;Partien von Meistern...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1211"/>
+        <location filename="../src/app/mainwindow.cpp" line="1244"/>
         <source>&amp;Chess school...</source>
         <translation>&amp;Schachschule...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1212"/>
+        <location filename="../src/app/mainwindow.cpp" line="1245"/>
         <source>&amp;Hold out</source>
         <translation>&amp;Durchhalten</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1213"/>
+        <location filename="../src/app/mainwindow.cpp" line="1246"/>
         <source>&amp;Board and memory</source>
         <translation>&amp;Brett und Gedächtnis</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1214"/>
-        <location filename="../src/app/mainwindow.cpp" line="2599"/>
-        <location filename="../src/app/mainwindow.cpp" line="2614"/>
-        <location filename="../src/app/mainwindow.cpp" line="2629"/>
-        <location filename="../src/app/mainwindow.cpp" line="2641"/>
-        <location filename="../src/app/mainwindow.cpp" line="2665"/>
-        <location filename="../src/app/mainwindow.cpp" line="2716"/>
-        <location filename="../src/app/mainwindow.cpp" line="2731"/>
-        <location filename="../src/app/mainwindow.cpp" line="2744"/>
+        <location filename="../src/app/mainwindow.cpp" line="1247"/>
+        <location filename="../src/app/mainwindow.cpp" line="2655"/>
+        <location filename="../src/app/mainwindow.cpp" line="2670"/>
+        <location filename="../src/app/mainwindow.cpp" line="2685"/>
+        <location filename="../src/app/mainwindow.cpp" line="2697"/>
+        <location filename="../src/app/mainwindow.cpp" line="2721"/>
+        <location filename="../src/app/mainwindow.cpp" line="2772"/>
+        <location filename="../src/app/mainwindow.cpp" line="2787"/>
+        <location filename="../src/app/mainwindow.cpp" line="2800"/>
         <source>Training</source>
         <translation>Training</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1215"/>
+        <location filename="../src/app/mainwindow.cpp" line="1248"/>
         <source>Explanation</source>
         <translation>Erklärung</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1218"/>
+        <location filename="../src/app/mainwindow.cpp" line="1251"/>
         <source>Online</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1219"/>
+        <location filename="../src/app/mainwindow.cpp" line="1252"/>
         <source>Camera</source>
         <translation>Kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1222"/>
+        <location filename="../src/app/mainwindow.cpp" line="1255"/>
         <source>&amp;Engines</source>
         <translation>&amp;Engines</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1225"/>
+        <location filename="../src/app/mainwindow.cpp" line="1258"/>
         <source>Engine &amp;analysis</source>
         <translation>Engine-&amp;Analyse</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1226"/>
+        <location filename="../src/app/mainwindow.cpp" line="1259"/>
         <source>Engine analysis: an engine searches the position on the board (Alt+F2)</source>
         <translation>Engine-Analyse: eine Engine untersucht die Stellung auf dem Brett (Alt+F2)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1227"/>
+        <location filename="../src/app/mainwindow.cpp" line="1260"/>
         <source>Analysis en&amp;gine</source>
         <translation>Analyse-En&amp;gine</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1228"/>
+        <location filename="../src/app/mainwindow.cpp" line="1261"/>
         <source>Analysis &amp;lines</source>
         <translation>Analyse-&amp;Zeilen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1229"/>
+        <location filename="../src/app/mainwindow.cpp" line="1262"/>
         <source>Mate &amp;search...</source>
         <translation>Matt&amp;suche...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1230"/>
+        <location filename="../src/app/mainwindow.cpp" line="1263"/>
         <source>Mate search: an engine looks for a mate in the position on the board (Ctrl+M)</source>
         <translation>Mattsuche: eine Engine sucht ein Matt in der Stellung auf dem Brett (Strg+M)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1231"/>
+        <location filename="../src/app/mainwindow.cpp" line="1264"/>
         <source>Set &amp;up position...</source>
         <translation>Stellung auf&amp;bauen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1232"/>
+        <location filename="../src/app/mainwindow.cpp" line="1265"/>
         <source>Set up a position with the board editor (Ctrl+E)</source>
         <translation>Eine Stellung mit dem Brett-Editor aufbauen (Strg+E)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1239"/>
+        <location filename="../src/app/mainwindow.cpp" line="1272"/>
         <source>&amp;Blindfold chess (hide the pieces)</source>
         <translation>B&amp;lindschach (Figuren ausblenden)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1240"/>
+        <location filename="../src/app/mainwindow.cpp" line="1273"/>
         <source>The pieces are not shown. Enter your moves in the input field below the move list (e.g. Nf3 or g1f3) or click the squares; moves are announced.</source>
         <translation>Die Figuren werden nicht gezeigt. Geben Sie Ihre Züge im Eingabefeld unter der Notation ein (z. B. Sf3 oder g1f3) oder klicken Sie die Felder an; die Züge werden angesagt.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1243"/>
+        <location filename="../src/app/mainwindow.cpp" line="1276"/>
         <source>Go to the &amp;start</source>
         <translation>Zum &amp;Anfang</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1244"/>
+        <location filename="../src/app/mainwindow.cpp" line="1277"/>
         <source>Move &amp;back</source>
         <translation>Einen Zug &amp;zurück</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1245"/>
+        <location filename="../src/app/mainwindow.cpp" line="1278"/>
         <source>Move &amp;forward</source>
         <translation>Einen Zug &amp;vor</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1246"/>
+        <location filename="../src/app/mainwindow.cpp" line="1279"/>
         <source>Go to the &amp;end</source>
         <translation>Zum &amp;Ende</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1247"/>
+        <location filename="../src/app/mainwindow.cpp" line="1280"/>
         <source>&amp;View</source>
         <translation>&amp;Ansicht</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1248"/>
+        <location filename="../src/app/mainwindow.cpp" line="1281"/>
         <source>Clock</source>
         <translation>Uhr</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1250"/>
+        <location filename="../src/app/mainwindow.cpp" line="1283"/>
         <source>Notation</source>
         <translation>Notation</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1251"/>
+        <location filename="../src/app/mainwindow.cpp" line="1284"/>
         <source>Evaluation</source>
         <translation>Bewertung</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1252"/>
+        <location filename="../src/app/mainwindow.cpp" line="1285"/>
         <source>Games</source>
         <translation>Partien</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1253"/>
+        <location filename="../src/app/mainwindow.cpp" line="1286"/>
         <source>Opening tree</source>
         <translation>Eröffnungsbaum</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1254"/>
+        <location filename="../src/app/mainwindow.cpp" line="1287"/>
         <source>P&amp;revious game</source>
         <translation>&amp;Vorherige Partie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1255"/>
+        <location filename="../src/app/mainwindow.cpp" line="1288"/>
         <source>Ne&amp;xt game</source>
         <translation>&amp;Nächste Partie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1256"/>
+        <location filename="../src/app/mainwindow.cpp" line="1289"/>
         <source>&amp;Reset window layout</source>
         <translation>Fensteranordnung &amp;zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1258"/>
+        <location filename="../src/app/mainwindow.cpp" line="1291"/>
         <source>Show the &amp;start screen</source>
         <translation>Start&amp;bildschirm anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1259"/>
+        <location filename="../src/app/mainwindow.cpp" line="1292"/>
         <source>The start screen with the progress of loading, when mbChess starts</source>
         <translation>Der Startbildschirm mit dem Ladefortschritt beim Start von mbChess</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1262"/>
+        <location filename="../src/app/mainwindow.cpp" line="1295"/>
         <source>Dark design</source>
         <translation>Dunkles Design</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1264"/>
+        <location filename="../src/app/mainwindow.cpp" line="1297"/>
         <source>Toolbar</source>
         <translation>Werkzeugleiste</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1266"/>
+        <location filename="../src/app/mainwindow.cpp" line="1299"/>
         <source>Menu</source>
         <translation>Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1270"/>
+        <location filename="../src/app/mainwindow.cpp" line="1303"/>
         <source>&amp;Manual</source>
         <translation>&amp;Handbuch</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1271"/>
+        <location filename="../src/app/mainwindow.cpp" line="1304"/>
         <source>Check for &amp;updates...</source>
         <translation>Nach &amp;Updates suchen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1272"/>
+        <location filename="../src/app/mainwindow.cpp" line="1305"/>
         <source>Check for updates at &amp;start</source>
         <translation>Beim &amp;Start nach Updates suchen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1347"/>
-        <location filename="../src/app/mainwindow.cpp" line="1350"/>
-        <location filename="../src/app/mainwindow.cpp" line="1399"/>
-        <location filename="../src/app/mainwindow.cpp" line="1408"/>
+        <location filename="../src/app/mainwindow.cpp" line="1384"/>
+        <location filename="../src/app/mainwindow.cpp" line="1387"/>
+        <location filename="../src/app/mainwindow.cpp" line="1436"/>
+        <location filename="../src/app/mainwindow.cpp" line="1445"/>
         <source>New game</source>
         <translation>Neue Partie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1350"/>
-        <location filename="../src/app/mainwindow.cpp" line="1399"/>
-        <location filename="../src/app/mainwindow.cpp" line="1408"/>
-        <location filename="../src/app/mainwindow.cpp" line="1538"/>
-        <location filename="../src/app/mainwindow.cpp" line="1644"/>
+        <location filename="../src/app/mainwindow.cpp" line="1387"/>
+        <location filename="../src/app/mainwindow.cpp" line="1436"/>
+        <location filename="../src/app/mainwindow.cpp" line="1445"/>
+        <location filename="../src/app/mainwindow.cpp" line="1575"/>
+        <location filename="../src/app/mainwindow.cpp" line="1700"/>
         <source>A new game ends this game.</source>
         <translation>Eine neue Partie beendet diese Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1354"/>
+        <location filename="../src/app/mainwindow.cpp" line="1391"/>
         <source>New game against &quot;%1&quot;.</source>
         <translation>Neue Partie gegen „%1“.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1362"/>
+        <location filename="../src/app/mainwindow.cpp" line="1399"/>
         <source>Against the computer</source>
         <translation>Gegen den Computer</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1362"/>
+        <location filename="../src/app/mainwindow.cpp" line="1399"/>
         <source>Two players at one board</source>
         <translation>Zwei Spieler an einem Brett</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1365"/>
-        <location filename="../src/app/mainwindow.cpp" line="1401"/>
+        <location filename="../src/app/mainwindow.cpp" line="1402"/>
+        <location filename="../src/app/mainwindow.cpp" line="1438"/>
         <source>Blitz %1+%2</source>
         <translation>Blitz %1+%2</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1373"/>
+        <location filename="../src/app/mainwindow.cpp" line="1410"/>
         <source>Other time control...</source>
         <translation>Andere Bedenkzeit...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1386"/>
+        <location filename="../src/app/mainwindow.cpp" line="1423"/>
         <source>Blitz</source>
         <translation>Blitzschach</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1386"/>
+        <location filename="../src/app/mainwindow.cpp" line="1423"/>
         <source>No engine found. Choose one under Play &gt; New game.</source>
         <translation>Keine Engine gefunden. Wählen Sie eine unter Spielen &gt; Neue Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1403"/>
+        <location filename="../src/app/mainwindow.cpp" line="1440"/>
         <source>Blitz game %1, good luck!</source>
         <translation>Blitzpartie %1, viel Erfolg!</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1464"/>
+        <location filename="../src/app/mainwindow.cpp" line="1501"/>
         <source>You left the repertoire &quot;%1&quot;; the position is noted for practice (Training &gt; Openings).</source>
         <translation>Sie haben das Repertoire „%1“ verlassen; die Stellung ist zum Üben vorgemerkt (Training &gt; Eröffnungen).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1537"/>
-        <location filename="../src/app/mainwindow.cpp" line="1538"/>
-        <location filename="../src/app/mainwindow.cpp" line="1734"/>
+        <location filename="../src/app/mainwindow.cpp" line="1574"/>
+        <location filename="../src/app/mainwindow.cpp" line="1575"/>
+        <location filename="../src/app/mainwindow.cpp" line="1790"/>
         <source>Rated game</source>
         <translation>Wertungspartie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1548"/>
+        <location filename="../src/app/mainwindow.cpp" line="1585"/>
         <source>Rated game against %1.</source>
         <translation>Wertungspartie gegen %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1567"/>
+        <location filename="../src/app/mainwindow.cpp" line="1604"/>
         <source>Players and business card</source>
         <translation>Spieler und Visitenkarte</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1568"/>
+        <location filename="../src/app/mainwindow.cpp" line="1605"/>
         <source>The player can be changed when the running rated game is over. The changes of the cards are stored.</source>
         <translation>Der Spieler kann gewechselt werden, wenn die laufende Wertungspartie vorbei ist. Die Änderungen an den Visitenkarten sind gespeichert.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1600"/>
+        <location filename="../src/app/mainwindow.cpp" line="1626"/>
+        <source>Click for File &gt; Club server and sync</source>
+        <translation>Klicken für Datei &gt; Vereinsserver und Abgleich</translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1656"/>
         <source>Challenge a player</source>
         <translation>Spieler herausfordern</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1601"/>
+        <location filename="../src/app/mainwindow.cpp" line="1657"/>
         <source>A challenge needs a second player. Add players now?</source>
         <translation>Für eine Herausforderung braucht es einen zweiten Spieler. Jetzt Spieler anlegen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1671"/>
+        <location filename="../src/app/mainwindow.cpp" line="1727"/>
         <source>%1: %2 (White) against %3 (Black).</source>
         <translation>%1: %2 (Weiß) gegen %3 (Schwarz).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1691"/>
+        <location filename="../src/app/mainwindow.cpp" line="1747"/>
         <source>&lt;p&gt;&lt;b&gt;%1 – %2: %3&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;%1 – %2: %3&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1694"/>
+        <location filename="../src/app/mainwindow.cpp" line="1750"/>
         <source>&lt;p&gt;mbChess ratings: %1 %2 → %3, %4 %5 → %6&lt;/p&gt;</source>
         <translation>&lt;p&gt;mbChess-Wertungszahlen: %1 %2 → %3, %4 %5 → %6&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1705"/>
+        <location filename="../src/app/mainwindow.cpp" line="1761"/>
         <source>%1. %2: %3</source>
         <translation>%1. %2: %3</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1706"/>
+        <location filename="../src/app/mainwindow.cpp" line="1762"/>
         <source>&lt;p&gt;%1 (%2):&lt;br&gt;%3&lt;/p&gt;</source>
         <translation>&lt;p&gt;%1 (%2):&lt;br&gt;%3&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1714"/>
+        <location filename="../src/app/mainwindow.cpp" line="1770"/>
         <source>&lt;p&gt;Next game: %1 – %2&lt;/p&gt;</source>
         <translation>&lt;p&gt;Nächste Partie: %1 – %2&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1718"/>
+        <location filename="../src/app/mainwindow.cpp" line="1774"/>
         <source>Matches and tournaments</source>
         <translation>Matches und Turniere</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1719"/>
+        <location filename="../src/app/mainwindow.cpp" line="1775"/>
         <source>&amp;Next game</source>
         <translation>&amp;Nächste Partie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1720"/>
+        <location filename="../src/app/mainwindow.cpp" line="1776"/>
         <source>&amp;Table...</source>
         <translation>&amp;Tabelle...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1748"/>
+        <location filename="../src/app/mainwindow.cpp" line="1804"/>
         <source>The tutor looks at your move ...</source>
         <translation>Der Tutor schaut sich deinen Zug an ...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1794"/>
+        <location filename="../src/app/mainwindow.cpp" line="1850"/>
         <source>Think again: it is still your move.</source>
         <translation>Denk noch einmal nach: Du bist weiter am Zug.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1846"/>
+        <location filename="../src/app/mainwindow.cpp" line="1902"/>
         <source>Comment</source>
         <translation>Kommentar</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1846"/>
+        <location filename="../src/app/mainwindow.cpp" line="1902"/>
         <source>Comment after %1:</source>
         <translation>Kommentar nach %1:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2023"/>
+        <location filename="../src/app/mainwindow.cpp" line="2079"/>
         <source>Classic (cburnett)</source>
         <translation>Klassisch (cburnett)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2025"/>
+        <location filename="../src/app/mainwindow.cpp" line="2081"/>
         <source>Crystal</source>
         <translation>Kristall</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2025"/>
+        <location filename="../src/app/mainwindow.cpp" line="2081"/>
         <source>AmiChess</source>
         <translation>AmiChess</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2026"/>
+        <location filename="../src/app/mainwindow.cpp" line="2082"/>
         <source>Fire</source>
         <translation>Feuer</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2026"/>
+        <location filename="../src/app/mainwindow.cpp" line="2082"/>
         <source>Ice</source>
         <translation>Eis</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2027"/>
+        <location filename="../src/app/mainwindow.cpp" line="2083"/>
         <source>Marble, brown</source>
         <translation>Marmor, braun</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2027"/>
+        <location filename="../src/app/mainwindow.cpp" line="2083"/>
         <source>Marble, grey</source>
         <translation>Marmor, grau</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2028"/>
+        <location filename="../src/app/mainwindow.cpp" line="2084"/>
         <source>Metal</source>
         <translation>Metall</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2028"/>
+        <location filename="../src/app/mainwindow.cpp" line="2084"/>
         <source>Plasma</source>
         <translation>Plasma</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2029"/>
+        <location filename="../src/app/mainwindow.cpp" line="2085"/>
         <source>Redwood</source>
         <translation>Rotholz</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2029"/>
+        <location filename="../src/app/mainwindow.cpp" line="2085"/>
         <source>Water</source>
         <translation>Wasser</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2030"/>
+        <location filename="../src/app/mainwindow.cpp" line="2086"/>
         <source>Wood, light</source>
         <translation>Holz, hell</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2030"/>
+        <location filename="../src/app/mainwindow.cpp" line="2086"/>
         <source>Wood, parquet</source>
         <translation>Holz, Parkett</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2040"/>
+        <location filename="../src/app/mainwindow.cpp" line="2096"/>
         <source>Board &amp;style</source>
         <translation>Brett&amp;optik</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2041"/>
+        <location filename="../src/app/mainwindow.cpp" line="2097"/>
         <source>&amp;Pieces</source>
         <translation>&amp;Figuren</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2042"/>
+        <location filename="../src/app/mainwindow.cpp" line="2098"/>
         <source>Move &amp;sounds</source>
         <translation>Zug&amp;geräusche</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2043"/>
+        <location filename="../src/app/mainwindow.cpp" line="2099"/>
         <source>&amp;Announce moves</source>
         <translation>Züge &amp;ansagen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2044"/>
+        <location filename="../src/app/mainwindow.cpp" line="2100"/>
         <source>&amp;Voice</source>
         <translation>&amp;Stimme</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2045"/>
+        <location filename="../src/app/mainwindow.cpp" line="2101"/>
         <source>Use the &amp;DGT board</source>
         <translation>DGT-Brett &amp;verwenden</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2046"/>
+        <location filename="../src/app/mainwindow.cpp" line="2102"/>
         <source>Take the position from the DG&amp;T board...</source>
         <translation>Stellung vom DG&amp;T-Brett übernehmen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2047"/>
+        <location filename="../src/app/mainwindow.cpp" line="2103"/>
         <source>DGT boa&amp;rd settings...</source>
         <translation>DGT-B&amp;rett einstellen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2050"/>
+        <location filename="../src/app/mainwindow.cpp" line="2106"/>
         <source>Automatic (program language)</source>
         <translation>Automatisch (Programmsprache)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2050"/>
+        <location filename="../src/app/mainwindow.cpp" line="2106"/>
         <source>German (Thorsten)</source>
         <translation>Deutsch (Thorsten)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2051"/>
+        <location filename="../src/app/mainwindow.cpp" line="2107"/>
         <source>English (LibriTTS)</source>
         <translation>Englisch (LibriTTS)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2051"/>
+        <location filename="../src/app/mainwindow.cpp" line="2107"/>
         <source>English (AmiChess original)</source>
         <translation>Englisch (AmiChess-Original)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="314"/>
-        <location filename="../src/app/mainwindow.cpp" line="315"/>
-        <location filename="../src/app/mainwindow.cpp" line="752"/>
-        <location filename="../src/app/mainwindow.cpp" line="760"/>
-        <location filename="../src/app/mainwindow.cpp" line="2067"/>
-        <location filename="../src/app/mainwindow.cpp" line="2070"/>
-        <location filename="../src/app/mainwindow.cpp" line="2084"/>
-        <location filename="../src/app/mainwindow.cpp" line="2104"/>
+        <location filename="../src/app/mainwindow.cpp" line="338"/>
+        <location filename="../src/app/mainwindow.cpp" line="339"/>
+        <location filename="../src/app/mainwindow.cpp" line="782"/>
+        <location filename="../src/app/mainwindow.cpp" line="790"/>
+        <location filename="../src/app/mainwindow.cpp" line="2123"/>
         <location filename="../src/app/mainwindow.cpp" line="2126"/>
-        <location filename="../src/app/mainwindow.cpp" line="2142"/>
-        <location filename="../src/app/mainwindow.cpp" line="2148"/>
+        <location filename="../src/app/mainwindow.cpp" line="2140"/>
+        <location filename="../src/app/mainwindow.cpp" line="2160"/>
+        <location filename="../src/app/mainwindow.cpp" line="2182"/>
+        <location filename="../src/app/mainwindow.cpp" line="2198"/>
+        <location filename="../src/app/mainwindow.cpp" line="2204"/>
         <source>Open game</source>
         <translation>Partie öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="752"/>
-        <location filename="../src/app/mainwindow.cpp" line="2084"/>
+        <location filename="../src/app/mainwindow.cpp" line="782"/>
+        <location filename="../src/app/mainwindow.cpp" line="2140"/>
         <source>The file could not be opened:
 %1</source>
         <translation>Die Datei konnte nicht geöffnet werden:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="206"/>
-        <location filename="../src/app/mainwindow.cpp" line="2940"/>
+        <location filename="../src/app/mainwindow.cpp" line="208"/>
+        <location filename="../src/app/mainwindow.cpp" line="2996"/>
         <source>not connected</source>
         <translation>nicht verbunden</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="213"/>
+        <location filename="../src/app/mainwindow.cpp" line="215"/>
         <source>checking %1 ...</source>
         <translation>prüfe %1 ...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="669"/>
+        <location filename="../src/app/mainwindow.cpp" line="699"/>
         <source>Benchmark finished: the results are in File &gt; Benchmarks &gt; Show results.</source>
         <translation>Benchmark beendet: Die Ergebnisse stehen unter Datei &gt; Benchmarks &gt; Ergebnisse anzeigen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1192"/>
-        <location filename="../src/app/mainwindow.cpp" line="3045"/>
+        <location filename="../src/app/mainwindow.cpp" line="1224"/>
+        <location filename="../src/app/mainwindow.cpp" line="3101"/>
         <source>Ready</source>
         <translation>Bereit</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1223"/>
+        <location filename="../src/app/mainwindow.cpp" line="1256"/>
         <source>Manage e&amp;ngines...</source>
         <translation>Engines &amp;verwalten...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1224"/>
+        <location filename="../src/app/mainwindow.cpp" line="1257"/>
         <source>&amp;Endgame tablebases...</source>
         <translation>&amp;Endspiel-Datenbanken...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2072"/>
+        <location filename="../src/app/mainwindow.cpp" line="2128"/>
         <source>Games (*.pgn *.cbh);;PGN files (*.pgn);;ChessBase databases (*.cbh);;All files (*)</source>
         <translation>Partien (*.pgn *.cbh);;PGN-Dateien (*.pgn);;ChessBase-Datenbanken (*.cbh);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2104"/>
+        <location filename="../src/app/mainwindow.cpp" line="2160"/>
         <source>The file contains no games.</source>
         <translation>Die Datei enthält keine Partien.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2139"/>
+        <location filename="../src/app/mainwindow.cpp" line="2195"/>
         <source>Loaded &quot;%1&quot;.</source>
         <translation>„%1“ geladen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2142"/>
+        <location filename="../src/app/mainwindow.cpp" line="2198"/>
         <source>Some moves could not be read:
 %1</source>
         <translation>Einige Züge konnten nicht gelesen werden:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2167"/>
-        <location filename="../src/app/mainwindow.cpp" line="2177"/>
+        <location filename="../src/app/mainwindow.cpp" line="2223"/>
+        <location filename="../src/app/mainwindow.cpp" line="2233"/>
         <source>Save game</source>
         <translation>Partie speichern</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2168"/>
+        <location filename="../src/app/mainwindow.cpp" line="2224"/>
         <source>PGN files (*.pgn)</source>
         <translation>PGN-Dateien (*.pgn)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2177"/>
+        <location filename="../src/app/mainwindow.cpp" line="2233"/>
         <source>The game could not be saved:
 %1</source>
         <translation>Die Partie konnte nicht gespeichert werden:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2181"/>
+        <location filename="../src/app/mainwindow.cpp" line="2237"/>
         <source>Game saved to &quot;%1&quot;.</source>
         <translation>Partie in „%1“ gespeichert.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2205"/>
+        <location filename="../src/app/mainwindow.cpp" line="2261"/>
         <source>&lt;p&gt;It is a rated game: it then counts as lost.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Es ist eine Wertungspartie: Sie zählt dann als verloren.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2212"/>
+        <location filename="../src/app/mainwindow.cpp" line="2268"/>
         <source>&amp;Continue</source>
         <translation>&amp;Fortfahren</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2212"/>
+        <location filename="../src/app/mainwindow.cpp" line="2268"/>
         <source>&amp;Discard</source>
         <translation>&amp;Verwerfen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2213"/>
+        <location filename="../src/app/mainwindow.cpp" line="2269"/>
         <source>&amp;Back to the game</source>
         <translation>&amp;Zurück zur Partie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2239"/>
-        <location filename="../src/app/mainwindow.cpp" line="3122"/>
+        <location filename="../src/app/mainwindow.cpp" line="2295"/>
+        <location filename="../src/app/mainwindow.cpp" line="3178"/>
         <source>Set up position</source>
         <translation>Stellung aufbauen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2240"/>
+        <location filename="../src/app/mainwindow.cpp" line="2296"/>
         <source>If you apply a new position in the board editor, the game is ended. With &quot;Discard&quot; it goes on.</source>
         <translation>Wenn Sie im Brett-Editor eine neue Stellung übernehmen, wird die Partie beendet. Mit „Verwerfen“ geht sie weiter.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2248"/>
+        <location filename="../src/app/mainwindow.cpp" line="2304"/>
         <source>Position set up. Play it with Play &gt; New game, or look for a mate with Training &gt; Mate search.</source>
         <translation>Stellung aufgebaut. Spielen mit Spielen &gt; Neue Partie, Matt suchen mit Training &gt; Mattsuche.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2254"/>
+        <location filename="../src/app/mainwindow.cpp" line="2310"/>
         <source>Mate search</source>
         <translation>Mattsuche</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2255"/>
+        <location filename="../src/app/mainwindow.cpp" line="2311"/>
         <source>Help from an engine ends the game: the board becomes an analysis board.</source>
         <translation>Hilfe von einer Engine beendet die Partie: das Brett wird zum Analysebrett.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2280"/>
+        <location filename="../src/app/mainwindow.cpp" line="2336"/>
         <source>The solution was added to the game (step through it with the right arrow key).</source>
         <translation>Die Lösung wurde in die Partie eingefügt (mit der Pfeiltaste nach rechts durchgehen).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2296"/>
-        <location filename="../src/app/mainwindow.cpp" line="2370"/>
+        <location filename="../src/app/mainwindow.cpp" line="2352"/>
+        <location filename="../src/app/mainwindow.cpp" line="2426"/>
         <source>&amp;Reset progress...</source>
         <translation>Fortschritt &amp;zurücksetzen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2297"/>
+        <location filename="../src/app/mainwindow.cpp" line="2353"/>
         <source>Find the mate</source>
         <translation>Matt finden</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2298"/>
+        <location filename="../src/app/mainwindow.cpp" line="2354"/>
         <source>Mark all puzzles as unsolved and start again with the easiest ones?</source>
         <translation>Alle Aufgaben als ungelöst markieren und wieder mit den leichtesten beginnen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2340"/>
+        <location filename="../src/app/mainwindow.cpp" line="2396"/>
         <source>&amp;Reset results...</source>
         <translation>Ergebnisse &amp;zurücksetzen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2341"/>
+        <location filename="../src/app/mainwindow.cpp" line="2397"/>
         <source>Board and memory</source>
         <translation>Brett und Gedächtnis</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2341"/>
+        <location filename="../src/app/mainwindow.cpp" line="2397"/>
         <source>Forget all best times and results?</source>
         <translation>Alle Bestzeiten und Ergebnisse vergessen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2371"/>
+        <location filename="../src/app/mainwindow.cpp" line="2427"/>
         <source>Tactics</source>
         <translation>Taktik</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2372"/>
+        <location filename="../src/app/mainwindow.cpp" line="2428"/>
         <source>Mark all tactics puzzles as unsolved and start again with the easiest ones?</source>
         <translation>Alle Taktikaufgaben als ungelöst markieren und wieder mit den leichtesten beginnen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2381"/>
+        <location filename="../src/app/mainwindow.cpp" line="2437"/>
         <source>Repertoire</source>
         <translation>Repertoire</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2432"/>
+        <location filename="../src/app/mainwindow.cpp" line="2488"/>
         <source>Own repertoires (folder)...</source>
         <translation>Eigene Repertoires (Ordner)...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2425"/>
-        <location filename="../src/app/mainwindow.cpp" line="2436"/>
-        <location filename="../src/app/mainwindow.cpp" line="2511"/>
-        <location filename="../src/app/mainwindow.cpp" line="2521"/>
+        <location filename="../src/app/mainwindow.cpp" line="2481"/>
+        <location filename="../src/app/mainwindow.cpp" line="2492"/>
+        <location filename="../src/app/mainwindow.cpp" line="2567"/>
+        <location filename="../src/app/mainwindow.cpp" line="2577"/>
         <source>Openings</source>
         <translation>Eröffnungen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1142"/>
+        <location filename="../src/app/mainwindow.cpp" line="1172"/>
         <source>Engine &amp;tournament...</source>
         <translation>Engine-&amp;Turnier...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1143"/>
+        <location filename="../src/app/mainwindow.cpp" line="1173"/>
         <source>Chess&amp;960 (Fischer random)...</source>
         <translation>Schach&amp;960 (Fischer-Random)...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1144"/>
+        <location filename="../src/app/mainwindow.cpp" line="1174"/>
         <source>Analyse &amp;game...</source>
         <translation>&amp;Partie analysieren...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1185"/>
+        <location filename="../src/app/mainwindow.cpp" line="1217"/>
         <source>&amp;Engine benchmark...</source>
         <translation>&amp;Engine-Benchmark...</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2308"/>
+        <location filename="../src/app/mainwindow.cpp" line="2364"/>
         <source>Your puzzle rating: %1 (%n puzzle(s))</source>
         <translation>
             <numerusform>Ihre Aufgaben-Wertung: %1 (%n Aufgabe)</numerusform>
@@ -4888,37 +5136,37 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2310"/>
+        <location filename="../src/app/mainwindow.cpp" line="2366"/>
         <source>Your puzzle rating: %1 (start value)</source>
         <translation>Ihre Aufgaben-Wertung: %1 (Startwert)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2312"/>
+        <location filename="../src/app/mainwindow.cpp" line="2368"/>
         <source>Puzzles &amp;matching my rating</source>
         <translation>Aufgaben passend zu meiner &amp;Wertung</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2315"/>
+        <location filename="../src/app/mainwindow.cpp" line="2371"/>
         <source>On: the next puzzle is about as hard as your rating. Off: the puzzles come in order of difficulty.</source>
         <translation>Ein: die nächste Aufgabe ist etwa so schwer wie Ihre Wertung. Aus: die Aufgaben kommen nach Schwierigkeit geordnet.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2318"/>
+        <location filename="../src/app/mainwindow.cpp" line="2374"/>
         <source>Reset puzzle &amp;rating...</source>
         <translation>Aufgaben-Wertung &amp;zurücksetzen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2319"/>
+        <location filename="../src/app/mainwindow.cpp" line="2375"/>
         <source>Puzzle rating</source>
         <translation>Aufgaben-Wertung</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2320"/>
+        <location filename="../src/app/mainwindow.cpp" line="2376"/>
         <source>Start the puzzle rating again at 1500? Solved puzzles stay solved.</source>
         <translation>Die Aufgaben-Wertung wieder bei 1500 beginnen? Gelöste Aufgaben bleiben gelöst.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2365"/>
+        <location filename="../src/app/mainwindow.cpp" line="2421"/>
         <source>Repeat &amp;mistakes (%n puzzle(s))</source>
         <translation>
             <numerusform>&amp;Fehler wiederholen (%n Aufgabe)</numerusform>
@@ -4926,103 +5174,103 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2413"/>
+        <location filename="../src/app/mainwindow.cpp" line="2469"/>
         <source> as White</source>
         <translation> als Weiß</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2413"/>
+        <location filename="../src/app/mainwindow.cpp" line="2469"/>
         <source> as Black</source>
         <translation> als Schwarz</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2414"/>
+        <location filename="../src/app/mainwindow.cpp" line="2470"/>
         <source>Repeat my &amp;mistakes%1 (%2 due, %3 in all)</source>
         <translation>&amp;Fehler wiederholen%1 (%2 fällig, %3 insgesamt)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2422"/>
+        <location filename="../src/app/mainwindow.cpp" line="2478"/>
         <source>Next practice on %1.</source>
         <translation>Nächste Übung am %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2424"/>
+        <location filename="../src/app/mainwindow.cpp" line="2480"/>
         <source>Forget my mistakes%1</source>
         <translation>Fehler vergessen%1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2425"/>
+        <location filename="../src/app/mainwindow.cpp" line="2481"/>
         <source>Forget the positions noted for practice?</source>
         <translation>Die zum Üben vorgemerkten Stellungen vergessen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2436"/>
+        <location filename="../src/app/mainwindow.cpp" line="2492"/>
         <source>Put PGN files with your repertoire (variations allowed) into the folder %1.</source>
         <translation>Legen Sie PGN-Dateien mit Ihrem Repertoire (gern mit Varianten) in den Ordner %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2440"/>
+        <location filename="../src/app/mainwindow.cpp" line="2496"/>
         <source>PGN files with variations in this folder appear here. The tag [Repertoire &quot;White&quot;] or [Repertoire &quot;Black&quot;] says which side it is for.</source>
         <translation>PGN-Dateien mit Varianten in diesem Ordner erscheinen hier. Die Angabe [Repertoire &quot;White&quot;] oder [Repertoire &quot;Black&quot;] sagt, für welche Seite sie sind.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2442"/>
+        <location filename="../src/app/mainwindow.cpp" line="2498"/>
         <source>Opening book</source>
         <translation>Eröffnungsbuch</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2444"/>
+        <location filename="../src/app/mainwindow.cpp" line="2500"/>
         <source>Book moves as &amp;White</source>
         <translation>Buchzüge als &amp;Weiß</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2445"/>
+        <location filename="../src/app/mainwindow.cpp" line="2501"/>
         <source>Book moves as &amp;Black</source>
         <translation>Buchzüge als &amp;Schwarz</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2511"/>
+        <location filename="../src/app/mainwindow.cpp" line="2567"/>
         <source>The repertoire %1 cannot be read. %2</source>
         <translation>Das Repertoire %1 kann nicht gelesen werden. %2</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2521"/>
+        <location filename="../src/app/mainwindow.cpp" line="2577"/>
         <source>Showing the opening ends this game.</source>
         <translation>Das Anzeigen der Eröffnung beendet diese Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2550"/>
+        <location filename="../src/app/mainwindow.cpp" line="2606"/>
         <source>%1: step through the moves and variations with the arrow keys or by clicking them. Then practise it under Training &gt; Openings.</source>
         <translation>%1: Mit den Pfeiltasten oder per Klick durch Züge und Varianten blättern. Danach unter Training &gt; Eröffnungen üben.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2586"/>
+        <location filename="../src/app/mainwindow.cpp" line="2642"/>
         <source>Main move: %1. The repertoire also covers %2 (click it in the notation).</source>
         <translation>Hauptzug: %1. Das Repertoire behandelt auch %2 (in der Notation anklicken).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2599"/>
-        <location filename="../src/app/mainwindow.cpp" line="2614"/>
-        <location filename="../src/app/mainwindow.cpp" line="2629"/>
-        <location filename="../src/app/mainwindow.cpp" line="2665"/>
-        <location filename="../src/app/mainwindow.cpp" line="2716"/>
-        <location filename="../src/app/mainwindow.cpp" line="2731"/>
-        <location filename="../src/app/mainwindow.cpp" line="2744"/>
+        <location filename="../src/app/mainwindow.cpp" line="2655"/>
+        <location filename="../src/app/mainwindow.cpp" line="2670"/>
+        <location filename="../src/app/mainwindow.cpp" line="2685"/>
+        <location filename="../src/app/mainwindow.cpp" line="2721"/>
+        <location filename="../src/app/mainwindow.cpp" line="2772"/>
+        <location filename="../src/app/mainwindow.cpp" line="2787"/>
+        <location filename="../src/app/mainwindow.cpp" line="2800"/>
         <source>A training task ends this game.</source>
         <translation>Eine Trainingsaufgabe beendet diese Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2680"/>
+        <location filename="../src/app/mainwindow.cpp" line="2736"/>
         <source>Play as &amp;White</source>
         <translation>Als &amp;Weiß spielen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2680"/>
+        <location filename="../src/app/mainwindow.cpp" line="2736"/>
         <source>Play as &amp;Black</source>
         <translation>Als &amp;Schwarz spielen</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2681"/>
+        <location filename="../src/app/mainwindow.cpp" line="2737"/>
         <source>%1 (record: %n move(s))</source>
         <translation>
             <numerusform>%1 (Rekord: %n Zug)</numerusform>
@@ -5030,12 +5278,12 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2684"/>
+        <location filename="../src/app/mainwindow.cpp" line="2740"/>
         <source>The game ends below</source>
         <translation>Die Partie endet unter</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2687"/>
+        <location filename="../src/app/mainwindow.cpp" line="2743"/>
         <source>-%n pawn(s)</source>
         <translation>
             <numerusform>−%n Bauer</numerusform>
@@ -5043,12 +5291,12 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2693"/>
+        <location filename="../src/app/mainwindow.cpp" line="2749"/>
         <source>Engine time per move</source>
         <translation>Engine-Zeit je Zug</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="2697"/>
+        <location filename="../src/app/mainwindow.cpp" line="2753"/>
         <source>%n second(s)</source>
         <translation>
             <numerusform>%n Sekunde</numerusform>
@@ -5056,368 +5304,368 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2704"/>
+        <location filename="../src/app/mainwindow.cpp" line="2760"/>
         <source>&amp;Reset records...</source>
         <translation>&amp;Rekorde zurücksetzen...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2705"/>
+        <location filename="../src/app/mainwindow.cpp" line="2761"/>
         <source>Hold out</source>
         <translation>Durchhalten</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2705"/>
+        <location filename="../src/app/mainwindow.cpp" line="2761"/>
         <source>Forget all records?</source>
         <translation>Alle Rekorde vergessen?</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2806"/>
+        <location filename="../src/app/mainwindow.cpp" line="2862"/>
         <source>DGT board on (Ctrl+D): moves on the board are played here</source>
         <translation>DGT-Brett an (Strg+D): Züge auf dem Brett werden hier gespielt</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2807"/>
+        <location filename="../src/app/mainwindow.cpp" line="2863"/>
         <source>No DGT board connected: mbChess uses it as soon as it is plugged in or switched on (Ctrl+D: search now)</source>
         <translation>Kein DGT-Brett verbunden: mbChess nutzt es, sobald es angeschlossen oder eingeschaltet wird (Strg+D: jetzt suchen)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2809"/>
+        <location filename="../src/app/mainwindow.cpp" line="2865"/>
         <source>DGT board off (Ctrl+D)</source>
         <translation>DGT-Brett aus (Strg+D)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2838"/>
+        <location filename="../src/app/mainwindow.cpp" line="2894"/>
         <source>This mbChess was built without Qt Serial Port, so it cannot talk to a DGT board. Add &quot;Qt Serial Port&quot; to the Qt kit with the Qt Maintenance Tool and build mbChess again (qmake, then build).</source>
         <translation>Dieses mbChess wurde ohne Qt Serial Port gebaut und kann deshalb nicht mit einem DGT-Brett sprechen. Füge „Qt Serial Port“ mit dem Qt Maintenance Tool zum Qt-Kit hinzu und baue mbChess neu (qmake, dann Erstellen).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2892"/>
-        <location filename="../src/app/mainwindow.cpp" line="2946"/>
+        <location filename="../src/app/mainwindow.cpp" line="2948"/>
+        <location filename="../src/app/mainwindow.cpp" line="3002"/>
         <source>no board found</source>
         <translation>kein Brett gefunden</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2893"/>
+        <location filename="../src/app/mainwindow.cpp" line="2949"/>
         <source>No serial port found.</source>
         <translation>Kein serieller Anschluss gefunden.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3036"/>
+        <location filename="../src/app/mainwindow.cpp" line="3092"/>
         <source>paused while the benchmark runs</source>
         <translation>pausiert, solange der Benchmark läuft</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3038"/>
+        <location filename="../src/app/mainwindow.cpp" line="3094"/>
         <source>paused: engine against engine</source>
         <translation>pausiert: Engine gegen Engine</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3072"/>
+        <location filename="../src/app/mainwindow.cpp" line="3128"/>
         <source>DGT board on %1</source>
         <translation>DGT-Brett an %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3074"/>
+        <location filename="../src/app/mainwindow.cpp" line="3130"/>
         <source>Version %1</source>
         <translation>Version %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3076"/>
+        <location filename="../src/app/mainwindow.cpp" line="3132"/>
         <source>Black at the connector side</source>
         <translation>Schwarz auf der Anschlussseite</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3081"/>
+        <location filename="../src/app/mainwindow.cpp" line="3137"/>
         <source>Moves on the board are ignored until the run is over.</source>
         <translation>Züge auf dem Brett werden ignoriert, bis der Lauf vorbei ist.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3088"/>
+        <location filename="../src/app/mainwindow.cpp" line="3144"/>
         <source>✓ matches the game</source>
         <translation>✓ stimmt mit der Partie überein</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3089"/>
+        <location filename="../src/app/mainwindow.cpp" line="3145"/>
         <source>The board matches the game.</source>
         <translation>Das Brett stimmt mit der Partie überein.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3100"/>
+        <location filename="../src/app/mainwindow.cpp" line="3156"/>
         <source>Board: %1</source>
         <translation>Brett: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3113"/>
+        <location filename="../src/app/mainwindow.cpp" line="3169"/>
         <source>No DGT board is connected (Board &gt; Use the DGT board).</source>
         <translation>Es ist kein DGT-Brett verbunden (Brett &gt; DGT-Brett verwenden).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3118"/>
+        <location filename="../src/app/mainwindow.cpp" line="3174"/>
         <source>The DGT board is paused while a benchmark or an engine-against-engine game runs.</source>
         <translation>Das DGT-Brett pausiert, solange ein Benchmark oder eine Partie Engine gegen Engine läuft.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3123"/>
+        <location filename="../src/app/mainwindow.cpp" line="3179"/>
         <source>If you apply the position of the DGT board, the game is ended. With &quot;Discard&quot; it goes on.</source>
         <translation>Wenn Sie die Stellung des DGT-Bretts übernehmen, wird die Partie beendet. Mit „Verwerfen“ geht sie weiter.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3143"/>
-        <location filename="../src/app/mainwindow.cpp" line="3146"/>
+        <location filename="../src/app/mainwindow.cpp" line="3199"/>
+        <location filename="../src/app/mainwindow.cpp" line="3202"/>
         <source>Set position</source>
         <translation>Stellung setzen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3143"/>
+        <location filename="../src/app/mainwindow.cpp" line="3199"/>
         <source>A new position from a FEN ends the game.</source>
         <translation>Eine neue Stellung aus einer FEN beendet die Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3146"/>
+        <location filename="../src/app/mainwindow.cpp" line="3202"/>
         <source>FEN:</source>
         <translation>FEN:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3152"/>
+        <location filename="../src/app/mainwindow.cpp" line="3208"/>
         <source>Invalid FEN</source>
         <translation>Ungültige FEN</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3152"/>
+        <location filename="../src/app/mainwindow.cpp" line="3208"/>
         <source>The FEN could not be read:
 %1</source>
         <translation>Die FEN konnte nicht gelesen werden:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3173"/>
+        <location filename="../src/app/mainwindow.cpp" line="3229"/>
         <source>The diagram is on the clipboard.</source>
         <translation>Das Diagramm ist in der Zwischenablage.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3180"/>
-        <location filename="../src/app/mainwindow.cpp" line="3191"/>
+        <location filename="../src/app/mainwindow.cpp" line="3236"/>
+        <location filename="../src/app/mainwindow.cpp" line="3247"/>
         <source>Save diagram</source>
         <translation>Diagramm speichern</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3181"/>
+        <location filename="../src/app/mainwindow.cpp" line="3237"/>
         <source>PNG pictures (*.png)</source>
         <translation>PNG-Bilder (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3191"/>
+        <location filename="../src/app/mainwindow.cpp" line="3247"/>
         <source>Could not write %1.</source>
         <translation>%1 konnte nicht geschrieben werden.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3193"/>
+        <location filename="../src/app/mainwindow.cpp" line="3249"/>
         <source>Diagram saved: %1</source>
         <translation>Diagramm gespeichert: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3200"/>
-        <location filename="../src/app/mainwindow.cpp" line="3233"/>
-        <location filename="../src/app/mainwindow.cpp" line="3252"/>
+        <location filename="../src/app/mainwindow.cpp" line="3256"/>
+        <location filename="../src/app/mainwindow.cpp" line="3289"/>
+        <location filename="../src/app/mainwindow.cpp" line="3308"/>
         <source>Export the game as PDF</source>
         <translation>Partie als PDF exportieren</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3204"/>
+        <location filename="../src/app/mainwindow.cpp" line="3260"/>
         <source>never</source>
         <translation>nie</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3206"/>
+        <location filename="../src/app/mainwindow.cpp" line="3262"/>
         <source>Diagram every n moves:</source>
         <translation>Diagramm alle n Züge:</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3207"/>
+        <location filename="../src/app/mainwindow.cpp" line="3263"/>
         <source>Diagram after comments with arrows or coloured squares</source>
         <translation>Diagramm nach Kommentaren mit Pfeilen oder farbigen Feldern</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3210"/>
+        <location filename="../src/app/mainwindow.cpp" line="3266"/>
         <source>Diagram of the final position</source>
         <translation>Diagramm der Schlussstellung</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3213"/>
+        <location filename="../src/app/mainwindow.cpp" line="3269"/>
         <source>Variations</source>
         <translation>Varianten</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3234"/>
+        <location filename="../src/app/mainwindow.cpp" line="3290"/>
         <source>PDF documents (*.pdf)</source>
         <translation>PDF-Dokumente (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3253"/>
+        <location filename="../src/app/mainwindow.cpp" line="3309"/>
         <source>Could not write %1:
 %2</source>
         <translation>%1 konnte nicht geschrieben werden:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3256"/>
+        <location filename="../src/app/mainwindow.cpp" line="3312"/>
         <source>PDF written: %1</source>
         <translation>PDF geschrieben: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3263"/>
+        <location filename="../src/app/mainwindow.cpp" line="3319"/>
         <source>FEN copied to the clipboard.</source>
         <translation>FEN in die Zwischenablage kopiert.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3273"/>
+        <location filename="../src/app/mainwindow.cpp" line="3329"/>
         <source>The game is over.</source>
         <translation>Die Partie ist beendet.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3275"/>
+        <location filename="../src/app/mainwindow.cpp" line="3331"/>
         <source>Go to the end of the game to make a move.</source>
         <translation>Gehen Sie ans Ende der Partie, um zu ziehen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3277"/>
+        <location filename="../src/app/mainwindow.cpp" line="3333"/>
         <source>Please wait, the engine is to move.</source>
         <translation>Bitte warten, die Engine ist am Zug.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3290"/>
+        <location filename="../src/app/mainwindow.cpp" line="3346"/>
         <source>&quot;%1&quot; is not a legal move here.</source>
         <translation>„%1“ ist hier kein gültiger Zug.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3350"/>
-        <location filename="../src/app/mainwindow.cpp" line="3363"/>
+        <location filename="../src/app/mainwindow.cpp" line="3406"/>
+        <location filename="../src/app/mainwindow.cpp" line="3419"/>
         <source>Manual</source>
         <translation>Handbuch</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3351"/>
+        <location filename="../src/app/mainwindow.cpp" line="3407"/>
         <source>The manual was not found. It belongs in the folder &quot;%1&quot; next to the program.</source>
         <translation>Das Handbuch wurde nicht gefunden. Es gehört in den Ordner „%1“ neben dem Programm.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3364"/>
+        <location filename="../src/app/mainwindow.cpp" line="3420"/>
         <source>No program to show &quot;%1&quot; was found. Please install a PDF viewer.</source>
         <translation>Es wurde kein Programm gefunden, das „%1“ anzeigen kann. Bitte installieren Sie einen PDF-Betrachter.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3371"/>
+        <location filename="../src/app/mainwindow.cpp" line="3427"/>
         <source>About mbChess</source>
         <translation>Über mbChess</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3397"/>
+        <location filename="../src/app/mainwindow.cpp" line="3453"/>
         <source>%1 &quot;%2&quot;</source>
         <comment>version number and version name</comment>
         <translation>%1 „%2“</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3401"/>
+        <location filename="../src/app/mainwindow.cpp" line="3457"/>
         <source>DGT smart board support by kind courtesy of Digital Game Technology, the Netherlands.</source>
         <translation>DGT SmartBoard Support mit freundlicher Unterstützung durch die Firma Digital Game Technology, Niederlande</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3451"/>
+        <location filename="../src/app/mainwindow.cpp" line="3507"/>
         <source>%1 vs. %2  (%3/%4)</source>
         <translation>%1 vs. %2  (%3/%4)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3455"/>
+        <location filename="../src/app/mainwindow.cpp" line="3511"/>
         <source>Game %1 of %2: %3 against %4</source>
         <translation>Partie %1 von %2: %3 gegen %4</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3461"/>
+        <location filename="../src/app/mainwindow.cpp" line="3517"/>
         <source>about %1 left</source>
         <translation>noch etwa %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3462"/>
+        <location filename="../src/app/mainwindow.cpp" line="3518"/>
         <source>Expected end: about %1</source>
         <translation>Voraussichtliches Ende: etwa %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3480"/>
-        <location filename="../src/app/mainwindow.cpp" line="3539"/>
-        <location filename="../src/app/mainwindow.cpp" line="3569"/>
-        <location filename="../src/app/mainwindow.cpp" line="3652"/>
+        <location filename="../src/app/mainwindow.cpp" line="3536"/>
+        <location filename="../src/app/mainwindow.cpp" line="3595"/>
+        <location filename="../src/app/mainwindow.cpp" line="3625"/>
+        <location filename="../src/app/mainwindow.cpp" line="3708"/>
         <source>Engine benchmark</source>
         <translation>Engine-Benchmark</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3480"/>
+        <location filename="../src/app/mainwindow.cpp" line="3536"/>
         <source>Engine tournament</source>
         <translation>Engine-Turnier</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3485"/>
+        <location filename="../src/app/mainwindow.cpp" line="3541"/>
         <source>A tournament needs at least two engines (menu Engines &gt; Manage engines).</source>
         <translation>Ein Turnier braucht mindestens zwei Engines (Menü Engines &gt; Engines verwalten).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3486"/>
+        <location filename="../src/app/mainwindow.cpp" line="3542"/>
         <source>The benchmark needs at least two engines (menu Engines &gt; Manage engines).</source>
         <translation>Der Benchmark braucht mindestens zwei Engines (Menü Engines &gt; Engines verwalten).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3497"/>
+        <location filename="../src/app/mainwindow.cpp" line="3553"/>
         <source>If you follow the tournament on the board, this game is &lt;b&gt;ended&lt;/b&gt;: the board shows the tournament games.</source>
         <translation>Wenn Sie das Turnier auf dem Brett verfolgen, wird diese Partie &lt;b&gt;beendet&lt;/b&gt;: Das Brett zeigt die Turnierpartien.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3499"/>
-        <location filename="../src/app/mainwindow.cpp" line="3540"/>
+        <location filename="../src/app/mainwindow.cpp" line="3555"/>
+        <location filename="../src/app/mainwindow.cpp" line="3596"/>
         <source>If you follow the benchmark on the board, this game is &lt;b&gt;ended&lt;/b&gt;: the board shows the benchmark games from the initial position.</source>
         <translation>Wenn Sie den Benchmark auf dem Brett verfolgen, wird diese Partie &lt;b&gt;beendet&lt;/b&gt;: Das Brett zeigt die Benchmark-Partien ab der Grundstellung.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3504"/>
+        <location filename="../src/app/mainwindow.cpp" line="3560"/>
         <source>&lt;p&gt;The tournament plays %1 games and can take a long time: up to about &lt;b&gt;%2&lt;/b&gt; (finished about %3).&lt;/p&gt;&lt;p&gt;The engines use the computer heavily meanwhile. You follow the progress in the status bar and can cancel the tournament at any time (the button next to the progress bar).&lt;/p&gt;&lt;p&gt;&lt;b&gt;While the tournament runs&lt;/b&gt; you cannot start a new game, open games, set up a position, paste a FEN, search for mates, take the position from the DGT board or manage the engines. These menu items are greyed out until the tournament is finished or cancelled. The DGT board pauses meanwhile.&lt;/p&gt;&lt;p&gt;Start the tournament now?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Das Turnier spielt %1 Partien und kann lange dauern: bis zu etwa &lt;b&gt;%2&lt;/b&gt; (fertig etwa um %3).&lt;/p&gt;&lt;p&gt;Die Engines lasten den Computer währenddessen stark aus. Den Fortschritt verfolgen Sie in der Statusleiste, abbrechen können Sie das Turnier jederzeit (die Schaltfläche neben dem Fortschrittsbalken).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Solange das Turnier läuft,&lt;/b&gt; können Sie keine neue Partie beginnen, keine Partien öffnen, keine Stellung aufbauen, keine FEN einfügen, kein Matt suchen, keine Stellung vom DGT-Brett übernehmen und die Engines nicht verwalten. Diese Menüpunkte sind ausgegraut, bis das Turnier beendet oder abgebrochen ist. Das DGT-Brett pausiert währenddessen.&lt;/p&gt;&lt;p&gt;Turnier jetzt starten?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3653"/>
+        <location filename="../src/app/mainwindow.cpp" line="3709"/>
         <source>Cancel the running benchmark? The games played so far are kept.</source>
         <translation>Den laufenden Benchmark abbrechen? Die bisher gespielten Partien bleiben erhalten.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3718"/>
+        <location filename="../src/app/mainwindow.cpp" line="3774"/>
         <source>No engine analysis while you follow the benchmark.</source>
         <translation>Keine Engine-Analyse, solange Sie den Benchmark verfolgen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3719"/>
+        <location filename="../src/app/mainwindow.cpp" line="3775"/>
         <source>No engine analysis during a game: resign or finish it first.</source>
         <translation>Keine Engine-Analyse während einer Partie: erst aufgeben oder zu Ende spielen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3725"/>
-        <location filename="../src/app/mainwindow.cpp" line="3833"/>
+        <location filename="../src/app/mainwindow.cpp" line="3781"/>
+        <location filename="../src/app/mainwindow.cpp" line="3889"/>
         <source>There is no engine (menu Engines &gt; Manage engines).</source>
         <translation>Es ist keine Engine vorhanden (Menü Engines &gt; Engines verwalten).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3755"/>
+        <location filename="../src/app/mainwindow.cpp" line="3811"/>
         <source>No moves possible in this position.</source>
         <translation>In dieser Stellung ist kein Zug möglich.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3755"/>
+        <location filename="../src/app/mainwindow.cpp" line="3811"/>
         <source>Analysing...</source>
         <translation>Analysiere...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3779"/>
+        <location filename="../src/app/mainwindow.cpp" line="3835"/>
         <source>depth %1</source>
         <translation>Tiefe %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="3788"/>
+        <location filename="../src/app/mainwindow.cpp" line="3844"/>
         <source>Analysis: %1 (%n line(s))</source>
         <translation>
             <numerusform>Analyse: %1 (%n Zeile)</numerusform>
@@ -5425,163 +5673,163 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3791"/>
+        <location filename="../src/app/mainwindow.cpp" line="3847"/>
         <source>- this engine shows only one line</source>
         <translation>- diese Engine zeigt nur eine Zeile</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3820"/>
-        <location filename="../src/app/mainwindow.cpp" line="3828"/>
-        <location filename="../src/app/mainwindow.cpp" line="3833"/>
-        <location filename="../src/app/mainwindow.cpp" line="3850"/>
-        <location filename="../src/app/mainwindow.cpp" line="3854"/>
+        <location filename="../src/app/mainwindow.cpp" line="3876"/>
+        <location filename="../src/app/mainwindow.cpp" line="3884"/>
+        <location filename="../src/app/mainwindow.cpp" line="3889"/>
+        <location filename="../src/app/mainwindow.cpp" line="3906"/>
+        <location filename="../src/app/mainwindow.cpp" line="3910"/>
         <source>Analyse game</source>
         <translation>Partie analysieren</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3821"/>
+        <location filename="../src/app/mainwindow.cpp" line="3877"/>
         <source>No game analysis during a game: resign or finish it first.</source>
         <translation>Keine Partie-Analyse während einer Partie: geben Sie erst auf oder spielen Sie sie zu Ende.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3829"/>
+        <location filename="../src/app/mainwindow.cpp" line="3885"/>
         <source>There are no moves to analyse. Open a game (File &gt; Open) or play one first.</source>
         <translation>Es gibt keine Züge zum Analysieren. Öffnen Sie eine Partie (Datei &gt; Öffnen) oder spielen Sie erst eine.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3853"/>
+        <location filename="../src/app/mainwindow.cpp" line="3909"/>
         <source>Analysing the game...</source>
         <translation>Die Partie wird analysiert...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3853"/>
+        <location filename="../src/app/mainwindow.cpp" line="3909"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3864"/>
+        <location filename="../src/app/mainwindow.cpp" line="3920"/>
         <source>Analysing move %1 of %2...</source>
         <translation>Analysiere Zug %1 von %2...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3881"/>
+        <location filename="../src/app/mainwindow.cpp" line="3937"/>
         <source>Game analysis cancelled.</source>
         <translation>Partie-Analyse abgebrochen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3903"/>
+        <location filename="../src/app/mainwindow.cpp" line="3959"/>
         <source>&lt;tr&gt;&lt;td&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/td&gt;&lt;td align=right&gt;%2&lt;/td&gt;&lt;td align=right&gt;%3&lt;/td&gt;&lt;td align=right&gt;%4&lt;/td&gt;&lt;td align=right&gt;%5&lt;/td&gt;&lt;td align=right&gt;%6 %&lt;/td&gt;&lt;/tr&gt;</source>
         <translation>&lt;tr&gt;&lt;td&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/td&gt;&lt;td align=right&gt;%2&lt;/td&gt;&lt;td align=right&gt;%3&lt;/td&gt;&lt;td align=right&gt;%4&lt;/td&gt;&lt;td align=right&gt;%5&lt;/td&gt;&lt;td align=right&gt;%6 %&lt;/td&gt;&lt;/tr&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3914"/>
+        <location filename="../src/app/mainwindow.cpp" line="3970"/>
         <source>&lt;table cellspacing=6&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;?!&lt;/th&gt;&lt;th&gt;?&lt;/th&gt;&lt;th&gt;??&lt;/th&gt;&lt;th&gt;%1&lt;/th&gt;&lt;th&gt;%2&lt;/th&gt;&lt;/tr&gt;</source>
         <translation>&lt;table cellspacing=6&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;?!&lt;/th&gt;&lt;th&gt;?&lt;/th&gt;&lt;th&gt;??&lt;/th&gt;&lt;th&gt;%1&lt;/th&gt;&lt;th&gt;%2&lt;/th&gt;&lt;/tr&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3916"/>
+        <location filename="../src/app/mainwindow.cpp" line="3972"/>
         <source>Avg. loss (cp)</source>
         <translation>Ø Verlust (cp)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3916"/>
+        <location filename="../src/app/mainwindow.cpp" line="3972"/>
         <source>Accuracy</source>
         <translation>Genauigkeit</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3956"/>
+        <location filename="../src/app/mainwindow.cpp" line="4012"/>
         <source>Endgame tablebases take effect with the next game.</source>
         <translation>Die Endspiel-Datenbanken gelten ab der nächsten Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3965"/>
+        <location filename="../src/app/mainwindow.cpp" line="4021"/>
         <source>Changed engine settings take effect with the next game.</source>
         <translation>Geänderte Engine-Einstellungen gelten ab der nächsten Partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3994"/>
+        <location filename="../src/app/mainwindow.cpp" line="4050"/>
         <source>Chess960 no. %1</source>
         <translation>Chess960 Nr. %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3994"/>
+        <location filename="../src/app/mainwindow.cpp" line="4050"/>
         <source>Chess960</source>
         <translation>Chess960</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4014"/>
+        <location filename="../src/app/mainwindow.cpp" line="4070"/>
         <source>No game yet: &lt;a href=&quot;new&quot;&gt;start a new game&lt;/a&gt; (%1) or open one.</source>
         <translation>Noch keine Partie: &lt;a href=&quot;new&quot;&gt;neue Partie starten&lt;/a&gt; (%1) oder eine Partie öffnen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4012"/>
+        <location filename="../src/app/mainwindow.cpp" line="4068"/>
         <source>No game yet: &lt;a href=&quot;new&quot;&gt;start a new game&lt;/a&gt; or open one.</source>
         <translation>Noch keine Partie: &lt;a href=&quot;new&quot;&gt;neue Partie starten&lt;/a&gt; oder eine Partie öffnen.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4024"/>
+        <location filename="../src/app/mainwindow.cpp" line="4080"/>
         <source>Set opening: %1 (%2 moves, set up at once).</source>
         <extracomment>%1 = opening name, %2 = number of moves; the benchmark sets these moves up at once</extracomment>
         <translation>Vorgegebene Eröffnung: %1 (%2 Züge, auf einmal aufgebaut).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4037"/>
+        <location filename="../src/app/mainwindow.cpp" line="4093"/>
         <source>The engine is thinking...</source>
         <translation>Die Engine rechnet...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3751"/>
-        <location filename="../src/app/mainwindow.cpp" line="4039"/>
+        <location filename="../src/app/mainwindow.cpp" line="3807"/>
+        <location filename="../src/app/mainwindow.cpp" line="4095"/>
         <source>Starting the engine...</source>
         <translation>Engine wird gestartet...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4041"/>
+        <location filename="../src/app/mainwindow.cpp" line="4097"/>
         <source>The engine thinks on your time (ponder).</source>
         <translation>Die Engine denkt in Ihrer Bedenkzeit mit (Ponder).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4043"/>
+        <location filename="../src/app/mainwindow.cpp" line="4099"/>
         <source>You are looking at an earlier move (End key: back to the game).</source>
         <translation>Sie sehen einen früheren Zug an (Ende-Taste: zurück zur Partie).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4049"/>
+        <location filename="../src/app/mainwindow.cpp" line="4105"/>
         <source>Tablebase: %1.</source>
         <extracomment>%1 = &quot;White mates in 5 moves&quot;, &quot;Draw&quot; ...</extracomment>
         <translation>Endspiel-Datenbank: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4136"/>
-        <location filename="../src/app/mainwindow.cpp" line="4144"/>
-        <location filename="../src/app/mainwindow.cpp" line="4155"/>
-        <location filename="../src/app/mainwindow.cpp" line="4160"/>
-        <location filename="../src/app/mainwindow.cpp" line="4161"/>
+        <location filename="../src/app/mainwindow.cpp" line="4192"/>
+        <location filename="../src/app/mainwindow.cpp" line="4200"/>
+        <location filename="../src/app/mainwindow.cpp" line="4211"/>
+        <location filename="../src/app/mainwindow.cpp" line="4216"/>
+        <location filename="../src/app/mainwindow.cpp" line="4217"/>
         <source>Engine: %1</source>
         <translation>Engine: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4142"/>
+        <location filename="../src/app/mainwindow.cpp" line="4198"/>
         <source>Online game against %1</source>
         <translation>Fernpartie gegen %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4150"/>
+        <location filename="../src/app/mainwindow.cpp" line="4206"/>
         <source>Opponent: %1 (about %2 Elo)</source>
         <translation>Gegner: %1 (etwa %2 Elo)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4151"/>
+        <location filename="../src/app/mainwindow.cpp" line="4207"/>
         <source>Opponent: %1</source>
         <translation>Gegner: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4153"/>
+        <location filename="../src/app/mainwindow.cpp" line="4209"/>
         <source>Built-in player, no engine</source>
         <translation>Eingebauter Spieler, keine Engine</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="4164"/>
+        <location filename="../src/app/mainwindow.cpp" line="4220"/>
         <source>%n core(s)</source>
         <translation>
             <numerusform>%n Kern</numerusform>
@@ -5589,123 +5837,123 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4168"/>
+        <location filename="../src/app/mainwindow.cpp" line="4224"/>
         <source>No game started yet</source>
         <translation>Noch keine Partie gestartet</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4171"/>
+        <location filename="../src/app/mainwindow.cpp" line="4227"/>
         <source>No engine (human against human)</source>
         <translation>Keine Engine (Mensch gegen Mensch)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3568"/>
-        <location filename="../src/app/mainwindow.cpp" line="3912"/>
-        <location filename="../src/app/mainwindow.cpp" line="4034"/>
+        <location filename="../src/app/mainwindow.cpp" line="3624"/>
+        <location filename="../src/app/mainwindow.cpp" line="3968"/>
+        <location filename="../src/app/mainwindow.cpp" line="4090"/>
         <source>White</source>
         <translation>Weiß</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3568"/>
-        <location filename="../src/app/mainwindow.cpp" line="3913"/>
-        <location filename="../src/app/mainwindow.cpp" line="4034"/>
+        <location filename="../src/app/mainwindow.cpp" line="3624"/>
+        <location filename="../src/app/mainwindow.cpp" line="3969"/>
+        <location filename="../src/app/mainwindow.cpp" line="4090"/>
         <source>Black</source>
         <translation>Schwarz</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2017"/>
+        <location filename="../src/app/mainwindow.cpp" line="2073"/>
         <source>Grey (mbChess)</source>
         <translation>Grau (mbChess)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2019"/>
+        <location filename="../src/app/mainwindow.cpp" line="2075"/>
         <source>mbChess (classic)</source>
         <translation>mbChess (klassisch)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2021"/>
+        <location filename="../src/app/mainwindow.cpp" line="2077"/>
         <source>Wooden discs (mbChess)</source>
         <translation>Holzscheiben (mbChess)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2094"/>
+        <location filename="../src/app/mainwindow.cpp" line="2150"/>
         <source>Reading &quot;%1&quot;...</source>
         <translation>Lese „%1“...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2126"/>
+        <location filename="../src/app/mainwindow.cpp" line="2182"/>
         <source>The game could not be read:
 %1</source>
         <translation>Die Partie konnte nicht gelesen werden:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2138"/>
+        <location filename="../src/app/mainwindow.cpp" line="2194"/>
         <source>Game %1 of %2 from &quot;%3&quot;.</source>
         <translation>Partie %1 von %2 aus „%3“.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2204"/>
+        <location filename="../src/app/mainwindow.cpp" line="2260"/>
         <source>&lt;p&gt;A game is running.&lt;/p&gt;&lt;p&gt;%1&lt;/p&gt;</source>
         <translation>&lt;p&gt;Eine Partie läuft.&lt;/p&gt;&lt;p&gt;%1&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2206"/>
+        <location filename="../src/app/mainwindow.cpp" line="2262"/>
         <source>&lt;p&gt;Your game may contain unsaved data: moves, variations or comments that are not saved in a PGN file yet. If you go on, they are lost.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ihre Partie könnte ungesicherte Daten enthalten: Züge, Varianten oder Kommentare, die noch nicht in einer PGN-Datei gespeichert sind. Wenn Sie fortfahren, gehen sie verloren.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2209"/>
+        <location filename="../src/app/mainwindow.cpp" line="2265"/>
         <source>&lt;p&gt;Save it first with File &gt; Save game as PGN if you want to keep it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Speichern Sie sie vorher mit Datei &gt; Partie als PGN speichern, wenn Sie sie behalten möchten.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2392"/>
+        <location filename="../src/app/mainwindow.cpp" line="2448"/>
         <source>&amp;Explain and play through</source>
         <translation>&amp;Erklären und durchspielen</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2399"/>
+        <location filename="../src/app/mainwindow.cpp" line="2455"/>
         <source>&amp;Practise as White</source>
         <translation>Als Weiß &amp;üben</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2399"/>
+        <location filename="../src/app/mainwindow.cpp" line="2455"/>
         <source>&amp;Practise as Black</source>
         <translation>Als Schwarz &amp;üben</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2404"/>
+        <location filename="../src/app/mainwindow.cpp" line="2460"/>
         <source>Practise as &amp;White</source>
         <translation>Als &amp;Weiß üben</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2404"/>
+        <location filename="../src/app/mainwindow.cpp" line="2460"/>
         <source>Practise as &amp;Black</source>
         <translation>Als &amp;Schwarz üben</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2913"/>
+        <location filename="../src/app/mainwindow.cpp" line="2969"/>
         <source>looking for the board ...</source>
         <translation>suche das Brett ...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2935"/>
+        <location filename="../src/app/mainwindow.cpp" line="2991"/>
         <source>connecting to %1 ...</source>
         <translation>verbinde mit %1 ...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="2947"/>
+        <location filename="../src/app/mainwindow.cpp" line="3003"/>
         <source>mbChess connects as soon as the board is plugged in or switched on.</source>
         <translation>mbChess verbindet sich, sobald das Brett eingesteckt oder eingeschaltet wird.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3094"/>
+        <location filename="../src/app/mainwindow.cpp" line="3150"/>
         <source>please play %1 on the board</source>
         <translation>bitte %1 auf dem Brett ziehen</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="3099"/>
+        <location filename="../src/app/mainwindow.cpp" line="3155"/>
         <source>the board differs on %n square(s)</source>
         <translation>
             <numerusform>Brett weicht auf %n Feld ab</numerusform>
@@ -5713,52 +5961,52 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3105"/>
+        <location filename="../src/app/mainwindow.cpp" line="3161"/>
         <source>not available</source>
         <translation>nicht verfügbar</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3391"/>
+        <location filename="../src/app/mainwindow.cpp" line="3447"/>
         <source>&lt;h3&gt;mbChess %1&lt;/h3&gt;&lt;p&gt;A chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android.&lt;/p&gt;&lt;p&gt;&amp;copy; Michael Bergmann 2026&lt;/p&gt;&lt;p&gt;Licensed under the GNU General Public License, version 3 or later.&lt;/p&gt;&lt;p&gt;Chess pieces: &quot;cburnett&quot; by Colin M.L. Burnett (GPL-2.0-or-later).&lt;/p&gt;&lt;p&gt;Built with Qt %2.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;mbChess %1&lt;/h3&gt;&lt;p&gt;Ein Schachprogramm für Windows 10/11, Linux, macOS, Raspberry Pi und Android.&lt;/p&gt;&lt;p&gt;&amp;copy; Michael Bergmann 2026&lt;/p&gt;&lt;p&gt;Lizenziert unter der GNU General Public License, Version 3 oder neuer.&lt;/p&gt;&lt;p&gt;Schachfiguren: „cburnett“ von Colin M.L. Burnett (GPL-2.0-or-later).&lt;/p&gt;&lt;p&gt;Erstellt mit Qt %2.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3512"/>
+        <location filename="../src/app/mainwindow.cpp" line="3568"/>
         <source>&lt;p&gt;The benchmark plays %1 games and can take a long time: up to about &lt;b&gt;%2&lt;/b&gt; (finished about %3).&lt;/p&gt;&lt;p&gt;The engines use the computer heavily meanwhile. You follow the progress in the status bar and can cancel the benchmark at any time (menu File &gt; Benchmarks or the button next to the progress bar).&lt;/p&gt;&lt;p&gt;&lt;b&gt;While the benchmark runs&lt;/b&gt; you cannot start a new game, open games, set up a position, paste a FEN, search for mates, take the position from the DGT board or manage the engines. These menu items are greyed out until the benchmark is finished or cancelled. The DGT board pauses meanwhile.&lt;/p&gt;&lt;p&gt;Start the benchmark now?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Der Benchmark spielt %1 Partien und kann lange dauern: bis zu etwa &lt;b&gt;%2&lt;/b&gt; (fertig etwa um %3).&lt;/p&gt;&lt;p&gt;Die Engines lasten den Computer währenddessen stark aus. Den Fortschritt verfolgen Sie in der Statusleiste, abbrechen können Sie den Benchmark jederzeit (Menü Datei &gt; Benchmarks oder die Schaltfläche neben dem Fortschrittsbalken).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Solange der Benchmark läuft,&lt;/b&gt; können Sie keine neue Partie beginnen, keine Partien öffnen, keine Stellung aufbauen, keine FEN einfügen, kein Matt suchen, keine Stellung vom DGT-Brett übernehmen und die Engines nicht verwalten. Diese Menüpunkte sind ausgegraut, bis der Benchmark beendet oder abgebrochen ist. Das DGT-Brett pausiert währenddessen.&lt;/p&gt;&lt;p&gt;Benchmark jetzt starten?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3609"/>
+        <location filename="../src/app/mainwindow.cpp" line="3665"/>
         <source>Benchmark game %1 of %2: %3 against %4</source>
         <translation>Benchmark-Partie %1 von %2: %3 gegen %4</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3641"/>
+        <location filename="../src/app/mainwindow.cpp" line="3697"/>
         <source>%1 against %2: %3 (%4)</source>
         <translation>%1 gegen %2: %3 (%4)</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="3920"/>
+        <location filename="../src/app/mainwindow.cpp" line="3976"/>
         <source>Analysis of %1 - %2 by %3</source>
         <translation>Analyse %1 - %2 mit %3</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4021"/>
+        <location filename="../src/app/mainwindow.cpp" line="4077"/>
         <source>Starting the engines...</source>
         <translation>Die Engines starten...</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4027"/>
+        <location filename="../src/app/mainwindow.cpp" line="4083"/>
         <source>You are watching: moves are not possible (menu File &gt; Benchmarks).</source>
         <translation>Sie schauen zu: Eigene Züge sind nicht möglich (Menü Datei &gt; Benchmarks).</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4035"/>
+        <location filename="../src/app/mainwindow.cpp" line="4091"/>
         <source>%1 to move, in check.</source>
         <translation>%1 am Zug, steht im Schach.</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="4035"/>
+        <location filename="../src/app/mainwindow.cpp" line="4091"/>
         <source>%1 to move.</source>
         <translation>%1 am Zug.</translation>
     </message>
@@ -9537,59 +9785,175 @@ Bis gleich am Brett!
     </message>
 </context>
 <context>
+    <name>club::ClubSync</name>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="229"/>
+        <source>The club data could not be read (%1); the backup &quot;%2&quot; was loaded.</source>
+        <translation>Die Vereinsdaten konnten nicht gelesen werden (%1); die Sicherung „%2“ wurde geladen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="340"/>
+        <source>The computer &quot;%1&quot; has become the club server while this computer was off. This computer is a client now and syncs with it. To make this computer the server again, use File &gt; Club server and sync.</source>
+        <translation>Der Rechner „%1“ ist Vereinsserver geworden, während dieser Rechner aus war. Dieser Rechner ist jetzt Client und gleicht sich mit ihm ab. Um diesen Rechner wieder zum Server zu machen: Datei &gt; Vereinsserver und Abgleich.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="354"/>
+        <source>The club server cannot start: %1</source>
+        <translation>Der Vereinsserver kann nicht starten: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="400"/>
+        <source>The club server refused the connection: club name or password are not the same.</source>
+        <translation>Der Vereinsserver hat die Verbindung abgelehnt: Vereinsname oder Passwort stimmen nicht überein.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="401"/>
+        <source>The club server refused the connection: it runs another version of mbChess.</source>
+        <translation>Der Vereinsserver hat die Verbindung abgelehnt: Dort läuft eine andere Version von mbChess.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="490"/>
+        <source>The computer &quot;%1&quot; is the club server now. This computer has become a client and syncs with it; it keeps all club data as a backup.</source>
+        <translation>Der Rechner „%1“ ist jetzt der Vereinsserver. Dieser Rechner ist Client geworden und gleicht sich mit ihm ab; er behält alle Vereinsdaten als Sicherung.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="536"/>
+        <source>server not running</source>
+        <translation>Server läuft nicht</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/app/clubsync.cpp" line="537"/>
+        <source>server, %n client(s)</source>
+        <translation>
+            <numerusform>Server, %n Client</numerusform>
+            <numerusform>Server, %n Clients</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="543"/>
+        <source>synced</source>
+        <translation>abgeglichen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="545"/>
+        <source>connecting...</source>
+        <translation>verbinde...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="547"/>
+        <source>offline</source>
+        <translation>offline</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="558"/>
+        <source>The club sync is off.</source>
+        <translation>Der Vereinsabgleich ist ausgeschaltet.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="562"/>
+        <source>This computer is the club server of &quot;%1&quot; (port %2).</source>
+        <translation>Dieser Rechner ist der Vereinsserver von „%1“ (Port %2).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="564"/>
+        <source>No client is connected.</source>
+        <translation>Kein Client ist verbunden.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="565"/>
+        <source>Connected: %1</source>
+        <translation>Verbunden: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="567"/>
+        <source>The club server is not running: %1</source>
+        <translation>Der Vereinsserver läuft nicht: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="572"/>
+        <source>Connected with the club server on &quot;%1&quot; (%2).</source>
+        <translation>Verbunden mit dem Vereinsserver auf „%1“ (%2).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="574"/>
+        <source>Connecting with the club server at %1...</source>
+        <translation>Verbinde mit dem Vereinsserver unter %1...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="576"/>
+        <source>No club server found. mbChess goes on working and syncs as soon as the server is back.</source>
+        <translation>Kein Vereinsserver gefunden. mbChess arbeitet weiter und gleicht sich ab, sobald der Server wieder da ist.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="582"/>
+        <source>Last sync: %1</source>
+        <translation>Letzter Abgleich: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="583"/>
+        <source>Club data on this computer: %1 members, %2 matches and tournaments.</source>
+        <translation>Vereinsdaten auf diesem Rechner: %1 Mitglieder, %2 Matches und Turniere.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/clubsync.cpp" line="696"/>
+        <source>This is not a club file of mbChess.</source>
+        <translation>Das ist keine Vereinsdatei von mbChess.</translation>
+    </message>
+</context>
+<context>
     <name>events</name>
     <message>
-        <location filename="../src/app/events.cpp" line="381"/>
+        <location filename="../src/app/events.cpp" line="382"/>
         <source>(deleted)</source>
         <translation>(gelöscht)</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="387"/>
+        <location filename="../src/app/events.cpp" line="388"/>
         <source>Game</source>
         <translation>Partie</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="388"/>
+        <location filename="../src/app/events.cpp" line="389"/>
         <source>Match</source>
         <translation>Match</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="389"/>
+        <location filename="../src/app/events.cpp" line="390"/>
         <source>Round robin</source>
         <translation>Rundenturnier</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="390"/>
+        <location filename="../src/app/events.cpp" line="391"/>
         <source>Swiss system</source>
         <translation>Schweizer System</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="398"/>
+        <location filename="../src/app/events.cpp" line="399"/>
         <source>finished</source>
         <translation>beendet</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="401"/>
+        <location filename="../src/app/events.cpp" line="402"/>
         <source>not played yet</source>
         <translation>noch nicht gespielt</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="403"/>
+        <location filename="../src/app/events.cpp" line="404"/>
         <source>game %1 of %2</source>
         <translation>Partie %1 von %2</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="405"/>
+        <location filename="../src/app/events.cpp" line="406"/>
         <source>round %1 of %2</source>
         <translation>Runde %1 von %2</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="423"/>
+        <location filename="../src/app/events.cpp" line="424"/>
         <source>no clock</source>
         <translation>ohne Uhr</translation>
     </message>
     <message>
-        <location filename="../src/app/events.cpp" line="424"/>
+        <location filename="../src/app/events.cpp" line="425"/>
         <source>%1 min + %2 s</source>
         <translation>%1 Min. + %2 s</translation>
     </message>
@@ -9661,6 +10025,22 @@ Bis gleich am Brett!
         <location filename="../src/libs/engine/xboard.cpp" line="448"/>
         <source>The engine played an illegal move: %1</source>
         <translation>Die Engine hat einen ungültigen Zug gespielt: %1</translation>
+    </message>
+</context>
+<context>
+    <name>mbc::net::ClubClient</name>
+    <message>
+        <location filename="../src/libs/net/club.cpp" line="834"/>
+        <source>The club server sent data that cannot be read.</source>
+        <translation>Der Vereinsserver hat unlesbare Daten geschickt.</translation>
+    </message>
+</context>
+<context>
+    <name>mbc::net::ClubServer</name>
+    <message>
+        <location filename="../src/libs/net/club.cpp" line="534"/>
+        <source>Port %1 cannot be opened: %2</source>
+        <translation>Port %1 kann nicht geöffnet werden: %2</translation>
     </message>
 </context>
 <context>

@@ -15,10 +15,12 @@ HEADERS += \
     session.h \
     fics.h \
     lichess.h \
-    lan.h
+    lan.h \
+    club.h
 
 SOURCES += \
     session.cpp \
     fics.cpp \
     lichess.cpp \
-    lan.cpp
+    lan.cpp \
+    club.cpp

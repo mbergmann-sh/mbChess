@@ -12,6 +12,7 @@
 // a name); the functions below only need ids and names.
 #pragma once
 
+#include <QJsonObject>
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -107,5 +108,9 @@ QVector<Standing> standings(const Event &e);
 
 // Round robin crosstable: cell (row, column) as text ("1", "½", "0", two games: "1½")
 QString crossCell(const Event &e, const QString &rowId, const QString &columnId);
+
+// The JSON of an event file (the club server sends it to the other computers)
+QJsonObject toJsonObject(const Event &e);
+Event fromJsonObject(const QString &id, const QJsonObject &o);
 
 } // namespace events

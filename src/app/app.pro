@@ -69,6 +69,8 @@ HEADERS += \
     tactics.h \
     ratedgame.h \
     players.h \
+    clubsync.h \
+    clubdialog.h \
     playerdialog.h \
     events.h \
     eventsdialog.h \
@@ -85,6 +87,7 @@ HEADERS += \
     mainwindow.h \
     languagemanager.h \
     mobile.h \
+    keepawake.h \
     fontutil.h \
     ../libs/compat/compat.h
 
@@ -130,6 +133,8 @@ SOURCES += \
     tactics.cpp \
     ratedgame.cpp \
     players.cpp \
+    clubsync.cpp \
+    clubdialog.cpp \
     playerdialog.cpp \
     events.cpp \
     eventsdialog.cpp \
@@ -146,6 +151,7 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     mobile.cpp \
+    keepawake.cpp \
     languagemanager.cpp
 
 # The themes are large: let rcc write an object file directly instead of a huge C++ file.
@@ -155,6 +161,14 @@ RESOURCES += resources/resources.qrc resources/themes.qrc resources/school.qrc
 # Move sounds, announcements and the camera window (games against another mbChess) need
 # Qt Multimedia. Without it mbChess builds and
 # runs silently (Qt Maintenance Tool: add "Qt Multimedia" to the kit to get sound).
+# Keeping the device awake during a game (keepawake.cpp): Linux asks the desktop over D-Bus,
+# macOS uses IOKit, Windows and Android need nothing extra.
+unix:!macx:!android:qtHaveModule(dbus) {
+    QT += dbus
+    DEFINES += MBCHESS_HAVE_DBUS
+}
+macx: LIBS += -framework IOKit -framework CoreFoundation
+
 qtHaveModule(multimedia) {
     QT += multimedia
     DEFINES += MBCHESS_HAVE_SOUND
@@ -269,7 +283,8 @@ unix:!macx:!android {
 # Strings of the libraries are translated together with the program.
 lupdate_only {
     SOURCES += ../libs/engine/uciengine.cpp ../libs/engine/xboard.cpp ../libs/dgt/dgtboard.cpp \
-               ../libs/net/session.cpp ../libs/net/fics.cpp ../libs/net/lichess.cpp ../libs/net/lan.cpp
+               ../libs/net/session.cpp ../libs/net/fics.cpp ../libs/net/lichess.cpp ../libs/net/lan.cpp \
+               ../libs/net/club.cpp
 }
 
 # The manual (docs/manual) next to the program, as the Windows installer puts it:

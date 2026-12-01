@@ -164,6 +164,11 @@ oder schließen. Im Menü **Ansicht** schalten Sie sie wieder ein; **Ansicht →
 Fensteranordnung zurücksetzen** stellt die ursprüngliche Anordnung her. Größe, Position und
 Anordnung speichert mbChess selbst.
 
+**Ansicht → Gerät während einer Partie wach halten** (an, wenn Sie es nicht ausschalten): Solange
+mbChess spielt, gegen den Computer, über das Netz oder in einem Benchmark, bleibt der
+Bildschirm an und das Gerät schläft nicht ein. So bricht etwa auf dem Tablet keine Partie ab,
+weil es eingeschlafen ist. Nach der Partie gilt wieder die normale Energiesparregel.
+
 | Fenster | Inhalt |
 | --- | --- |
 | **Brett** | die Stellung; darunter der Zustand der Partie und die FEN der Stellung |
@@ -574,8 +579,66 @@ Plätze sind gold, silber und bronze markiert, der angemeldete Spieler steht fet
 - **Spieler …** öffnet „Spieler und Visitenkarte“, um Spieler anzulegen oder Verein und
   Elo/DWZ einzutragen.
 
-Spielen in einem Verein mehrere Computer mit mbChess, zeigt jede Rangliste die Spieler und
-Partien des eigenen Computers.
+Spielen in einem Verein mehrere Computer mit mbChess, gleicht der Vereinsserver (nächster
+Abschnitt) die Spieler ab: Dann zeigt jede Rangliste alle Mitglieder des Vereins.
+
+## Vereinsserver und Abgleich
+
+Läuft mbChess im Verein auf mehreren Computern, jeder mit seinem angemeldeten Spieler, sollen
+alle Mitglieder mit ihren Wertungen, Statistiken, Matches und Turnieren (also auch den
+Punktspielen) auf allen Computern gleich sein. Das erledigt der **Vereinsserver**: Ein
+Computer im Vereinsnetz (WLAN oder Kabel) ist der Server, alle anderen gleichen sich von selbst
+mit ihm ab. **Datei → Vereinsserver und Abgleich …** oder ein Klick auf „Verein“ in der
+Statusleiste öffnet die Einstellungen.
+
+![Vereinsserver und Abgleich](images/club.png)
+
+- **Vereinsname** und **Passwort** müssen auf allen Computern des Vereins gleich sein. Computer
+  mit anderem Namen oder Passwort sehen sich nicht (zum Beispiel ein zweiter Verein im selben
+  Netz). Das Passwort ist freiwillig.
+- **Dieser Rechner**:
+  - **Kein Abgleich**: mbChess arbeitet nur mit den eigenen Spielern (Voreinstellung).
+  - **Mit dem Vereinsserver abgleichen (Client)**: mbChess sucht den Server im Netzwerk und
+    gleicht sich automatisch ab: beim Start, nach jeder Änderung und sobald ein anderer
+    Computer etwas geändert hat. Findet mbChess den Server nicht von selbst (manche Netze
+    sperren die Suche), tragen Sie seine **Server-Adresse** ein, etwa `192.168.178.20`.
+  - **Dieser Rechner ist der Vereinsserver**: der Server des Vereins. Er muss nur laufen,
+    während abgeglichen werden soll; eigene Hardware braucht es nicht.
+- **Zustand**: mit wem der Computer verbunden ist, wann zuletzt abgeglichen wurde und wie viele
+  Mitglieder und Turniere die Vereinsdaten enthalten. **Jetzt abgleichen** gleicht sofort ab.
+  Die Statusleiste zeigt „Verein: abgeglichen“, „offline“ oder beim Server die Zahl der
+  verbundenen Computer.
+
+**Nur ein Server.** Ein Verein hat genau einen Vereinsserver. Wer den Server auf einem Computer
+einschaltet, während er schon auf einem anderen läuft, bekommt eine Sicherheitsabfrage:
+**Client werden** (empfohlen) oder **Übernehmen**. Beim Übernehmen wird der bisherige Server
+von selbst zum Client und gibt dabei alle seine Daten weiter. Startet ein Computer, der früher
+Server war, und ein anderer ist inzwischen Server geworden, wird er ebenfalls von selbst
+Client und meldet das.
+
+**Ausfallsicherheit.** Jeder Computer hat die vollständigen Vereinsdaten und hebt außerdem für
+jeden der letzten 14 Tage eine Sicherung auf. Geht der Server kaputt, schalten Sie auf
+irgendeinem anderen Computer **Dieser Rechner ist der Vereinsserver** ein: Die übrigen Computer
+finden ihn von selbst und schicken ihm alles, was sie haben. Ohne Netz arbeitet jeder Computer
+normal weiter und holt den Abgleich nach, sobald der Server wieder erreichbar ist.
+
+**Wie abgeglichen wird.** Jede Änderung (ein neues Mitglied, eine geänderte Visitenkarte, eine
+Wertungspartie, ein Turnierergebnis) trägt die Zeit, zu der sie gemacht wurde. Wurde dasselbe
+Mitglied auf zwei Computern geändert, gilt die spätere Änderung. Ein Mitglied, das auf einem
+Computer gelöscht wird, verschwindet auf allen. Spieler, die ein Computer schon vor dem ersten
+Abgleich hatte, werden mit gleichnamigen Mitgliedern des Vereins zusammengelegt (es bleiben die
+Daten mit mehr Wertungspartien). Die eigenen Einstellungen jedes Spielers auf einem Computer
+(Tutor, Spielstärke des Gegners, Bedenkzeit) werden nicht abgeglichen.
+
+**Abgleich-Datei und Sicherungen.** Ohne Netzwerk geht es auch von Hand: **Exportieren …**
+schreibt die Vereinsdaten in eine Abgleich-Datei (`.mbclub`), die Sie per USB-Stick oder
+E-Mail auf einen anderen Computer bringen und dort mit **Importieren …** einlesen. Der Import
+übernimmt nur, was neu oder neuer ist, und legt vorher eine Sicherung an. **Sicherung
+wiederherstellen …** liest eine der täglichen Sicherungen auf die gleiche Weise ein.
+
+Der Vereinsserver nutzt die Ports 16018 (TCP, Abgleich) und 16019 (UDP, Suche im Netzwerk).
+Fragt die Firewall beim ersten Einschalten, erlauben Sie mbChess den Zugriff im privaten
+Netzwerk.
 
 # Das Menü Training
 
@@ -1568,9 +1631,16 @@ Wertung, die Trainingsfortschritte, Bestzeiten und Rekorde.
 Die Fotos der Spieler und die Matches und Turniere (je eine `.json`-Datei mit den Paarungen und
 eine `.pgn`-Datei mit den Partien) liegen in den Programmdaten: unter Windows in
 `%APPDATA%\mbChess\mbChess`, unter Linux in `~/.local/share/mbChess/mbChess`, unter macOS in
-`~/Library/Application Support/mbChess/mbChess` (Unterordner `players` und `events`).
+`~/Library/Application Support/mbChess/mbChess` (Unterordner `players` und `events`). Im
+Unterordner `club` liegen die Vereinsdaten des Vereinsservers (`store.json`) und die täglichen
+Sicherungen (`backups`).
 
 # Hilfe bei Problemen
+
+**Der Vereinsserver wird nicht gefunden.** Alle Computer müssen im selben Netz sein und
+denselben Vereinsnamen und dasselbe Passwort haben. Manche Router (Gast-WLAN) und Firewalls
+sperren die Suche im Netzwerk: Erlauben Sie mbChess die Ports 16018 und 16019 oder tragen Sie
+auf den Clients die Adresse des Servers ein (**Datei → Vereinsserver und Abgleich**).
 
 **Die Engine startet nicht.** Prüfen Sie in **Engines → Engines verwalten**, ob die Engine
 antwortet. Eine Engine muss das UCI-Protokoll sprechen; reine XBoard-Engines werden nicht

@@ -30,6 +30,8 @@
 #include "events.h"
 #include "eventsdialog.h"
 #include "playerdialog.h"
+#include "clubdialog.h"
+#include "clubsync.h"
 #include "rankingdialog.h"
 #include "players.h"
 #include "betaexpiry.h"
@@ -66,6 +68,7 @@
 #include "themes.h"
 #include "datafolders.h"
 #include "mobile.h"
+#include "keepawake.h"
 
 #include <chesscore/notation.h>
 #include <pgn/pgn.h>
@@ -162,6 +165,7 @@ MainWindow::MainWindow(LanguageManager *languages, QWidget *parent)
 
     // The window shows what the game manager does.
     connect(m_gm, &GameManager::changed, this, &MainWindow::updateView);
+    connect(m_gm, &GameManager::changed, this, [this] { updateKeepAwake(); });
     connect(m_gm, &GameManager::engineOutputChanged, this, [this](const QString &line) {
         if (!m_analysis->isRunning())
             m_engineOutput->setText(line);
@@ -225,6 +229,26 @@ MainWindow::MainWindow(LanguageManager *languages, QWidget *parent)
     updateDgtIcon();
     m_dgtWatcher->start();
 #endif
+    initClub();
+}
+
+void MainWindow::initClub()
+{
+    auto *sync = club::ClubSync::instance();
+    connect(sync, &club::ClubSync::statusChanged, this, &MainWindow::updateClubStatus);
+    connect(sync, &club::ClubSync::notice, this, [this](const QString &text) {
+        showStatus(text, 10000);
+        auto *box = new QMessageBox(QMessageBox::Information, tr("Club server"), text, QMessageBox::Ok, this);
+        box->setAttribute(Qt::WA_DeleteOnClose);
+        box->setWindowModality(Qt::NonModal);
+        box->show();
+    });
+    connect(sync, &club::ClubSync::dataChanged, this, [this] {
+        showStatus(tr("Club data of other computers arrived."), 5000);
+    });
+    // after the window is up: the server search must not hold the start
+    QTimer::singleShot(500, sync, [sync] { sync->start(); });
+    updateClubStatus();
 }
 
 MainWindow::~MainWindow() = default; // the game manager stops the engines
@@ -265,8 +289,20 @@ bool MainWindow::confirmQuit()
     return box.clickedButton() == quit;
 }
 
+// The device stays awake while a game is played (engine, clock or network) or a benchmark /
+// tournament runs, if the option in the View menu is on.
+void MainWindow::updateKeepAwake()
+{
+    if (!m_keepAwakeAction)
+        return;
+    const bool playing = m_gm->isPlayingMode() && !m_gm->isGameOver() && !m_gm->isWaitingForGame();
+    const bool benchmark = m_benchmark && m_benchmark->isRunning();
+    keepawake::set(m_keepAwakeAction->isChecked() && (playing || benchmark), tr("mbChess is playing a game"));
+}
+
 void MainWindow::closeEvent(QCloseEvent *event)
 {
+    keepawake::set(false, QString());
     if (!confirmQuit()) {
         event->ignore();
         return;
@@ -274,6 +310,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     saveWindowState();
     m_ratedSerial = -1; // an unfinished rated game counts as lost at the next rated game
     m_online->shutdown(); // an online game is resigned, the connection closed
+    club::ClubSync::instance()->shutdown(); // the last changes into the club data
     m_gm->stopPlaying();
     if (m_benchmark && m_benchmark->isRunning())
         m_benchmark->cancel();
@@ -302,6 +339,7 @@ void MainWindow::createUi()
     m_playersAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_P));
     m_rankingAction = m_fileMenu->addAction(QString(), this, &MainWindow::showRanking);
     m_rankingAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_L));
+    m_clubAction = m_fileMenu->addAction(QString(), this, &MainWindow::showClubDialog);
     m_fileMenu->addSeparator();
     m_openAction = m_fileMenu->addAction(QString(), this, &MainWindow::openPgn);
     m_openAction->setShortcut(QKeySequence::Open);
@@ -632,6 +670,12 @@ void MainWindow::createUi()
     m_playerStatus->setCursor(Qt::PointingHandCursor);
     m_playerStatus->installEventFilter(this);
     statusBar()->addPermanentWidget(m_playerStatus);
+    m_clubStatus = new StatusField(this);
+    m_clubStatus->setMaximumTextWidth(200);
+    m_clubStatus->setCursor(Qt::PointingHandCursor);
+    m_clubStatus->installEventFilter(this);
+    m_clubStatus->hide();
+    statusBar()->addPermanentWidget(m_clubStatus);
     m_dgtStatus = new StatusField(this);
     m_dgtStatus->setMaximumTextWidth(360);
     m_dgtStatus->hide();
@@ -873,6 +917,19 @@ void MainWindow::createUi()
     m_viewMenu->addAction(m_toolBar->toggleViewAction());
     for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock, m_cameraDock })
         m_viewMenu->addAction(dock->toggleViewAction());
+    m_viewMenu->addSeparator();
+    // keep the device awake while mbChess plays (else a tablet sleeps in the middle of a game)
+    m_keepAwakeAction = m_viewMenu->addAction(QString());
+    m_keepAwakeAction->setCheckable(true);
+    m_keepAwakeAction->setChecked(keepawake::enabled());
+    connect(m_keepAwakeAction, &QAction::toggled, this, [this](bool on) {
+        keepawake::setEnabled(on);
+        updateKeepAwake();
+    });
+    m_keepAwakeTimer = new QTimer(this);
+    m_keepAwakeTimer->setInterval(3000);
+    connect(m_keepAwakeTimer, &QTimer::timeout, this, &MainWindow::updateKeepAwake);
+    m_keepAwakeTimer->start();
     m_viewMenu->addSeparator();
     m_guiThemeMenu = m_viewMenu->addMenu(QString());
     m_guiThemeGroup = new QActionGroup(this);
@@ -1158,6 +1215,8 @@ void MainWindow::retranslateUi()
     m_rankingPlayAction->setToolTip(m_rankingAction->toolTip());
     m_playerStatus->setCaption(tr("Player"));
     m_playerStatus->setToolTip(tr("Click to change the player (File > Players and business card)"));
+    m_clubAction->setText(tr("&Club server and sync..."));
+    m_clubStatus->setCaption(tr("Club"));
     m_tutorAction->setToolTip(tr("In games against the computer the tutor looks at each of your moves and speaks up "
                                  "before a bad one is played"));
     m_tutorLevelMenu->setTitle(tr("Tutor speaks &up at"));
@@ -1198,6 +1257,7 @@ void MainWindow::retranslateUi()
         m_chessbookLabel->setCaption(QString());
         m_openingLabel->setCaption(QString());
         m_playerStatus->setCaption(QString());
+        m_clubStatus->setCaption(QString());
     }
     m_benchmarkCancelButton->setToolTip(tr("Cancel the benchmark"));
     updateBenchmarkActions();
@@ -1254,6 +1314,9 @@ void MainWindow::retranslateUi()
     m_prevGameAction->setText(tr("P&revious game"));
     m_nextGameAction->setText(tr("Ne&xt game"));
     m_resetLayoutAction->setText(tr("&Reset window layout"));
+    m_keepAwakeAction->setText(tr("&Keep the device awake during a game"));
+    m_keepAwakeAction->setToolTip(tr("While mbChess plays (against the computer, over the network or a benchmark) "
+                                     "the screen stays on and the computer does not go to sleep."));
     m_guiThemeMenu->setTitle(tr("Window &theme"));
     m_splashAction->setText(tr("Show the &start screen"));
     m_splashAction->setToolTip(tr("The start screen with the progress of loading, when mbChess starts"));
@@ -1305,6 +1368,10 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
     }
     if (watched == m_playerStatus && event->type() == QEvent::MouseButtonRelease) {
         showPlayerCard();
+        return true;
+    }
+    if (watched == m_clubStatus && event->type() == QEvent::MouseButtonRelease) {
+        showClubDialog();
         return true;
     }
     return QMainWindow::eventFilter(watched, event);
@@ -1568,6 +1635,25 @@ void MainWindow::showPlayerCard(bool atStart)
                                  tr("The player can be changed when the running rated game is over. "
                                     "The changes of the cards are stored."));
     }
+}
+
+void MainWindow::showClubDialog()
+{
+    ClubDialog dialog(this);
+    connect(&dialog, &ClubDialog::helpRequested, this, &MainWindow::showManual);
+    dialog.exec();
+    updateClubStatus();
+}
+
+void MainWindow::updateClubStatus()
+{
+    if (!m_clubStatus)
+        return;
+    auto *sync = club::ClubSync::instance();
+    const bool on = sync->mode() != club::Mode::Off;
+    m_clubStatus->setVisible(on);
+    m_clubStatus->setText(sync->statusText());
+    m_clubStatus->setToolTip(sync->statusDetail() + QLatin1Char('\n') + tr("Click for File > Club server and sync"));
 }
 
 void MainWindow::onActivePlayerChanged()

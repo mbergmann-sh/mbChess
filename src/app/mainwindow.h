@@ -67,6 +67,8 @@ public:
     bool openPgnFile(const QString &file);
     // Menu File > Players and business card; atStart: shown when the program starts
     void showPlayerCard(bool atStart = false);
+    // Menu File > Club server and sync (clubsync.h)
+    void showClubDialog();
     // Startup: is a DGT board there (stored port first, then all ports)? Runs in the
     // background; true if a search was started.
     bool dgtStartupCheck(bool quiet = true);
@@ -74,6 +76,7 @@ public:
 
 protected:
     void changeEvent(QEvent *event) override;
+    void updateKeepAwake();
     void closeEvent(QCloseEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
     void moveEvent(QMoveEvent *event) override;
@@ -303,6 +306,8 @@ private:
     QAction *m_startAction = nullptr;
     QAction *m_endAction = nullptr;
     QAction *m_resetLayoutAction = nullptr;
+    QAction *m_keepAwakeAction = nullptr;
+    QTimer *m_keepAwakeTimer = nullptr;
     QMenu *m_guiThemeMenu = nullptr;
     QActionGroup *m_guiThemeGroup = nullptr;
     QAction *m_flipAction = nullptr;
@@ -354,6 +359,11 @@ private:
     QAction *m_rankingAction = nullptr;     // File > Ranking list of the players (rankingdialog.h)
     QAction *m_rankingPlayAction = nullptr; // the same in the Play menu
     StatusField *m_playerStatus = nullptr;
+    // Club server (clubsync.h)
+    QAction *m_clubAction = nullptr;
+    StatusField *m_clubStatus = nullptr;
+    void updateClubStatus();
+    void initClub();
     int m_eventSerial = -1;           // GameManager::gameSerial() of a game of an event
     QString m_eventId;
     int m_eventPairing = -1;

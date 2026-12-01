@@ -13,6 +13,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRandomGenerator>
 #include <QSaveFile>
 #include <QSet>
 #include <QStandardPaths>
@@ -428,7 +429,9 @@ Event create(const QString &name, Type type, const QStringList &playerIds, bool 
              qint64 baseMs, qint64 incrementMs, bool colorFirst)
 {
     Event e;
-    e.id = QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss-zzz"));
+    // the club server (club.*) brings events of other computers: a random part keeps ids apart
+    e.id = QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss-zzz"))
+        + QStringLiteral("-%1").arg(QRandomGenerator::global()->bounded(0x10000), 4, 16, QLatin1Char('0'));
     e.name = name;
     e.type = type;
     e.players = playerIds;
@@ -621,6 +624,16 @@ QString crossCell(const Event &e, const QString &rowId, const QString &columnId)
                                                                                               : QStringLiteral("0");
     }
     return text;
+}
+
+QJsonObject toJsonObject(const Event &e)
+{
+    return toJson(e);
+}
+
+Event fromJsonObject(const QString &id, const QJsonObject &o)
+{
+    return fromJson(id, o);
 }
 
 } // namespace events

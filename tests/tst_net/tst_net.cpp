@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Tests of the net library: FICS lines and a whole FICS game against a fake server.
 #include <chesscore/notation.h>
+#include <net/club.h>
 #include <net/fics.h>
 #include <net/lan.h>
 #include <net/lichess.h>
@@ -9,6 +10,7 @@
 #include <QJsonObject>
 
 #include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QtTest>
@@ -80,6 +82,9 @@ private slots:
     void lanGame();
     void lanWrongCode();
     void lanVideo();
+    void clubMerge();
+    void clubServerClients();
+    void clubTakeover();
 };
 
 void TestNet::style12()
@@ -374,6 +379,157 @@ void TestNet::lanVideo()
     host.setCameraOn(false);
     QTRY_COMPARE(camOn.count(), 2);
     QVERIFY(!guest.peerCameraOn());
+}
+
+// ---------------------------------------------------------------------------
+// club server
+
+namespace {
+mbc::net::ClubItem clubItem(const QString &uid, qint64 modified, const QString &by, const QString &value)
+{
+    mbc::net::ClubItem i;
+    i.kind = QStringLiteral("member");
+    i.uid = uid;
+    i.modified = modified;
+    i.by = by;
+    i.data.insert(QStringLiteral("v"), value);
+    return i;
+}
+QString clubValue(const mbc::net::ClubStore &s, const QString &uid)
+{
+    const mbc::net::ClubItem *i = s.find(QStringLiteral("member"), uid);
+    return i ? i->data.value(QStringLiteral("v")).toString() : QString();
+}
+} // namespace
+
+void TestNet::clubMerge()
+{
+    using namespace mbc::net;
+    ClubStore a, b;
+    // the later change wins, in any order; equal times: the larger computer id
+    const QVector<ClubItem> changes{ clubItem("u1", 100, "A", "old"), clubItem("u1", 200, "B", "new"),
+                                     clubItem("u2", 50, "A", "a"), clubItem("u2", 50, "B", "b") };
+    for (const ClubItem &i : changes)
+        a.merge(i, false);
+    for (int k = int(changes.size()) - 1; k >= 0; --k)
+        b.merge(changes.at(k), false);
+    QCOMPARE(clubValue(a, "u1"), QStringLiteral("new"));
+    QCOMPARE(clubValue(b, "u1"), QStringLiteral("new"));
+    QCOMPARE(clubValue(a, "u2"), QStringLiteral("b"));
+    QCOMPARE(clubValue(b, "u2"), QStringLiteral("b"));
+    // a local change is always later than the stored one, even if that came from a clock ahead
+    const qint64 future = QDateTime::currentMSecsSinceEpoch() + 3600000;
+    a.merge(clubItem("u3", future, "Z", "future"), false);
+    ClubItem &mine = a.setLocal(QStringLiteral("member"), "u3", QJsonObject{ { "v", "mine" } }, false, "A", false);
+    QVERIFY(mine.modified > future);
+    QVERIFY(mine.dirty);
+    QCOMPARE(a.dirty().size(), 1);
+    // a deletion is a version too
+    a.setLocal(QStringLiteral("member"), "u1", QJsonObject(), true, "A", false);
+    QCOMPARE(a.count(QStringLiteral("member")), 2);
+    QVERIFY(b.merge(*a.find(QStringLiteral("member"), "u1"), false));
+    QVERIFY(b.find(QStringLiteral("member"), "u1")->deleted);
+    // file round trip keeps the book-keeping
+    a.find(QStringLiteral("member"), "u2")->local.insert(QStringLiteral("id"), QStringLiteral("p7"));
+    QTemporaryDir dir;
+    const QString file = dir.filePath(QStringLiteral("club/store.json"));
+    QVERIFY(a.save(file));
+    ClubStore c;
+    QVERIFY(c.load(file));
+    QCOMPARE(c.items().size(), a.items().size());
+    QCOMPARE(c.find(QStringLiteral("member"), "u2")->local.value(QStringLiteral("id")).toString(), QStringLiteral("p7"));
+    QCOMPARE(c.dirty().size(), 2);
+    QVERIFY(clubToken("SC Springer", "x") == clubToken(" sc springer ", "x"));
+    QVERIFY(clubToken("SC Springer", "x") != clubToken("SC Springer", "y"));
+}
+
+void TestNet::clubServerClients()
+{
+    using namespace mbc::net;
+    const QString token = clubToken(QStringLiteral("Testclub"), QString());
+    ClubStore serverStore, s1, s2;
+    serverStore.startServerEpoch(QStringLiteral("e1"));
+    serverStore.setLocal(QStringLiteral("member"), "srv", QJsonObject{ { "v", "server" } }, false, "S", true);
+    ClubServer server(&serverStore);
+    QVERIFY(server.listen(0, token, "S", "server-pc"));
+    QSignalSpy changed(&server, &ClubServer::storeChanged);
+
+    s1.setLocal(QStringLiteral("member"), "c1", QJsonObject{ { "v", "one" } }, false, "C1", false);
+    ClubClient c1(&s1), c2(&s2);
+    QSignalSpy synced1(&c1, &ClubClient::synced), synced2(&c2, &ClubClient::synced);
+    c1.connectToServer(QStringLiteral("127.0.0.1"), server.port(), token, "C1", "pc1");
+    QTRY_COMPARE(synced1.count(), 1);
+    QCOMPARE(clubValue(s1, "srv"), QStringLiteral("server"));
+    QCOMPARE(clubValue(serverStore, "c1"), QStringLiteral("one"));
+    QCOMPARE(s1.dirty().size(), 0);
+    QCOMPARE(changed.count(), 1);
+
+    c2.connectToServer(QStringLiteral("127.0.0.1"), server.port(), token, "C2", "pc2");
+    QTRY_COMPARE(synced2.count(), 1);
+    QCOMPARE(clubValue(s2, "c1"), QStringLiteral("one"));
+    QCOMPARE(server.clientCount(), 2);
+
+    // a change on client 2 reaches client 1 by itself ("changed")
+    s2.setLocal(QStringLiteral("member"), "c1", QJsonObject{ { "v", "edited" } }, false, "C2", false);
+    c2.sync();
+    QTRY_COMPARE(clubValue(s1, "c1"), QStringLiteral("edited"));
+
+    // offline: changes wait and go out at the next connection
+    c1.disconnectFromServer();
+    s1.setLocal(QStringLiteral("member"), "off", QJsonObject{ { "v", "offline" } }, false, "C1", false);
+    QCOMPARE(s1.dirty().size(), 1);
+    const int before = int(synced1.count());
+    c1.connectToServer(QStringLiteral("127.0.0.1"), server.port(), token, "C1", "pc1");
+    QTRY_VERIFY(synced1.count() > before);
+    QTRY_COMPARE(clubValue(s2, "off"), QStringLiteral("offline"));
+    QCOMPARE(s1.dirty().size(), 0);
+
+    // another club (or password) is refused
+    ClubStore s3;
+    ClubClient c3(&s3);
+    QSignalSpy refused(&c3, &ClubClient::refused);
+    c3.connectToServer(QStringLiteral("127.0.0.1"), server.port(), clubToken(QStringLiteral("Other"), QString()), "C3", "pc3");
+    QTRY_COMPARE(refused.count(), 1);
+    QCOMPARE(refused.first().first().toString(), QStringLiteral("club"));
+    QCOMPARE(s3.items().size(), 0);
+}
+
+void TestNet::clubTakeover()
+{
+    using namespace mbc::net;
+    // client 1 becomes the new server: it has everything, and the other client pushes all
+    // it has to the new server (the new epoch), so nothing of the old server is lost
+    const QString token = clubToken(QStringLiteral("Testclub"), QString());
+    ClubStore oldStore, s1, s2;
+    oldStore.startServerEpoch(QStringLiteral("old"));
+    ClubServer oldServer(&oldStore);
+    QVERIFY(oldServer.listen(0, token, "S", "old-pc"));
+    s1.setLocal(QStringLiteral("member"), "a", QJsonObject{ { "v", "a" } }, false, "C1", false);
+    s2.setLocal(QStringLiteral("member"), "b", QJsonObject{ { "v", "b" } }, false, "C2", false);
+    {
+        ClubClient c1(&s1), c2(&s2);
+        QSignalSpy y1(&c1, &ClubClient::synced), y2(&c2, &ClubClient::synced);
+        c1.connectToServer(QStringLiteral("127.0.0.1"), oldServer.port(), token, "C1", "pc1");
+        QTRY_COMPARE(y1.count(), 1);
+        c2.connectToServer(QStringLiteral("127.0.0.1"), oldServer.port(), token, "C2", "pc2");
+        QTRY_COMPARE(y2.count(), 1);
+    }
+    oldServer.close(); // broken
+    // client 2 changed something while the old server was gone
+    s2.setLocal(QStringLiteral("member"), "late", QJsonObject{ { "v", "late" } }, false, "C2", false);
+
+    s1.startServerEpoch(QStringLiteral("new"));
+    ClubServer newServer(&s1);
+    QVERIFY(newServer.listen(0, token, "C1", "pc1"));
+    ClubClient c2(&s2);
+    QSignalSpy y2(&c2, &ClubClient::synced);
+    c2.connectToServer(QStringLiteral("127.0.0.1"), newServer.port(), token, "C2", "pc2");
+    QTRY_COMPARE(y2.count(), 1);
+    QCOMPARE(clubValue(s1, "a"), QStringLiteral("a"));
+    QCOMPARE(clubValue(s1, "b"), QStringLiteral("b"));
+    QCOMPARE(clubValue(s1, "late"), QStringLiteral("late"));
+    QCOMPARE(s2.serverEpoch(), QStringLiteral("new"));
+    QCOMPARE(s2.items().size(), 3);
 }
 
 QTEST_GUILESS_MAIN(TestNet)
