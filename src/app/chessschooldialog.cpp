@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "chessschooldialog.h"
+#include "fontutil.h"
 
 #include "boardwidget.h"
 #include "engineanalysis.h"
@@ -124,7 +125,7 @@ ChessSchoolDialog::ChessSchoolDialog(const EngineEntry &engine, const QString &b
     head->addWidget(m_treeToggle);
     m_heading = new QLabel;
     QFont hf = m_heading->font();
-    hf.setPointSizeF(hf.pointSizeF() * 1.45);
+    fontutil::scale(hf, 1.45);
     hf.setBold(true);
     m_heading->setFont(hf);
     m_heading->setWordWrap(true);

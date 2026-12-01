@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "openingexplainer.h"
+#include "fontutil.h"
 
 #include <QGridLayout>
 #include <QLabel>
@@ -20,7 +21,7 @@ OpeningExplainer::OpeningExplainer(QWidget *parent) : QWidget(parent)
     m_text = new QTextBrowser(this);
     m_text->setOpenExternalLinks(false);
     QFont big = m_text->font();
-    big.setPointSizeF(big.pointSizeF() * 1.15);
+    fontutil::scale(big, 1.15);
     m_text->setFont(big);
     m_back = new QPushButton(this);
     m_forward = new QPushButton(this);

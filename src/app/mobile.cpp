@@ -105,6 +105,12 @@ void setupApplication(QApplication &app)
     // fingers wobble: a tap on the board must not become a drag
     app.styleHints()->setStartDragDistance(qMax(app.styleHints()->startDragDistance(), 18));
     app.installEventFilter(new TouchFilter(&app));
+#ifdef Q_OS_ANDROID
+    // Closing a popup or a full-screen dialog must never end the app; the main window
+    // quits by itself when it is closed (MainWindow::closeEvent).
+    app.setQuitOnLastWindowClosed(false);
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, [] { qWarning("mbChess: aboutToQuit"); });
+#endif
 }
 
 } // namespace mobile

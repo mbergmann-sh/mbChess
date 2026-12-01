@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "openingexplorer.h"
+#include "fontutil.h"
 
 #include "datafolders.h"
 #include "tablebases.h"
@@ -57,7 +58,7 @@ public:
         p->fillRect(rd, QColor(150, 150, 150));
         p->fillRect(rb, QColor(40, 40, 40));
         QFont f = option.font;
-        f.setPointSizeF(f.pointSizeF() * 0.85);
+        fontutil::scale(f, 0.85);
         p->setFont(f);
         auto label = [p](const QRectF &rect, double share, const QColor &color) {
             if (rect.width() < 26)

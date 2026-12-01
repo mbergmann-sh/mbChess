@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "onlinepanel.h"
+#include "fontutil.h"
 
 #include <net/lan.h>
 #include <net/lichess.h>
@@ -198,7 +199,7 @@ OnlinePanel::OnlinePanel(QWidget *parent) : QWidget(parent)
     m_console->setLineWrapMode(QPlainTextEdit::WidgetWidth);
     QFont mono(QStringLiteral("monospace"));
     mono.setStyleHint(QFont::TypeWriter);
-    mono.setPointSizeF(font().pointSizeF() * 0.9);
+    fontutil::copySize(mono, font(), 0.9);
     m_console->setFont(mono);
     m_input = new QLineEdit(this);
     m_send = new QPushButton(this);

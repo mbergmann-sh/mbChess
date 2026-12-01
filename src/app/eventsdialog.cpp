@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "eventsdialog.h"
+#include "fontutil.h"
 
 #include "languagemanager.h"
 #include "players.h"
@@ -367,7 +368,7 @@ EventsDialog::EventsDialog(QWidget *parent, const QString &selectId)
 
     m_title = new QLabel(this);
     QFont f = m_title->font();
-    f.setPointSizeF(f.pointSizeF() * 1.3);
+    fontutil::scale(f, 1.3);
     f.setBold(true);
     m_title->setFont(f);
     m_info = new QLabel(this);

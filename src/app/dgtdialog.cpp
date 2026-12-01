@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "dgtdialog.h"
+#include "fontutil.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -108,7 +109,7 @@ DgtDialog::DgtDialog(QWidget *parent)
                                "DGT Pegasus (Bluetooth LE only) is not supported."), this);
     hint->setWordWrap(true);
     QFont small = hint->font();
-    small.setPointSizeF(small.pointSizeF() * 0.9);
+    fontutil::scale(small, 0.9);
     hint->setFont(small);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);

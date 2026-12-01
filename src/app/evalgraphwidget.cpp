@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "evalgraphwidget.h"
+#include "fontutil.h"
 
 #include <QEvent>
 #include <QMouseEvent>
@@ -111,7 +112,7 @@ void EvalGraphWidget::paintEvent(QPaintEvent *)
 
     // Grid and labels: pawn units (the scale is not linear) and move numbers
     QFont small = font();
-    small.setPointSizeF(qMax(6.5, small.pointSizeF() * 0.85));
+    fontutil::scale(small, 0.85, 6.5);
     p.setFont(small);
     const QFontMetrics fm(small);
     for (int pawns : { -5, -3, -2, -1, 0, 1, 2, 3, 5 }) {

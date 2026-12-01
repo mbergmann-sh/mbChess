@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "tutordialog.h"
+#include "fontutil.h"
 
 #include "languagemanager.h"
 #include "tactics.h"
@@ -150,7 +151,7 @@ TutorDialog::TutorDialog(const Tutor::Verdict &verdict, const QString &pieceLett
 
     auto *title = new QLabel(Tutor::severityName(verdict.severity), this);
     QFont f = title->font();
-    f.setPointSizeF(f.pointSizeF() * 1.4);
+    fontutil::scale(f, 1.4);
     f.setBold(true);
     title->setFont(f);
 

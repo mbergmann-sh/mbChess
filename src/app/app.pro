@@ -81,6 +81,7 @@ HEADERS += \
     mainwindow.h \
     languagemanager.h \
     mobile.h \
+    fontutil.h \
     ../libs/compat/compat.h
 
 SOURCES += \

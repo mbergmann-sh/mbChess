@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "boardtrainingdialog.h"
+#include "fontutil.h"
 
 #include "boardwidget.h"
 #include "piecepalette.h"
@@ -169,7 +170,7 @@ BoardTrainingDialog::BoardTrainingDialog(Mode mode, const QString &boardTheme, c
 
     m_title = new QLabel(modeName(mode), this);
     QFont tf = m_title->font();
-    tf.setPointSizeF(tf.pointSizeF() * 1.4);
+    fontutil::scale(tf, 1.4);
     tf.setBold(true);
     m_title->setFont(tf);
     m_description = new QLabel(this);
@@ -236,7 +237,7 @@ BoardTrainingDialog::BoardTrainingDialog(Mode mode, const QString &boardTheme, c
     m_task->setWordWrap(true);
     if (isSquareDrill()) {
         QFont f = m_task->font();
-        f.setPointSizeF(f.pointSizeF() * 3);
+        fontutil::scale(f, 3);
         f.setBold(true);
         m_task->setFont(f);
         m_task->setMinimumHeight(QFontMetrics(f).height() + 8);
@@ -249,7 +250,7 @@ BoardTrainingDialog::BoardTrainingDialog(Mode mode, const QString &boardTheme, c
         m_name->setMaxLength(2);
         m_name->setAlignment(Qt::AlignCenter);
         QFont f = m_name->font();
-        f.setPointSizeF(f.pointSizeF() * 2);
+        fontutil::scale(f, 2);
         m_name->setFont(f);
         m_name->setEnabled(false);
         right->addWidget(m_name);

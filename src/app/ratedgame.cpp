@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ratedgame.h"
+#include "fontutil.h"
 
 #include "languagemanager.h"
 #include "opponents.h"
@@ -289,7 +290,7 @@ RatedGameDialog::RatedGameDialog(QWidget *parent)
 
     m_elo = new QLabel(this);
     QFont f = m_elo->font();
-    f.setPointSizeF(f.pointSizeF() * 1.6);
+    fontutil::scale(f, 1.6);
     f.setBold(true);
     m_elo->setFont(f);
     m_stats = new QLabel(this);

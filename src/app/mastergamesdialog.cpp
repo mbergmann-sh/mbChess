@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mastergamesdialog.h"
+#include "fontutil.h"
 
 #include "boardwidget.h"
 #include "engineanalysis.h"
@@ -116,7 +117,7 @@ MasterGamesDialog::MasterGamesDialog(const EngineEntry &engine, const QString &b
 
     auto *title = new QLabel(tr("Master games"), this);
     QFont tf = title->font();
-    tf.setPointSizeF(tf.pointSizeF() * 1.4);
+    fontutil::scale(tf, 1.4);
     tf.setBold(true);
     title->setFont(tf);
     auto *description = new QLabel(tr("Guess the moves of a master. The master's move gives %1 points, "
@@ -158,7 +159,7 @@ MasterGamesDialog::MasterGamesDialog(const EngineEntry &engine, const QString &b
     m_task->setWordWrap(true);
     QFont f = m_task->font();
     f.setBold(true);
-    f.setPointSizeF(f.pointSizeF() * 1.2);
+    fontutil::scale(f, 1.2);
     m_task->setFont(f);
     m_status = new QLabel(this);
     m_status->setWordWrap(true);

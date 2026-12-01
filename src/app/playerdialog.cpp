@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "playerdialog.h"
+#include "fontutil.h"
 
 #include "ratedgame.h"
 
@@ -39,7 +40,7 @@ PlayerDialog::PlayerDialog(QWidget *parent, bool atStart)
     // --- top: greeting and the list of players ---
     auto *greeting = new QLabel(this);
     QFont gf = greeting->font();
-    gf.setPointSizeF(gf.pointSizeF() * 1.35);
+    fontutil::scale(gf, 1.35);
     gf.setBold(true);
     greeting->setFont(gf);
     const int hour = QTime::currentTime().hour();

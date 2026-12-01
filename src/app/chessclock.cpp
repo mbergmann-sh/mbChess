@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "chessclock.h"
+#include "fontutil.h"
 
 #include <QCoreApplication>
 #include <QGridLayout>
@@ -141,7 +142,7 @@ ClockWidget::ClockWidget(ChessClock *clock, QWidget *parent)
         m_time[c] = new QLabel(m_panel[c]);
         m_time[c]->setAlignment(Qt::AlignCenter);
         QFont f = m_time[c]->font();
-        f.setPointSizeF(f.pointSizeF() * 2.2);
+        fontutil::scale(f, 2.2);
         f.setBold(true);
         f.setStyleHint(QFont::Monospace);
         m_time[c]->setFont(f);

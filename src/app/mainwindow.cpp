@@ -281,6 +281,10 @@ void MainWindow::closeEvent(QCloseEvent *event)
     htmlhelp::closeAll();
 #endif
     QMainWindow::closeEvent(event);
+#ifdef Q_OS_ANDROID
+    qWarning("mbChess: main window closed, quitting");
+    QTimer::singleShot(0, qApp, &QCoreApplication::quit);
+#endif
 }
 
 // ---------------------------------------------------------------------------

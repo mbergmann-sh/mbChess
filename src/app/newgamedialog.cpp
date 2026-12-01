@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "newgamedialog.h"
+#include "fontutil.h"
 #include "players.h"
 #include "enginedialog.h"
 #include "enginemanager.h"
@@ -330,7 +331,7 @@ NewGameDialog::NewGameDialog(const GameSettings &settings, QWidget *parent)
                                  .arg(QDir::toNativeSeparators(datafolders::openingsFolder()),
                                       QDir::toNativeSeparators(datafolders::chessbooksFolder())));
     QFont small = m_chessbookHint->font();
-    small.setPointSizeF(small.pointSizeF() * 0.9);
+    fontutil::scale(small, 0.9);
     m_chessbookHint->setFont(small);
     bookForm->addRow(m_chessbookHint);
 
