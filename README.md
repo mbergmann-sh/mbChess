@@ -19,11 +19,17 @@ Schachschule für Einsteiger und viele Trainingsmodi mit und spielt mit dem elek
 | Linux: Debian 12+, Ubuntu 24.04+ und Derivate (x86_64) | `.deb` und `.tar.gz` | ✅ getestet |
 | macOS ab 10.15 Catalina | `.dmg` (nicht von Apple signiert) | ✅ getestet |
 | Raspberry Pi 4/400/5 (Raspberry Pi OS 64 Bit, arm64) | `.deb` und `.tar.gz`, auf dem Pi gebaut | ✅ getestet auf einem Raspberry Pi 400 |
-| Android 13 bis 16 (Tablet und Smartphone) | `.apk` | ⏳ noch nicht getestet |
+| Android 13 bis 16 (Tablet und Smartphone, arm64) | `.apk` | ✅ getestet (USB-OTG) auf Lenovo Tab M10 und Motorola moto g67 |
 
-Das DGT SmartBoard (USB) wurde vom Autor auf Windows, Linux, macOS und einem Raspberry Pi 400
-erfolgreich getestet; auf Android steht der Test noch aus. Die DGT-Unterstützung entstand mit
+Das DGT SmartBoard (USB) wurde vom Autor auf Windows, Linux, macOS, einem Raspberry Pi 400 und
+unter Android (Tablet Lenovo Tab M10 TB125FU, Smartphone Motorola moto g67) erfolgreich getestet.
+Die DGT-Unterstützung entstand mit
 freundlicher Unterstützung durch die Firma Digital Game Technology, Niederlande.
+
+<img src="docs/screenshots/mbchess-android-moto.png" alt="mbChess auf dem Smartphone (moto g67): Partie gegen Stockfish 19 mit DGT-Brett" width="300">
+
+*mbChess auf dem Smartphone (Motorola moto g67, Hochformat): Partie gegen Stockfish 19, das
+DGT-Brett hängt per USB-OTG dran.*
 
 ## Was mbChess kann
 
@@ -61,7 +67,7 @@ of every strength, rated games, Chess960, engine tournaments, game analysis, an 
 a tutor, a chess school for beginners, many training modes
 (mates, tactics, endgames, openings, master games) and online play on FICS and Lichess.
 The **DGT SmartBoard** (USB) was successfully tested by the author on Windows, Linux, macOS and a
-Raspberry Pi 400; Android is not tested yet. Build instructions below are in German; the
+Raspberry Pi 400 and on Android (Lenovo Tab M10 tablet, Motorola moto g67 phone). Build instructions below are in German; the
 [manual](docs/manual) is available in both languages.
 
 <details>

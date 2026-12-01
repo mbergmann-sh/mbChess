@@ -42,6 +42,8 @@ function New-Dir([string]$path) { New-Item -ItemType Directory -Force -Path $pat
 # --- program version from common.pri ---------------------------------------
 $common = Read-Utf8 (Join-Path $Root "common.pri")
 if ($common -match "(?m)^\s*MBCHESS_VERSION\s*=\s*(\S+)") { $Version = $Matches[1] } else { Fail "MBCHESS_VERSION not found in common.pri" }
+# the installer framework compares plain numbers: 1.0.0-beta1 -> 1.0.0
+$VersionNumber = $Version -replace "-.*$", ""
 # (typographic quotes are built with [char]: PowerShell reads „ “ ” as double quotes)
 $Codename = ""
 if ($common -match "(?m)^\s*MBCHESS_CODENAME\s*=\s*(.+?)\s*$") { $Codename = $Matches[1] }
@@ -242,7 +244,7 @@ function Write-Package([string]$packages, [string]$name, [string]$display, [stri
 <Package>
     <DisplayName>$(Xml $display)</DisplayName>
     <Description>$(Xml $desc)</Description>
-    <Version>$Version</Version>
+    <Version>$VersionNumber</Version>
     <ReleaseDate>$ReleaseDate</ReleaseDate>
     <Default>$default</Default>
     <ForcedInstallation>$(if ($forced) { "true" } else { "false" })</ForcedInstallation>
@@ -353,7 +355,7 @@ foreach ($lang in $Languages) {
 <?xml version="1.0" encoding="UTF-8"?>
 <Installer>
     <Name>mbChess</Name>
-    <Version>$Version</Version>
+    <Version>$VersionNumber</Version>
     <Title>$(Xml $t.title)</Title>
     <Publisher>Michael Bergmann</Publisher>
     <ProductUrl>https://github.com/mbergmann-sh/mbChess</ProductUrl>

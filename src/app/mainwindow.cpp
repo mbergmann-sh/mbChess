@@ -973,12 +973,20 @@ void MainWindow::applyMobileLayout()
         } else {
             // tablet / phone turned: board on the left, a column on the right
             addDockWidget(Qt::RightDockWidgetArea, m_clockDock);
-            splitDockWidget(m_clockDock, m_engineDock, Qt::Vertical);
-            splitDockWidget(m_engineDock, m_notationDock, Qt::Vertical);
-            for (QDockWidget *d : { m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock })
-                tabifyDockWidget(m_engineDock, d);
-            for (QDockWidget *d : { m_graphDock, m_gameListDock })
-                tabifyDockWidget(m_notationDock, d);
+            if (mobile::isPhone()) {
+                // a phone on its side has little height: clock, below it all panels as tabs
+                splitDockWidget(m_clockDock, m_notationDock, Qt::Vertical);
+                for (QDockWidget *d : { m_engineDock, m_graphDock, m_gameListDock, m_trainingDock,
+                                        m_explainDock, m_onlineDock, m_explorerDock })
+                    tabifyDockWidget(m_notationDock, d);
+            } else {
+                splitDockWidget(m_clockDock, m_engineDock, Qt::Vertical);
+                splitDockWidget(m_engineDock, m_notationDock, Qt::Vertical);
+                for (QDockWidget *d : { m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock })
+                    tabifyDockWidget(m_engineDock, d);
+                for (QDockWidget *d : { m_graphDock, m_gameListDock })
+                    tabifyDockWidget(m_notationDock, d);
+            }
         }
         for (QDockWidget *d : docks)
             d->setVisible(shown.value(d));
@@ -986,6 +994,8 @@ void MainWindow::applyMobileLayout()
             m_notationDock->raise();
         if (m_fen)
             m_fen->setVisible(!mobile::isPhone()); // the FEN line costs a whole line on a phone
+        if (m_inputLabel) // phone on its side: no room for the two lines of explanation
+            m_inputLabel->setVisible(!(mobile::isPhone() && !portrait));
     }
     // the board gets a square, the panels the rest
     const int bars = (m_toolBar && m_toolBar->isVisible() ? m_toolBar->height() : 0)

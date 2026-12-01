@@ -156,7 +156,21 @@ void checkNow(QWidget *parent)
 
 bool isNewer(const QString &remote, const QString &local)
 {
-    return QVersionNumber::compare(QVersionNumber::fromString(remote), QVersionNumber::fromString(local)) > 0;
+    // x.y.z, test versions with a suffix: 1.0.0-beta1 < 1.0.0-beta2 < 1.0.0
+    const auto number = [](const QString &v) { return QVersionNumber::fromString(v.section(QLatin1Char('-'), 0, 0)); };
+    if (const int c = QVersionNumber::compare(number(remote), number(local)))
+        return c > 0;
+    const auto suffixRank = [](const QString &v) -> qint64 {
+        const QString s = v.section(QLatin1Char('-'), 1).trimmed();
+        if (s.isEmpty())
+            return Q_INT64_C(1) << 40; // the final version is newer than all its betas
+        QString digits;
+        for (QChar ch : s)
+            if (ch.isDigit())
+                digits += ch;
+        return digits.toLongLong();
+    };
+    return suffixRank(remote) > suffixRank(local);
 }
 
 } // namespace updatecheck

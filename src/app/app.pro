@@ -184,7 +184,7 @@ INCLUDEPATH += $$OUT_PWD
 win32 {
     HEADERS += htmlhelp.h
     SOURCES += htmlhelp_win.cpp
-    VERSION = $$MBCHESS_VERSION
+    VERSION = $$MBCHESS_VERSION_NUMBER
     QMAKE_TARGET_PRODUCT     = mbChess
     QMAKE_TARGET_DESCRIPTION = "mbChess chess GUI"
     QMAKE_TARGET_COPYRIGHT   = "(C) Michael Bergmann 2026, GPL-3.0-or-later"
@@ -195,7 +195,7 @@ macx {
     ICON   = resources/icons/mbchess.icns
     # own Info.plist: macOS asks before the camera is used and needs a reason for it
     QMAKE_INFO_PLIST = resources/macos/Info.plist
-    VERSION = $$MBCHESS_VERSION                          # CFBundleShortVersionString
+    VERSION = $$MBCHESS_VERSION_NUMBER                   # CFBundleShortVersionString
     QMAKE_TARGET_BUNDLE_PREFIX = io.github.mbergmann-sh  # -> io.github.mbergmann-sh.mbChess
     # disk image: qmake CONFIG+=installer (tools/make-macos-dmg.py)
 }
@@ -208,10 +208,18 @@ android {
     HEADERS += androidsupport.h
     SOURCES += androidsupport.cpp
     ANDROID_PACKAGE_SOURCE_DIR = $$MBCHESS_ROOT/android
+    # for android/build.gradle: where the finished APK is copied to (install/output)
+    mbc_paths = "outputDir=$$MBCHESS_ROOT/install/output" "version=$$MBCHESS_VERSION"
+    write_file($$MBCHESS_ROOT/android/mbchess-paths.properties, mbc_paths)
     ANDROID_VERSION_NAME = $$MBCHESS_VERSION
-    # version code: 0.1.55 -> 1055 (must grow with every version, else Android refuses the update)
-    mbc_v = $$split(MBCHESS_VERSION, .)
-    ANDROID_VERSION_CODE = $$num_add($$member(mbc_v, 0)000000, $$member(mbc_v, 1)000, $$member(mbc_v, 2))
+    # version code (must grow with every version, else Android refuses the update):
+    # x.y.z-betaN -> x*100000000 + y*100000 + z*100 + N, the final x.y.z gets 99:
+    # 1.0.0-beta1 -> 100000001, 1.0.0 -> 100000099 (0.1.x builds had 1000 + x)
+    mbc_v = $$split(MBCHESS_VERSION_NUMBER, .)
+    mbc_n = $$replace(MBCHESS_VERSION_SUFFIX, [^0-9], )
+    isEmpty(MBCHESS_VERSION_SUFFIX): mbc_n = 99
+    isEmpty(mbc_n): mbc_n = 0
+    ANDROID_VERSION_CODE = $$num_add($$member(mbc_v, 0)00000000, $$member(mbc_v, 1)00000, $$member(mbc_v, 2)00, $$mbc_n)
     # Android 13 (API 33) and newer: the target devices (Lenovo TB125FU, Motorola moto g67)
     ANDROID_MIN_SDK_VERSION = 33
     ANDROID_TARGET_SDK_VERSION = 35

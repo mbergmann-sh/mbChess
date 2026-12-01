@@ -15,7 +15,12 @@ CONFIG -= debug_and_release debug_and_release_target
 # Keep the code free of APIs that were already deprecated in Qt 5.15.
 DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00
 
-MBCHESS_VERSION = 0.1.64
+# Version: x.y.z, a test version with a suffix (1.0.0-beta1, 1.0.0-beta2, ..., then 1.0.0).
+# MBCHESS_VERSION_NUMBER is the plain x.y.z for places that only take numbers (Windows
+# resources, macOS bundle, installer).
+MBCHESS_VERSION = 1.0.0-beta1
+MBCHESS_VERSION_NUMBER = $$section(MBCHESS_VERSION, -, 0, 0)
+MBCHESS_VERSION_SUFFIX = $$section(MBCHESS_VERSION, -, 1)
 MBCHESS_CODENAME = Uppers and Downers
 DEFINES += MBCHESS_VERSION=\\\"$$MBCHESS_VERSION\\\"
 

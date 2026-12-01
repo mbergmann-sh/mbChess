@@ -30,3 +30,4 @@ Thumbs.db
 # Android: engines and their data files, built into the package folder (engines/engine.pri)
 /android/libs/
 /android/assets/engines/
+/android/mbchess-paths.properties

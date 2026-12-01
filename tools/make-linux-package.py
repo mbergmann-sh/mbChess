@@ -78,7 +78,27 @@ def distro_tag():
     ident = info.get("ID", "")
     release = info.get("VERSION_ID") or info.get("VERSION_CODENAME", "")
     tag = re.sub(r"[^a-z0-9.]", "", (ident + release).lower())
-    return tag if ident else ""
+    if not ident:
+        return ""
+    pi = raspberry_tag() # Raspberry Pi: the name says which one (debian12+rpi4+400)
+    return f"{tag}+{pi}" if pi else tag
+
+
+def raspberry_tag():
+    """"rpi4+400" on a Raspberry Pi 4 or Pi 400 (both the same chip), "rpi5" on a Pi 5,
+    "rpi" on other models, empty elsewhere. From /proc/device-tree/model,
+    e.g. "Raspberry Pi 400 Rev 1.0" or "Raspberry Pi 4 Model B Rev 1.4"."""
+    try:
+        model = Path("/proc/device-tree/model").read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return ""
+    model = model.strip("\x00 \n")
+    if not model.startswith("Raspberry Pi"):
+        return ""
+    if re.match(r"Raspberry Pi (4|400)\b", model):
+        return "rpi4+400"
+    m = re.match(r"Raspberry Pi (\d+)\b", model)
+    return f"rpi{m.group(1)}" if m else "rpi"
 
 
 def pack(ver, build_dir, out_dir):

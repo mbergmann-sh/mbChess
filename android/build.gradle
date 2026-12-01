@@ -1,8 +1,11 @@
-// mbChess: Qt 6.12's template (src/android/templates/build.gradle) with ONE change:
-// useLegacyPackaging = true. The engines (lib<engine>.so, see engines/engine.pri) must be
-// unpacked into nativeLibraryDir on the device; Android only lets an app start programs
-// from there. Without it Android keeps them inside the APK and mbChess finds no engine.
-// On a newer Qt: take its template again and keep this one line.
+// mbChess: Qt 6.12's template (src/android/templates/build.gradle) with two additions:
+// 1. useLegacyPackaging = true. The engines (lib<engine>.so, see engines/engine.pri) must be
+//    unpacked into nativeLibraryDir on the device; Android only lets an app start programs
+//    from there. Without it Android keeps them inside the APK and mbChess finds no engine.
+// 2. at the end: the finished APK is copied to <source>/install/output (mbChess-<version>-
+//    android-arm64.apk), next to the other packages; the paths come from
+//    mbchess-paths.properties, written by src/app/app.pro.
+// On a newer Qt: take its template again and keep both.
 
 buildscript {
     repositories {
@@ -74,5 +77,39 @@ android {
         minSdkVersion qtMinSdkVersion
         targetSdkVersion qtTargetSdkVersion
         ndk.abiFilters = qtTargetAbiList.split(",")
+    }
+}
+
+// --- mbChess: copy the finished APK to <source>/install/output --------------------------
+// (an Action class instead of a closure: also works with Gradle's configuration cache)
+class MbcCopyApk implements Action<Task> {
+    String apkDir, outputDir, fileName
+    void execute(Task task) {
+        def apks = (new File(apkDir).listFiles() ?: []).findAll { it.name.endsWith('.apk') }
+        if (apks.isEmpty())
+            return
+        def apk = apks.max { it.lastModified() }
+        def outDir = new File(outputDir)
+        outDir.mkdirs()
+        def target = new File(outDir, fileName)
+        java.nio.file.Files.copy(apk.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        println "mbChess: APK -> ${target}"
+    }
+}
+
+def mbcPaths = new Properties()
+def mbcPathsFile = file('mbchess-paths.properties')
+if (mbcPathsFile.exists())
+    mbcPathsFile.withInputStream { mbcPaths.load(it) }
+def mbcOutput = mbcPaths.getProperty('outputDir')
+def mbcVersion = mbcPaths.getProperty('version', 'unknown')
+def mbcApkRoot = layout.buildDirectory.dir('outputs/apk').get().asFile.path
+if (mbcOutput) {
+    tasks.configureEach { t ->
+        if (t.name == 'assembleDebug' || t.name == 'assembleRelease') {
+            def debug = t.name == 'assembleDebug'
+            t.doLast(new MbcCopyApk(apkDir: mbcApkRoot + (debug ? '/debug' : '/release'), outputDir: mbcOutput,
+                                    fileName: "mbChess-${mbcVersion}-android-arm64${debug ? '-debug' : ''}.apk".toString()))
+        }
     }
 }

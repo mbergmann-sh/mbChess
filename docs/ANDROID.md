@@ -26,6 +26,11 @@ Motorola moto g67. Gebaut wird wie immer mit qmake, am einfachsten in Qt Creator
 4. Handy/Tablet mit USB-Debugging anschließen und in Qt Creator *Ausführen* – oder die APK auf
    das Gerät kopieren und dort installieren.
 
+5. **APK zum Hochladen**: Nach jedem Erstellen kopiert der Gradle-Schritt (`android/build.gradle`)
+   die fertige APK nach `install/output/mbChess-<Version>-android-arm64.apk` (Debug-APK:
+   `…-arm64-debug.apk`), neben die Windows- und Linux-Pakete. Von Hand geht es auch:
+   `python tools/collect-apk.py <Build-Ordner>`.
+
 Für eine signierte Release-APK unter *Android-APK erstellen* einen Keystore anlegen/wählen und
 „APK signieren“ anhaken.
 
