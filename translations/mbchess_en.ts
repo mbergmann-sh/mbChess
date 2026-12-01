@@ -3461,91 +3461,96 @@ The old file is kept as .bak.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="228"/>
+        <location filename="../src/app/gamemanager.cpp" line="229"/>
         <source>Drawn by lot: you play White.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="229"/>
+        <location filename="../src/app/gamemanager.cpp" line="230"/>
         <source>Drawn by lot: you play Black.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="247"/>
+        <location filename="../src/app/gamemanager.cpp" line="248"/>
         <source>Game loaded.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="292"/>
+        <location filename="../src/app/gamemanager.cpp" line="293"/>
         <source>Player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="317"/>
-        <location filename="../src/app/gamemanager.cpp" line="381"/>
-        <location filename="../src/app/gamemanager.cpp" line="484"/>
+        <location filename="../src/app/gamemanager.cpp" line="318"/>
+        <location filename="../src/app/gamemanager.cpp" line="382"/>
+        <location filename="../src/app/gamemanager.cpp" line="485"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="319"/>
-        <location filename="../src/app/gamemanager.cpp" line="381"/>
-        <location filename="../src/app/gamemanager.cpp" line="484"/>
+        <location filename="../src/app/gamemanager.cpp" line="320"/>
+        <location filename="../src/app/gamemanager.cpp" line="382"/>
+        <location filename="../src/app/gamemanager.cpp" line="485"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="381"/>
+        <location filename="../src/app/gamemanager.cpp" line="382"/>
         <source>%1 lost on time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="484"/>
+        <location filename="../src/app/gamemanager.cpp" line="485"/>
         <source>%1 resigns.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="534"/>
+        <location filename="../src/app/gamemanager.cpp" line="535"/>
         <source>The engine %1 cannot play Chess960. Please choose another engine (Stockfish, Viridithas, Patricia).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="772"/>
+        <location filename="../src/app/gamemanager.cpp" line="632"/>
+        <source>%1 cannot be set to a lower strength: both engines play at full strength.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/gamemanager.cpp" line="807"/>
         <source>The engine sent an illegal move: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="802"/>
+        <location filename="../src/app/gamemanager.cpp" line="837"/>
         <source>Depth %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="816"/>
+        <location filename="../src/app/gamemanager.cpp" line="851"/>
         <source>%1 kN/s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="862"/>
+        <location filename="../src/app/gamemanager.cpp" line="897"/>
         <source>Opening book %1 could not be read: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="910"/>
+        <location filename="../src/app/gamemanager.cpp" line="945"/>
         <source>reading games...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="924"/>
+        <location filename="../src/app/gamemanager.cpp" line="959"/>
         <source>reading ChessBase database...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="939"/>
+        <location filename="../src/app/gamemanager.cpp" line="974"/>
         <source>reading games... %1 %</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="961"/>
+        <location filename="../src/app/gamemanager.cpp" line="996"/>
         <source>Chessbook ready: %n game(s) read.</source>
         <translation type="unfinished">
             <numerusform>Chessbook ready: %n game read.</numerusform>
@@ -3553,7 +3558,7 @@ The old file is kept as .bak.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="986"/>
+        <location filename="../src/app/gamemanager.cpp" line="1021"/>
         <source>ChessBase book: %n game(s), %1 %</source>
         <translation>
             <numerusform>ChessBase book: %n game, %1 %</numerusform>
@@ -3561,7 +3566,7 @@ The old file is kept as .bak.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="995"/>
+        <location filename="../src/app/gamemanager.cpp" line="1030"/>
         <source>chessbook: %n game(s), %1 %</source>
         <translation type="unfinished">
             <numerusform>chessbook: %n game, %1 %</numerusform>
@@ -3569,7 +3574,7 @@ The old file is kept as .bak.</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="1002"/>
+        <location filename="../src/app/gamemanager.cpp" line="1037"/>
         <source>Book move: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6744,7 +6749,12 @@ Open the DGT board settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="534"/>
+        <location filename="../src/app/newgamedialog.cpp" line="465"/>
+        <source>The strength is only limited if both engines can be set to a lower strength; otherwise both play at full strength.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/newgamedialog.cpp" line="538"/>
         <source>Opening book</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6790,22 +6800,22 @@ Open the DGT board settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="496"/>
+        <location filename="../src/app/newgamedialog.cpp" line="500"/>
         <source>Choose a UCI engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="529"/>
+        <location filename="../src/app/newgamedialog.cpp" line="533"/>
         <source>No engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="529"/>
+        <location filename="../src/app/newgamedialog.cpp" line="533"/>
         <source>Please choose an executable UCI engine first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/newgamedialog.cpp" line="534"/>
+        <location filename="../src/app/newgamedialog.cpp" line="538"/>
         <source>The book file &quot;%1&quot; does not exist.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -345,6 +345,12 @@ Dialog „Neue Partie“ für eine eigene Zeitvorgabe.
 Wählen Sie die beiden Engines und die Bedenkzeit und schauen Sie zu. Für viele Partien unter
 gleichen Bedingungen gibt es den Engine-Benchmark (Kapitel „Engine-Benchmark“).
 
+Die **Stärke** gilt für beide Engines, aber nur, wenn sich beide schwächer einstellen lassen
+(Stockfish, Texel, Patricia, Arasan und andere). Glaurung, Fruit und Toga haben keine solche
+Einstellung; ist eine davon dabei, spielen beide Engines mit voller Stärke, und die Statuszeile
+sagt das. So spielt nie eine gebremste Engine gegen eine ungebremste. Wollen Sie die echte
+Spielstärke vergleichen, wählen Sie „Volle Stärke“.
+
 ## Engine-Turnier
 
 **Spielen → Engine-Turnier …** lässt mehrere Engines ein Rundenturnier spielen: jede gegen

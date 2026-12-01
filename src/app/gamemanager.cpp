@@ -213,6 +213,7 @@ void GameManager::startGame(const GameSettings &settings, const Position &start)
         return;
     }
     if (settings.hasEngine()) {
+        m_eveConfigured = false;
         prepareEngine(m_engine, settings.enginePath, &m_engineBookSetup, &m_engineDisplayName);
         if (settings.engineVsEngine())
             prepareEngine(m_engine2, settings.engine2Path, &m_engine2BookSetup, &m_engine2DisplayName);
@@ -600,14 +601,48 @@ void GameManager::applyEngineBookOptions(UciEngine *engine)
     }
 }
 
+bool GameManager::canLimitStrength(const UciEngine *engine)
+{
+    return (engine->hasOption(QStringLiteral("UCI_LimitStrength")) && engine->hasOption(QStringLiteral("UCI_Elo")))
+        || engine->hasOption(QStringLiteral("Skill Level")) || engine->hasOption(QStringLiteral("Skill_Level"));
+}
+
 void GameManager::onEngineReady(UciEngine *engine)
 {
     if (!m_settings.hasEngine() || (engine == m_engine2 && !m_settings.engineVsEngine()))
         return;
+    if (!m_settings.engineVsEngine()) {
+        configureEngine(engine, m_settings.strengthElo);
+        return;
+    }
+    // Engine against engine: the strength limit is only fair if both engines can be held
+    // down. Otherwise (Glaurung, Fruit, Toga, ... have no strength option) the limited engine
+    // (e.g. Stockfish at 1600 Elo) would play against an opponent at full strength. So both
+    // engines are set up together, once the second one is ready.
+    UciEngine *const other = engine == m_engine ? m_engine2 : m_engine;
+    if (m_eveConfigured || (other->state() != UciEngine::State::Ready && other->state() != UciEngine::State::Thinking))
+        return; // the other engine's ready() sets up both
+    m_eveConfigured = true;
+    int elo = m_settings.strengthElo;
+    if (elo > 0 && !(canLimitStrength(m_engine) && canLimitStrength(m_engine2))) {
+        const UciEngine *const fixed = canLimitStrength(m_engine) ? m_engine2 : m_engine;
+        const QString name = fixed == m_engine2 && !m_engine2DisplayName.isEmpty() ? m_engine2DisplayName
+            : fixed == m_engine && !m_engineDisplayName.isEmpty()                 ? m_engineDisplayName
+                                                                                  : fixed->name();
+        emit statusMessage(tr("%1 cannot be set to a lower strength: both engines play at full strength.").arg(name),
+                           10000);
+        elo = 0;
+        m_settings.strengthElo = 0; // also the time use and the level shown in the engine panel
+    }
+    configureEngine(m_engine, elo);
+    configureEngine(m_engine2, elo);
+}
+
+void GameManager::configureEngine(UciEngine *engine, int elo)
+{
     engine->setOption(QStringLiteral("Threads"), QString::number(m_settings.threads));
     engine->setOption(QStringLiteral("Hash"), QString::number(m_settings.hashMb));
 
-    const int elo = m_settings.strengthElo;
     if (engine->hasOption(QStringLiteral("UCI_LimitStrength")) && engine->hasOption(QStringLiteral("UCI_Elo"))) {
         engine->setOption(QStringLiteral("UCI_LimitStrength"), elo > 0 ? QStringLiteral("true") : QStringLiteral("false"));
         if (elo > 0) {

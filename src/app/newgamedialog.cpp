@@ -460,6 +460,10 @@ void NewGameDialog::updateEnabled()
                                   .arg(QDir::toNativeSeparators(mbc::engine::enginesDirectory())));
     else if (!QFileInfo(path).isExecutable())
         m_engineHint->setText(tr("This file does not exist or is not executable."));
+    else if (eve && m_strength->currentData().toInt() > 0)
+        m_engineHint->setText(QDir::toNativeSeparators(path) + QLatin1Char('\n')
+                              + tr("The strength is only limited if both engines can be set to a lower strength; "
+                                   "otherwise both play at full strength."));
     else
         m_engineHint->setText(QDir::toNativeSeparators(path));
 }

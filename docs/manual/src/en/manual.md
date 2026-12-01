@@ -330,6 +330,12 @@ own.
 Choose the two engines and the time control and watch. For many games under equal conditions
 there is the engine benchmark (chapter "Engine benchmark").
 
+The **strength** applies to both engines, but only if both can be set to a lower strength
+(Stockfish, Texel, Patricia, Arasan and others). Glaurung, Fruit and Toga have no such setting;
+if one of them plays, both engines play at full strength and the status bar says so. So a
+held-down engine never plays against one at full strength. To compare the real playing
+strength, choose "Full strength".
+
 ## Engine tournament
 
 **Play → Engine tournament…** lets several engines play a round-robin tournament: every engine

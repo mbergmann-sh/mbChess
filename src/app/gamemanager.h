@@ -135,6 +135,8 @@ private:
     void applyUserEngineOptions(mbc::engine::UciEngine *engine);
     void applyEngineBookOptions(mbc::engine::UciEngine *engine);
     void onEngineReady(mbc::engine::UciEngine *engine);
+    void configureEngine(mbc::engine::UciEngine *engine, int elo);
+    static bool canLimitStrength(const mbc::engine::UciEngine *engine);
     void onEngineBestMove(mbc::engine::UciEngine *engine, const QString &move, const QString &ponder);
     bool ponderAllowed(const mbc::engine::UciEngine *engine) const;
     void startPondering(mbc::engine::UciEngine *engine, const QString &ponderMove);
@@ -166,6 +168,7 @@ private:
     QString m_engine2BookSetup;
     QString m_engineDisplayName;
     QString m_engine2DisplayName;
+    bool m_eveConfigured = false;        // both engines of "engine against engine" set up
     ChessClock *m_clock = nullptr;
     QString m_engineLine;
     mbc::Game::NodeId m_searchNode = -1;  // where the running engine search started
