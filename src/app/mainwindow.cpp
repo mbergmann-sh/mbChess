@@ -1167,6 +1167,12 @@ void MainWindow::retranslateUi()
     m_chessbookLabel->setCaption(tr("Chessbook:"));
     m_openingLabel->setCaption(tr("Opening:"));
     m_dgtStatus->setCaption(tr("DGT:"));
+    if (mobile::isPhone()) { // narrow status bar: the values speak for themselves
+        m_statusField->setCaption(QString());
+        m_chessbookLabel->setCaption(QString());
+        m_openingLabel->setCaption(QString());
+        m_playerStatus->setCaption(QString());
+    }
     m_benchmarkCancelButton->setToolTip(tr("Cancel the benchmark"));
     updateBenchmarkActions();
     m_gameMenu->setTitle(tr("&Game"));
@@ -3944,6 +3950,8 @@ void MainWindow::updateOpeningName()
 
 QString MainWindow::statusText() const
 {
+    if (m_gm->isWaitingForGame() && mobile::isMobile()) // no keyboard shortcuts on a touch screen
+        return tr("No game yet: <a href=\"new\">start a new game</a> or open one.");
     if (m_gm->isWaitingForGame())
         return tr("No game yet: <a href=\"new\">start a new game</a> (%1) or open one.")
             .arg(m_newGameAction->shortcut().toString(QKeySequence::NativeText));

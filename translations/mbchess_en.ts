@@ -5228,6 +5228,11 @@ Open the DGT board settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/app/mainwindow.cpp" line="3948"/>
+        <source>No game yet: &lt;a href=&quot;new&quot;&gt;start a new game&lt;/a&gt; or open one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/app/mainwindow.cpp" line="3824"/>
         <source>Set opening: %1 (%2 moves, set up at once).</source>
         <extracomment>%1 = opening name, %2 = number of moves; the benchmark sets these moves up at once</extracomment>
