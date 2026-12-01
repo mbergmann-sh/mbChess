@@ -180,8 +180,8 @@ Anordnung speichert mbChess selbst.
 
 | Menü | Inhalt |
 | --- | --- |
-| **Datei** | Spieler und Visitenkarte, Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
-| **Spielen** | Neue Partie, fertige Gegner, Blitzschach, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere |
+| **Datei** | Spieler und Visitenkarte, Rangliste der Spieler, Partien öffnen und speichern, Datenbank blättern, FEN, Benchmarks, Beenden |
+| **Spielen** | Neue Partie, fertige Gegner, Blitzschach, Engine gegen Engine, Partie mit Tutor, Wertungspartie, Spieler herausfordern, Matches und Turniere, Rangliste der Spieler |
 | **Training** | Schachschule, Matt finden, Taktik, Eröffnungen, Partien von Meistern, Durchhalten, Endspiele, Brett und Gedächtnis, Mattsuche |
 | **Online** | Fernpartien auf FICS, Lichess und gegen ein anderes mbChess (eigener Server, WLAN oder Internet), Einladung per E-Mail, Online-Fenster, Kamera-Fenster, Verbindung trennen |
 | **Partie** | Zug zurücknehmen, Sofort ziehen, Aufgeben, durch die Partie blättern, Stellung aufbauen |
@@ -540,6 +540,42 @@ sie; beim Programmstart erscheint sie ebenfalls und begrüßt den aktiven Spiele
 Tutor, Tutor-Stufe, Spielstärke und Bedenkzeit von „Neue Partie“ merkt sich mbChess für jeden
 Spieler; beim Wechsel des Spielers gelten seine Einstellungen. Während einer laufenden
 Wertungspartie lässt sich der Spieler nicht wechseln.
+
+## Rangliste der Spieler
+
+**Datei → Rangliste der Spieler …** (Strg+Umschalt+L, auch im Menü **Spielen**) zeigt alle
+Spieler dieses Computers als Balkengrafik, zum Beispiel als Vereinsrangliste. Die ersten drei
+Plätze sind gold, silber und bronze markiert, der angemeldete Spieler steht fett.
+
+![Rangliste der Spieler](images/ranking.png)
+
+- **Rangliste nach**: wonach die Spieler geordnet werden.
+
+| Rangliste nach | Bedeutung |
+| --- | --- |
+| mbChess-Wertung | die Wertung aus den Wertungspartien (gegen den Computer und zwischen Spielern) |
+| Fortschritt der Wertung | wie viele Punkte die Wertung seit der ersten Wertungspartie gewonnen oder verloren hat |
+| Elo/DWZ | die Verbandswertung von der Visitenkarte |
+| Punkte gegen Spieler | Punkte aus Herausforderungen, Matches und Turnieren (Sieg 1, Remis ½); der Balken zeigt Siege grün und Remis grau |
+| Prozent gegen Spieler | Punkte je Partie gegen andere Spieler |
+| Partien gegen Spieler | Zahl der Partien, aufgeteilt in gewonnen (grün), remis (grau) und verloren (rot) |
+| Prozent gegen den Computer | Punkte je Partie gegen den Computer |
+
+- **Verein**: nur die Spieler eines Vereins (wie auf der Visitenkarte eingetragen) oder
+  „Ohne Verein“. Die Auswahl erscheint, sobald ein Verein eingetragen ist.
+- **Mindestens … Partien**: bei den Ranglisten nach Partien stehen Spieler mit weniger Partien
+  ohne Platz am Ende. So landet niemand mit einer einzigen gewonnenen Partie bei 100 % ganz
+  oben.
+- Ein Klick auf einen Balken (oder die Pfeiltasten) zeigt unten den **Spieler** mit Bild, Platz,
+  Wertung, Bilanz gegen Spieler und Computer und dem **Verlauf der mbChess-Wertung** als
+  Liniengrafik. Steht die Maus auf einem Balken, zeigt ein Tooltip die Zahlen.
+- **Als Bild oder PDF speichern …** speichert die Rangliste mit Überschrift, Verein und Datum
+  als PNG-Bild oder als PDF-Seite (A4), etwa für den Aushang im Vereinsheim.
+- **Spieler …** öffnet „Spieler und Visitenkarte“, um Spieler anzulegen oder Verein und
+  Elo/DWZ einzutragen.
+
+Spielen in einem Verein mehrere Computer mit mbChess, zeigt jede Rangliste die Spieler und
+Partien des eigenen Computers.
 
 # Das Menü Training
 
@@ -1143,17 +1179,69 @@ stark die Gewinnchancen sinken (wie bei lichess.org):
 | ? | Fehler | ab 20 % |
 | ?? | grober Fehler | ab 30 % |
 
-Zum markierten Zug schreibt mbChess einen Kommentar wie „Besser war Sf3 (+0.45).“ und fügt den
-besseren Zug mit der Fortsetzung der Engine als **Variante** ein (abschaltbar). Stellungen in
-den Syzygy-Endspieldatenbanken beurteilt mbChess exakt, etwa „Gewinn verschenkt
-(Endspieldatenbank).“ **Frühere Markierungen entfernen** löscht vorher die Zeichen und
-Kommentare einer älteren Analyse, eigene Kommentare bleiben.
+Allein die Gewinnchancen entscheiden nicht immer: Wer ein erzwungenes Matt zulässt, bekommt
+mindestens ein „?“, bei einem Matt in bis zu drei Zügen ein „??“, auch wenn die Stellung
+vorher schon verloren war.
 
-Die Bewertungen jedes Zuges stehen danach im **Bewertungsgraphen**. Zum Schluss zeigt mbChess
-für jede Seite die Zahl der Ungenauigkeiten, Fehler und groben Fehler, den durchschnittlichen
-Verlust in Hundertstel-Bauern und die **Genauigkeit** in Prozent. Speichern Sie die Partie
-(Datei → Speichern), um die Analyse zu behalten. Während einer laufenden Partie ist die
-Analyse gesperrt.
+### Erklärungen wie bei Fritz
+
+Zu jedem markierten Zug schreibt mbChess eine **farbige Erklärung** in die Partie, z. B.:
+
+> **Grober Fehler:** Weiß verliert einen Springer: 4…Dg5 5.Lxf7+ Kd8 6.O-O Dxe5. Besser war
+> 4.Sxd4 (+1.15).
+
+Die Erklärung nennt, was der Zug anrichtet:
+
+- **Matt zugelassen** oder **Matt verpasst**, mit der Mattfolge,
+- **Materialverlust** (Bauer, Figur, Qualität, Turm, Dame) mit der Widerlegung der Engine,
+  oder Material, das der bessere Zug **gewonnen hätte**,
+- sonst die **Stellung danach** („klarer Vorteil für Schwarz (−1.45)“),
+- und den **besseren Zug** mit Bewertung.
+
+Auf dem Brett zeigen zwei **Pfeile** den besseren Zug (grün) und die Antwort, die der Fehler
+erlaubt (rot). Der bessere Zug wird mit der Fortsetzung der Engine als **Variante** eingefügt
+(abschaltbar); am Ende der Variante steht die Stellungsbewertung (=, ⩲, ±, +−).
+**Starke einzige Züge mit „!“ markieren** kennzeichnet Züge, die als einzige den Vorteil oder
+das Gleichgewicht halten („Starker Zug: der einzige Zug, der den Vorteil hält. Zweitbester
+Zug war …“). Dafür rechnet die Engine zwei Zeilen; Engines ohne MultiPV (Fruit, Toga …)
+vergeben kein „!“. Ohne **Fehler erklären** schreibt mbChess nur „Besser war …“.
+
+In der Zugliste stehen die Zeichen und Erklärungen in Farbe: **??** rot, **?** orange,
+**?!** ocker, **!** grün, die Zusammenfassung am Partieanfang blau („Analyse mit Stockfish,
+2 Sekunden pro Zug. Weiß: 2 ?!, 1 ?, 0 ??, Genauigkeit 84,3 %. …“). Die Farben passen sich dem
+dunklen Design an. Die Erklärungen bleiben beim Speichern als PGN-Kommentar erhalten, auch
+in anderen Programmen lesbar; mbChess erkennt sie beim Laden wieder.
+
+Stellungen in den Syzygy-Endspieldatenbanken beurteilt mbChess exakt, etwa „Gewinn
+verschenkt (Endspieldatenbank).“ **Frühere Markierungen entfernen** löscht vorher die Zeichen
+und Erklärungen einer älteren Analyse, eigene Kommentare bleiben. Eine neue Analyse ersetzt
+die Erklärungen der alten immer.
+
+### Analysebericht
+
+Nach der Analyse öffnet sich der **Analysebericht**: oben für jede Seite die Zahl der
+Ungenauigkeiten, Fehler und groben Fehler, der durchschnittliche Verlust in Hundertstel-Bauern
+und die **Genauigkeit** in Prozent, darunter alle markierten Züge mit ihrer Erklärung in
+Farbe. **Zeigen** filtert nach „Nur Fehler und grobe Fehler“, „Nur Weiß“ oder „Nur Schwarz“.
+Ein Klick auf einen Zug zeigt ihn auf dem Hauptbrett, **Nachspielen** öffnet die Alternative
+auf einem eigenen Brett. Der Bericht kann offen bleiben, während Sie die Partie durchgehen.
+
+### Alternativen auf eigenem Brett nachspielen
+
+**Engines → Alternative auf eigenem Brett nachspielen …** (Strg+Umschalt+R), **Nachspielen** im
+Analysebericht oder **Auf eigenem Brett nachspielen …** im Kontextmenü der Zugliste öffnet ein
+eigenes Fenster mit einem **virtuellen Brett**. Es beginnt in der Stellung vor dem Zug und
+zeigt die Alternative, z. B. „Alternative zu 4.Sxe5??: 4.Sxd4“, daneben den gespielten Zug zum
+Vergleich. Mit den Pfeilknöpfen oder den Pfeiltasten (Pos1, Ende) gehen Sie die Alternative
+Zug für Zug durch; ein Klick auf einen Zug springt dorthin. Sie können auch **eigene Züge**
+auf dem Brett ausprobieren, sie werden als Varianten nur auf diesem Brett eingetragen.
+**Engine bewertet die Stellung** lässt die Analyse-Engine jede Stellung bewerten und zeigt
+ihre beste Fortsetzung. **Von vorn** nimmt Ihre eigenen Züge zurück. Die Partie im
+Hauptfenster bleibt unverändert. Während einer laufenden Partie rechnet auf diesem Brett keine
+Engine mit.
+
+Speichern Sie die Partie (Datei → Speichern), um die Analyse zu behalten. Während einer
+laufenden Partie ist die Analyse gesperrt.
 
 ## Eröffnungsbaum
 
@@ -1431,6 +1519,7 @@ Notation (K D T L S oder K Q R B N).
 | --- | --- |
 | Strg+N | Spielen → Neue Partie |
 | Strg+Umschalt+P | Datei → Spieler und Visitenkarte |
+| Strg+Umschalt+L | Datei → Rangliste der Spieler |
 | Strg+Umschalt+S | Training → Schachschule |
 | Strg+O | Partie öffnen (PGN, ChessBase) |
 | Strg+S | Partie als PGN speichern |
@@ -1442,6 +1531,7 @@ Notation (K D T L S oder K Q R B N).
 | Strg+M | Training → Mattsuche |
 | Alt+F2 | Engine-Analyse an/aus |
 | Strg+Umschalt+A | Engines → Partie analysieren |
+| Strg+Umschalt+R | Alternative auf eigenem Brett nachspielen |
 | Strg+R | Brett drehen |
 | Strg+B | Blindschach an/aus |
 | Strg+Umschalt+C | Diagramm als Bild kopieren |

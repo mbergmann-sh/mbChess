@@ -13,6 +13,7 @@
 #include <engine/uciengine.h>
 
 #include <QHash>
+#include <QPointer>
 
 #include <QMainWindow>
 
@@ -117,6 +118,8 @@ private:
     // Game flow
     void newGameDialog(bool engineVsEngine = false, bool againstEngine = false, bool chess960 = false);
     void analyseGame();
+    // The alternative at this node on a board of its own (VariationBoard)
+    void replayOnSeparateBoard(mbc::Game::NodeId node);
     void startTournament();
     void addPuzzleRatingActions(QMenu *menu);
     void startBenchmarkOrTournament(bool tournament);
@@ -161,6 +164,7 @@ private:
     void finishRatedGame(double score, bool abandoned);
     void startResistanceTraining(mbc::Color color);
     void challengePlayer();
+    void showRanking();
     void showEvents(const QString &selectId = QString());
     void startEventGame(const QString &eventId, int pairing);
     void finishEventGame(mbc::Result result);
@@ -249,6 +253,9 @@ private:
     QAction *m_chess960Action = nullptr;
     QAction *m_gameAnalysisAction = nullptr;
     class GameAnalyzer *m_gameAnalyzer = nullptr;
+    QAction *m_replayVariationAction = nullptr;
+    QPointer<class VariationBoard> m_variationBoard;
+    QPointer<class GameAnalysisReport> m_analysisReport;
     QMenu *m_gameMenu = nullptr;
     QMenu *m_boardMenu = nullptr;
     QMenu *m_viewMenu = nullptr;
@@ -344,6 +351,8 @@ private:
     QAction *m_playersAction = nullptr;
     QAction *m_challengeAction = nullptr;
     QAction *m_eventsAction = nullptr;
+    QAction *m_rankingAction = nullptr;     // File > Ranking list of the players (rankingdialog.h)
+    QAction *m_rankingPlayAction = nullptr; // the same in the Play menu
     StatusField *m_playerStatus = nullptr;
     int m_eventSerial = -1;           // GameManager::gameSerial() of a game of an event
     QString m_eventId;

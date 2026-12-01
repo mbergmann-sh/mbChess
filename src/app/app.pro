@@ -57,7 +57,9 @@ HEADERS += \
     soundplayer.h \
     tablebasedialog.h \
     engineanalysis.h \
+    analysiscomment.h \
     gameanalyzer.h \
+    variationboard.h \
     boardeditordialog.h \
     boardtrainingdialog.h \
     mastergamesdialog.h \
@@ -70,6 +72,8 @@ HEADERS += \
     playerdialog.h \
     events.h \
     eventsdialog.h \
+    ranking.h \
+    rankingdialog.h \
     piecepalette.h \
     matesearchdialog.h \
     splashscreen.h \
@@ -116,6 +120,7 @@ SOURCES += \
     tablebasedialog.cpp \
     engineanalysis.cpp \
     gameanalyzer.cpp \
+    variationboard.cpp \
     boardeditordialog.cpp \
     boardtrainingdialog.cpp \
     mastergamesdialog.cpp \
@@ -128,6 +133,9 @@ SOURCES += \
     playerdialog.cpp \
     events.cpp \
     eventsdialog.cpp \
+    ranking.cpp \
+    rankingsource.cpp \
+    rankingdialog.cpp \
     matesearchdialog.cpp \
     splashscreen.cpp \
     statusfield.cpp \

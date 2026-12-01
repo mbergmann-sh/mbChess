@@ -19,16 +19,24 @@ public:
     void setPieceLetters(const QString &letters) { m_letters = letters; }
     // Whether the context menu may change the moves (promote, delete); comments always can be edited.
     void setEditable(bool editable) { m_editable = editable; }
+    // Whether the context menu offers "Replay on a separate board".
+    void setReplayEnabled(bool on) { m_replay = on; }
     void refresh();
 
     // "!", "?", "+-", ... for a NAG; "$n" for unknown ones.
     static QString nagSymbol(int nag);
+    // Colour of a move assessment (1 !, 2 ?, 4 ??, 6 ?! ...); invalid for others. Readable
+    // on the palette's base colour (light and dark design).
+    static QColor nagColor(int nag, const QPalette &palette);
+    // Colour of a game analysis remark (analysiscomment::Kind as int).
+    static QColor analysisColor(int kind, const QPalette &palette);
 
 signals:
     void nodeClicked(mbc::Game::NodeId id);
     void promoteRequested(mbc::Game::NodeId id);
     void deleteRequested(mbc::Game::NodeId id);
     void commentRequested(mbc::Game::NodeId id);
+    void replayRequested(mbc::Game::NodeId id);   // "Replay on a separate board"
 
 protected:
     bool event(QEvent *e) override;
@@ -46,5 +54,6 @@ private:
     const mbc::Game *m_game = nullptr;
     QString m_letters = QStringLiteral("KQRBN");
     bool m_editable = true;
+    bool m_replay = true;
     mutable QString m_variationColor; // set while a variation is written
 };

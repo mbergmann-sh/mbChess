@@ -171,8 +171,8 @@ size, position and layout by itself.
 
 | Menu | Contents |
 | --- | --- |
-| **File** | players and business card, open and save games, step through a database, FEN, benchmarks, quit |
-| **Play** | New game, ready-made opponents, blitz, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments |
+| **File** | players and business card, ranking list of the players, open and save games, step through a database, FEN, benchmarks, quit |
+| **Play** | New game, ready-made opponents, blitz, engine against engine, game with tutor, rated game, challenge a player, matches and tournaments, ranking list of the players |
 | **Training** | Chess school, Find the mate, Tactics, Openings, Master games, Hold out, Endgames, Board and memory, Mate search |
 | **Online** | games on FICS, Lichess and against another mbChess (own server, WLAN or internet), invitation by email, online panel, camera window, disconnect |
 | **Game** | take back, move now, resign, step through the game, set up a position |
@@ -517,6 +517,40 @@ greets the active player.
 mbChess remembers the tutor, its level, the strength and the time control of "New game" for
 each player; when the player changes, their settings apply. During a running rated game the
 player cannot be changed.
+
+## Ranking list of the players
+
+**File → Ranking list of the players…** (Ctrl+Shift+L, also in the **Play** menu) shows all
+players of this computer as a bar chart, for example as the ranking list of a club. The first
+three places are marked gold, silver and bronze, the player logged in is shown in bold.
+
+![Ranking list of the players](images/ranking.png)
+
+- **Rank by**: what the players are ranked by.
+
+| Rank by | Meaning |
+| --- | --- |
+| mbChess rating | the rating of the rated games (against the computer and between players) |
+| Progress of the rating | how many points the rating has gained or lost since the first rated game |
+| Elo/DWZ | the federation rating from the business card |
+| Points against players | points from challenges, matches and tournaments (win 1, draw ½); the bar shows wins green and draws grey |
+| Percentage against players | points per game against other players |
+| Games against players | number of games, split into won (green), drawn (grey) and lost (red) |
+| Percentage against the computer | points per game against the computer |
+
+- **Club**: only the players of one club (as entered on the business card) or "Without a
+  club". The choice appears as soon as a club is entered.
+- **At least … games**: in the rankings by games, players with fewer games are listed at the
+  end without a place. So nobody gets to the top with 100 % from a single won game.
+- A click on a bar (or the arrow keys) shows the **Player** below: picture, place, rating,
+  results against players and the computer and the **History of the mbChess rating** as a line
+  chart. With the mouse on a bar, a tooltip shows the numbers.
+- **Save as picture or PDF…** saves the ranking list with title, club and date as a PNG
+  picture or a PDF page (A4), for example for the notice board of the club.
+- **Players…** opens "Players and business card" to add players or to enter club and Elo/DWZ.
+
+If a club runs mbChess on several computers, each ranking list shows the players and games of
+its own computer.
 
 # The Training menu
 
@@ -1094,16 +1128,66 @@ winning chances drop (as on lichess.org):
 | ? | mistake | 20 % or more |
 | ?? | blunder | 30 % or more |
 
-With a marked move mbChess writes a comment such as "Better was Nf3 (+0.45)." and adds the
-better move with the engine's continuation as a **variation** (can be switched off). Positions
-in the Syzygy tablebases are judged exactly, for example "Win thrown away (tablebase)."
-**Remove earlier marks** first deletes the marks and comments of an older analysis; your own
-comments stay.
+The winning chances are not everything: a move that allows a forced mate gets at least a
+"?", a mate in up to three moves a "??", even if the position was lost before.
 
-The evaluation of every move then appears in the **evaluation graph**. At the end mbChess
-shows for each side the number of inaccuracies, mistakes and blunders, the average loss in
-centipawns and the **accuracy** in percent. Save the game (File → Save) to keep the analysis.
-The analysis is locked during a running game.
+### Explanations as in Fritz
+
+With every marked move mbChess writes a **coloured explanation** into the game, for example:
+
+> **Blunder:** White loses a knight: 4…Qg5 5.Bxf7+ Kd8 6.O-O Qxe5. Better was 4.Nxd4 (+1.15).
+
+The explanation says what the move does:
+
+- **mate allowed** or **mate missed**, with the mating line,
+- **loss of material** (pawn, piece, exchange, rook, queen) with the engine's refutation, or
+  the material the better move **would have won**,
+- otherwise the **position afterwards** ("clear advantage for Black (−1.45)"),
+- and the **better move** with its evaluation.
+
+On the board two **arrows** show the better move (green) and the reply the mistake allows
+(red). The better move is added with the engine's continuation as a **variation** (can be
+switched off); the end of the variation carries the assessment (=, ⩲, ±, +−).
+**Mark strong only-moves with "!"** marks moves that alone keep the advantage or the balance
+("Strong move: the only move that keeps the advantage. Second best was …"). For this the
+engine calculates two lines; engines without MultiPV (Fruit, Toga …) give no "!". Without
+**Explain the mistakes** mbChess only writes "Better was …".
+
+In the move list the marks and explanations are coloured: **??** red, **?** orange, **?!**
+ochre, **!** green, the summary at the start of the game blue ("Analysis by Stockfish,
+2 seconds per move. White: 2 ?!, 1 ?, 0 ??, accuracy 84.3 %. …"). The colours follow the dark
+design. The explanations are kept as PGN comments when you save, readable in other programs
+too; mbChess recognises them when the file is loaded again.
+
+Positions in the Syzygy tablebases are judged exactly, for example "Win thrown away
+(tablebase)." **Remove earlier marks** first deletes the marks and explanations of an older
+analysis; your own comments stay. A new analysis always replaces the explanations of the old
+one.
+
+### Analysis report
+
+After the analysis the **analysis report** opens: at the top for each side the number of
+inaccuracies, mistakes and blunders, the average loss in centipawns and the **accuracy** in
+percent, below all marked moves with their explanation in colour. **Show** filters by "Only
+mistakes and blunders", "Only White" or "Only Black". A click on a move shows it on the main
+board, **Replay** opens the alternative on a board of its own. The report may stay open while
+you go through the game.
+
+### Replaying alternatives on a separate board
+
+**Engines → Replay alternative on a separate board…** (Ctrl+Shift+R), **Replay** in the
+analysis report or **Replay on a separate board…** in the context menu of the move list opens
+a window with a **virtual board** of its own. It starts in the position before the move and
+shows the alternative, e.g. "Alternative to 4.Nxe5??: 4.Nxd4", with the move played next to
+it for comparison. Step through the alternative with the arrow buttons or the arrow keys
+(Home, End); a click on a move goes there. You can also try **moves of your own** on the
+board; they are entered as variations on this board only. **Engine judges the position** lets
+the analysis engine judge every position and shows its best line. **Start again** takes your
+own moves back. The game in the main window stays as it is. During a running game no engine
+helps on this board.
+
+Save the game (File → Save) to keep the analysis. The analysis is locked during a running
+game.
 
 ## Opening tree
 
@@ -1375,6 +1459,7 @@ K D T L S).
 | --- | --- |
 | Ctrl+N | Play → New game |
 | Ctrl+Shift+P | File → Players and business card |
+| Ctrl+Shift+L | File → Ranking list of the players |
 | Ctrl+Shift+S | Training → Chess school |
 | Ctrl+O | Open game (PGN, ChessBase) |
 | Ctrl+S | Save game as PGN |
@@ -1386,6 +1471,7 @@ K D T L S).
 | Ctrl+M | Training → Mate search |
 | Alt+F2 | Engine analysis on/off |
 | Ctrl+Shift+A | Engines → Analyse game |
+| Ctrl+Shift+R | Replay alternative on a separate board |
 | Ctrl+R | Flip board |
 | Ctrl+B | Blindfold chess on/off |
 | Ctrl+Shift+C | Copy diagram as picture |

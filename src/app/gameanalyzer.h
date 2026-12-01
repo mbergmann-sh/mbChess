@@ -5,6 +5,10 @@
 // chances (as lichess does), adds the better move as comment and variation, stores the
 // scores for the evaluation graph and sums up both sides (errors, average loss, accuracy).
 // Positions in the Syzygy tables are judged by the tables (exact).
+// As Fritz does, the remarks explain the mistake (mate allowed or missed, material lost or
+// missed, how the position changed), show the better move and the refutation as coloured
+// arrows, and strong only-moves get a "!". The remarks are marked (analysiscomment.h), so
+// the move list colours them and a new analysis replaces them.
 #pragma once
 
 #include "enginemanager.h"
@@ -31,6 +35,8 @@ struct GameAnalysisSettings
     bool black = true;            // annotate Black's moves
     bool variations = true;       // the better move (engine line) as a variation
     bool replaceMarks = true;     // remove old ?, ?!, ?? marks and analysis comments first
+    bool explain = true;          // explanations, refutation and arrows (else only "Better was ...")
+    bool goodMoves = true;        // mark strong only-moves with "!" (needs a second engine line)
 
     static GameAnalysisSettings load();
     void save() const;
@@ -46,6 +52,8 @@ public:
         mbc::Evaluation eval;     // White's view, invalid for game end positions
         double chances = 0;       // White's winning chances -1 .. +1
         QStringList pv;           // engine line (UCI), first move = best move
+        mbc::Evaluation eval2;    // second best line (MultiPV 2), White's view
+        QStringList pv2;
         int tbWdl = 99;           // Syzygy result for the side to move (99: not in the tables)
     };
 
@@ -59,6 +67,17 @@ public:
         double accuracy = 0;      // percent
     };
 
+    // A marked move, for the report after the analysis.
+    struct Finding
+    {
+        mbc::Game::NodeId node = -1;        // the move
+        mbc::Game::NodeId variation = -1;   // first move of the better line, -1: none
+        int nag = 0;                        // 1 !, 6 ?!, 2 ?, 4 ??
+        mbc::Color side = mbc::White;
+        QString move;                       // "16...Lg4??"
+        QString text;                       // the remark, without commands
+    };
+
     explicit GameAnalyzer(QObject *parent = nullptr);
     ~GameAnalyzer() override;
 
@@ -70,11 +89,14 @@ public:
 
     // Writes scores, marks, comments and variations into the game (main line nodes as in
     // start()). Returns the summary per colour (0 White, 1 Black).
-    void apply(mbc::Game *game, const QString &pieceLetters, SideSummary summary[2]) const;
+    // The marked moves go to *findings (if given), in the order of the game.
+    void apply(mbc::Game *game, const QString &pieceLetters, SideSummary summary[2],
+               QVector<Finding> *findings = nullptr) const;
+    QString engineName() const { return m_entry.name; }
+    const GameAnalysisSettings &settings() const { return m_settings; }
 
     // Winning chances -1 .. +1 for centipawns (lichess formula) or a mate score.
     static double chances(const mbc::Evaluation &e);
-    static bool isAnalysisComment(const QString &comment);
 
 signals:
     void progress(int index, int total, mbc::Game::NodeId node); // position index being analysed
@@ -88,6 +110,10 @@ private:
     void onBestMove(const QString &move);
     void next();
     void finish(bool cancelled);
+    QString explainError(const mbc::Position &pos, mbc::Move played, const PositionResult &before,
+                         const PositionResult &after, int nag, const QString &verdict, const QString &letters,
+                         QString *arrows) const;
+    QString explainGood(const mbc::Position &pos, const PositionResult &before, const QString &letters) const;
 
     GameAnalysisSettings m_settings;
     EngineEntry m_entry;
@@ -102,6 +128,8 @@ private:
     bool m_ready = false;
     mbc::engine::SearchInfo m_lastInfo;
     bool m_haveInfo = false;
+    mbc::engine::SearchInfo m_lastInfo2;  // second line
+    bool m_haveInfo2 = false;
 };
 
 // Settings before the analysis starts.
@@ -121,7 +149,31 @@ private:
     QComboBox *m_sides = nullptr;
     QCheckBox *m_variations = nullptr;
     QCheckBox *m_replace = nullptr;
+    QCheckBox *m_explain = nullptr;
+    QCheckBox *m_good = nullptr;
     QSpinBox *m_threads = nullptr;
     class QLabel *m_estimate = nullptr;
     int m_plies = 0;
+};
+
+// After the analysis: the summary per side and the marked moves with their explanations,
+// in the colours of the move list. A click on a move shows it in the main window,
+// "Replay" opens the alternative on a board of its own.
+class GameAnalysisReport : public QDialog
+{
+    Q_OBJECT
+public:
+    GameAnalysisReport(const QString &title, const QString &summaryHtml,
+                       const QVector<GameAnalyzer::Finding> &findings, QWidget *parent = nullptr);
+
+signals:
+    void nodeRequested(mbc::Game::NodeId node);
+    void replayRequested(mbc::Game::NodeId node);
+
+private:
+    void fill();
+
+    QVector<GameAnalyzer::Finding> m_findings;
+    class QTextBrowser *m_list = nullptr;
+    QComboBox *m_filter = nullptr;
 };

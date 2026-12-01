@@ -67,6 +67,8 @@ public:
     // own layer that clearMarks()/clearOverlays() leave alone.
     void setAnnotations(const QVector<QPair<int, QColor>> &squares,
                         const QVector<QPair<QPair<int, int>, QColor>> &arrows);
+    // The same from the [%csl]/[%cal] commands of a PGN comment.
+    void setCommentAnnotations(const QString &comment);
     // Slides the piece of the move (and the rook of a castling) to its target; the board
     // shows the position after the move. An illegal move (lesson pictures without kings)
     // simply carries the piece over. ms <= 0: no animation.

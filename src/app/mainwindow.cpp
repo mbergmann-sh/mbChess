@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mainwindow.h"
 #include "gameanalyzer.h"
+#include "variationboard.h"
 #include "openingexplorer.h"
 #include "diagramexport.h"
 #include "updatecheck.h"
@@ -29,6 +30,7 @@
 #include "events.h"
 #include "eventsdialog.h"
 #include "playerdialog.h"
+#include "rankingdialog.h"
 #include "players.h"
 #include "betaexpiry.h"
 #include "tutor.h"
@@ -298,6 +300,8 @@ void MainWindow::createUi()
     m_fileMenu = menuBar()->addMenu(QString());
     m_playersAction = m_fileMenu->addAction(QString(), this, [this] { showPlayerCard(); });
     m_playersAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_P));
+    m_rankingAction = m_fileMenu->addAction(QString(), this, &MainWindow::showRanking);
+    m_rankingAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_L));
     m_fileMenu->addSeparator();
     m_openAction = m_fileMenu->addAction(QString(), this, &MainWindow::openPgn);
     m_openAction->setShortcut(QKeySequence::Open);
@@ -407,6 +411,7 @@ void MainWindow::createUi()
     // Games between the players of the player management
     m_challengeAction = m_playMenu->addAction(QString(), this, &MainWindow::challengePlayer);
     m_eventsAction = m_playMenu->addAction(QString(), this, [this] { showEvents(); });
+    m_rankingPlayAction = m_playMenu->addAction(QString(), this, &MainWindow::showRanking);
     connect(players::notifier(), &players::Notifier::activeChanged, this, &MainWindow::onActivePlayerChanged);
 
     // Training: puzzles and endgames on the main board, and the mate search
@@ -493,6 +498,9 @@ void MainWindow::createUi()
     connect(m_analysisEngineMenu, &QMenu::aboutToShow, this, &MainWindow::fillAnalysisEngineMenu);
     m_gameAnalysisAction = m_engineMenu->addAction(QString(), this, &MainWindow::analyseGame);
     m_gameAnalysisAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_A));
+    m_replayVariationAction = m_engineMenu->addAction(QString(), this,
+                                                      [this] { replayOnSeparateBoard(m_game.currentNode()); });
+    m_replayVariationAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_R));
     m_analysisLinesMenu = m_engineMenu->addMenu(QString());
     m_analysisLinesGroup = new QActionGroup(this);
     {
@@ -716,6 +724,7 @@ void MainWindow::createUi()
     connect(m_notation, &NotationWidget::promoteRequested, m_gm, &GameManager::promoteVariation);
     connect(m_notation, &NotationWidget::deleteRequested, m_gm, &GameManager::deleteVariation);
     connect(m_notation, &NotationWidget::commentRequested, this, &MainWindow::editComment);
+    connect(m_notation, &NotationWidget::replayRequested, this, &MainWindow::replayOnSeparateBoard);
     m_input = new QLineEdit(notationPanel);
     m_moveButton = new QPushButton(notationPanel);
     m_input->installEventFilter(this);
@@ -1133,6 +1142,9 @@ void MainWindow::retranslateUi()
     m_tournamentAction->setText(tr("Engine &tournament..."));
     m_chess960Action->setText(tr("Chess&960 (Fischer random)..."));
     m_gameAnalysisAction->setText(tr("Analyse &game..."));
+    m_replayVariationAction->setText(tr("Replay alternative on a &separate board..."));
+    m_replayVariationAction->setToolTip(tr("The variation at the current move (e.g. the better move of the game "
+                                           "analysis) on a board of its own (Ctrl+Shift+R)"));
     m_tutorGameAction->setText(tr("Game with &tutor..."));
     m_tutorAction->setText(tr("T&utor helps"));
     m_ratedGameAction->setText(tr("&Rated game..."));
@@ -1140,6 +1152,10 @@ void MainWindow::retranslateUi()
     m_challengeAction->setToolTip(tr("A game, a rated game or a match between two players of this computer"));
     m_eventsAction->setText(tr("Matches and t&ournaments..."));
     m_playersAction->setText(tr("&Players and business card..."));
+    m_rankingAction->setText(tr("&Ranking list of the players..."));
+    m_rankingAction->setToolTip(tr("The players as a bar chart: mbChess rating, Elo/DWZ, points in club games and tournaments"));
+    m_rankingPlayAction->setText(tr("Ran&king list of the players..."));
+    m_rankingPlayAction->setToolTip(m_rankingAction->toolTip());
     m_playerStatus->setCaption(tr("Player"));
     m_playerStatus->setToolTip(tr("Click to change the player (File > Players and business card)"));
     m_tutorAction->setToolTip(tr("In games against the computer the tutor looks at each of your moves and speaks up "
@@ -1565,6 +1581,13 @@ void MainWindow::onActivePlayerChanged()
             a->setChecked(a->data().toInt() == int(Tutor::level()));
     }
     updateView();
+}
+
+void MainWindow::showRanking()
+{
+    RankingDialog dialog(this);
+    connect(&dialog, &RankingDialog::managePlayersRequested, this, [this] { showPlayerCard(); });
+    dialog.exec();
 }
 
 void MainWindow::challengePlayer()
@@ -3859,9 +3882,12 @@ void MainWindow::analyseGame()
             return;
         }
         GameAnalyzer::SideSummary sum[2];
+        QVector<GameAnalyzer::Finding> findings;
         const Game::NodeId oldEnd = m_gm->mainLineEnd();
-        m_gameAnalyzer->apply(&m_game, letters, sum);
-        m_game.setTag(QStringLiteral("Annotator"), QStringLiteral("mbChess"));
+        m_gameAnalyzer->apply(&m_game, letters, sum, &findings);
+        m_game.setTag(QStringLiteral("Annotator"),
+                      m_gameAnalyzer->engineName().isEmpty() ? QStringLiteral("mbChess")
+                                                             : QStringLiteral("mbChess (%1)").arg(m_gameAnalyzer->engineName()));
         m_gm->afterTreeChange(oldEnd);
         m_game.goToStart();
         updateView();
@@ -3889,15 +3915,37 @@ void MainWindow::analyseGame()
                                  "<th>%1</th><th>%2</th></tr>")
                                   .arg(tr("Avg. loss (cp)"), tr("Accuracy"))
             + row(white, sum[0]) + row(black, sum[1]) + QStringLiteral("</table>");
-        QMessageBox::information(this, tr("Analyse game"),
-                                 tr("<p>The analysis is finished. Inaccuracies (?!), mistakes (?) and blunders (?\?) are "
-                                    "marked in the move list, with the better move as comment%1. The evaluation "
-                                    "graph shows the course of the game.</p>")
-                                         .arg(GameAnalysisSettings::load().variations ? tr(" and variation") : QString())
-                                     + table
-                                     + tr("<p>Save the game (File > Save) to keep the analysis.</p>"));
+        if (m_analysisReport)
+            m_analysisReport->close();
+        auto *report = new GameAnalysisReport(tr("Analysis of %1 - %2 by %3").arg(white, black, m_gameAnalyzer->engineName()),
+                                              table, findings, this);
+        report->setAttribute(Qt::WA_DeleteOnClose);
+        connect(report, &GameAnalysisReport::nodeRequested, this, [this](Game::NodeId node) {
+            if (m_game.isValidNode(node))
+                goToNode(node);
+        });
+        connect(report, &GameAnalysisReport::replayRequested, this, &MainWindow::replayOnSeparateBoard);
+        m_analysisReport = report;
+        report->show();
     });
     m_gameAnalyzer->start(m_game, settings);
+}
+
+void MainWindow::replayOnSeparateBoard(Game::NodeId node)
+{
+    if (!m_game.isValidNode(node))
+        return;
+    if (!m_variationBoard) {
+        m_variationBoard = new VariationBoard(m_board->boardTheme(), m_board->pieceSet(), m_languages->pieceLetters(), this);
+        m_variationBoard->setAttribute(Qt::WA_DeleteOnClose);
+    }
+    // no help from an engine during a game
+    if (analysisAllowed())
+        m_variationBoard->setEngine(enginemanager::entry(analysisEnginePath()), GameAnalysisSettings::load().threads,
+                                    m_gm->settings().hashMb);
+    else
+        m_variationBoard->setEngine(EngineEntry(), 1, 16);
+    m_variationBoard->showLine(m_game, node, m_board->isFlipped());
 }
 
 void MainWindow::tablebaseDialog()
@@ -4024,27 +4072,7 @@ void MainWindow::showAnnotations()
     } else {
         source = m_game.comment(m_game.currentNode());
     }
-    const mbc::pgn::CommentGraphics g = mbc::pgn::commentGraphics(source);
-    auto color = [](QChar c, int alpha) {
-        QColor col;
-        switch (c.unicode()) {
-        case 'R': col = QColor(220, 40, 40); break;
-        case 'Y': col = QColor(230, 190, 20); break;
-        case 'B': col = QColor(40, 110, 230); break;
-        case 'C': col = QColor(20, 190, 200); break;
-        case 'O': col = QColor(240, 140, 20); break;
-        default: col = QColor(30, 160, 60); break; // G
-        }
-        col.setAlpha(alpha);
-        return col;
-    };
-    QVector<QPair<int, QColor>> squares;
-    QVector<QPair<QPair<int, int>, QColor>> arrows;
-    for (const mbc::pgn::Mark &m : g.squares)
-        squares.append({ m.square, color(m.color, 120) });
-    for (const mbc::pgn::Mark &m : g.arrows)
-        arrows.append({ { m.square, m.to }, color(m.color, 200) });
-    m_board->setAnnotations(squares, arrows);
+    m_board->setCommentAnnotations(source);
 }
 
 void MainWindow::onAnnotationDrawn(int from, int to, QChar color)

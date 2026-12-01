@@ -4,6 +4,7 @@
 #include "themes.h"
 
 #include <compat/compat.h>
+#include <pgn/pgn.h>
 
 #include <algorithm>
 #include <QApplication>
@@ -176,6 +177,31 @@ void BoardWidget::setEditMode(bool on)
     m_editMode = on;
     setAcceptDrops(on);
     clearSelection();
+}
+
+void BoardWidget::setCommentAnnotations(const QString &comment)
+{
+    const mbc::pgn::CommentGraphics g = mbc::pgn::commentGraphics(comment);
+    auto color = [](QChar c, int alpha) {
+        QColor col;
+        switch (c.unicode()) {
+        case 'R': col = QColor(220, 40, 40); break;
+        case 'Y': col = QColor(230, 190, 20); break;
+        case 'B': col = QColor(40, 110, 230); break;
+        case 'C': col = QColor(20, 190, 200); break;
+        case 'O': col = QColor(240, 140, 20); break;
+        default: col = QColor(30, 160, 60); break; // G
+        }
+        col.setAlpha(alpha);
+        return col;
+    };
+    QVector<QPair<int, QColor>> squares;
+    QVector<QPair<QPair<int, int>, QColor>> arrows;
+    for (const mbc::pgn::Mark &m : g.squares)
+        squares.append({ m.square, color(m.color, 120) });
+    for (const mbc::pgn::Mark &m : g.arrows)
+        arrows.append({ { m.square, m.to }, color(m.color, 200) });
+    setAnnotations(squares, arrows);
 }
 
 void BoardWidget::setAnnotations(const QVector<QPair<int, QColor>> &squares,
