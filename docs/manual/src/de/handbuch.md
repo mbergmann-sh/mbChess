@@ -1409,7 +1409,10 @@ Spielstärke, Kerne, Hash und Eröffnungsbücher stellen Sie im Dialog „Neue P
 Im Dialog „Neue Partie“ legen Sie fest, woher die Engine ihre Eröffnungszüge nimmt.
 
 - **Engine spielt aus dem Eröffnungsbuch**: ein Buch im PolyGlot-Format (`.bin`), bis zu einer
-  einstellbaren Zugnummer. Eingebaut ist ein eigenes Buch aus den benannten Eröffnungen.
+  einstellbaren Zugnummer. Eingebaut ist ein eigenes Buch mit rund 79.000 Stellungen: die
+  benannten Eröffnungen von Lichess, rund 167.000 Turnierpartien von Spielern ab Elo 2300
+  (Lichess-Übertragungen 2022 bis 2026) und die Repertoires „Moderne Wiener Partie“,
+  „Nimzowitsch-Sizilianer“ und „Fort-Knox-Variante“ von Michael Bergmann.
   Weitere Bücher legen Sie in den Ordner `Openings` neben dem Programm.
 - **Engine spielt auch aus Partiedatenbanken (Chessbooks)**: mbChess liest eine PGN-Datenbank
   (oder alle im Ordner `Chessbooks`) und spielt Züge, die in diesen Partien gut abgeschnitten

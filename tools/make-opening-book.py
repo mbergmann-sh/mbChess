@@ -4,7 +4,10 @@
 (chess-openings, CC0, https://github.com/lichess-org/chess-openings).
 
     pip install chess
-    python3 tools/make-opening-book.py src/app/resources/openings src/app/resources/books/mbchess.bin
+    python3 tools/make-opening-book.py src/app/resources/openings names.bin
+
+Since 1.0.0-beta8 this is only one part of the built-in book; tools/make-builtin-book.sh
+merges it with tournament games and repertoires into src/app/resources/books/mbchess.bin.
 
 Every move of every line counts once. A move that leads into many named lines is a main
 line, so its weight is the square of that count; moves that only one line follows are left

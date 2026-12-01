@@ -1348,8 +1348,10 @@ Strength, cores, hash and opening books are set in the "New game" dialog.
 In the "New game" dialog you decide where the engine takes its opening moves from.
 
 - **Engine plays from the opening book**: a book in PolyGlot format (`.bin`), up to a move
-  number you choose. A book made from the named openings is built in. Put more books into the
-  folder `Openings` next to the program.
+  number you choose. A book of about 79,000 positions is built in: the named openings of
+  Lichess, about 167,000 tournament games of players rated 2300 and more (Lichess broadcasts
+  2022 to 2026) and the repertoires "Modern Vienna Game", "Nimzowitsch Sicilian" and "Fort Knox
+  Variation" by Michael Bergmann. Put more books into the folder `Openings` next to the program.
 - **Engine also plays from game databases (chessbooks)**: mbChess reads a PGN database (or all
   of them in the folder `Chessbooks`) and plays moves that scored well in these games, much like
   Crafty does with its books.
