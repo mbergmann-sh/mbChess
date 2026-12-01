@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "guitheme.h"
+#include "mobile.h"
 
 #include <QApplication>
 #include <QFile>
@@ -17,6 +18,26 @@ namespace guitheme {
 namespace {
 
 QString g_current = defaultId();
+
+// Width of the bars between the panels (dock separators, splitter handles). On a touch
+// screen a finger must hit them: much wider there.
+int separatorExtent(int styleValue)
+{
+    return qMax(mobile::isMobile() ? 14 : 6, styleValue);
+}
+
+// System design on a touch screen: the native style with finger-sized separators
+class TouchStyle : public QProxyStyle
+{
+public:
+    explicit TouchStyle(QStyle *base) : QProxyStyle(base) {}
+    int pixelMetric(PixelMetric pm, const QStyleOption *opt, const QWidget *w) const override
+    {
+        if (pm == PM_SplitterWidth || pm == PM_DockWidgetSeparatorExtent)
+            return separatorExtent(QProxyStyle::pixelMetric(pm, opt, w));
+        return QProxyStyle::pixelMetric(pm, opt, w);
+    }
+};
 QString g_nativeStyle;   // the style Qt chose at start-up
 
 // The dark design, taken from AmigaED 4 ("Visual Studio Code Dark"): the colours of
@@ -104,7 +125,7 @@ public:
     int pixelMetric(PixelMetric pm, const QStyleOption *opt, const QWidget *w) const override
     {
         if (pm == PM_SplitterWidth || pm == PM_DockWidgetSeparatorExtent)
-            return qMax(6, QProxyStyle::pixelMetric(pm, opt, w));
+            return separatorExtent(QProxyStyle::pixelMetric(pm, opt, w));
         return QProxyStyle::pixelMetric(pm, opt, w);
     }
 
@@ -229,7 +250,11 @@ void apply(const QString &id)
                                                     : ids().contains(id) ? id : defaultId();
 
     if (g_current == QLatin1String("system")) {
-        QApplication::setStyle(QStyleFactory::create(g_nativeStyle));
+        QStyle *native = QStyleFactory::create(g_nativeStyle);
+        if (mobile::isMobile() && native)
+            QApplication::setStyle(new TouchStyle(native));
+        else
+            QApplication::setStyle(native);
         if (QApplication::style())
             QApplication::setPalette(QApplication::style()->standardPalette());
         qApp->setStyleSheet(QString());
