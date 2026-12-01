@@ -53,7 +53,7 @@ android {
 isEmpty(MBCHESS_ENGINE_CPU) {
     macx:contains(QT_ARCH, x86_64): MBCHESS_ENGINE_CPU = sse41
     else: contains(QT_ARCH, x86_64): MBCHESS_ENGINE_CPU = avx2
-    else: contains(QT_ARCH, arm64)|contains(QT_ARCH, aarch64): MBCHESS_ENGINE_CPU = neon
+    else: contains(QT_ARCH, arm64)|contains(QT_ARCH, aarch64)|contains(QT_ARCH, arm64-v8a): MBCHESS_ENGINE_CPU = neon
     else: MBCHESS_ENGINE_CPU = generic
 }
 
@@ -84,8 +84,12 @@ defineTest(mbchessEngineDir) {
 # It becomes a prerequisite of the program (app projects) or of the default
 # target (aux projects). curl writes <file>.part, which is only renamed after a
 # successful download, so an aborted download is simply retried by the next "make".
+# The rule is a named step that checks for the file itself ("if not exist" on Windows
+# hosts, "test -f" elsewhere) instead of a rule named after the file: with the Android
+# kit on Windows, make wrote the file path in two spellings (D:/... and D:\...) and
+# stopped with "No rule to make target ...nnue".
 defineTest(mbchessDownload) {
-    id   = $$1
+    id   = $${1}_download   # not the project name itself (aux projects: TARGET)
     file = $$2
     urls = $$member(ARGS, 2, -1)
     part = $$shell_quote($$shell_path($${file}.part))
@@ -94,12 +98,16 @@ defineTest(mbchessDownload) {
         !isEmpty(cmds): cmds += ||
         cmds += curl -L --fail --retry 2 -o $$part $$shell_quote($$url)
     }
-    $${id}.target   = $$file
     # The brackets matter: cmd.exe reads "a || b && c" as "a || (b && c)".
-    $${id}.commands = ( $$cmds ) && $(MOVE) $$part $$shell_quote($$shell_path($$file))
+    get = ( $$cmds ) && $(MOVE) $$part $$shell_quote($$shell_path($$file))
+    equals(QMAKE_HOST.os, Windows): \
+        $${id}.commands = if not exist $$shell_quote($$system_path($$file)) ( $$get )
+    else: \
+        $${id}.commands = test -f $$shell_quote($$file) || ( $$get )
+    $${id}.target = $$id
     QMAKE_EXTRA_TARGETS += $$id
-    PRE_TARGETDEPS += $$file
-    first.depends += $$file
+    PRE_TARGETDEPS += $$id
+    first.depends += $$id
     export($${id}.target)
     export($${id}.commands)
     export(QMAKE_EXTRA_TARGETS)

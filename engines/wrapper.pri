@@ -21,6 +21,10 @@ defineTest(mbchessEngineWrapper) {
 
     args = -spec $$shell_quote($$QMAKESPEC) $$shell_quote(MBCHESS_BUILD_ROOT=$$MBCHESS_BUILD_ROOT)
     !isEmpty(MBCHESS_ENGINE_CPU): args += MBCHESS_ENGINE_CPU=$$MBCHESS_ENGINE_CPU
+    # Cross builds (Android kit in Qt Creator): the host qmake only knows the target Qt
+    # through -qtconf; without it the engine's qmake finds no Qt ("found ").
+    QTCONF = $$[QT_INSTALL_PREFIX]/bin/target_qt.conf
+    exists($$QTCONF): args = -qtconf $$shell_quote($$QTCONF) $$args
 
     # Re-run qmake for the engine only when its project files change
     $${name}_qmake.target   = $$mk

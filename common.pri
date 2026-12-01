@@ -15,7 +15,7 @@ CONFIG -= debug_and_release debug_and_release_target
 # Keep the code free of APIs that were already deprecated in Qt 5.15.
 DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00
 
-MBCHESS_VERSION = 0.1.56
+MBCHESS_VERSION = 0.1.58
 MBCHESS_CODENAME = Uppers and Downers
 DEFINES += MBCHESS_VERSION=\\\"$$MBCHESS_VERSION\\\"
 
@@ -24,7 +24,7 @@ DEFINES += MBCHESS_VERSION=\\\"$$MBCHESS_VERSION\\\"
 # testers get the current build, shown in the notices (empty: "from the developer").
 # Both can be set on the qmake command line, e.g. "MBCHESS_BETA_DAYS=0".
 isEmpty(MBCHESS_BETA_DAYS): MBCHESS_BETA_DAYS = 42
-isEmpty(MBCHESS_BETA_URL): MBCHESS_BETA_URL =
+isEmpty(MBCHESS_BETA_URL): MBCHESS_BETA_URL = https://mbergmann-sh.de/software
 DEFINES += MBCHESS_BETA_DAYS=$$MBCHESS_BETA_DAYS
 !isEmpty(MBCHESS_BETA_URL): DEFINES += MBCHESS_BETA_URL=\\\"$$MBCHESS_BETA_URL\\\"
 
@@ -77,6 +77,8 @@ macx {
 # Link a static mbChess library: $$mbchessLinkLib(chesscore)
 defineTest(mbchessLinkLib) {
     lib = $$1
+    # Android: Qt appends the ABI to library names (libchesscore_arm64-v8a.a)
+    android: lib = $${lib}_$${QT_ARCH}
     LIBS += -L$$MBCHESS_LIB_DIR -l$$lib
     msvc: PRE_TARGETDEPS += $$MBCHESS_LIB_DIR/$${lib}.lib
     else: PRE_TARGETDEPS += $$MBCHESS_LIB_DIR/lib$${lib}.a

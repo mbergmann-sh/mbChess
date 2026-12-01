@@ -171,6 +171,12 @@ void TerminateAdapterEngine()
 
 void TerminateInput()
 {
+#ifdef __ANDROID__
+  /* mbChess: Android's C library has no pthread_cancel(); the program ends right
+     after this anyway, so the input thread is simply left behind. */
+  pthread_detach( input_thread );
+#else
   pthread_cancel( input_thread );
   pthread_join( input_thread, NULL );
+#endif
 }

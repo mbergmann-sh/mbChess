@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Files mbChess hands to other apps (QDesktopServices::openUrl), e.g. the manual (PDF)
-     in the user folder Android/data/io.github.mbergmann_sh.mbchess/files. -->
-<paths>
-    <files-path name="files" path="." />
-    <cache-path name="cache" path="." />
-    <external-files-path name="external_files" path="." />
-    <external-path name="external" path="." />
-</paths>
