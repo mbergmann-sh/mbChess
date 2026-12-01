@@ -216,6 +216,17 @@ android {
     ANDROID_TARGET_SDK_VERSION = 35
     OTHER_FILES += $$files($$MBCHESS_ROOT/android/*, true)
 
+    # OpenSSL for https (Lichess, update check, downloads): Android has none for apps.
+    # Qt Creator: Preferences > Devices > Android > "Download Android OpenSSL" puts it
+    # into <Android SDK>/android_openssl; its openssl.pri adds the libraries to the APK.
+    MBC_SDK = $$(ANDROID_SDK_ROOT)
+    isEmpty(MBC_SDK): MBC_SDK = $$ANDROID_SDK_ROOT
+    exists($$MBC_SDK/android_openssl/openssl.pri) {
+        include($$MBC_SDK/android_openssl/openssl.pri)
+    } else {
+        message("mbChess: Android-OpenSSL fehlt (Qt Creator: Einstellungen > Geraete > Android > OpenSSL herunterladen) - ohne https")
+    }
+
     # manuals into the APK; copied into the user folder at the start (main.cpp)
     exists($$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.pdf) {
         android_manual_de.files = $$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.pdf

@@ -155,8 +155,14 @@ ClockWidget::ClockWidget(ChessClock *clock, QWidget *parent)
 
 void ClockWidget::setNames(const QString &white, const QString &black)
 {
+#ifdef Q_OS_ANDROID
+    // Android's fonts have no chess symbols: circles instead
+    m_name[White]->setText(QStringLiteral("○ ") + white);
+    m_name[Black]->setText(QStringLiteral("● ") + black);
+#else
     m_name[White]->setText(QStringLiteral("♔ ") + white);
     m_name[Black]->setText(QStringLiteral("♚ ") + black);
+#endif
 }
 
 QString ClockWidget::format(qint64 ms)

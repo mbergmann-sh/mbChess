@@ -1,7 +1,9 @@
 <?xml version="1.0"?>
 <!-- mbChess for Android (Qt 6). Based on Qt's own template; additions for mbChess:
-     - extractNativeLibs: the engines (lib<engine>.so) must lie unpacked in nativeLibraryDir,
-       the only place Android lets the app start programs from
+     - the engines (lib<engine>.so) must lie unpacked in nativeLibraryDir, the only place
+       Android lets the app start programs from: android/build.gradle (Qt's template)
+       sets packagingOptions.jniLibs.useLegacyPackaging = true (android:extractNativeLibs
+       in the manifest is refused by the Android Gradle plugin 8)
      - USB host + USB_DEVICE_ATTACHED filter (res/xml/device_filter.xml): DGT board over USB-OTG
      - Internet: online games (FICS, Lichess), update check
      - portrait and landscape (sensor), large screens (tablets) -->
@@ -31,7 +33,7 @@
         android:hardwareAccelerated="true"
         android:label="mbChess"
         android:icon="@drawable/icon"
-        android:extractNativeLibs="true"
+        android:enableOnBackInvokedCallback="true"
         android:allowBackup="true"
         android:fullBackupOnly="false">
 

@@ -53,7 +53,10 @@ private:
             return;
         const QRect avail = screen->availableGeometry();
         const bool box = qobject_cast<QMessageBox *>(w) != nullptr;
-        if (isPhone() && !box && (w->width() > avail.width() * 3 / 4 || w->height() > avail.height() * 3 / 4)) {
+        // Big dialogs take the whole screen (there are no window frames to move them);
+        // on a phone already from three quarters, on a tablet from half the screen.
+        const int num = isPhone() ? 3 : 2, den = isPhone() ? 4 : 2;
+        if (!box && (w->width() > avail.width() * num / den || w->height() > avail.height() * num / den)) {
             w->setGeometry(avail);
             return;
         }

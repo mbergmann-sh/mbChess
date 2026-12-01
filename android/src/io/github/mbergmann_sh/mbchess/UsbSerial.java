@@ -220,7 +220,7 @@ public class UsbSerial
             @Override
             public void onReceive(Context context, Intent intent)
             {
-                UsbDevice d = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
+                UsbDevice d = deviceOf(intent);
                 if (d != null && d.getDeviceName().equals(m_device.getDeviceName()))
                     lost();
             }
@@ -259,6 +259,14 @@ public class UsbSerial
         }, "mbChess DGT USB");
         m_reader.setDaemon(true);
         m_reader.start();
+    }
+
+    @SuppressWarnings("deprecation")
+    private static UsbDevice deviceOf(Intent intent)
+    {
+        if (Build.VERSION.SDK_INT >= 33)
+            return intent.getParcelableExtra(UsbManager.EXTRA_DEVICE, UsbDevice.class);
+        return intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
     }
 
     private void lost()
