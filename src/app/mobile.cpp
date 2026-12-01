@@ -4,6 +4,12 @@
 #include <QAbstractScrollArea>
 #include <QApplication>
 #include <QDialog>
+#include <QDialogButtonBox>
+#include <QLabel>
+#include <QLayout>
+#include <QScrollArea>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
 #include <QGuiApplication>
 #include <QMessageBox>
 #include <QScreen>
@@ -46,6 +52,54 @@ protected:
     }
 
 private:
+    // Phone in portrait: a dialog wider than the screen first gets its long labels
+    // wrapped; if it still does not fit, its content goes into a scroll area.
+    static void narrow(QWidget *w, const QRect &avail)
+    {
+        if (w->property("mbcNarrowed").toBool() || !w->layout())
+            return;
+        w->setProperty("mbcNarrowed", true);
+        const auto fits = [w, &avail] {
+            const QSize m = w->minimumSizeHint();
+            return m.width() <= avail.width() && m.height() <= avail.height();
+        };
+        if (fits())
+            return;
+        const auto labels = w->findChildren<QLabel *>();
+        for (QLabel *l : labels) {
+            if (!l->wordWrap() && l->text().size() > 30)
+                l->setWordWrap(true);
+        }
+        w->layout()->activate();
+        if (fits())
+            return;
+        QLayout *content = w->layout();
+        // OK/Cancel stay below the scroll area, always reachable
+        QDialogButtonBox *buttons = w->findChild<QDialogButtonBox *>(QString(), Qt::FindDirectChildrenOnly);
+        if (buttons && content->indexOf(buttons) >= 0)
+            content->removeWidget(buttons);
+        else
+            buttons = nullptr;
+        auto *inner = new QWidget;
+        inner->setLayout(content); // takes the layout and its widgets from the dialog
+        auto *area = new QScrollArea(w);
+        area->setFrameShape(QFrame::NoFrame);
+        area->setWidgetResizable(true);
+        area->setWidget(inner);
+        QScroller::grabGesture(area->viewport(), QScroller::TouchGesture);
+        auto *outer = new QVBoxLayout(w);
+        outer->setContentsMargins(0, 0, 0, 0);
+        outer->addWidget(area, 1);
+        if (buttons) {
+            auto *row = new QHBoxLayout;
+            row->setContentsMargins(8, 4, 8, 8);
+            row->addWidget(buttons);
+            outer->addLayout(row);
+        }
+        w->setMinimumSize(0, 0);
+        w->setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+    }
+
     static void fit(QWidget *w)
     {
         QScreen *screen = w->screen() ? w->screen() : QGuiApplication::primaryScreen();
@@ -53,6 +107,8 @@ private:
             return;
         const QRect avail = screen->availableGeometry();
         const bool box = qobject_cast<QMessageBox *>(w) != nullptr;
+        if (!box && isPhone())
+            narrow(w, avail);
         // Big dialogs take the whole screen (there are no window frames to move them);
         // on a phone already from three quarters, on a tablet from half the screen.
         const int num = isPhone() ? 3 : 2, den = isPhone() ? 4 : 2;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "playerdialog.h"
 #include "fontutil.h"
+#include "mobile.h"
 
 #include "ratedgame.h"
 
@@ -54,7 +55,7 @@ PlayerDialog::PlayerDialog(QWidget *parent, bool atStart)
                                 : tr("%1, %2!").arg(hello, activePlayer.greetingName()));
 
     m_list = new QComboBox(this);
-    m_list->setMinimumContentsLength(22);
+    m_list->setMinimumContentsLength(mobile::isPhone() ? 8 : 22);
     auto *add = new QPushButton(tr("&New player"), this);
     m_remove = new QPushButton(tr("&Delete"), this);
     auto *listRow = new QHBoxLayout;
@@ -62,8 +63,13 @@ PlayerDialog::PlayerDialog(QWidget *parent, bool atStart)
     listLabel->setBuddy(m_list);
     listRow->addWidget(listLabel);
     listRow->addWidget(m_list, 1);
-    listRow->addWidget(add);
-    listRow->addWidget(m_remove);
+    auto *listButtons = listRow;
+    if (mobile::isPhone()) { // narrow screen: the buttons get their own row
+        listButtons = new QHBoxLayout;
+        listButtons->addStretch(1);
+    }
+    listButtons->addWidget(add);
+    listButtons->addWidget(m_remove);
 
     // --- the card: photo on the left, the fields on the right ---
     m_picture = new QLabel(this);
@@ -113,7 +119,8 @@ PlayerDialog::PlayerDialog(QWidget *parent, bool atStart)
     form->addRow(tr("Elo/&DWZ:"), m_officialElo);
 
     auto *card = new QGroupBox(tr("Business card"), this);
-    auto *cardLayout = new QHBoxLayout(card);
+    // phone: photo above the fields
+    auto *cardLayout = new QBoxLayout(mobile::isPhone() ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight, card);
     cardLayout->addLayout(pictureColumn);
     cardLayout->addSpacing(8);
     cardLayout->addLayout(form, 1);
@@ -161,6 +168,8 @@ PlayerDialog::PlayerDialog(QWidget *parent, bool atStart)
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(greeting);
     layout->addLayout(listRow);
+    if (listButtons != listRow)
+        layout->addLayout(listButtons);
     layout->addWidget(card);
     layout->addWidget(levelBox);
     layout->addWidget(statsBox);

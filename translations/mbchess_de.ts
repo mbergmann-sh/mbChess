@@ -3488,6 +3488,11 @@ Die alte Datei bleibt als .bak erhalten.</translation>
         <translation>Mit der Maus ziehen (Figur anklicken, dann das Zielfeld, oder die Figur ziehen) oder einen Zug in algebraischer oder UCI-Notation eingeben.</translation>
     </message>
     <message>
+        <location filename="../src/app/mainwindow.cpp" line="1244"/>
+        <source>Tap the piece, then the target square (or drag the piece with your finger), or type a move in algebraic or UCI notation.</source>
+        <translation>Figur antippen, dann das Zielfeld (oder die Figur mit dem Finger ziehen) oder einen Zug in algebraischer oder UCI-Notation eingeben.</translation>
+    </message>
+    <message>
         <location filename="../src/app/mainwindow.cpp" line="1118"/>
         <source>&amp;Move</source>
         <translation>&amp;Ziehen</translation>

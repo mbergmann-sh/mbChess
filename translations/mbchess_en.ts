@@ -3468,6 +3468,11 @@ The old file is kept as .bak.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/app/mainwindow.cpp" line="1244"/>
+        <source>Tap the piece, then the target square (or drag the piece with your finger), or type a move in algebraic or UCI notation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/app/mainwindow.cpp" line="1118"/>
         <source>&amp;Move</source>
         <translation type="unfinished"></translation>

@@ -1240,8 +1240,12 @@ void MainWindow::retranslateUi()
     m_updateAutoAction->setText(tr("Check for updates at &start"));
     m_aboutQtAction->setText(tr("About &Qt"));
     m_input->setPlaceholderText(tr("e.g. e4, Nf3, O-O or g1f3"));
-    m_inputLabel->setText(tr("Move with the mouse (click the piece, then the target square, or drag it), "
-                             "or type a move in algebraic or UCI notation."));
+    if (mobile::isMobile()) // touch screen: no mouse
+        m_inputLabel->setText(tr("Tap the piece, then the target square (or drag the piece with your finger), "
+                                 "or type a move in algebraic or UCI notation."));
+    else
+        m_inputLabel->setText(tr("Move with the mouse (click the piece, then the target square, or drag it), "
+                                 "or type a move in algebraic or UCI notation."));
     m_moveButton->setText(tr("&Move"));
 
     const bool german = m_languages->language() == QLatin1String("de");
