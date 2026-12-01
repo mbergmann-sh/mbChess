@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "dgtboard.h"
 
-#include <QSerialPort>
+#include "seriallink.h"
 
 namespace mbc::dgt {
 
@@ -42,20 +42,15 @@ Board::~Board()
 bool Board::open(const QString &portName, QString *error)
 {
     close();
-    m_port = new QSerialPort(portName, this);
-    m_port->setBaudRate(BaudRate);
-    m_port->setDataBits(QSerialPort::Data8);
-    m_port->setParity(QSerialPort::NoParity);
-    m_port->setStopBits(QSerialPort::OneStop);
-    m_port->setFlowControl(QSerialPort::NoFlowControl);
-    if (!m_port->open(QIODevice::ReadWrite)) {
+    m_port = SerialLink::create(this);
+    QString why;
+    if (!m_port->open(portName, &why)) {
         if (error)
-            *error = tr("The port %1 cannot be opened: %2").arg(portName, m_port->errorString());
+            *error = tr("The port %1 cannot be opened: %2").arg(portName, why);
         delete m_port;
         m_port = nullptr;
         return false;
     }
-    m_port->setDataTerminalReady(true);
     m_port->clear();
     m_portName = portName;
     m_receiver.reset();
@@ -64,10 +59,9 @@ bool Board::open(const QString &portName, QString *error)
     m_retries = 0;
     m_trademark.clear();
     m_version.clear();
-    connect(m_port, &QSerialPort::readyRead, this, &Board::onReadyRead);
-    connect(m_port, &QSerialPort::errorOccurred, this, [this](QSerialPort::SerialPortError e) {
-        if (e == QSerialPort::ResourceError || e == QSerialPort::PermissionError)
-            fail(tr("The connection to the DGT board on %1 was lost.").arg(m_portName));
+    connect(m_port, &SerialLink::readyRead, this, &Board::onReadyRead);
+    connect(m_port, &SerialLink::lost, this, [this] {
+        fail(tr("The connection to the DGT board on %1 was lost.").arg(m_portName));
     });
     // recommended sequence: reset, trademark, version, board dump, update mode
     send(QByteArray(1, char(SendReset)));

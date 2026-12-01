@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- USB devices Android offers to open with mbChess when they are plugged in (USB-OTG).
+     Choosing mbChess there also grants the permission to use the device. -->
+<resources>
+    <!-- DGT e-boards (DGT SmartBoard USB: vendor 0x045B = 1115) -->
+    <usb-device vendor-id="1115" />
+</resources>

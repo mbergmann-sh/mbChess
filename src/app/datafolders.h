@@ -6,7 +6,13 @@
 // macOS: the program folder lies inside the signed, often read-only app bundle, so the
 // data folders are in ~/Library/Application Support/mbChess there (Finder: Go > Go to
 // Folder, ~/Library/Application Support/mbChess).
+// Android: the app's external folder Android/data/io.github.mbergmann_sh.mbchess/files
+// (reachable from a PC over the USB cable), see androidsupport.h.
 #pragma once
+
+#ifdef Q_OS_ANDROID
+#include "androidsupport.h"
+#endif
 
 #include <QCoreApplication>
 #include <QDir>
@@ -18,8 +24,10 @@ namespace datafolders {
 // Application Support folder.
 inline QString baseFolder()
 {
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS)
     return QDir::homePath() + QStringLiteral("/Library/Application Support/mbChess");
+#elif defined(Q_OS_ANDROID)
+    return androidsupport::userFolder();
 #else
     return QCoreApplication::applicationDirPath();
 #endif

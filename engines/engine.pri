@@ -28,7 +28,22 @@ INCLUDEPATH =
 # Windows: link the C++ runtime and winpthreads statically, so that the engine
 # runs without MinGW DLLs next to it.
 win32-g++: QMAKE_LFLAGS += -static -static-libgcc -static-libstdc++
-unix:!macx: LIBS += -lpthread
+unix:!macx:!android: LIBS += -lpthread
+
+# Android: Qt builds "app" projects as shared libraries there. The engines are real
+# executables (PIE), with the C++ runtime linked in, named lib<engine>.so and written into
+# android/libs/<abi>/ of the package folder: Android only lets an app start programs from its
+# native library folder, and only files named lib*.so get there (src/app/androidsupport.h).
+android {
+    CONFIG += android_app                        # keep TARGET, no -soname
+    CONFIG -= android_install android_deployment_settings
+    QMAKE_LFLAGS_APP = -Wl,--build-id=sha1 -Wl,-z,noexecstack -pie
+    QMAKE_LFLAGS += -static-libstdc++
+    QMAKE_CFLAGS_RELEASE   = -O3
+    QMAKE_CXXFLAGS_RELEASE = -O3
+    MBCHESS_ANDROID_ABI = $$ANDROID_TARGET_ARCH
+    isEmpty(MBCHESS_ANDROID_ABI): MBCHESS_ANDROID_ABI = $$QT_ARCH
+}
 
 # CPU features. Default: x86-64 with AVX2 (every Intel/AMD CPU since about 2015),
 # Apple Silicon / ARM64 with NEON. Override for old CPUs with
@@ -44,10 +59,23 @@ isEmpty(MBCHESS_ENGINE_CPU) {
 
 # mbchessEngineDir(name): the engine goes to <program folder>/engines/<name>,
 # its object files to obj/<name> in the build folder.
+# MBCHESS_ENGINE_DATA: where the engine's own files go (networks, books): next to it, on
+# Android into the APK assets (copied next to the engine link at the start).
 defineTest(mbchessEngineDir) {
-    DESTDIR = $$MBCHESS_ENGINE_DIR/$$1
+    android {
+        DESTDIR = $$MBCHESS_ROOT/android/libs/$$MBCHESS_ANDROID_ABI
+        MBCHESS_ENGINE_DATA = $$MBCHESS_ROOT/android/assets/engines/$$1
+        TARGET = lib$${1}.so
+        export(TARGET)
+        mkpath($$DESTDIR)
+        mkpath($$MBCHESS_ENGINE_DATA)
+    } else {
+        DESTDIR = $$MBCHESS_ENGINE_DIR/$$1
+        MBCHESS_ENGINE_DATA = $$DESTDIR
+    }
     OBJECTS_DIR = obj/$$1
     export(DESTDIR)
+    export(MBCHESS_ENGINE_DATA)
     export(OBJECTS_DIR)
     return(true)
 }

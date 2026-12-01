@@ -43,5 +43,20 @@ viri_exe.commands = +$$VIRI_ENV cargo rustc --release --manifest-path $$shell_qu
                     && $(COPY_FILE) $$shell_quote($$shell_path($$VIRI_TARGET_DIR/release/$$VIRI_EXE)) \
                                     $$shell_quote($$shell_path($$DESTDIR/$$VIRI_EXE))
 
+# Android: cross-compiled with the NDK's clang as linker (rustup target add aarch64-linux-android),
+# packed as libviridithas.so like the other engines (engine.pri).
+android {
+    VIRI_RUST_TARGET = aarch64-linux-android
+    VIRI_LINKER = $$NDK_LLVM_PATH/bin/aarch64-linux-android$${ANDROID_MIN_SDK_VERSION}-clang
+    equals(QMAKE_HOST.os, Windows): VIRI_LINKER = $${VIRI_LINKER}.cmd
+    viri_exe.target   = $$DESTDIR/libviridithas.so
+    viri_exe.commands = cargo rustc --release --manifest-path $$shell_quote($$shell_path($$VIRI/Cargo.toml)) \
+                            --target $$VIRI_RUST_TARGET \
+                            --config $$shell_quote(target.$${VIRI_RUST_TARGET}.linker=\"$$VIRI_LINKER\") \
+                            --target-dir $$shell_quote($$shell_path($$VIRI_TARGET_DIR)) \
+                        && $(COPY_FILE) $$shell_quote($$shell_path($$VIRI_TARGET_DIR/$$VIRI_RUST_TARGET/release/viridithas)) \
+                                        $$shell_quote($$shell_path($$DESTDIR/libviridithas.so))
+}
+
 first.depends += $$viri_exe.target
 QMAKE_EXTRA_TARGETS += viri_net viri_exe

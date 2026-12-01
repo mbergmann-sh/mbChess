@@ -46,5 +46,5 @@ equals(MBCHESS_ENGINE_CPU, avx2) {
     QMAKE_CXXFLAGS += -msse2 -msse3
 }
 
-mbchessDownload(arasan_net, $$DESTDIR/$$AR_NET, \
+mbchessDownload(arasan_net, $$MBCHESS_ENGINE_DATA/$$AR_NET, \
     https://raw.githubusercontent.com/jdart1/arasan-chess/v26.1/network/$$AR_NET)

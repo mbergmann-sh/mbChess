@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "themes.h"
 
+#include "datafolders.h"
+
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
@@ -83,6 +85,9 @@ QStringList searchFolders()
 #ifdef Q_OS_MACOS
     // own themes and voices outside the app bundle (see datafolders.h)
     folders << QDir::homePath() + QStringLiteral("/Library/Application Support/mbChess/themes");
+#endif
+#ifdef Q_OS_ANDROID
+    folders << datafolders::baseFolder() + QStringLiteral("/themes");
 #endif
     return folders;
 }

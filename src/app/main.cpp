@@ -7,15 +7,21 @@
 #include "guitheme.h"
 #include "languagemanager.h"
 #include "mainwindow.h"
+#include "mobile.h"
 #include "players.h"
 #include "splashscreen.h"
 
 #include <compat/compat.h>
 
+#ifdef Q_OS_ANDROID
+#include "androidsupport.h"
+#endif
+
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QElapsedTimer>
 #include <QIcon>
+#include <QScreen>
 #include <QSettings>
 #include <QTimer>
 
@@ -32,8 +38,15 @@ int main(int argc, char *argv[])
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/mbchess.svg")));
 
     guitheme::apply(QSettings().value(QStringLiteral("ui/guiTheme"), guitheme::defaultId()).toString());
+    mobile::setupApplication(app); // touch screens (Android)
 
     datafolders::create();
+#ifdef Q_OS_ANDROID
+    // engines from the APK (links into the native library folder), manuals to the user folder
+    androidsupport::prepareEngines();
+    androidsupport::copyAssets(QStringLiteral("Handbuch"), datafolders::baseFolder() + QStringLiteral("/Handbuch"));
+    androidsupport::copyAssets(QStringLiteral("Manual"), datafolders::baseFolder() + QStringLiteral("/Manual"));
+#endif
     tablebases::openGaviotaForGui(); // positions with up to 5 pieces: result below the board
 
     LanguageManager languages;
@@ -83,7 +96,14 @@ int main(int argc, char *argv[])
         window.openPgnFile(parser.positionalArguments().constFirst());
     }
     startup::progress(100, QApplication::translate("main", "Ready"));
-    window.show();
+    if (mobile::isMobile()) {
+        // whole screen (on the desktop: MBCHESS_MOBILE=phone/tablet to try the touch layout)
+        if (const QScreen *screen = QGuiApplication::primaryScreen())
+            window.setGeometry(screen->availableGeometry());
+        window.showMaximized();
+    } else {
+        window.show();
+    }
     if (splash) {
         splash->finish(&window);
         startup::setSplash(nullptr);

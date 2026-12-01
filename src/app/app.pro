@@ -9,8 +9,9 @@ QT      += core gui widgets svg network
 DESTDIR  = $$MBCHESS_BIN_DIR
 
 # order matters for static linking: users before their dependencies
-qtHaveModule(serialport) {
-    QT += serialport
+# (Android: over USB-OTG with the Android USB API instead, see src/libs/dgt/seriallink.h)
+qtHaveModule(serialport)|android {
+    !android: QT += serialport
     DEFINES += MBCHESS_HAVE_DGT
     mbchessLinkLib(dgt)
     HEADERS += dgtdialog.h
@@ -79,6 +80,7 @@ HEADERS += \
     newgamedialog.h \
     mainwindow.h \
     languagemanager.h \
+    mobile.h \
     ../libs/compat/compat.h
 
 SOURCES += \
@@ -134,6 +136,7 @@ SOURCES += \
     newgamedialog.cpp \
     main.cpp \
     mainwindow.cpp \
+    mobile.cpp \
     languagemanager.cpp
 
 # The themes are large: let rcc write an object file directly instead of a huge C++ file.
@@ -145,7 +148,9 @@ RESOURCES += resources/resources.qrc resources/themes.qrc resources/school.qrc
 # runs silently (Qt Maintenance Tool: add "Qt Multimedia" to the kit to get sound).
 qtHaveModule(multimedia) {
     QT += multimedia
-    DEFINES += MBCHESS_HAVE_SOUND MBCHESS_HAVE_CAMERA
+    DEFINES += MBCHESS_HAVE_SOUND
+    # Android: no camera window yet (it would need the camera permission at run time)
+    !android: DEFINES += MBCHESS_HAVE_CAMERA
 } else {
     message("mbChess: Qt Multimedia nicht gefunden - ohne Klaenge / no Qt Multimedia - no sound")
 }
@@ -193,7 +198,36 @@ macx {
     QMAKE_TARGET_BUNDLE_PREFIX = io.github.mbergmann-sh  # -> io.github.mbergmann-sh.mbChess
     # disk image: qmake CONFIG+=installer (tools/make-macos-dmg.py)
 }
-# android { }  -> phase 6 (ANDROID_PACKAGE_SOURCE_DIR, engines as ANDROID_EXTRA_LIBS)
+# Android (Qt 6 for Android, kit "Android Qt 6.x Clang arm64-v8a"): see docs/ANDROID.md.
+# android/ holds the manifest, the USB driver for DGT boards (Java) and the icons. The engines
+# are built by engines/ into android/libs/<abi>/lib<engine>.so (executables, packed like
+# libraries, the only place Android lets an app run programs from; see androidsupport.h).
+android {
+    lessThan(QT_MAJOR_VERSION, 6): error("mbChess fuer Android braucht Qt 6 / mbChess for Android needs Qt 6")
+    HEADERS += androidsupport.h
+    SOURCES += androidsupport.cpp
+    ANDROID_PACKAGE_SOURCE_DIR = $$MBCHESS_ROOT/android
+    ANDROID_VERSION_NAME = $$MBCHESS_VERSION
+    # version code: 0.1.55 -> 1055 (must grow with every version, else Android refuses the update)
+    mbc_v = $$split(MBCHESS_VERSION, .)
+    ANDROID_VERSION_CODE = $$num_add($$member(mbc_v, 0)000000, $$member(mbc_v, 1)000, $$member(mbc_v, 2))
+    # Android 13 (API 33) and newer: the target devices (Lenovo TB125FU, Motorola moto g67)
+    ANDROID_MIN_SDK_VERSION = 33
+    ANDROID_TARGET_SDK_VERSION = 35
+    OTHER_FILES += $$files($$MBCHESS_ROOT/android/*, true)
+
+    # manuals into the APK; copied into the user folder at the start (main.cpp)
+    exists($$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.pdf) {
+        android_manual_de.files = $$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.pdf
+        android_manual_de.path  = /assets/Handbuch
+        INSTALLS += android_manual_de
+    }
+    exists($$MBCHESS_ROOT/docs/manual/mbChess-Manual.pdf) {
+        android_manual_en.files = $$MBCHESS_ROOT/docs/manual/mbChess-Manual.pdf
+        android_manual_en.path  = /assets/Manual
+        INSTALLS += android_manual_en
+    }
+}
 
 unix:!macx:!android {
     target.path = /usr/bin
@@ -214,14 +248,14 @@ lupdate_only {
 # Handbuch/mbChess-Handbuch.pdf (German), Manual/mbChess-Manual.pdf (English).
 # Help > Manual (F1) opens it; on Windows a .chm with the same name comes first.
 # The help files (.chm, built by tools/build-manual.py) are copied on Windows only.
-exists($$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.pdf) {
+!android:exists($$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.pdf) {
     manual_de.files = $$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.pdf
     win32:exists($$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.chm): \
         manual_de.files += $$MBCHESS_ROOT/docs/manual/mbChess-Handbuch.chm
     manual_de.path  = $$MBCHESS_BIN_DIR/Handbuch
     COPIES += manual_de
 }
-exists($$MBCHESS_ROOT/docs/manual/mbChess-Manual.pdf) {
+!android:exists($$MBCHESS_ROOT/docs/manual/mbChess-Manual.pdf) {
     manual_en.files = $$MBCHESS_ROOT/docs/manual/mbChess-Manual.pdf
     win32:exists($$MBCHESS_ROOT/docs/manual/mbChess-Manual.chm): \
         manual_en.files += $$MBCHESS_ROOT/docs/manual/mbChess-Manual.chm

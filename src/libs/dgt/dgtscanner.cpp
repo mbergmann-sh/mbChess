@@ -5,63 +5,31 @@
 
 #include <QDeadlineTimer>
 #include <QPointer>
-#include <QSerialPort>
-#include <QSerialPortInfo>
+#include "seriallink.h"
+
 #include <QThread>
 
-#include <algorithm>
+#include <memory>
 
 namespace mbc::dgt {
 
-QVector<PortInfo> availablePorts()
-{
-    QVector<PortInfo> ports;
-    const QList<QSerialPortInfo> infos = QSerialPortInfo::availablePorts();
-    for (const QSerialPortInfo &i : infos) {
-        PortInfo p;
-        p.name = i.portName();
-        p.description = i.description();
-        p.manufacturer = i.manufacturer();
-        if (i.hasVendorIdentifier())
-            p.vendorId = i.vendorIdentifier();
-        if (i.hasProductIdentifier())
-            p.productId = i.productIdentifier();
-        const QString text = p.name + QLatin1Char(' ') + p.description + QLatin1Char(' ') + p.manufacturer;
-        p.bluetooth = text.contains(QLatin1String("bluetooth"), Qt::CaseInsensitive)
-            || p.name.startsWith(QLatin1String("rfcomm"));
-        p.likelyDgt = p.vendorId == UsbVendorId || text.contains(QLatin1String("DGT"), Qt::CaseInsensitive);
-        ports << p;
-    }
-    std::stable_sort(ports.begin(), ports.end(), [](const PortInfo &a, const PortInfo &b) {
-        if (a.likelyDgt != b.likelyDgt)
-            return a.likelyDgt;
-        return a.bluetooth && !b.bluetooth; // then Bluetooth links (paired boards)
-    });
-    return ports;
-}
+// availablePorts(): seriallink_qt.cpp (Qt Serial Port) or seriallink_android.cpp
 
 ProbeResult probePort(const QString &portName, int timeoutMs)
 {
     ProbeResult r;
     r.port = portName;
-    QSerialPort sp(portName);
-    sp.setBaudRate(BaudRate);
-    sp.setDataBits(QSerialPort::Data8);
-    sp.setParity(QSerialPort::NoParity);
-    sp.setStopBits(QSerialPort::OneStop);
-    sp.setFlowControl(QSerialPort::NoFlowControl);
-    if (!sp.open(QIODevice::ReadWrite)) {
-        r.error = sp.errorString();
+    std::unique_ptr<SerialLink> link(SerialLink::create());
+    SerialLink &sp = *link;
+    if (!sp.open(portName, &r.error))
         return r;
-    }
-    sp.setDataTerminalReady(true);
     sp.clear();
-    const char reset = char(SendReset);
-    sp.write(&reset, 1);
+    const QByteArray reset(1, char(SendReset));
+    sp.write(reset);
     sp.waitForBytesWritten(200);
     QThread::msleep(50);
     const char ask[3] = { char(SendTrademark), char(SendVersion), char(SendBoard) };
-    sp.write(ask, 3);
+    sp.write(QByteArray(ask, 3));
     sp.waitForBytesWritten(200);
 
     Receiver receiver;
@@ -94,7 +62,7 @@ ProbeResult probePort(const QString &portName, int timeoutMs)
         }
     }
     r.found = dump || !r.trademark.isEmpty() || !r.version.isEmpty();
-    sp.write(&reset, 1);
+    sp.write(reset);
     sp.waitForBytesWritten(100);
     sp.close();
     return r;

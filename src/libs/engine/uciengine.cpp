@@ -197,6 +197,10 @@ QString findEngineExecutable(const QString &baseName, const QStringList &extraDi
 
 QString enginesDirectory()
 {
+#ifdef Q_OS_ANDROID
+    // links to the engines in the native library folder (src/app/androidsupport.h)
+    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/engines");
+#endif
     const QDir appDir(QCoreApplication::applicationDirPath());
     for (const QString &name : { QStringLiteral("engines"), QStringLiteral("Engines") }) {
         if (appDir.exists(name))

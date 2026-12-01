@@ -45,7 +45,7 @@ write_file($$OUT_PWD/texel_nndata.cpp, NNDATA_CPP)
 SOURCES += $$OUT_PWD/texel_nndata.cpp
 
 QMAKE_CXXFLAGS += -fno-stack-protector
-unix:!macx: LIBS += -lrt -latomic
+unix:!macx:!android: LIBS += -lrt -latomic
 unix:!macx: DEFINES += HAS_RT
 
 equals(MBCHESS_ENGINE_CPU, avx2) {

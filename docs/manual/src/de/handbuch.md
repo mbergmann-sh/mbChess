@@ -100,6 +100,28 @@ Qt 5.15). Die Anleitung steht in der Datei `README.md` des Quelltexts. Unter Deb
 installiert `sh tools/install-build-deps.sh` vorher alle Pakete, die zum Bauen fehlen. Das Ergebnis liegt im
 Ordner `bin` des Build-Ordners.
 
+## Android (Tablet und Smartphone)
+
+mbChess läuft auf Android 13 und neuer (getestet werden soll es auf dem Lenovo Tab M10 TB125FU
+und dem Motorola moto g67). Installiert wird die Datei `mbChess-<Version>.apk`; Android fragt
+dabei einmal, ob Apps aus dieser Quelle installiert werden dürfen. Die Engines sind in der App
+enthalten (Crafty nicht).
+
+Die Bedienung ist auf Fingerbedienung eingestellt: Ziehen Sie eine Figur oder tippen Sie erst
+die Figur und dann das Zielfeld an. Im Hochformat steht das Brett oben über der ganzen Breite,
+darüber die Uhr, darunter Notation, Engine, Bewertung und die anderen Fenster als Reiter. Drehen
+Sie das Gerät quer, rücken Uhr und Fenster neben das Brett. Auf dem Smartphone stecken alle
+Menüs hinter der Menü-Schaltfläche (drei Striche) ganz links in der Werkzeugleiste; auf dem
+Tablet gibt es die normale Menüleiste.
+
+Ihre Ordner `Openings`, `Chessbooks`, `Syzygy`, `Gaviota`, `Training` und `themes` liegen unter
+Android in `Android/data/io.github.mbergmann_sh.mbchess/files/`. Am bequemsten füllen Sie sie,
+indem Sie das Gerät per USB-Kabel an den PC anschließen (Dateiübertragung).
+
+Ein DGT SmartBoard (USB) schließen Sie über einen USB-OTG-Adapter an. Android fragt beim
+Einstecken, ob mbChess das Gerät verwenden darf; mit „OK“ verbindet sich mbChess von selbst.
+DGT-Bretter per Bluetooth werden unter Android noch nicht unterstützt.
+
 ## Testversionen für Beta-Tester
 
 Solange mbChess noch entwickelt wird, sind die verteilten Versionen Testversionen. Beim ersten

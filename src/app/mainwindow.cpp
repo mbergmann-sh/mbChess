@@ -62,6 +62,8 @@
 #include "notationwidget.h"
 #include "soundplayer.h"
 #include "themes.h"
+#include "datafolders.h"
+#include "mobile.h"
 
 #include <chesscore/notation.h>
 #include <pgn/pgn.h>
@@ -93,6 +95,7 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QMenuBar>
+#include <QPainter>
 #include <QMessageBox>
 #include <memory>
 #include <QProgressDialog>
@@ -116,6 +119,20 @@ using namespace mbc;
 
 // Version of the dock layout; a saved layout of another version is ignored.
 static const int kLayoutVersion = 2;
+
+// A heading inside a menu. QMenu::addSection() shows its text only in some styles (not in
+// the Windows style and not in Fusion): there the groups looked like doubled entries.
+static QAction *addMenuHeading(QMenu *menu, const QString &text)
+{
+    if (!menu->isEmpty())
+        menu->addSeparator();
+    QAction *a = menu->addAction(text);
+    a->setEnabled(false);
+    QFont f = a->font();
+    f.setBold(true);
+    a->setFont(f);
+    return a;
+}
 using mbc::engine::SearchInfo;
 using mbc::engine::UciEngine;
 
@@ -271,6 +288,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
 
 void MainWindow::createUi()
 {
+    // Android: Qt's native menu bar has no place on screens without a menu key
+    if (mobile::isMobile())
+        menuBar()->setNativeMenuBar(false);
     m_fileMenu = menuBar()->addMenu(QString());
     m_playersAction = m_fileMenu->addAction(QString(), this, [this] { showPlayerCard(); });
     m_playersAction->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_P));
@@ -859,10 +879,14 @@ void MainWindow::createUi()
         });
     }
     m_resetLayoutAction = m_viewMenu->addAction(QString(), this, [this] {
+        m_toolBar->show();
+        if (mobile::isMobile()) {
+            applyMobileLayout();
+            return;
+        }
         for (QDockWidget *dock : { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock, m_explorerDock })
             dock->setFloating(false);
         restoreState(m_defaultLayout, kLayoutVersion);
-        m_toolBar->show();
     });
     m_viewMenu->addSeparator();
     m_splashAction = m_viewMenu->addAction(QString());
@@ -874,6 +898,11 @@ void MainWindow::createUi()
 void MainWindow::restoreWindowState()
 {
     m_defaultLayout = saveState(kLayoutVersion);
+    if (mobile::isMobile()) {
+        // full screen; the layout follows the orientation and is not stored
+        applyMobileLayout();
+        return;
+    }
     QSettings s;
     const QByteArray geometry = s.value(QStringLiteral("window/geometry")).toByteArray();
     if (geometry.isEmpty() || !restoreGeometry(geometry))
@@ -901,8 +930,70 @@ void MainWindow::moveEvent(QMoveEvent *event)
 void MainWindow::resizeEvent(QResizeEvent *event)
 {
     QMainWindow::resizeEvent(event);
+    if (mobile::isMobile()) {
+        // turned (phone, tablet): board on top in portrait, docks at the side in landscape
+        if (m_mobilePortrait != -1)
+            QTimer::singleShot(0, this, &MainWindow::applyMobileLayout);
+        return;
+    }
     if (m_saveStateTimer)
         m_saveStateTimer->start();
+}
+
+void MainWindow::applyMobileLayout()
+{
+    const QList<QDockWidget *> docks = { m_clockDock, m_engineDock, m_notationDock, m_graphDock, m_gameListDock,
+                                         m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock };
+    const bool portrait = height() > width();
+    const bool first = m_mobilePortrait == -1;
+    const bool turned = int(portrait) != m_mobilePortrait;
+    m_mobilePortrait = portrait;
+    if (first || turned) {
+        QHash<QDockWidget *, bool> shown;
+        for (QDockWidget *d : docks) {
+            shown.insert(d, !d->isHidden());
+            d->setFeatures(QDockWidget::DockWidgetClosable); // no dragging around with the finger
+            d->setFloating(false);
+            if (!d->titleBarWidget())
+                d->setTitleBarWidget(new QWidget(d)); // the tabs name the panels, title bars cost room
+            removeDockWidget(d);
+        }
+        setTabPosition(Qt::AllDockWidgetAreas, QTabWidget::North);
+        if (portrait) {
+            // board across the whole width, clock above, all panels as tabs below
+            addDockWidget(Qt::TopDockWidgetArea, m_clockDock);
+            addDockWidget(Qt::BottomDockWidgetArea, m_notationDock);
+            for (QDockWidget *d : { m_engineDock, m_graphDock, m_gameListDock, m_trainingDock, m_explainDock,
+                                    m_onlineDock, m_explorerDock })
+                tabifyDockWidget(m_notationDock, d);
+        } else {
+            // tablet / phone turned: board on the left, a column on the right
+            addDockWidget(Qt::RightDockWidgetArea, m_clockDock);
+            splitDockWidget(m_clockDock, m_engineDock, Qt::Vertical);
+            splitDockWidget(m_engineDock, m_notationDock, Qt::Vertical);
+            for (QDockWidget *d : { m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock })
+                tabifyDockWidget(m_engineDock, d);
+            for (QDockWidget *d : { m_graphDock, m_gameListDock })
+                tabifyDockWidget(m_notationDock, d);
+        }
+        for (QDockWidget *d : docks)
+            d->setVisible(shown.value(d));
+        if (!m_notationDock->isHidden())
+            m_notationDock->raise();
+        if (m_fen)
+            m_fen->setVisible(!mobile::isPhone()); // the FEN line costs a whole line on a phone
+    }
+    // the board gets a square, the panels the rest
+    const int bars = (m_toolBar && m_toolBar->isVisible() ? m_toolBar->height() : 0)
+        + (menuBar()->isVisible() ? menuBar()->height() : 0) + statusBar()->sizeHint().height();
+    if (portrait) {
+        const int clock = m_clockDock->isHidden() ? 0 : m_clockDock->sizeHint().height();
+        const int rest = height() - bars - clock - width() - 8;
+        resizeDocks({ m_notationDock }, { qMax(140, rest) }, Qt::Vertical);
+    } else {
+        const int board = height() - bars - 8;
+        resizeDocks({ m_notationDock }, { qMax(260, width() - board - 8) }, Qt::Horizontal);
+    }
 }
 
 void MainWindow::createToolBar()
@@ -911,6 +1002,23 @@ void MainWindow::createToolBar()
     m_toolBar->setObjectName(QStringLiteral("mainToolBar"));
     m_toolBar->setIconSize(QSize(24, 24));
     m_toolBar->setMovable(true);
+    if (mobile::isMobile()) {
+        // big enough for a finger
+        m_toolBar->setMovable(false);
+        m_toolBar->setIconSize(mobile::isPhone() ? QSize(30, 30) : QSize(36, 36));
+        if (mobile::isPhone()) {
+            // the menu bar would need several lines: all menus behind one button
+            m_mobileMenuButton = new QToolButton(m_toolBar);
+            auto *menu = new QMenu(m_mobileMenuButton);
+            for (QAction *a : menuBar()->actions())
+                menu->addAction(a);
+            m_mobileMenuButton->setMenu(menu);
+            m_mobileMenuButton->setPopupMode(QToolButton::InstantPopup);
+            m_mobileMenuButton->setIconSize(m_toolBar->iconSize());
+            m_toolBar->addWidget(m_mobileMenuButton);
+            menuBar()->hide();
+        }
+    }
     connect(m_toolBar, &QToolBar::visibilityChanged, m_saveStateTimer, qOverload<>(&QTimer::start));
     updateToolBarIcons();
     m_toolBar->addActions({ m_newGameAction, m_openAction, m_saveAction });
@@ -943,6 +1051,19 @@ void MainWindow::updateToolBarIcons()
     m_analysisAction->setIcon(icon("analysis"));
     m_setupPositionAction->setIcon(icon("setup"));
     m_mateSearchAction->setIcon(icon("mate"));
+    if (m_mobileMenuButton) {
+        // three bars, in the text colour of the window theme
+        QPixmap pm(64, 64);
+        pm.fill(Qt::transparent);
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(QApplication::palette().color(QPalette::ButtonText));
+        for (int i = 0; i < 3; ++i)
+            p.drawRoundedRect(QRectF(8, 13 + i * 16, 48, 7), 3, 3);
+        p.end();
+        m_mobileMenuButton->setIcon(QIcon(pm));
+    }
     updateSoundIcons();
     updateDgtIcon();
 }
@@ -1105,6 +1226,8 @@ void MainWindow::retranslateUi()
         a->setText(id == QLatin1String("dark") ? tr("Dark design") : tr("System"));
     }
     m_toolBar->setWindowTitle(tr("Toolbar"));
+    if (m_mobileMenuButton)
+        m_mobileMenuButton->setToolTip(tr("Menu"));
     m_languageMenu->setTitle(tr("&Language"));
     m_helpMenu->setTitle(tr("&Help"));
     m_aboutAction->setText(tr("&About mbChess"));
@@ -1196,7 +1319,7 @@ void MainWindow::fillBlitzMenu()
     m_blitzMenu->clear();
     static const int kTimes[][2] = { { 3, 0 }, { 3, 2 }, { 5, 0 }, { 5, 3 } };
     for (const bool computer : { true, false }) {
-        m_blitzMenu->addSection(computer ? tr("Against the computer") : tr("Two players at one board"));
+        addMenuHeading(m_blitzMenu, computer ? tr("Against the computer") : tr("Two players at one board"));
         for (const auto &t : kTimes) {
             const int minutes = t[0], increment = t[1];
             QAction *a = m_blitzMenu->addAction(tr("Blitz %1+%2").arg(minutes).arg(increment), this,
@@ -2183,7 +2306,7 @@ void MainWindow::fillTacticsMenu()
     for (const training::TacticTheme &t : training::tacticThemes()) {
         if (t.group != group) {
             group = t.group;
-            m_tacticsMenu->addSection(training::tacticGroupName(group));
+            addMenuHeading(m_tacticsMenu, training::tacticGroupName(group));
         }
         const QString id = QLatin1String(t.id);
         m_tacticsMenu->addAction(Trainer::tacticsMenuText(id), this, [this, id] { startTacticsTraining(id); });
@@ -2208,7 +2331,7 @@ void MainWindow::fillTacticsMenu()
 void MainWindow::fillOpeningMenu()
 {
     m_openingMenu->clear();
-    m_openingMenu->addSection(tr("Repertoire"));
+    addMenuHeading(m_openingMenu, tr("Repertoire"));
     // White first, then Black, then those for both colours
     QVector<training::Repertoire> list = training::repertoires();
     std::stable_sort(list.begin(), list.end(), [](const training::Repertoire &a, const training::Repertoire &b) {
@@ -2269,7 +2392,7 @@ void MainWindow::fillOpeningMenu()
     });
     folder->setToolTip(tr("PGN files with variations in this folder appear here. The tag [Repertoire \"White\"] "
                           "or [Repertoire \"Black\"] says which side it is for."));
-    m_openingMenu->addSection(tr("Opening book"));
+    addMenuHeading(m_openingMenu, tr("Opening book"));
     for (const Color c : { White, Black })
         m_openingMenu->addAction(Trainer::openingMenuText(c == White ? tr("Book moves as &White")
                                                                      : tr("Book moves as &Black"),
@@ -2511,7 +2634,7 @@ void MainWindow::fillResistanceMenu()
         m_resistanceMenu->addAction(record > 0 ? tr("%1 (record: %n move(s))", nullptr, record).arg(name) : name, this,
                                     [this, c] { startResistanceTraining(c); });
     }
-    m_resistanceMenu->addSection(tr("The game ends below"));
+    addMenuHeading(m_resistanceMenu, tr("The game ends below"));
     auto *limits = new QActionGroup(m_resistanceMenu);
     for (int pawns : { 1, 2, 3, 5 }) {
         QAction *a = m_resistanceMenu->addAction(tr("-%n pawn(s)", nullptr, pawns));
@@ -2520,7 +2643,7 @@ void MainWindow::fillResistanceMenu()
         limits->addAction(a);
         connect(a, &QAction::triggered, this, [pawns] { Trainer::setResistanceLimit(pawns); });
     }
-    m_resistanceMenu->addSection(tr("Engine time per move"));
+    addMenuHeading(m_resistanceMenu, tr("Engine time per move"));
     auto *times = new QActionGroup(m_resistanceMenu);
     const int seconds = Trainer::resistanceSeconds();
     for (int s : { 1, 2, 5, 10 }) {
@@ -3148,8 +3271,11 @@ QString MainWindow::manualFile() const
     folders << QCoreApplication::applicationDirPath() + QStringLiteral("/../Resources")
             << QCoreApplication::applicationDirPath() + QStringLiteral("/../../.."); // next to the bundle
 #endif
-#ifdef Q_OS_LINUX
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
     folders << QStringLiteral("/usr/share/doc/mbchess");
+#endif
+#ifdef Q_OS_ANDROID
+    folders = QStringList{ datafolders::baseFolder() }; // copied there from the APK at the start
 #endif
     QStringList suffixes;
 #ifdef Q_OS_WIN

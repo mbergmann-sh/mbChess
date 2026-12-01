@@ -11,7 +11,18 @@ TEMPLATE = subdirs
 
 isEmpty(MBCHESS_ENGINES): MBCHESS_ENGINES = stockfish arasan fruit toga glaurung gnuchess viridithas texel patricia tarrasch crafty
 
+# Android: Crafty is never shipped (licence), so it is not built there either.
+android: MBCHESS_ENGINES -= crafty
+
 for (e, MBCHESS_ENGINES) {
+    equals(e, viridithas):android {
+        # Rust for Android: rustup target add aarch64-linux-android
+        VIRI_TARGETS = $$system(rustup target list --installed)
+        !contains(VIRI_TARGETS, aarch64-linux-android) {
+            message("Viridithas wird uebersprungen: Rust-Ziel fehlt, rustup target add aarch64-linux-android")
+            next()
+        }
+    }
     equals(e, viridithas) {
         # Rust engine: only when cargo is available
         win32: CARGO = $$system(where cargo 2>nul)

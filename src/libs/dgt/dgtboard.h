@@ -12,9 +12,9 @@
 #include <QObject>
 #include <QTimer>
 
-class QSerialPort;
-
 namespace mbc::dgt {
+
+class SerialLink;
 
 class Board : public QObject
 {
@@ -54,7 +54,7 @@ private:
     void settle();
     void fail(const QString &reason);
 
-    QSerialPort *m_port = nullptr;
+    SerialLink *m_port = nullptr;
     QString m_portName;
     Receiver m_receiver;
     QByteArray m_fields;               // 64 DGT piece codes, DGT field order

@@ -214,6 +214,7 @@ private:
     QString statusText() const;
     void restoreWindowState();
     void saveWindowState();
+    void applyMobileLayout(); // touch screens: fixed docks, board on top in portrait
     void createToolBar();
     void updateOpeningName();
     void updateToolBarIcons();
@@ -274,6 +275,8 @@ private:
     QToolBar *m_toolBar = nullptr;
     QTimer *m_saveStateTimer = nullptr;
     bool m_windowRestored = false;
+    QToolButton *m_mobileMenuButton = nullptr; // phones: all menus behind one button
+    int m_mobilePortrait = -1;                  // orientation of the last mobile layout
     QMenu *m_languageMenu = nullptr;
     QMenu *m_helpMenu = nullptr;
     QAction *m_newGameAction = nullptr;

@@ -97,6 +97,26 @@ instructions are in the file `README.md` of the source code. On Debian and Ubunt
 `sh tools/install-build-deps.sh` first installs all packages that are missing for the build. The result is in the folder `bin`
 of the build folder.
 
+## Android (tablet and smartphone)
+
+mbChess runs on Android 13 and newer (it is meant for devices such as the Lenovo Tab M10
+TB125FU and the Motorola moto g67). Install the file `mbChess-<version>.apk`; Android asks once
+whether apps from this source may be installed. The engines are part of the app (not Crafty).
+
+The program is made for fingers: drag a piece, or tap the piece and then the target square. In
+portrait the board fills the width at the top with the clock above it; notation, engine,
+evaluation and the other windows are tabs below. Turn the device to landscape and the clock and
+windows move next to the board. On a smartphone all menus are behind the menu button (three
+bars) at the left of the toolbar; tablets keep the normal menu bar.
+
+On Android your folders `Openings`, `Chessbooks`, `Syzygy`, `Gaviota`, `Training` and `themes`
+are in `Android/data/io.github.mbergmann_sh.mbchess/files/`. The easiest way to fill them is
+to connect the device to a PC with a USB cable (file transfer).
+
+Connect a DGT SmartBoard (USB) with a USB-OTG adapter. When it is plugged in, Android asks
+whether mbChess may use the device; after "OK" mbChess connects by itself. DGT boards over
+Bluetooth are not supported on Android yet.
+
 ## Test versions for beta testers
 
 While mbChess is still being developed, the builds handed out are test versions. At the first

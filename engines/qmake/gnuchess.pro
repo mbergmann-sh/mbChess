@@ -25,6 +25,6 @@ LIBS += -pthread
 
 # Opening book and settings, next to the program
 gc_data.files = $$GC/smallbook.bin $$GC/gnuchess.ini
-gc_data.path  = $$DESTDIR
+gc_data.path  = $$MBCHESS_ENGINE_DATA
 CONFIG += file_copies
 COPIES += gc_data

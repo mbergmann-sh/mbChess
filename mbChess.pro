@@ -17,8 +17,9 @@ SUBDIRS += \
     gaviota \
     syzygy \
     net \
-    app \
-    tests
+    app
+# unit tests: not on Android (they would be packed as apps of their own)
+!android: SUBDIRS += tests
 
 chesscore.subdir = src/libs/chesscore
 pgn.subdir       = src/libs/pgn
@@ -38,8 +39,8 @@ app.subdir  = src/app
 app.depends = chesscore pgn book engine gaviota syzygy net
 
 # DGT e-boards need Qt Serial Port (Qt Maintenance Tool: "Qt Serial Port").
-# Without it mbChess builds without DGT support.
-qtHaveModule(serialport) {
+# Without it mbChess builds without DGT support. Android: USB-OTG without Qt Serial Port.
+qtHaveModule(serialport)|android {
     SUBDIRS += dgt
     dgt.subdir  = src/libs/dgt
     dgt.depends = chesscore
@@ -50,7 +51,7 @@ qtHaveModule(serialport) {
 
 tests.subdir  = tests
 tests.depends = chesscore pgn book engine net
-qtHaveModule(serialport): tests.depends += dgt
+qtHaveModule(serialport):!android: tests.depends += dgt
 
 # Free UCI engines, built from engines/ into bin/engines/ (see engines/README.md).
 # Leave them out with:  qmake CONFIG+=no_engines
@@ -61,7 +62,7 @@ qtHaveModule(serialport): tests.depends += dgt
 
 # Voice recorder (tools/voicerecorder, Qt 6 + Multimedia), built next to the program
 # only if it is not there yet. Leave it out with:  qmake CONFIG+=no_voicerecorder
-!no_voicerecorder {
+!no_voicerecorder:!android {
     SUBDIRS += voicerecorder
     voicerecorder.file = tools/voicerecorder-build.pro
 }
@@ -69,7 +70,7 @@ qtHaveModule(serialport): tests.depends += dgt
 # Windows installers (German and English, Qt Installer Framework) as the last
 # step:  qmake CONFIG+=installer   or run  install\make-installer.bat <build folder>
 # On Linux the same step packs the build as install/output/mbChess-<version>-linux-x86_64.tar.gz.
-installer {
+installer:!android {
     SUBDIRS += installer
     installer.subdir  = install
     installer.depends = app
