@@ -635,10 +635,13 @@ void MainWindow::createUi()
     connect(m_coordinatesAction, &QAction::toggled, m_board, &BoardWidget::setShowCoordinates);
     m_board->setShowCoordinates(m_coordinatesAction->isChecked());
     createThemeMenus();
-    // status bar: "Status: ... | Chessbook: ... | Opening: ... | Benchmark ... | DGT: ..."
+    // status bar (desktop): "Status: ... | Opening: ... | Chessbook: ... | Benchmark ... | DGT: ..."
     m_statusField = new StatusField(this);
     m_statusField->setDivider(false);
-    statusBar()->addWidget(m_statusField, 1);
+    // desktop: the opening sits right after the status, with its own dividing line, and
+    // shares the free room with it (2:3), so long opening names fit; mobile keeps the old layout
+    const bool openingBesideStatus = !mobile::isMobile();
+    statusBar()->addWidget(m_statusField, openingBesideStatus ? 2 : 1);
     m_statusTimer = new QTimer(this);
     m_statusTimer->setSingleShot(true);
     connect(m_statusTimer, &QTimer::timeout, this, [this] { showStatus(QString()); });
@@ -646,8 +649,12 @@ void MainWindow::createUi()
     m_chessbookLabel->hide();
     statusBar()->addPermanentWidget(m_chessbookLabel);
     m_openingLabel = new StatusField(this);
-    m_openingLabel->setMaximumTextWidth(420);
-    statusBar()->addPermanentWidget(m_openingLabel);
+    if (openingBesideStatus) {
+        statusBar()->insertWidget(1, m_openingLabel, 3);
+    } else {
+        m_openingLabel->setMaximumTextWidth(420);
+        statusBar()->addPermanentWidget(m_openingLabel);
+    }
 
     // benchmark: "Benchmark: [A vs. B  3/56]" with a cancel button, only while it runs
     m_benchmark = new BenchmarkRunner(this);
