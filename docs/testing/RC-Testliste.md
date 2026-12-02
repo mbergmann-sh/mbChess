@@ -87,7 +87,8 @@ In der Cloud (C) prüfe ich vor jeder Zip: Build mit Qt 6.4 **und** Qt 5.15, all
 
 | Prüfpunkt | Wer | Win | Mac | Deb | Pi | Tab | Moto |
 |---|---|---|---|---|---|---|---|
-| Alle gebauten Engines erscheinen in „Engines verwalten“ (Stockfish, Arasan, Fruit, Toga, GNU Chess, Glaurung, Texel, Patricia, Tarrasch, Viridithas …) | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Alle gebauten Engines erscheinen in „Engines verwalten“ (Stockfish, Stockfish (dev), Arasan, Fruit, Toga, GNU Chess, Glaurung, Texel, Patricia, Tarrasch, Viridithas …) | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Stockfish (dev) meldet sich als „Stockfish dev-20261130-…“ und spielt eine Partie (Mensch gegen Engine und Engine gegen Stockfish 19) | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Jede Engine: Start, legale Züge, Matt in 1 | A | [ ] | [ ] | [ ] | [ ] | – | – |
 | Jede Engine: eine kurze Partie im Programm gegen dich (Android: alle Engines aus der APK starten) | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | **Stockfish 19 mit Netz** (`nn-1a298aa575a0.nnue`, ebenso Viridithas `viridithas.nnue.zst`): Netzdatei wird beim Bauen geladen und liegt neben der Engine; Engine-Fenster zeigt keine „NNUE not found“-Meldung; Bewertung plausibel | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

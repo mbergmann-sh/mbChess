@@ -212,6 +212,9 @@ QString enginesDirectory()
 EngineInfo engineInfo(const QString &path)
 {
     static const struct { const char *prefix; const char *name; const char *argument; } known[] = {
+        // before "stockfish": the development version gets its own name
+        { "stockfish-dev", "Stockfish (dev)", nullptr },
+        { "stockfish_dev", "Stockfish (dev)", nullptr },
         { "stockfish",  "Stockfish",  nullptr },
         { "arasan",     "Arasan",     nullptr },
         { "fruit",      "Fruit",      nullptr },

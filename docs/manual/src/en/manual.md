@@ -28,7 +28,7 @@ At a glance:
 - **Training**: mate in 1 to 3, more than 2,300 tactics puzzles in 22 themes, opening
   repertoire, guessing the moves of master games, holding out against the strongest engine,
   endgames and exercises for board vision and memory.
-- **Engines included**: Stockfish, Arasan, Fruit, Toga II, Glaurung, GNU Chess, Viridithas,
+- **Engines included**: Stockfish 19, Stockfish (dev), Arasan, Fruit, Toga II, Glaurung, GNU Chess, Viridithas,
   Texel, Patricia and the Tarrasch Toy Engine. More UCI engines can be added.
 - **Analysis** with an engine, evaluation graph, variations and comments.
 - **Game databases** in PGN format, even with tens of thousands of games.
@@ -1406,6 +1406,7 @@ step through it with the right arrow key.
 | Engine | Strength | Notes |
 | --- | --- | --- |
 | Stockfish | one of the strongest engines | neural network, mate search, Syzygy |
+| Stockfish (dev) | usually a little stronger than Stockfish 19 | the current development version of Stockfish (source date see "Manage engines", e.g. "Stockfish dev-20261130-96b1f64"), less tested than the release |
 | Arasan | very strong | Syzygy, own book |
 | Viridithas | very strong | neural network, Syzygy |
 | Texel | very strong | neural network, Syzygy and Gaviota, adjustable strength |

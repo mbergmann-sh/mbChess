@@ -6,6 +6,7 @@ Jede Engine landet in einem eigenen Unterordner von `engines` neben dem Programm
 ```
 bin/mbchess(.exe)
 bin/engines/stockfish/stockfish(.exe)
+bin/engines/stockfish-dev/stockfish-dev(.exe)
 bin/engines/arasan/arasan(.exe)  + arasanv8-20261005.nnue
 bin/engines/fruit/fruit(.exe)
 bin/engines/toga/toga(.exe)
@@ -27,6 +28,7 @@ einem anderen Ort lässt sich im Dialog „Neue Partie“ über „Andere Engine
 | Engine | Version | Lizenz | Quelle (Stand) | Gebaut mit |
 | --- | --- | --- | --- | --- |
 | Stockfish | 19 | GPL-3.0-or-later | [official-stockfish/stockfish](https://github.com/official-stockfish/stockfish), Tag `sf_19` (edb0d9d) | `stockfish.pro` |
+| Stockfish (dev) | Entwicklungsversion | GPL-3.0-or-later | [official-stockfish/Stockfish](https://github.com/official-stockfish/Stockfish), Zweig `master` (96b1f64, 30.11.2026), meldet sich als „Stockfish dev-20261130-96b1f64“; aktualisieren mit `tools/update-stockfish-dev.py` (s. u.) | `stockfish_dev.pro` |
 | Arasan | 26.1 | MIT | [jdart1/arasan-chess](https://github.com/jdart1/arasan-chess), Tag `v26.1` (0c0bebd), mit [Fathom](https://github.com/jdart1/Fathom) (c9c6fef, MIT) | `arasan.pro` |
 | Fruit | 2.1 | GPL-2.0-or-later | [Warpten/Fruit-2.1](https://github.com/Warpten/Fruit-2.1) (09627df) | `fruit.pro` |
 | Toga II | 1.2.1a (Mehrkern) | GPL-2.0-or-later | [zwegner/toga-mp](https://github.com/zwegner/toga-mp) (e329b97) | `toga.pro` |
@@ -111,7 +113,7 @@ Die Engines werden beim normalen Bauen von `mbChess.pro` mitgebaut. Aufbau:
   eigentliche Engine aufrufen. So bietet Qt Creator die Engines nicht als startbare Programme an.
 - `engines/qmake/<name>.pro`: die eigentlichen Projekte der Engines, gemeinsame Einstellungen
   in `engine.pri`.
-- `stockfish_net.pro` und `viridithas.pro`: Download der Netze bzw. Bau mit `cargo`.
+- `stockfish_net.pro`, `stockfish_dev_net.pro` und `viridithas.pro`: Download der Netze bzw. Bau mit `cargo`.
 
 ```sh
 qmake ../mbChess.pro
@@ -124,6 +126,8 @@ make -j8                  # Windows: mingw32-make -j8
 - Neuronale Netze, die für das Repository zu groß sind, lädt der Build **einmalig** mit `curl`
   herunter (in Windows 10/11, Linux und macOS enthalten):
   - Stockfish: `nn-1a298aa575a0.nnue` (etwa 100 MB) in den Build-Ordner, wird ins Programm eingebettet.
+  - Stockfish (dev): das Netz aus `EvalFileDefaultName` in `stockfish-dev/src/evaluate.h`
+    (zurzeit `nn-cffaa7088d7d.nnue`, etwa 100 MB) ebenfalls in den Build-Ordner, eingebettet.
   - Arasan: `arasanv8-20261005.nnue` (etwa 25 MB) neben das Programm.
   - Viridithas: das neueste Netz aus [viridithas-networks](https://github.com/cosmobobak/viridithas-networks)
     (CC0) nach `engines/viridithas/viridithas.nnue.zst`, wird eingebettet.
@@ -158,3 +162,25 @@ Standard ist AVX2 auf x86-64 und NEON auf ARM64 (Apple Silicon).
 Neue Quellen in den jeweiligen Ordner kopieren und in `qmake/<engine>.pro` die Dateiliste und, bei
 Stockfish und Arasan, den Namen des Netzes anpassen (Stockfish: `EvalFileDefaultName` in
 `stockfish/src/evaluate.h`, Arasan: `NETWORK` in `arasan/src/Makefile`).
+
+### Stockfish (dev) aktualisieren
+
+Stockfish (dev) ist der Entwicklungsstand (Zweig `master`) und wird neben Stockfish 19 als eigene
+Engine gebaut (`engines/stockfish-dev/`, Programm `stockfish-dev`, in mbChess „Stockfish (dev)“).
+Auf den neuesten Stand bringen (braucht git):
+
+```sh
+python3 tools/update-stockfish-dev.py            # neuester master
+python3 tools/update-stockfish-dev.py <commit>   # ein bestimmter Stand
+```
+
+Das Skript ersetzt `engines/stockfish-dev/src` und schreibt `engines/stockfish-dev/VERSION`
+(Commit und Datum für „Stockfish dev-<Datum>-<Commit>“). qmake liest Netznamen und Dateiliste
+selbst aus den Quellen; danach nur neu bauen (Qt Creator: „Neu erstellen“), ein neues Netz wird
+einmal geladen. Ohne Stockfish (dev) bauen: `qmake "MBCHESS_ENGINES=stockfish arasan …"` ohne
+`stockfish_dev`.
+
+mbChess baut Stockfish mit `-O3`, aber ohne PGO (`make profile-build` des Stockfish-Makefiles).
+Ein von Hand mit `make -j profile-build` gebautes Programm ist einige Prozent schneller; es kann
+einfach als `engines/stockfish-dev/stockfish-dev` (Windows: `.exe`) an die Stelle des
+gebauten treten.

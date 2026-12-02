@@ -177,6 +177,7 @@ foreach ($folder in $readme.Keys) {
 # 2. engines -------------------------------------------------------------------
 $engineNames = @{
     "stockfish" = @("Stockfish", "GPL-3.0")
+    "stockfish-dev" = @("Stockfish (dev)", "GPL-3.0")
     "arasan"    = @("Arasan", "MIT")
     "fruit"     = @("Fruit 2.1", "GPL-2.0-or-later")
     "toga"      = @("Toga II", "GPL-2.0-or-later")
@@ -317,9 +318,11 @@ foreach ($lang in $Languages) {
             if ($licSrc) {
                 $extra = "    <Licenses>`r`n        <License name=`"$(Xml ($t.engineLicense -f $info[0]))`" file=`"license.txt`"/>`r`n    </Licenses>`r`n"
             }
-            $meta = Write-Package $packages "mbchess.engines.$e" $info[0] ($t.engineDesc -f $info[0], $info[1]) "true" $false $sort $extra
+            # component names: no "-" (stockfish-dev -> mbchess.engines.stockfish_dev)
+            $comp = "mbchess.engines." + ($e -replace '-', '_')
+            $meta = Write-Package $packages $comp $info[0] ($t.engineDesc -f $info[0], $info[1]) "true" $false $sort $extra
             $sort--
-            $data = Join-Path $packages "mbchess.engines.$e\data\engines\$e"
+            $data = Join-Path $packages "$comp\data\engines\$e"
             New-Dir $data
             Copy-Item -Recurse (Join-Path $engineRoot "$e\*") $data
             if ($licSrc) {

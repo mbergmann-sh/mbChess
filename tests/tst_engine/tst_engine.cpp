@@ -35,6 +35,7 @@ private slots:
 #endif
         makeFile(QStringLiteral("stockfish/stockfish") + exe, true);
         makeFile(QStringLiteral("stockfish/nn-1234.nnue"), false);
+        makeFile(QStringLiteral("stockfish-dev/stockfish-dev") + exe, true); // development version
         makeFile(QStringLiteral("gnuchess/gnuchess") + exe, true);
         makeFile(QStringLiteral("crafty/crafty") + exe, true);   // XBoard engine
         makeFile(QStringLiteral("myengine") + exe, true);        // directly in the folder
@@ -44,7 +45,7 @@ private slots:
         for (const EngineInfo &e : engines)
             names << e.name;
         QCOMPARE(names, (QStringList{ QStringLiteral("Crafty"), QStringLiteral("GNU Chess"), QStringLiteral("myengine"),
-                                      QStringLiteral("Stockfish") }));
+                                      QStringLiteral("Stockfish"), QStringLiteral("Stockfish (dev)") }));
         QVERIFY(engines.at(0).protocol == Protocol::XBoard);
         QCOMPARE(engines.at(1).arguments, QStringList{ QStringLiteral("--uci") });
         QVERIFY(engines.at(1).protocol == Protocol::Uci);

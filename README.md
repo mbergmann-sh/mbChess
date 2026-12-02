@@ -4,7 +4,7 @@
 *The versatile free chess program for Windows 10/11, Linux, macOS, Raspberry Pi and Android.*
 
 mbChess ist in C++/Qt geschrieben und steht unter der GPL (Version 3 oder neuer). Es spielt und
-analysiert mit freien UCI-Engines (Stockfish, Arasan, Fruit, Toga II, GNU Chess, Viridithas, Texel,
+analysiert mit freien UCI-Engines (Stockfish 19 und Stockfish (dev), Arasan, Fruit, Toga II, GNU Chess, Viridithas, Texel,
 Patricia und weitere werden mitgebaut, eigene UCI-Engines lassen sich einbinden), bringt eine
 Schachschule für Einsteiger und viele Trainingsmodi mit und spielt mit dem elektronischen
 **DGT SmartBoard**. Das Programm spricht Deutsch und Englisch.
@@ -62,7 +62,7 @@ DGT-Brett hängt per USB-OTG dran.*
 
 mbChess is a free (GPL-3.0-or-later) chess program written in C++/Qt for Windows 10/11, Linux,
 macOS, Raspberry Pi and Android, in German and English. It plays and analyses with free UCI
-engines that are built along with it (Stockfish, Arasan, Fruit, Toga II, GNU Chess, Viridithas,
+engines that are built along with it (Stockfish 19 and Stockfish (dev), Arasan, Fruit, Toga II, GNU Chess, Viridithas,
 Texel, Patricia and more; any other UCI engine can be added), reads and writes PGN databases,
 uses PolyGlot and ChessBase opening books and Syzygy/Gaviota tablebases, has ready-made opponents
 of every strength, rated games, Chess960, engine tournaments, game analysis, an opening tree,
@@ -98,7 +98,7 @@ Raspberry Pi 400 and on Android (Lenovo Tab M10 tablet, Motorola moto g67 phone)
 > (60.000 Partien, 16 MB in wenigen Sekunden) werden im Hintergrund eingelesen; die Partie selbst
 > wird erst beim Öffnen gelesen.
 >
-> Engines: Stockfish, Arasan, Fruit, Toga II, Glaurung, GNU Chess, Viridithas, Texel, Patricia und die
+> Engines: Stockfish 19, Stockfish (dev) (Entwicklungsversion), Arasan, Fruit, Toga II, Glaurung, GNU Chess, Viridithas, Texel, Patricia und die
 > Tarrasch Toy Engine liegen im Quelltext in
 > `engines/` und werden mitgebaut (Netze lädt der Build einmalig herunter). Crafty (XBoard)
 > lädt der Build als Quelltext herunter und kompiliert es nur für den eigenen Gebrauch (Lizenz

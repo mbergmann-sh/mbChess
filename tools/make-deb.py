@@ -113,9 +113,9 @@ MANPAGES = {
 
 DESCRIPTION = """\
 chess program with free UCI engines (Schachprogramm)
- mbChess plays and analyses chess with free UCI engines (Stockfish, Fruit,
- Toga, GNU Chess, Arasan, Viridithas and more are included; other UCI
- engines can be added). It reads and writes PGN game databases, uses
+ mbChess plays and analyses chess with free UCI engines (Stockfish 19,
+ Stockfish (dev), Fruit, Toga, GNU Chess, Arasan, Viridithas and more are
+ included; other UCI engines can be added). It reads and writes PGN game databases, uses
  PolyGlot opening books and endgame tablebases (Syzygy, Gaviota), offers
  opponents for every level, rated games, training (mates, tactics,
  endgames, openings, master games), a tutor and DGT e-board support.
@@ -162,8 +162,8 @@ Files: *
 Copyright: 2026 Michael Bergmann
 License: GPL-3+
 
-Comment: mbChess ships free chess engines (Stockfish, Fruit, Toga, GNU Chess,
- Arasan, Viridithas, Texel, Patricia, Tarrasch, Glaurung) in /opt/mbChess/engines,
+Comment: mbChess ships free chess engines (Stockfish, Stockfish (dev), Fruit,
+ Toga, GNU Chess, Arasan, Viridithas, Texel, Patricia, Tarrasch, Glaurung) in /opt/mbChess/engines,
  each under its own free licence (mostly GPL-3+), and themes from AmiChess and
  Lucas Chess (GPL). See CREDITS.md in this folder. Crafty is not included.
 

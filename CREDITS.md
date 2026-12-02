@@ -25,6 +25,7 @@
 | Engine | Urheber | Lizenz |
 | --- | --- | --- |
 | Stockfish 19 | The Stockfish developers (siehe `engines/stockfish/AUTHORS`) | GPL-3.0-or-later |
+| Stockfish (dev), Entwicklungsversion (master 96b1f64, 30.11.2026) | The Stockfish developers (siehe `engines/stockfish-dev/AUTHORS`) | GPL-3.0-or-later |
 | Arasan 26.1 | Jon Dart | MIT |
 | Fathom (Syzygy-Tablebases in Arasan) | Ronald de Man, basil00, Jon Dart | MIT |
 | Fruit 2.1 | Fabien Letouzey | GPL-2.0-or-later |

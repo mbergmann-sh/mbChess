@@ -3,13 +3,14 @@
 #
 # Every engine ends up in <program folder>/engines/<name>/.
 # Choose engines with   qmake "MBCHESS_ENGINES=stockfish fruit"
+# (stockfish_dev = Stockfish (dev), the development version, folder engines/stockfish-dev)
 # Crafty (XBoard) is downloaded and compiled at build time, because its licence
 # allows personal use only: its source is not part of mbChess, and the Windows
 # installer does not ship it (see crafty.pro).
 
 TEMPLATE = subdirs
 
-isEmpty(MBCHESS_ENGINES): MBCHESS_ENGINES = stockfish arasan fruit toga glaurung gnuchess viridithas texel patricia tarrasch crafty
+isEmpty(MBCHESS_ENGINES): MBCHESS_ENGINES = stockfish stockfish_dev arasan fruit toga glaurung gnuchess viridithas texel patricia tarrasch crafty
 
 # Android: Crafty is never shipped (licence), so it is not built there either.
 android: MBCHESS_ENGINES -= crafty
@@ -43,6 +44,12 @@ for (e, MBCHESS_ENGINES) {
         SUBDIRS += stockfish_net
         stockfish_net.file = stockfish_net.pro
         stockfish.depends = stockfish_net
+    }
+    equals(e, stockfish_dev) {
+        # Stockfish (dev), the development version, has its own (often newer) network
+        SUBDIRS += stockfish_dev_net
+        stockfish_dev_net.file = stockfish_dev_net.pro
+        stockfish_dev.depends = stockfish_dev_net
     }
 }
 

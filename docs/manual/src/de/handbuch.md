@@ -29,7 +29,7 @@ Das Wichtigste in Kürze:
 - **Training**: Matt in 1 bis 3, über 2.300 Taktikaufgaben nach 22 Themen, Eröffnungs-Repertoire,
   Partien von Meistern nachraten, Durchhalten gegen die stärkste Engine, Endspiele und
   Übungen für Brett und Gedächtnis.
-- **Mitgelieferte Engines**: Stockfish, Arasan, Fruit, Toga II, Glaurung, GNU Chess,
+- **Mitgelieferte Engines**: Stockfish 19, Stockfish (dev), Arasan, Fruit, Toga II, Glaurung, GNU Chess,
   Viridithas, Texel, Patricia und die Tarrasch Toy Engine. Weitere UCI-Engines lassen sich
   hinzufügen.
 - **Analyse** mit einer Engine, Bewertungsgraph, Varianten und Kommentaren.
@@ -1468,6 +1468,7 @@ Lösung in die Partie ein; mit der Pfeiltaste nach rechts gehen Sie sie durch.
 | Engine | Stärke | Besonderheit |
 | --- | --- | --- |
 | Stockfish | eine der stärksten Engines | neuronales Netz, Mattsuche, Syzygy |
+| Stockfish (dev) | meist noch etwas stärker als Stockfish 19 | die aktuelle Entwicklungsversion von Stockfish (Stand des Quelltexts siehe „Engines verwalten“, z. B. „Stockfish dev-20261130-96b1f64“), dafür weniger erprobt als die Release-Version |
 | Arasan | sehr stark | Syzygy, eigenes Buch |
 | Viridithas | sehr stark | neuronales Netz, Syzygy |
 | Texel | sehr stark | neuronales Netz, Syzygy und Gaviota, Spielstärke einstellbar |
