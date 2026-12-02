@@ -130,7 +130,8 @@ signals:
 
 private:
     void connectEngine(mbc::engine::UciEngine *engine);
-    void prepareEngine(mbc::engine::UciEngine *engine, const QString &path, QString *bookSetupState,
+    // true: the engine already runs with these settings; the caller calls onEngineReady()
+    bool prepareEngine(mbc::engine::UciEngine *engine, const QString &path, QString *bookSetupState,
                        QString *displayName);
     void applyUserEngineOptions(mbc::engine::UciEngine *engine);
     void applyEngineBookOptions(mbc::engine::UciEngine *engine);

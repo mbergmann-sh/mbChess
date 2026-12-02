@@ -1415,8 +1415,13 @@ step through it with the right arrow key.
 | GNU Chess | medium | own book |
 | Tarrasch Toy Engine | weak | small and simple, good for beginners |
 
-Crafty is not included because its licence forbids redistribution. If you build it yourself,
-put it into the folder `engines` next to the program.
+Crafty is not included because its licence forbids redistribution. If you build mbChess
+yourself, Crafty is in the build folder under `bin/engines/crafty` (the program `crafty` or
+`crafty.exe` and the opening book `book.bin`). Copy this whole `crafty` folder into the `engines`
+folder next to the program (on Windows e.g. to `C:\mbChess\engines\crafty`) and restart mbChess.
+Crafty then appears in the engine list. It does not speak UCI but the older XBoard protocol;
+mbChess recognises it by its file name, which therefore has to start with "crafty". The installer
+leaves this folder alone when it updates mbChess.
 
 ## Managing engines
 

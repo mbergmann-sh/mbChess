@@ -139,6 +139,8 @@ bool parseXBoardPost(const QString &line, const Position &root, SearchInfo *info
         return false;
     SearchInfo r;
     r.depth = m.captured(1).toInt();
+    if (r.depth == 0)
+        return false; // Crafty after a very short search: "0 32768 ..." is no real score
     const int score = m.captured(2).toInt();
     r.timeMs = m.captured(3).toLongLong() * 10;
     r.nodes = m.captured(4).toLongLong();
@@ -321,7 +323,14 @@ void UciEngine::xbGo(const QString &startFen, const QStringList &uciMoves, const
     m_xbAnalyzing = false;
     const bool white = m_xbRoot.sideToMove() == White;
     if (params.moveTime > 0) {
-        send(QStringLiteral("st %1").arg(qMax<qint64>(1, (params.moveTime + 500) / 1000)));
+        // The protocol knows whole seconds only; Crafty also reads fractions ("st 0.25"),
+        // otherwise every short think time (weaker levels, tests) would become a second.
+        const bool crafty = m_name.startsWith(QLatin1String("Crafty"), Qt::CaseInsensitive)
+            || QFileInfo(m_program).completeBaseName().startsWith(QLatin1String("crafty"), Qt::CaseInsensitive);
+        if (crafty)
+            send(QStringLiteral("st %1").arg(qMax<qint64>(10, params.moveTime) / 1000.0, 0, 'f', 2));
+        else
+            send(QStringLiteral("st %1").arg(qMax<qint64>(1, (params.moveTime + 500) / 1000)));
     } else if (params.depth > 0) {
         send(QStringLiteral("sd %1").arg(params.depth));
     } else {

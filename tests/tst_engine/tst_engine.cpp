@@ -233,6 +233,8 @@ private slots:
         QCOMPARE(info.score, 1);
         QCOMPARE(info.pv, QStringList{ "d1d8" });
         QVERIFY(!parseXBoardPost(QStringLiteral("Hint: Qb3"), mate, &info));
+        // Crafty after a very short search: depth 0 with a nonsense score
+        QVERIFY(!parseXBoardPost(QStringLiteral("       0  32768       6 310603 1. ... e5"), mate, &info));
         QCOMPARE(xboardMoveToUci(mate, QStringLiteral("Rd8#")), QStringLiteral("d1d8"));
         QCOMPARE(xboardMoveToUci(mate, QStringLiteral("d1d8")), QStringLiteral("d1d8"));
         QVERIFY(xboardMoveToUci(mate, QStringLiteral("Qd8")).isEmpty());

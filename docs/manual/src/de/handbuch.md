@@ -1477,8 +1477,13 @@ Lösung in die Partie ein; mit der Pfeiltaste nach rechts gehen Sie sie durch.
 | GNU Chess | mittel | eigenes Buch |
 | Tarrasch Toy Engine | schwach | klein und einfach, gut für Anfänger |
 
-Crafty wird nicht mitgeliefert, weil seine Lizenz die Weitergabe verbietet. Wer es selbst baut,
-legt es in den Ordner `engines` neben dem Programm.
+Crafty wird nicht mitgeliefert, weil seine Lizenz die Weitergabe verbietet. Wer mbChess selbst
+baut, bekommt Crafty im Build-Ordner unter `bin/engines/crafty` (Programm `crafty` bzw.
+`crafty.exe` und das Eröffnungsbuch `book.bin`). Kopiere diesen ganzen Ordner `crafty` in den
+Ordner `engines` neben dem Programm (unter Windows z. B. nach `C:\mbChess\engines\crafty`) und
+starte mbChess neu. Crafty steht dann in der Engine-Liste. Es spricht nicht UCI, sondern das
+ältere XBoard-Protokoll; mbChess erkennt das am Dateinamen, der deshalb mit „crafty“ beginnen muss.
+Der Installer lässt diesen Ordner beim Aktualisieren stehen.
 
 ## Engines verwalten
 

@@ -214,11 +214,20 @@ void GameManager::startGame(const GameSettings &settings, const Position &start)
     }
     if (settings.hasEngine()) {
         m_eveConfigured = false;
-        prepareEngine(m_engine, settings.enginePath, &m_engineBookSetup, &m_engineDisplayName);
+        // Both engines first, then onEngineReady(): otherwise, in "engine against engine",
+        // the first engine would count the second one as ready while it still runs the
+        // previous game's program (e.g. Glaurung) and is about to be restarted (e.g. as
+        // Crafty). The new second engine was then never set up and never searched.
+        const bool ready1 = prepareEngine(m_engine, settings.enginePath, &m_engineBookSetup, &m_engineDisplayName);
+        bool ready2 = false;
         if (settings.engineVsEngine())
-            prepareEngine(m_engine2, settings.engine2Path, &m_engine2BookSetup, &m_engine2DisplayName);
+            ready2 = prepareEngine(m_engine2, settings.engine2Path, &m_engine2BookSetup, &m_engine2DisplayName);
         else
             m_engine2->quit();
+        if (ready1)
+            onEngineReady(m_engine);
+        if (ready2)
+            onEngineReady(m_engine2);
     } else {
         m_engine->quit();
         m_engine2->quit();
@@ -542,7 +551,7 @@ void GameManager::connectEngine(UciEngine *e)
     connect(e, &UciEngine::stateChanged, this, &GameManager::changed);
 }
 
-void GameManager::prepareEngine(UciEngine *e, const QString &path, QString *bookSetupState, QString *displayName)
+bool GameManager::prepareEngine(UciEngine *e, const QString &path, QString *bookSetupState, QString *displayName)
 {
     // Engines read their book and many options only at start: restart on changes.
     QString bookSetup = m_settings.engineOwnBook ? QStringLiteral("on:") + m_settings.engineBookFile : QStringLiteral("off");
@@ -557,10 +566,11 @@ void GameManager::prepareEngine(UciEngine *e, const QString &path, QString *book
     const bool sameEngine = e->program() == path && e->state() != UciEngine::State::NotRunning
         && *bookSetupState == bookSetup; // engines read their book only at start
     *bookSetupState = bookSetup;
-    if (!sameEngine)
+    if (!sameEngine) {
         e->start(path, entry.arguments, entry.protocol); // continues in onEngineReady()
-    else if (e->state() != UciEngine::State::Starting)
-        onEngineReady(e);
+        return false;
+    }
+    return e->state() != UciEngine::State::Starting;
 }
 
 void GameManager::applyUserEngineOptions(UciEngine *engine)

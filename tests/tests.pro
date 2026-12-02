@@ -9,6 +9,7 @@ SUBDIRS += \
     tst_engine \
     tst_net \
     tst_ranking \
-    tst_notation
+    tst_notation \
+    tst_match
 
 qtHaveModule(serialport): SUBDIRS += tst_dgt
