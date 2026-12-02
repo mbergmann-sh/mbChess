@@ -53,4 +53,4 @@ for (e, MBCHESS_ENGINES) {
     }
 }
 
-OTHER_FILES += README.md engine.pri crafty.pro
+OTHER_FILES += README.md engine.pri cpu.pri crafty.pro

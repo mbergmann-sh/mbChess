@@ -94,6 +94,12 @@ struct EngineInfo
 QString enginesDirectory();
 // All engines in the given folder (default: enginesDirectory()) and its direct
 // subfolders, sorted by name. Crafty is recognised as an XBoard engine.
+// The program that is really started for an engine: on x86 processors without AVX2 the
+// "<engine>-compat" build next to it (same engine for older processors), if there is one.
+QString compatProgram(const QString &program);
+// true if the engine cannot run on this processor at all (no AVX2 and no "-compat" build,
+// e.g. Viridithas on older x86 processors); such engines are left out of findEngines().
+bool needsAvx2(const QString &program);
 QVector<EngineInfo> findEngines(const QString &directory = QString());
 // Display name and UCI arguments for an engine executable.
 EngineInfo engineInfo(const QString &path);
@@ -116,6 +122,8 @@ public:
     State state() const { return m_state; }
     QString program() const { return m_program; }
     QString name() const { return m_name; }
+    // false on x86 processors without AVX2/BMI2, for which the bundled engines are not built
+    static bool cpuHasAvx2();
     QString author() const { return m_author; }
     QList<EngineOption> options() const { return m_options; }
     bool hasOption(const QString &name) const;
@@ -158,6 +166,10 @@ private:
     void send(const QString &line);
     void onReadyRead();
     void handleLine(const QString &line);
+    void rememberOutput(const QString &line);
+    QString crashMessage() const;
+
+    QStringList m_lastOutput;   // last lines of the engine (stdout + stderr), for crash reports
 
     QProcess *m_process = nullptr;
     QByteArray m_buffer;

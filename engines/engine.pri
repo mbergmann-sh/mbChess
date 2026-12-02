@@ -45,17 +45,7 @@ android {
     isEmpty(MBCHESS_ANDROID_ABI): MBCHESS_ANDROID_ABI = $$QT_ARCH
 }
 
-# CPU features. Default: x86-64 with AVX2 (every Intel/AMD CPU since about 2015),
-# Apple Silicon / ARM64 with NEON. Override for old CPUs with
-#   qmake MBCHESS_ENGINE_CPU=sse41      (or: generic)
-# macOS on Intel: SSE4.1, because many Macs that run Catalina (2012/2013 models with
-# Ivy Bridge CPUs) have no AVX2.
-isEmpty(MBCHESS_ENGINE_CPU) {
-    macx:contains(QT_ARCH, x86_64): MBCHESS_ENGINE_CPU = sse41
-    else: contains(QT_ARCH, x86_64): MBCHESS_ENGINE_CPU = avx2
-    else: contains(QT_ARCH, arm64)|contains(QT_ARCH, aarch64)|contains(QT_ARCH, arm64-v8a): MBCHESS_ENGINE_CPU = neon
-    else: MBCHESS_ENGINE_CPU = generic
-}
+include(cpu.pri)
 
 # mbchessEngineDir(name): the engine goes to <program folder>/engines/<name>,
 # its object files to obj/<name> in the build folder.
@@ -74,6 +64,13 @@ defineTest(mbchessEngineDir) {
         MBCHESS_ENGINE_DATA = $$DESTDIR
     }
     OBJECTS_DIR = obj/$$1
+    # Second build for processors without AVX2 (wrapper.pri, MBCHESS_ENGINE_COMPAT=1):
+    # <engine>-compat next to the normal program; mbChess starts it on such processors.
+    !isEmpty(MBCHESS_ENGINE_COMPAT) {
+        TARGET = $${TARGET}-compat
+        OBJECTS_DIR = obj/$${1}-compat
+        export(TARGET)
+    }
     export(DESTDIR)
     export(MBCHESS_ENGINE_DATA)
     export(OBJECTS_DIR)
@@ -84,6 +81,7 @@ defineTest(mbchessEngineDir) {
 # It becomes a prerequisite of the program (app projects) or of the default
 # target (aux projects). curl writes <file>.part, which is only renamed after a
 # successful download, so an aborted download is simply retried by the next "make".
+# A failed download is a warning, not an error (see below).
 # The rule is a named step that checks for the file itself ("if not exist" on Windows
 # hosts, "test -f" elsewhere) instead of a rule named after the file: with the Android
 # kit on Windows, make wrote the file path in two spellings (D:/... and D:\...) and
@@ -99,7 +97,10 @@ defineTest(mbchessDownload) {
         cmds += curl -L --fail --retry 2 -o $$part $$shell_quote($$url)
     }
     # The brackets matter: cmd.exe reads "a || b && c" as "a || (b && c)".
-    get = ( $$cmds ) && $(MOVE) $$part $$shell_quote($$shell_path($$file))
+    # A failed download only warns: the build goes on (the engine that needs the file is then
+    # not built, see wrapper.pri), so mbChess, the other engines and the installer still come.
+    get = ( ( $$cmds ) && $(MOVE) $$part $$shell_quote($$shell_path($$file)) ) || \
+        echo "mbChess: WARNUNG - Download fehlgeschlagen / WARNING - download failed: $$basename(file)"
     equals(QMAKE_HOST.os, Windows): \
         $${id}.commands = if not exist $$shell_quote($$system_path($$file)) ( $$get )
     else: \

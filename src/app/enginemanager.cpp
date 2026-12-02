@@ -4,6 +4,7 @@
 #include <engine/uciengine.h>
 
 #include <QCryptographicHash>
+#include <algorithm>
 #include <QDir>
 #include <QFileInfo>
 #include <QSettings>
@@ -75,6 +76,21 @@ QVector<EngineEntry> engines()
         if (!known)
             list.append(entry(p));
     }
+    // Two engines with the same name (e.g. a second Stockfish added with "Other engine..."
+    // or copied into another folder): the later ones get their location added, so that
+    // they can be told apart. Names the user chose stay as they are.
+    const QDir folder(mbc::engine::enginesDirectory());
+    for (int i = 1; i < list.size(); ++i) {
+        EngineEntry &e = list[i];
+        if (e.name != e.defaultName)
+            continue;
+        const bool twice = std::any_of(list.cbegin(), list.cbegin() + i, [&](const EngineEntry &o) {
+            return o.name.compare(e.name, Qt::CaseInsensitive) == 0;
+        });
+        if (twice)
+            e.name += QStringLiteral(" (%1)").arg(QDir::toNativeSeparators(
+                e.inFolder ? folder.relativeFilePath(e.path) : e.path));
+    }
     return list;
 }
 
@@ -103,7 +119,13 @@ void rename(const QString &path, const QString &name)
 {
     const EngineEntry e = entry(path);
     QSettings s;
-    if (name.trimmed().isEmpty() || name.trimmed() == e.defaultName)
+    // the name engines() shows for a second engine of the same name is not stored either
+    bool shownName = false;
+    if (!s.contains(key(e) + QStringLiteral("/name"))) {
+        for (const EngineEntry &l : engines())
+            shownName = shownName || (QFileInfo(l.path) == QFileInfo(e.path) && l.name == name.trimmed());
+    }
+    if (name.trimmed().isEmpty() || name.trimmed() == e.defaultName || shownName)
         s.remove(key(e) + QStringLiteral("/name"));
     else
         s.setValue(key(e) + QStringLiteral("/name"), name.trimmed());

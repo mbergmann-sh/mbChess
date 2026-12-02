@@ -1418,11 +1418,24 @@ step through it with the right arrow key.
 
 Crafty is not included because its licence forbids redistribution. If you build mbChess
 yourself, Crafty is in the build folder under `bin/engines/crafty` (the program `crafty` or
-`crafty.exe` and the opening book `book.bin`). Copy this whole `crafty` folder into the `engines`
+`crafty.exe`, the build without AVX2 `crafty-compat` and the opening book `book.bin`). Copy this whole `crafty` folder into the `engines`
 folder next to the program (on Windows e.g. to `C:\mbChess\engines\crafty`) and restart mbChess.
 Crafty then appears in the engine list. It does not speak UCI but the older XBoard protocol;
 mbChess recognises it by its file name, which therefore has to start with "crafty". The installer
 leaves this folder alone when it updates mbChess.
+
+**Older processors:** On Windows and Linux (x86-64) the included engines come in two builds:
+a fast one for processors with AVX2 (Intel and AMD since about 2015) and one for older
+processors without AVX2 (file name with "-compat", e.g. `stockfish-compat.exe`). mbChess checks
+the processor when it starts an engine and takes the right one; the engine list shows each
+engine only once. On old processors the build without AVX2 is somewhat slower, on newer ones
+nothing changes. The exception is Viridithas: it only exists with AVX2, so mbChess hides it on
+older processors.
+
+**If an engine crashes:** mbChess names the reason (error code) and the last lines the engine
+wrote in the message. "The processor does not know an instruction of the engine" (Windows:
+code 0xC000001D) means that the engine was built for a newer processor, e.g. an engine with AVX2
+you added yourself on an older computer.
 
 ## Managing engines
 

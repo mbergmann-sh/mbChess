@@ -28,9 +28,13 @@ win32 {
 }
 viri_net.target = $$VIRI_NET
 
-equals(MBCHESS_ENGINE_CPU, avx2): VIRI_CPU = x86-64-v3
-else: equals(MBCHESS_ENGINE_CPU, sse41): VIRI_CPU = x86-64-v2
-else: VIRI_CPU =
+# Viridithas has only AVX2/AVX-512 code for x86 (src/nnue/simd.rs), so on x86-64 it is always
+# built for x86-64-v3 (AVX2, BMI2, FMA), also when the other engines are built for SSE4.1
+# (macOS on Intel, MBCHESS_ENGINE_CPU=sse41/generic): a build for an older target still runs
+# AVX2 code, just mixed with code for the older target, and crashed (Intel MacBook 2019).
+# On processors without AVX2 mbChess hides Viridithas (needsAvx2() in uciengine.cpp).
+VIRI_CPU =
+!android:contains(QT_ARCH, x86_64): VIRI_CPU = x86-64-v3
 !isEmpty(VIRI_CPU): VIRI_RUSTC_ARGS = -- -C target-cpu=$$VIRI_CPU
 
 VIRI_TARGET_DIR = $$OUT_PWD/obj/viridithas
@@ -60,3 +64,7 @@ android {
 
 first.depends += $$viri_exe.target
 QMAKE_EXTRA_TARGETS += viri_net viri_exe
+
+# No second build without AVX2 (as for the other engines): Viridithas only has AVX2/AVX-512
+# code for x86, a build for x86-64-v2 still uses AVX2 and crashes. mbChess hides Viridithas
+# on processors without AVX2 (needsAvx2() in uciengine.cpp).

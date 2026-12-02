@@ -1480,11 +1480,24 @@ Lösung in die Partie ein; mit der Pfeiltaste nach rechts gehen Sie sie durch.
 
 Crafty wird nicht mitgeliefert, weil seine Lizenz die Weitergabe verbietet. Wer mbChess selbst
 baut, bekommt Crafty im Build-Ordner unter `bin/engines/crafty` (Programm `crafty` bzw.
-`crafty.exe` und das Eröffnungsbuch `book.bin`). Kopiere diesen ganzen Ordner `crafty` in den
+`crafty.exe`, die Fassung ohne AVX2 `crafty-compat` und das Eröffnungsbuch `book.bin`). Kopiere diesen ganzen Ordner `crafty` in den
 Ordner `engines` neben dem Programm (unter Windows z. B. nach `C:\mbChess\engines\crafty`) und
 starte mbChess neu. Crafty steht dann in der Engine-Liste. Es spricht nicht UCI, sondern das
 ältere XBoard-Protokoll; mbChess erkennt das am Dateinamen, der deshalb mit „crafty“ beginnen muss.
 Der Installer lässt diesen Ordner beim Aktualisieren stehen.
+
+**Ältere Prozessoren:** Die mitgelieferten Engines gibt es unter Windows und Linux (x86-64) in
+zwei Fassungen: eine schnelle für Prozessoren mit AVX2 (Intel und AMD seit etwa 2015) und eine
+für ältere Prozessoren ohne AVX2 (Dateiname mit „-compat“, z. B. `stockfish-compat.exe`).
+mbChess erkennt den Prozessor beim Start einer Engine und nimmt automatisch die passende; in der
+Engine-Liste steht jede Engine nur einmal. Auf alten Prozessoren rechnet die Fassung ohne AVX2
+etwas langsamer, auf neueren ändert sich nichts. Ausnahme ist Viridithas: Es gibt diese Engine nur
+mit AVX2, auf älteren Prozessoren blendet mbChess sie deshalb aus.
+
+**Wenn eine Engine abstürzt:** mbChess nennt in der Meldung den Grund (Fehlercode) und die
+letzten Zeilen, die die Engine ausgegeben hat. „Der Prozessor kennt einen Befehl der Engine
+nicht“ (Windows: Code 0xC000001D) heißt, dass die Engine für einen neueren Prozessor gebaut
+wurde, etwa eine selbst hinzugefügte Engine mit AVX2 auf einem älteren Rechner.
 
 ## Engines verwalten
 

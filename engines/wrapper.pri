@@ -7,8 +7,11 @@
 # qmake and make for it as a build step. Qt Creator only sees the wrapper.
 #
 # Usage in engines/<name>.pro:   include(wrapper.pri)   and   mbchessEngineWrapper(<name>)
+# Engines with SIMD code:          mbchessEngineWrapper(<name>, simd)
+# also builds <name>-compat for processors without AVX2 (MBCHESS_ENGINE_COMPAT_CPU, engine.pri).
 
 include(../common.pri)
+include(cpu.pri)
 
 TEMPLATE = aux
 CONFIG  -= debug_and_release
@@ -16,6 +19,7 @@ QMAKE_EXTRA_TARGETS += first
 
 defineTest(mbchessEngineWrapper) {
     name  = $$1
+    simd  = $$2
     inner = $$PWD/qmake/$${name}.pro
     mk    = Makefile.$${name}.inner
 
@@ -28,7 +32,7 @@ defineTest(mbchessEngineWrapper) {
 
     # Re-run qmake for the engine only when its project files change
     $${name}_qmake.target   = $$mk
-    $${name}_qmake.depends  = $$inner $$PWD/engine.pri $$MBCHESS_ROOT/common.pri
+    $${name}_qmake.depends  = $$inner $$PWD/engine.pri $$PWD/cpu.pri $$MBCHESS_ROOT/common.pri
     $${name}_qmake.commands = $(QMAKE) -o $$mk $$shell_quote($$shell_path($$inner)) $$args
 
     # Always ask the engine's Makefile; it only compiles what is missing or changed.
@@ -41,6 +45,29 @@ defineTest(mbchessEngineWrapper) {
 
     first.depends += $${name}_build
     QMAKE_EXTRA_TARGETS += $${name}_qmake $${name}_build
+
+    # The same engine once more for processors without AVX2, after the normal build
+    # (it shares the downloaded files, e.g. Arasan's network next to the program).
+    equals(simd, simd):!isEmpty(MBCHESS_ENGINE_COMPAT_CPU) {
+        cmk   = Makefile.$${name}.compat
+        cargs = -spec $$shell_quote($$QMAKESPEC) $$shell_quote(MBCHESS_BUILD_ROOT=$$MBCHESS_BUILD_ROOT) \
+                MBCHESS_ENGINE_CPU=$$MBCHESS_ENGINE_COMPAT_CPU MBCHESS_ENGINE_COMPAT=1
+        $${name}_cqmake.target   = $$cmk
+        $${name}_cqmake.depends  = $$inner $$PWD/engine.pri $$PWD/cpu.pri $$MBCHESS_ROOT/common.pri
+        $${name}_cqmake.commands = $(QMAKE) -o $$cmk $$shell_quote($$shell_path($$inner)) $$cargs
+        $${name}_compat.target   = $${name}_compat
+        $${name}_compat.depends  = $$cmk $${name}_build
+        $${name}_compat.commands = $(MAKE) -f $$cmk || \
+            echo "mbChess: WARNUNG - Engine $$name ohne AVX2 nicht gebaut / WARNING - engine $$name without AVX2 not built"
+        first.depends += $${name}_compat
+        QMAKE_EXTRA_TARGETS += $${name}_cqmake $${name}_compat
+        export($${name}_cqmake.target)
+        export($${name}_cqmake.depends)
+        export($${name}_cqmake.commands)
+        export($${name}_compat.target)
+        export($${name}_compat.depends)
+        export($${name}_compat.commands)
+    }
     OTHER_FILES += $$inner
 
     export($${name}_qmake.target)

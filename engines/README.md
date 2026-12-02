@@ -131,8 +131,8 @@ make -j8                  # Windows: mingw32-make -j8
   - Arasan: `arasanv8-20261005.nnue` (etwa 25 MB) neben das Programm.
   - Viridithas: das neueste Netz aus [viridithas-networks](https://github.com/cosmobobak/viridithas-networks)
     (CC0) nach `engines/viridithas/viridithas.nnue.zst`, wird eingebettet.
-  Schlägt ein Download fehl, bricht der Build mit einer Meldung ab; der nächste `make` versucht
-  es erneut. Man kann die Datei auch von Hand an die genannte Stelle legen.
+  Schlägt ein Download fehl, gibt es nur eine Warnung: diese eine Engine fehlt dann, mbChess, die
+  anderen Engines und der Installer werden trotzdem gebaut; der nächste `make` versucht es erneut. Man kann die Datei auch von Hand an die genannte Stelle legen.
 
 ### Auswahl und Optionen
 
@@ -144,6 +144,17 @@ make -j8                  # Windows: mingw32-make -j8
 | `qmake MBCHESS_ENGINE_CPU=generic ../mbChess.pro` | ohne besondere CPU-Befehle |
 
 Standard ist AVX2 auf x86-64 und NEON auf ARM64 (Apple Silicon).
+
+Auf x86-64 unter Windows und Linux werden Stockfish, Stockfish (dev), Arasan, Texel, Patricia
+und Crafty zusätzlich ohne AVX2 gebaut (SSE4.1) und als `<engine>-compat`
+neben die normale Fassung gelegt (z. B. `bin/engines/stockfish/stockfish-compat.exe`). mbChess
+startet diese Fassung automatisch auf Prozessoren ohne AVX2/BMI2 (z. B. Ivy Bridge); die
+Engine-Liste zeigt sie nicht extra. `qmake CONFIG+=no_engine_compat` lässt sie weg. Zum Testen
+auf einem neueren PC: Umgebungsvariable `MBCHESS_NO_AVX2=1` setzen, dann nimmt mbChess die
+`-compat`-Fassungen.
+
+Viridithas hat für x86 nur AVX2-/AVX-512-Code, eine Fassung ohne AVX2 gibt es nicht; mbChess
+blendet Viridithas auf Prozessoren ohne AVX2 aus (`needsAvx2()` in `uciengine.cpp`).
 
 ### Besonderheiten je Plattform
 

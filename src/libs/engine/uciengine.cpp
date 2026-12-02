@@ -253,6 +253,9 @@ bool isEngineFile(const QFileInfo &fi)
 {
     if (!fi.isFile() || !fi.isExecutable())
         return false;
+    // <engine>-compat: the same engine without AVX2, started instead of it (compatProgram())
+    if (fi.completeBaseName().endsWith(QLatin1String("-compat"), Qt::CaseInsensitive))
+        return false;
 #ifdef Q_OS_WIN
     if (fi.suffix().compare(QLatin1String("exe"), Qt::CaseInsensitive) != 0)
         return false;
@@ -268,6 +271,32 @@ bool isEngineFile(const QFileInfo &fi)
 
 } // namespace
 
+QString compatProgram(const QString &program)
+{
+    if (UciEngine::cpuHasAvx2())
+        return program;
+    const QFileInfo fi(program);
+    const QString suffix = fi.suffix().isEmpty() ? QString() : QLatin1Char('.') + fi.suffix();
+    const QFileInfo compat(fi.dir().filePath(fi.completeBaseName() + QStringLiteral("-compat") + suffix));
+    return compat.isFile() ? compat.absoluteFilePath() : program;
+}
+
+bool needsAvx2(const QString &program)
+{
+    if (UciEngine::cpuHasAvx2())
+        return false;
+    // Viridithas only has AVX2/AVX-512 code for x86 (and NEON for ARM): there is no build
+    // of it for older x86 processors, it would crash right at the start.
+#if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)
+    const QString base = QFileInfo(program).completeBaseName();
+    if (base.startsWith(QLatin1String("viridithas"), Qt::CaseInsensitive))
+        return true;   // a viridithas-compat from beta15/16 still uses AVX2
+#else
+    Q_UNUSED(program);
+#endif
+    return false;
+}
+
 QVector<EngineInfo> findEngines(const QString &directory)
 {
     const QDir root(directory.isEmpty() ? enginesDirectory() : directory);
@@ -280,7 +309,8 @@ QVector<EngineInfo> findEngines(const QString &directory)
         candidates += QDir(sub.absoluteFilePath()).entryInfoList(QDir::Files | QDir::Executable, QDir::Name);
     }
     for (const QFileInfo &fi : std::as_const(candidates)) {
-        if (isEngineFile(fi))
+        // engines this processor cannot run (no AVX2) are not offered at all
+        if (isEngineFile(fi) && !needsAvx2(fi.absoluteFilePath()))
             result.append(engineInfo(fi.absoluteFilePath()));
     }
     std::sort(result.begin(), result.end(), [](const EngineInfo &a, const EngineInfo &b) {
@@ -324,19 +354,38 @@ void UciEngine::start(const QString &program, const QStringList &arguments, Prot
     m_process = new QProcess(this);
     m_process->setWorkingDirectory(QFileInfo(program).absolutePath());
     m_process->setProcessChannelMode(QProcess::SeparateChannels);
+    m_lastOutput.clear();
     connect(m_process, &QProcess::readyReadStandardOutput, this, &UciEngine::onReadyRead);
+    connect(m_process, &QProcess::readyReadStandardError, this, [this] {
+        if (!m_process)
+            return;
+        const QStringList lines = QString::fromLocal8Bit(m_process->readAllStandardError())
+                                      .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        for (const QString &l : lines)
+            rememberOutput(l.trimmed());
+    });
     connect(m_process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError e) {
         if (e == QProcess::FailedToStart)
             emit errorOccurred(tr("The engine \"%1\" could not be started.").arg(m_program));
         else if (e == QProcess::Crashed && m_state != State::NotRunning)
-            emit errorOccurred(tr("The engine \"%1\" crashed.").arg(m_name));
+            emit errorOccurred(crashMessage());
         setState(State::NotRunning);
     });
     connect(m_process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
             [this](int, QProcess::ExitStatus) { setState(State::NotRunning); });
 
     setState(State::Starting);
-    m_process->start(program, arguments);
+    if (needsAvx2(program)) {
+        // chosen earlier (e.g. on another PC): say why instead of letting it crash
+        QTimer::singleShot(0, this, [this] {
+            emit errorOccurred(tr("The engine \"%1\" needs a processor with AVX2 and cannot run on "
+                                  "this computer. Please choose another engine.").arg(m_name));
+            quit();
+        });
+        return;
+    }
+    // without AVX2 the "<engine>-compat" build, if there is one; program() stays the engine's path
+    m_process->start(compatProgram(program), arguments);
     if (m_protocol == Protocol::XBoard) {
         xbStart();
         return;
@@ -484,8 +533,83 @@ void UciEngine::onReadyRead()
         m_buffer.remove(0, nl + 1);
         if (raw.endsWith('\r'))
             raw.chop(1);
-        handleLine(QString::fromUtf8(raw));
+        const QString line = QString::fromUtf8(raw);
+        rememberOutput(line);
+        handleLine(line);
     }
+}
+
+void UciEngine::rememberOutput(const QString &line)
+{
+    // search output is not interesting after a crash, start-up messages and errors are
+    if (line.isEmpty() || line.startsWith(QLatin1String("info depth"))
+        || line.startsWith(QLatin1String("info nodes")) || line.startsWith(QLatin1String("option name")))
+        return;
+    m_lastOutput.append(line.left(200));
+    while (m_lastOutput.size() > 4)
+        m_lastOutput.removeFirst();
+}
+
+// Says why an engine stopped: the exit code (Windows: NTSTATUS, e.g. 0xC000001D for an
+// instruction the processor does not have) or the signal, with a hint for the usual causes,
+// and the last lines the engine wrote.
+QString UciEngine::crashMessage() const
+{
+    QString text = tr("The engine \"%1\" crashed.").arg(m_name);
+    if (!m_process)
+        return text;
+    const quint32 code = quint32(m_process->exitCode());
+    bool illegalInstruction = false;
+    QString reason;
+#ifdef Q_OS_WIN
+    switch (code) {
+    case 0xC000001Du: case 0xC0000096u:
+        illegalInstruction = true;
+        break;
+    case 0xC0000005u: reason = tr("memory access violation"); break;
+    case 0xC00000FDu: reason = tr("stack overflow"); break;
+    case 0xC0000135u: case 0xC0000139u: case 0xC000007Bu:
+        reason = tr("a DLL is missing or does not fit"); break;
+    case 0xC0000017u: case 0xC000012Du: reason = tr("not enough memory"); break;
+    case 0xC0000409u: reason = tr("the engine stopped itself after an internal error"); break;
+    case 0xF291u: reason = tr("ended by mbChess"); break;
+    default: break;
+    }
+    const QString codeText = tr("Code %1").arg(QStringLiteral("0x")
+        + QString::number(code, 16).toUpper().rightJustified(8, QLatin1Char('0')));
+#else
+    // Unix: QProcess gives the signal number as exit code after a crash
+    if (code == 4) // SIGILL
+        illegalInstruction = true;
+    else if (code == 11) reason = tr("memory access violation");
+    else if (code == 6) reason = tr("the engine stopped itself after an internal error");
+    else if (code == 9) reason = tr("ended by the system (out of memory?)");
+    const QString codeText = tr("Signal %1").arg(code);
+#endif
+    if (illegalInstruction)
+        reason = tr("the processor does not know an instruction of the engine, "
+                    "it was built for newer processors (AVX2)");
+    text += QLatin1Char('\n') + (reason.isEmpty() ? codeText : codeText + QStringLiteral(": ") + reason);
+    if (illegalInstruction && !cpuHasAvx2() && compatProgram(m_program) == m_program)
+        text += QLatin1Char('\n') + tr("This processor has no AVX2 and there is no build of this engine "
+                                        "without AVX2 (\"-compat\") next to it.");
+    if (!m_lastOutput.isEmpty())
+        text += QLatin1Char('\n') + tr("Last output of the engine:") + QLatin1Char('\n')
+              + m_lastOutput.join(QLatin1Char('\n'));
+    return text;
+}
+
+bool UciEngine::cpuHasAvx2()
+{
+    // for tests on a newer PC: MBCHESS_NO_AVX2=1 makes mbChess start the "-compat" engines
+    if (qEnvironmentVariableIntValue("MBCHESS_NO_AVX2") == 1)
+        return false;
+#if (defined(__GNUC__) || defined(__clang__)) && (defined(__x86_64__) || defined(__i386__))
+    __builtin_cpu_init();
+    return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("bmi2");
+#else
+    return true; // ARM (NEON) or unknown compiler: nothing to check
+#endif
 }
 
 void UciEngine::handleLine(const QString &line)

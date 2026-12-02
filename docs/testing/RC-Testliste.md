@@ -106,6 +106,8 @@ In der Cloud (C) prüfe ich vor jeder Zip: Build mit Qt 6.4 **und** Qt 5.15, all
 | EvE Stockfish gegen Glaurung: Statusmeldung „beide volle Stärke“, Stockfish gewinnt meistens (beta10-Fix) | M | [ ] | [ ] | [ ] | [ ] | [ ] | – |
 | EvE Stockfish gegen Glaurung, danach neue EvE-Partie Stockfish gegen Crafty: Crafty zieht (beta12-Fix F1) | M | [ ] | [ ] | [ ] | [ ] | – | – |
 | EvE zweier begrenzbarer Engines (Stockfish/Arasan) mit Elo-Limit: beide begrenzt | M | [ ] | [ ] | [ ] | [ ] | – | – |
+| Rechner **ohne AVX2** (z. B. EliteBook 8570w, i7-3740QM): alle Engines spielen, mbChess nimmt die `-compat`-Fassungen (beta15-Fix F2); auf neuem PC mit `MBCHESS_NO_AVX2=1` ebenso | M | [ ] | – | [ ] | – | – | – |
+| Absturzmeldung einer Engine nennt Code und Grund (z. B. 0xC000001D) und die letzten Engine-Zeilen | M | [ ] | [ ] | [ ] | [ ] | – | – |
 | Gegner aus „Spielen“ (Anfänger mit Erwachsenen-Namen, Wertungspartie, Blitz 3+0/3+2/5+0/5+3) | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Pondern an: Engine denkt in deiner Zeit, kein Zeitverlust, „Zug jetzt!“ funktioniert | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Pondern (Grundfunktion `go ponder` / `ponderhit`) | A | [ ] | [ ] | [ ] | [ ] | – | – |
@@ -251,5 +253,5 @@ Bisher nur mit drei Programmen **auf einem Rechner** geprüft. Jetzt zwischen ec
 | Nr. | Gerät | Abschnitt | Was passiert | Schritte | Schwere (Absturz/Datenverlust/Fehler/Kosmetik) | Behoben in |
 |---|---|---|---|---|---|---|
 | F1 | Win | 4.2 | Engine gegen Engine: nach Wechsel der schwarzen Engine (hier auf Crafty) zieht Schwarz nie, Uhr läuft | EvE-Partie, dann neue EvE-Partie mit anderer Engine für Schwarz | Fehler | 1.0.0-beta12 |
-| F2 | | | | | | |
+| F2 | Win (Laptop i7-3740QM) | 4 | Alle Engines „abgestürzt“ gleich beim Partiestart | Engines sind AVX2-Builds, Prozessor ohne AVX2 | Fehler | 1.0.0-beta15 |
 | F3 | | | | | | |

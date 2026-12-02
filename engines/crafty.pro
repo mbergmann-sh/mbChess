@@ -72,3 +72,19 @@ crafty_book.commands = ( $$sprintf($$QMAKE_MKDIR_CMD, $$shell_quote($$shell_path
 
 first.depends += $$OUT_EXE $$OUT_BOOK
 QMAKE_EXTRA_TARGETS += crafty_src crafty_exe crafty_book
+
+# 4. Crafty once more without AVX2 (SSE4.1 + POPCNT) as crafty-compat, which mbChess starts on
+#    processors without AVX2 (see MBCHESS_ENGINE_COMPAT_CPU in cpu.pri).
+!isEmpty(MBCHESS_ENGINE_COMPAT_CPU) {
+    win32: OUT_COMPAT = $$OUT_DIR/crafty-compat.exe
+    else:  OUT_COMPAT = $$OUT_DIR/crafty-compat
+    CRAFTY_COMPAT_FLAGS = $$CRAFTY_FLAGS
+    CRAFTY_COMPAT_FLAGS -= -mavx2
+    CRAFTY_COMPAT_FLAGS += -msse4.1
+    crafty_compat.target   = $$OUT_COMPAT
+    crafty_compat.depends  = $$SRC_MAIN $$OUT_EXE
+    crafty_compat.commands = $$QMAKE_CC $$CRAFTY_COMPAT_FLAGS -o $$shell_quote($$shell_path($$OUT_COMPAT)) \
+        $$shell_quote($$shell_path($$SRC_MAIN)) $$CRAFTY_LIBS || echo mbChess: WARNUNG - Crafty ohne AVX2 nicht gebaut / WARNING - Crafty without AVX2 not built
+    first.depends += $$OUT_COMPAT
+    QMAKE_EXTRA_TARGETS += crafty_compat
+}

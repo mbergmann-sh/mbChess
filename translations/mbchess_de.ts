@@ -3481,96 +3481,96 @@ Die alte Datei bleibt als .bak erhalten.</translation>
         <translation>Remis: dreifache Stellungswiederholung.</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="229"/>
+        <location filename="../src/app/gamemanager.cpp" line="238"/>
         <source>Drawn by lot: you play White.</source>
         <translation>Ausgelost: Sie spielen Weiß.</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="230"/>
+        <location filename="../src/app/gamemanager.cpp" line="239"/>
         <source>Drawn by lot: you play Black.</source>
         <translation>Ausgelost: Sie spielen Schwarz.</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="248"/>
+        <location filename="../src/app/gamemanager.cpp" line="257"/>
         <source>Game loaded.</source>
         <translation>Partie geladen.</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="293"/>
+        <location filename="../src/app/gamemanager.cpp" line="302"/>
         <source>Player</source>
         <translation>Spieler</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="318"/>
-        <location filename="../src/app/gamemanager.cpp" line="382"/>
-        <location filename="../src/app/gamemanager.cpp" line="485"/>
+        <location filename="../src/app/gamemanager.cpp" line="327"/>
+        <location filename="../src/app/gamemanager.cpp" line="391"/>
+        <location filename="../src/app/gamemanager.cpp" line="494"/>
         <source>White</source>
         <translation>Weiß</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="320"/>
-        <location filename="../src/app/gamemanager.cpp" line="382"/>
-        <location filename="../src/app/gamemanager.cpp" line="485"/>
+        <location filename="../src/app/gamemanager.cpp" line="329"/>
+        <location filename="../src/app/gamemanager.cpp" line="391"/>
+        <location filename="../src/app/gamemanager.cpp" line="494"/>
         <source>Black</source>
         <translation>Schwarz</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="382"/>
+        <location filename="../src/app/gamemanager.cpp" line="391"/>
         <source>%1 lost on time.</source>
         <translation>%1 hat die Zeit überschritten.</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="485"/>
+        <location filename="../src/app/gamemanager.cpp" line="494"/>
         <source>%1 resigns.</source>
         <translation>%1 gibt auf.</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="535"/>
+        <location filename="../src/app/gamemanager.cpp" line="544"/>
         <source>The engine %1 cannot play Chess960. Please choose another engine (Stockfish, Viridithas, Patricia).</source>
         <translation>Die Engine %1 kann kein Chess960 spielen. Bitte wählen Sie eine andere Engine (Stockfish, Viridithas, Patricia).</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="632"/>
+        <location filename="../src/app/gamemanager.cpp" line="642"/>
         <source>%1 cannot be set to a lower strength: both engines play at full strength.</source>
         <translation>%1 lässt sich nicht schwächer einstellen: Beide Engines spielen mit voller Stärke.</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="807"/>
+        <location filename="../src/app/gamemanager.cpp" line="817"/>
         <source>The engine sent an illegal move: %1</source>
         <translation>Die Engine hat einen ungültigen Zug gesendet: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="837"/>
+        <location filename="../src/app/gamemanager.cpp" line="847"/>
         <source>Depth %1</source>
         <translation>Tiefe %1</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="851"/>
+        <location filename="../src/app/gamemanager.cpp" line="861"/>
         <source>%1 kN/s</source>
         <translation>%1 kN/s</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="897"/>
+        <location filename="../src/app/gamemanager.cpp" line="907"/>
         <source>Opening book %1 could not be read: %2</source>
         <translation>Eröffnungsbuch %1 konnte nicht gelesen werden: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="945"/>
+        <location filename="../src/app/gamemanager.cpp" line="955"/>
         <source>reading games...</source>
         <translation>lese Partien ...</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="959"/>
+        <location filename="../src/app/gamemanager.cpp" line="969"/>
         <source>reading ChessBase database...</source>
         <translation>ChessBase-Datenbank wird gelesen ...</translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="974"/>
+        <location filename="../src/app/gamemanager.cpp" line="984"/>
         <source>reading games... %1 %</source>
         <translation>lese Partien ... %1 %</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="996"/>
+        <location filename="../src/app/gamemanager.cpp" line="1006"/>
         <source>Chessbook ready: %n game(s) read.</source>
         <translation>
             <numerusform>Chessbook fertig: %n Partie gelesen.</numerusform>
@@ -3578,7 +3578,7 @@ Die alte Datei bleibt als .bak erhalten.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="1021"/>
+        <location filename="../src/app/gamemanager.cpp" line="1031"/>
         <source>ChessBase book: %n game(s), %1 %</source>
         <translation>
             <numerusform>ChessBase-Buch: %n Partie, %1 %</numerusform>
@@ -3586,7 +3586,7 @@ Die alte Datei bleibt als .bak erhalten.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/gamemanager.cpp" line="1030"/>
+        <location filename="../src/app/gamemanager.cpp" line="1040"/>
         <source>chessbook: %n game(s), %1 %</source>
         <translation>
             <numerusform>Chessbook: %n Partie, %1 %</numerusform>
@@ -3594,7 +3594,7 @@ Die alte Datei bleibt als .bak erhalten.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/gamemanager.cpp" line="1037"/>
+        <location filename="../src/app/gamemanager.cpp" line="1047"/>
         <source>Book move: %1</source>
         <translation>Buchzug: %1</translation>
     </message>
@@ -10261,22 +10261,89 @@ Bis gleich am Brett!
 <context>
     <name>mbc::engine::UciEngine</name>
     <message>
-        <location filename="../src/libs/engine/uciengine.cpp" line="327"/>
+        <location filename="../src/libs/engine/uciengine.cpp" line="369"/>
         <source>The engine &quot;%1&quot; could not be started.</source>
         <translation>Die Engine „%1“ konnte nicht gestartet werden.</translation>
     </message>
     <message>
-        <location filename="../src/libs/engine/uciengine.cpp" line="329"/>
+        <location filename="../src/libs/engine/uciengine.cpp" line="381"/>
+        <source>The engine &quot;%1&quot; needs a processor with AVX2 and cannot run on this computer. Please choose another engine.</source>
+        <translation>Die Engine „%1“ braucht einen Prozessor mit AVX2 und läuft auf diesem Rechner nicht. Bitte wähle eine andere Engine.</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="558"/>
         <source>The engine &quot;%1&quot; crashed.</source>
         <translation>Die Engine „%1“ ist abgestürzt.</translation>
     </message>
     <message>
-        <location filename="../src/libs/engine/xboard.cpp" line="287"/>
+        <location filename="../src/libs/engine/uciengine.cpp" line="569"/>
+        <location filename="../src/libs/engine/uciengine.cpp" line="584"/>
+        <source>memory access violation</source>
+        <translation>unerlaubter Speicherzugriff</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="570"/>
+        <source>stack overflow</source>
+        <translation>Stapelüberlauf</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="572"/>
+        <source>a DLL is missing or does not fit</source>
+        <translation>eine DLL fehlt oder passt nicht</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="573"/>
+        <source>not enough memory</source>
+        <translation>nicht genug Arbeitsspeicher</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="574"/>
+        <location filename="../src/libs/engine/uciengine.cpp" line="585"/>
+        <source>the engine stopped itself after an internal error</source>
+        <translation>die Engine hat sich nach einem internen Fehler selbst beendet</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="575"/>
+        <source>ended by mbChess</source>
+        <translation>von mbChess beendet</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="578"/>
+        <source>Code %1</source>
+        <translation>Code %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="586"/>
+        <source>ended by the system (out of memory?)</source>
+        <translation>vom System beendet (Speicher voll?)</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="587"/>
+        <source>Signal %1</source>
+        <translation>Signal %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="590"/>
+        <source>the processor does not know an instruction of the engine, it was built for newer processors (AVX2)</source>
+        <translation>der Prozessor kennt einen Befehl der Engine nicht, sie wurde für neuere Prozessoren (AVX2) gebaut</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="594"/>
+        <source>This processor has no AVX2 and there is no build of this engine without AVX2 (&quot;-compat&quot;) next to it.</source>
+        <translation>Dieser Prozessor hat kein AVX2, und neben der Engine liegt keine Fassung ohne AVX2 („-compat“).</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="597"/>
+        <source>Last output of the engine:</source>
+        <translation>Letzte Ausgabe der Engine:</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/xboard.cpp" line="289"/>
         <source>Invalid position for the engine.</source>
         <translation>Ungültige Stellung für die Engine.</translation>
     </message>
     <message>
-        <location filename="../src/libs/engine/xboard.cpp" line="448"/>
+        <location filename="../src/libs/engine/xboard.cpp" line="457"/>
         <source>The engine played an illegal move: %1</source>
         <translation>Die Engine hat einen ungültigen Zug gespielt: %1</translation>
     </message>
