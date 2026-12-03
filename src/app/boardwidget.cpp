@@ -21,6 +21,7 @@
 #include <QSvgRenderer>
 #include <QVariantAnimation>
 #include <QTextOption>
+#include <QTimer>
 #include <QtMath>
 
 using namespace mbc;
@@ -158,6 +159,10 @@ BoardWidget::BoardWidget(QWidget *parent)
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
     setMouseTracking(true);
+    // The board paints every pixel itself (paintEvent fills the widget first). On Android a
+    // square that the board painted half-transparent (e.g. the last-move highlight on the
+    // square just left) showed the white window background behind it for a moment.
+    setAttribute(Qt::WA_OpaquePaintEvent);
 }
 
 BoardWidget::~BoardWidget() = default;
@@ -455,6 +460,11 @@ void BoardWidget::setLastMove(Move move)
 {
     m_lastMove = move;
     update();
+#ifdef Q_OS_ANDROID
+    // Android sometimes shows the board after a finger move only half drawn until the
+    // next repaint (the square just left stayed white): draw it once more right after.
+    QTimer::singleShot(40, this, [this] { update(); });
+#endif
 }
 
 void BoardWidget::setFlipped(bool flipped)
@@ -638,7 +648,9 @@ const QPixmap &BoardWidget::background()
         for (int sq = 0; sq < 64; ++sq) {
             const bool light = (fileOf(sq) + rankOf(sq)) % 2 == 1;
             const QRectF r = squareRect(sq);
-            p.fillRect(r, light ? m_lightColor : m_darkColor);
+            QColor base = light ? m_lightColor : m_darkColor;
+            base.setAlpha(255); // squares are always opaque (textures go on top)
+            p.fillRect(r, base);
             const QImage &tex = light ? m_lightTexture : m_darkTexture;
             if (tex.isNull())
                 continue;
@@ -730,6 +742,7 @@ void BoardWidget::paintEvent(QPaintEvent *)
 
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
+    p.fillRect(rect(), palette().color(QPalette::Window)); // opaque base, see the constructor
     p.drawPixmap(0, 0, background());
 
     // Last move
