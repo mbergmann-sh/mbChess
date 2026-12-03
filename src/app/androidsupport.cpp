@@ -83,9 +83,13 @@ void prepareEngines()
         const QString folder = QDir(engines).filePath(name);
         const QString link = QDir(folder).filePath(name);
         if (!QFileInfo::exists(lib)) {
+            qInfo("mbChess: engine %s not in the package (%s)", e, qPrintable(lib));
             QFile::remove(link); // an engine of an older version that is gone now
             continue;
         }
+        // for "adb logcat -s mbChess": which engines there are and whether they can be run
+        qInfo("mbChess: engine %s -> %s (%s)", e, qPrintable(lib),
+              QFileInfo(lib).isExecutable() ? "executable" : "NOT executable");
         QDir().mkpath(folder);
         // nativeLibraryDir changes with every update of the app: renew the link
         if (QFileInfo(link).symLinkTarget() != lib) {

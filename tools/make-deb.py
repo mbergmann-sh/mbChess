@@ -487,7 +487,8 @@ def build(upstream, build_dir, out_dir, keep, distro=True):
         final = (out_dir / name).resolve()
         line = "=" * 72
         print(f"\n{line}\nmbChess-Debian-Paket fertig / Debian package ready:\n  {final}\n"
-              f"Installieren / install:\n  sudo apt install {final}\n{line}\n", flush=True)
+              f"Installieren / install:\n  sudo apt install {final}\n"
+              f"Beta-Website: nach / into builds/{'raspberry' if raspberry_tag() else 'linux'}/\n{line}\n", flush=True)
     finally:
         if keep:
             say(f"package tree kept in {work}")

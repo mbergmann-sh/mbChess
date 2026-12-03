@@ -49,7 +49,8 @@ DGT-Brett hängt per USB-OTG dran.*
   Matt in 1 bis 3, über 2.300 Taktikaufgaben in 22 Themen, Endspiele, Partien von Meistern,
   Durchhalten, Brett und Gedächtnis, Notation lesen (animierte Beispiele und Übungen),
   Blindschach, Fehler-Repertoire, Aufgaben-Wertung. Den Kurs gibt es auch als Buch
-  „Lerne Schach mit mbChess“ (PDF, deutsch und englisch).
+  „Lerne Schach mit mbChess“ (PDF, deutsch und englisch) mit einem Glossar von über 110 Schachbegriffen
+  und Eröffnungen, von FEN und PGN bis zur Spanischen Partie.
 - **Online** auf FICS und Lichess (Board API), gegen ein anderes mbChess im WLAN oder Internet,
   Einladung per E-Mail.
 - **DGT SmartBoard** über USB oder Bluetooth Classic, mit automatischer Erkennung und

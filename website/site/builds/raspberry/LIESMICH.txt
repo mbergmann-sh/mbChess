@@ -1,0 +1,1 @@
+Raspberry-Pi-Pakete (mbchess_<Version>~<System>+rpi4+400_arm64.deb, +rpi5_arm64.deb, mbChess-<Version>-<System>+<Pi>-aarch64.tar.gz) hierher hochladen.

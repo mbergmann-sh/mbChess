@@ -372,7 +372,24 @@ void UciEngine::start(const QString &program, const QStringList &arguments, Prot
         setState(State::NotRunning);
     });
     connect(m_process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
-            [this](int, QProcess::ExitStatus) { setState(State::NotRunning); });
+            [this](int code, QProcess::ExitStatus status) {
+                // An engine that ends by itself (not by quit()) without crashing, e.g. Arasan without
+                // its network ("failed to load network") or a program the system refuses to load:
+                // say so, otherwise the game just waits for a move that never comes.
+                if (status == QProcess::NormalExit && m_state != State::NotRunning) {
+                    if (m_process) {
+                        const QStringList rest = QString::fromLocal8Bit(m_process->readAllStandardError())
+                                                     .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+                        for (const QString &l : rest)
+                            rememberOutput(l.trimmed());
+                    }
+                    qWarning("mbChess: engine %s ended with code %d", qPrintable(m_program), code);
+                    setState(State::NotRunning);
+                    emit errorOccurred(exitMessage(code));
+                    return;
+                }
+                setState(State::NotRunning);
+            });
 
     setState(State::Starting);
     if (needsAvx2(program)) {
@@ -391,6 +408,19 @@ void UciEngine::start(const QString &program, const QStringList &arguments, Prot
         return;
     }
     send(QStringLiteral("uci"));
+    // An engine that never answers would leave the game waiting without a word: after a
+    // while, say so (with what the engine wrote), but keep it running in case it is only slow.
+    QPointer<QProcess> started = m_process;
+    QTimer::singleShot(20000, this, [this, started] {
+        if (started && started == m_process && !m_uciOk && m_state == State::Starting) {
+            qWarning("mbChess: engine %s does not answer \"uci\"", qPrintable(m_program));
+            QString text = tr("The engine \"%1\" does not answer.").arg(m_name);
+            if (!m_lastOutput.isEmpty())
+                text += QLatin1Char('\n') + tr("Last output of the engine:") + QLatin1Char('\n')
+                      + m_lastOutput.join(QLatin1Char('\n'));
+            emit errorOccurred(text);
+        }
+    });
     // Some engines (GNU Chess) miss a "uci" that arrives while they are still
     // starting up. Ask once more if there is no answer after a moment.
     QPointer<QProcess> process = m_process;
@@ -548,6 +578,16 @@ void UciEngine::rememberOutput(const QString &line)
     m_lastOutput.append(line.left(200));
     while (m_lastOutput.size() > 4)
         m_lastOutput.removeFirst();
+}
+
+// Says that an engine ended by itself, with its exit code and the last lines it wrote.
+QString UciEngine::exitMessage(int code) const
+{
+    QString text = tr("The engine \"%1\" stopped unexpectedly (exit code %2).").arg(m_name).arg(code);
+    if (!m_lastOutput.isEmpty())
+        text += QLatin1Char('\n') + tr("Last output of the engine:") + QLatin1Char('\n')
+              + m_lastOutput.join(QLatin1Char('\n'));
+    return text;
 }
 
 // Says why an engine stopped: the exit code (Windows: NTSTATUS, e.g. 0xC000001D for an

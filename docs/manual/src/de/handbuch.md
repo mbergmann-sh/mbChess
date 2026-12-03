@@ -694,6 +694,17 @@ unter dem Brett, das Inhaltsverzeichnis öffnet der Knopf **Kapitel**.
 Viele Übungen in Teil 2 und 3 stammen aus der freien Aufgabendatenbank von lichess.org (CC0);
 sie tragen „(lichess)“ im Titel.
 
+### Das Lehrbuch als PDF
+
+Den ganzen Kurs gibt es auch als Buch zum Lesen und Ausdrucken: **Hilfe → Lehrbuch „Lerne Schach
+mit mbChess“ (PDF)** öffnet es im PDF-Betrachter (englisch: „Learn chess with mbChess“). Es enthält
+alle Lektionen als Diagramme, alle Aufgaben mit Lösungen und am Ende ein **Glossar** mit
+Kurzerklärungen von über 110 Begriffen aus der Schachwelt: Fachbegriffe wie Zugzwang oder
+Fesselung, Dateiformate und Programmbegriffe wie FEN, PGN, UCI oder Elo und die bekanntesten
+Eröffnungen von der Spanischen Partie bis zum Damengambit. Inhaltsverzeichnis, Lösungen und
+Verweise im Glossar sind anklickbar. Das Skript `tools/school-book/run.sh` baut beide Bücher neu;
+die Begriffe stehen in `tools/school-book/glossary.txt`.
+
 ### Eigene Kapitel
 
 Jedes Kapitel ist eine Textdatei. Eigene Kapitel legen Sie in den Ordner `Training/School` neben

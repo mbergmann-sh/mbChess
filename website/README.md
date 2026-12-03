@@ -37,7 +37,8 @@ zurückkopiert hast.
 | System  | Datei aus dem Build                                   | Ordner auf dem Server |
 |---------|-------------------------------------------------------|-----------------------|
 | Windows | `install/output/mbChess-<Version>-Setup-de.exe` und `-en.exe` | `builds/windows/` |
-| Linux   | `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`, `mbchess_<Version>~<System>_amd64.deb` (Raspberry Pi: `-aarch64.tar.gz`, `_arm64.deb`) | `builds/linux/` |
+| Linux   | `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`, `mbchess_<Version>~<System>_amd64.deb` | `builds/linux/` |
+| Raspberry Pi | `install/output/mbchess_<Version>~<System>+rpi4+400_arm64.deb` bzw. `+rpi5_arm64.deb`, `mbChess-<Version>-<System>+<Pi>-aarch64.tar.gz` | `builds/raspberry/` |
 | macOS   | `install/output/mbChess-<Version>-macos10.15-x86_64.dmg` | `builds/macos/` |
 | Android | die signierte `.apk` (sobald der Android-Build fertig ist) | `builds/android/` |
 
@@ -48,7 +49,10 @@ Die Windows-Installer entstehen auf Windows mit `qmake CONFIG+=installer`
 macOS-Disk-Image auf dem Mac ebenfalls mit `qmake CONFIG+=installer` (oder
 `python3 tools/make-macos-dmg.py --build-dir <Build-Ordner>`).
 Jeder Rechner lädt nur seine eigenen Dateien hoch, die anderen bleiben
-unberührt.
+unberührt. Auf dem Raspberry Pi sagen die Skripte am Ende selbst, dass die
+Pakete nach `builds/raspberry/` gehören. Pi-Pakete, die noch in
+`builds/linux/` liegen (vor 1.0.0-beta20), zeigt die Seite trotzdem unter
+„Raspberry Pi“ an, samt ihrer bisherigen Downloadzahlen.
 
 - Alle Dateien der **neuesten Version** werden als Hauptdownload gezeigt
   (z. B. Installer Deutsch und English). Die Versionsnummer liest die Seite

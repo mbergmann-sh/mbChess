@@ -124,3 +124,17 @@ svg .bu { font: 700 13px "Inter", sans-serif; fill: #3a2c1d; }
 .alt, .done { color: var(--muted); }
 .excard { margin: 1.8mm 0 0; padding: 1.4mm 2.2mm; font-size: 7.9pt; line-height: 1.3; border-left-width: 3px; }
 .excard .ct { font-size: 7.6pt; margin-bottom: .4mm; }
+
+/* ---------------- glossary */
+.glossary { break-before: page; }
+.glossary h1 { font-size: 26pt; font-weight: 800; margin: 0 0 6mm; color: var(--ink); }
+.gl { columns: 2; column-gap: 9mm; column-rule: 1px solid var(--line); }
+.gll { font: 800 15pt "Inter", sans-serif; color: var(--accent); margin: 3mm 0 1.5mm; padding-bottom: .6mm; border-bottom: 1.5px solid var(--accent); break-after: avoid; }
+.gll:first-child { margin-top: 0; }
+.ge { break-inside: avoid; margin: 0 0 2.6mm; font-size: 9pt; line-height: 1.38; }
+.ge dt { font: 700 9.6pt "Inter", sans-serif; color: var(--wood); margin-bottom: .4mm; }
+.ge dd { margin: 0; hyphens: auto; }
+.gref { margin-top: .6mm; font: 500 7.6pt "Inter", sans-serif; color: var(--muted); }
+.gref a { color: var(--accent); }
+.gch { display: inline-block; margin-right: 2mm; }
+.gch::before { content: "♟ "; font-family: "DejaVu Sans"; }

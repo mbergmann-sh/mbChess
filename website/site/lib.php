@@ -19,16 +19,29 @@ const MB_PLATFORMS = [
     ],
     'linux' => [
         'label' => 'Linux',
-        'hint'  => 'Debian 12+, Ubuntu und Derivate, 64 Bit, mit Qt 6 aus der Distribution; auch Raspberry Pi 4/400/5 (Raspberry Pi OS 64 Bit)',
+        'hint'  => 'Debian 12+, Ubuntu und Derivate, PC mit 64 Bit, mit Qt 6 aus der Distribution',
         'steps' => [
-            'Debian/Ubuntu: das .deb für dein System nehmen (z. B. `~debian13` oder `~ubuntu24.04` im Namen). '
-            . 'Raspberry Pi: das Paket mit `arm64` im Namen (`_amd64` ist für PCs).',
-            'Im Terminal im Download-Ordner: `sudo apt install ./mbchess_<Version>~<System>_<amd64|arm64>.deb` '
+            'Debian/Ubuntu: das .deb für dein System nehmen (z. B. `~debian13` oder `~ubuntu24.04` im Namen).',
+            'Im Terminal im Download-Ordner: `sudo apt install ./mbchess_<Version>~<System>_amd64.deb` '
             . '(apt holt die Qt-6-Bibliotheken mit).',
             'Starten über das Anwendungsmenü (Spiele) oder mit `mbchess`. '
             . 'Entfernen: `sudo apt remove mbchess`.',
             'Andere Distributionen: das .tar.gz entpacken (`tar xzf mbChess-*.tar.gz`), '
             . 'die Qt-6-Pakete installieren und im Ordner `./mbchess` starten.',
+        ],
+    ],
+    'raspberry' => [
+        'label' => 'Raspberry Pi',
+        'hint'  => 'Raspberry Pi 4, 400 und 5 mit Raspberry Pi OS 64 Bit (Debian 12 „Bookworm“ oder neuer)',
+        'steps' => [
+            'Das .deb für deinen Pi nehmen: `rpi4+400` im Namen für Pi 4 und Pi 400, `rpi5` für den Pi 5. '
+            . 'Es muss `arm64` im Namen stehen (`amd64` ist für PCs).',
+            'Im Terminal im Download-Ordner: `sudo apt install ./mbchess_<Version>~<System>+<Pi>_arm64.deb` '
+            . '(apt holt die Qt-6-Bibliotheken mit).',
+            'Starten über das Menü (Spiele) oder mit `mbchess`. Entfernen: `sudo apt remove mbchess`.',
+            'Stockfish & Co. rechnen auf dem Pi langsamer als auf einem PC. Für flüssiges Spiel '
+            . 'unter Engines höchstens 4 Kerne einstellen und den Pi gut kühlen.',
+            'Ohne .deb: das `-aarch64.tar.gz` entpacken, die Qt-6-Pakete installieren und im Ordner `./mbchess` starten.',
         ],
     ],
     'macos' => [
@@ -84,19 +97,78 @@ function mb_has_allowed_ext(string $file): bool
     return false;
 }
 
+/** Dateinamen mit erlaubter Endung in builds/<ordner>/. */
+function mb_scan(string $folder): array
+{
+    $dir = __DIR__ . '/builds/' . $folder;
+    if (!is_dir($dir)) {
+        return [];
+    }
+    $out = [];
+    foreach (scandir($dir) ?: [] as $f) {
+        if ($f[0] !== '.' && mb_has_allowed_ext($f) && is_file($dir . '/' . $f)) {
+            $out[] = $f;
+        }
+    }
+    return $out;
+}
+
+/** Paket für den Raspberry Pi? (mbchess_…+rpi5_arm64.deb, mbChess-…-aarch64.tar.gz) */
+function mb_is_pi_file(string $name): bool
+{
+    return (bool)preg_match('/\+rpi|[-_](arm64|aarch64)[._]/i', $name);
+}
+
+/** Downloads einer Datei; Pi-Pakete, die früher unter linux gezählt wurden, zählen mit. */
+function mb_file_count(array $counts, string $platform, string $name): int
+{
+    $n = (int)($counts[$platform][$name] ?? 0);
+    if ($platform === 'raspberry') {
+        $n += (int)($counts['linux'][$name] ?? 0);
+    }
+    return $n;
+}
+
+/** Downloads aller Dateien einer Plattform (auch gelöschter Builds). */
+function mb_platform_sum(array $counts, string $platform): int
+{
+    $sum = 0;
+    foreach ($counts as $plat => $files) {
+        foreach ((array)$files as $name => $n) {
+            $p = ($plat === 'linux' && mb_is_pi_file((string)$name)) ? 'raspberry' : $plat;
+            if ($p === $platform) {
+                $sum += (int)$n;
+            }
+        }
+    }
+    return $sum;
+}
+
 /** Alle Builds einer Plattform, neueste zuerst. */
 function mb_builds(string $platform): array
 {
-    $dir = __DIR__ . '/builds/' . $platform;
-    if (!isset(MB_PLATFORMS[$platform]) || !is_dir($dir)) {
+    if (!isset(MB_PLATFORMS[$platform])) {
         return [];
     }
-    $list = [];
-    foreach (scandir($dir) ?: [] as $f) {
-        if ($f[0] === '.' || !mb_has_allowed_ext($f)) {
-            continue;
+    // Raspberry-Pi-Pakete gehören in builds/raspberry/. Liegen sie (wie früher) in
+    // builds/linux/, erscheinen sie trotzdem unter Raspberry Pi und nicht unter Linux.
+    $files = [];
+    foreach (mb_scan($platform) as $f) {
+        if ($platform !== 'linux' || !mb_is_pi_file($f)) {
+            $files[$f] = $platform;
         }
-        $path = $dir . '/' . $f;
+    }
+    if ($platform === 'raspberry') {
+        foreach (mb_scan('linux') as $f) {
+            if (mb_is_pi_file($f) && !isset($files[$f])) {
+                $files[$f] = 'linux';
+            }
+        }
+    }
+    $list = [];
+    foreach ($files as $f => $folder) {
+        $f    = (string)$f;
+        $path = __DIR__ . '/builds/' . $folder . '/' . $f;
         if (!is_file($path)) {
             continue;
         }
@@ -206,10 +278,22 @@ function mb_label(string $name): string
     foreach (['.dmg' => 'Disk-Image (.dmg)', '.appimage' => 'AppImage', '.deb' => 'Debian-Paket', '.tar.gz' => 'Archiv (.tar.gz)',
               '.tar.xz' => 'Archiv (.tar.xz)', '.tgz' => 'Archiv (.tgz)', '.zip' => 'Zip-Archiv', '.7z' => '7-Zip-Archiv'] as $ext => $l) {
         if (str_ends_with($n, $ext)) {
-            return $lang !== '' ? $l . ' ' . $lang : $l;
+            return ($lang !== '' ? $l . ' ' . $lang : $l) . mb_pi_model($n);
         }
     }
     return $lang;
+}
+
+/** " für Pi 5" usw. aus dem Dateinamen eines Raspberry-Pi-Pakets. */
+function mb_pi_model(string $n): string
+{
+    if (str_contains($n, '+rpi4+400')) {
+        return ' für Pi 4 / 400';
+    }
+    if (preg_match('/\+rpi(\d+)/', $n, $m)) {
+        return ' für Pi ' . $m[1];
+    }
+    return '';
 }
 
 function mb_size(int $bytes): string

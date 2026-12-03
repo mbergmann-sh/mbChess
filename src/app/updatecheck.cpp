@@ -36,6 +36,8 @@ const char *platformName()
     return "windows";
 #elif defined(Q_OS_MACOS)
     return "macos";
+#elif defined(Q_PROCESSOR_ARM_64)
+    return "raspberry";   // Linux on 64-bit ARM: the page's own Raspberry Pi section
 #else
     return "linux";
 #endif
@@ -98,9 +100,12 @@ void run(QWidget *parent, bool quiet)
                                          .arg(reply->errorString()));
             return;
         }
-        const QJsonObject p = QJsonDocument::fromJson(reply->readAll())
-                                  .object().value(QLatin1String("platforms")).toObject()
-                                  .value(QLatin1String(platformName())).toObject();
+        const QJsonObject platforms = QJsonDocument::fromJson(reply->readAll())
+                                          .object().value(QLatin1String("platforms")).toObject();
+        QJsonObject p = platforms.value(QLatin1String(platformName())).toObject();
+        // pages from before the Raspberry Pi section had the Pi packages under "linux"
+        if (p.value(QLatin1String("version")).toString().isEmpty() && qstrcmp(platformName(), "raspberry") == 0)
+            p = platforms.value(QLatin1String("linux")).toObject();
         const QString version = p.value(QLatin1String("version")).toString();
         const QString date = p.value(QLatin1String("date")).toString();
         QSettings s;

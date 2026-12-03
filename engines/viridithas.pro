@@ -58,6 +58,7 @@ android {
                             --target $$VIRI_RUST_TARGET \
                             --config $$shell_quote(target.$${VIRI_RUST_TARGET}.linker=\"$$VIRI_LINKER\") \
                             --target-dir $$shell_quote($$shell_path($$VIRI_TARGET_DIR)) \
+                            -- -C link-arg=-Wl,-z,max-page-size=16384 \
                         && $(COPY_FILE) $$shell_quote($$shell_path($$VIRI_TARGET_DIR/$$VIRI_RUST_TARGET/release/viridithas)) \
                                         $$shell_quote($$shell_path($$DESTDIR/libviridithas.so))
 }

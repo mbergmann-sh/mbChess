@@ -478,6 +478,69 @@ for c in chapters:
     sol_html.append("</dl></div>")
 sol_html.append("</section>")
 
+# glossary (tools/school-book/glossary.txt)
+def parse_glossary(path):
+    entries, cur = {}, None
+    for raw in open(path, encoding="utf-8").read().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        m = re.fullmatch(r"\[([\w-]+)\]", line)
+        if m:
+            cur = entries.setdefault(m.group(1), {"id": m.group(1)})
+            continue
+        if cur is None or ":" not in line:
+            continue
+        key, val = (x.strip() for x in line.split(":", 1))
+        if key.endswith(".de") or key.endswith(".en"):
+            if key[-2:] != LANG:
+                continue
+            key = key[:-3]
+        cur[key] = val
+    return entries
+
+def sort_key(t):
+    t = t.lower()
+    for a, b in (("ä", "a"), ("ö", "o"), ("ü", "u"), ("ß", "ss"), ("é", "e"), ("'", "")):
+        t = t.replace(a, b)
+    return re.sub(r"^[^a-z0-9]+", "", t)
+
+GLOSSARY = parse_glossary(os.path.join(os.path.dirname(os.path.abspath(__file__)), "glossary.txt"))
+by_id = {c.get("id"): c for c in chapters}
+glo_html = [f'<section class="glossary" id="glossar">{marker("glossar")}<h1>{T("Glossar", "Glossary")}</h1>'
+            + T('<p class="intro">Kurze Erklärungen zu Begriffen, die dir beim Schach, in Büchern und in Schachprogrammen begegnen. '
+                'Ein Klick auf einen Verweis führt zum Begriff oder zum Kapitel, in dem er erklärt wird.</p>',
+                '<p class="intro">Short explanations of terms you will meet in chess, in books and in chess programs. '
+                'A click on a reference takes you to the term or to the chapter that explains it.</p>')
+            + '<div class="gl">']
+letter = None
+missing = []
+for e in sorted(GLOSSARY.values(), key=lambda e: sort_key(e.get("sort", e.get("term", e["id"])))):
+    term = e.get("term", e["id"])
+    first = sort_key(e.get("sort", term))[:1].upper()
+    if first != letter:
+        letter = first
+        glo_html.append(f'<div class="gll">{letter}</div>')
+    refs = []
+    ch = by_id.get(e.get("chapter"))
+    if e.get("chapter") and not ch:
+        missing.append(e["chapter"])
+    if ch:
+        refs.append(f'<a class="gch" href="#{ch["anchor"]}">{T("Kapitel", "Chapter")} {ch["num"]} {html.escape(ch["title"])}, {T("S.", "p.")}&nbsp;{page(ch["anchor"])}</a>')
+    see = []
+    for sid in e.get("see", "").split():
+        if sid in GLOSSARY:
+            see.append(f'<a href="#g-{sid}">{html.escape(GLOSSARY[sid].get("term", sid))}</a>')
+        else:
+            missing.append(sid)
+    if see:
+        refs.append(f'<span class="gsee">→ {", ".join(see)}</span>')
+    glo_html.append(f'<div class="ge" id="g-{e["id"]}"><dt>{html.escape(term)}</dt><dd>{md(e.get("text", ""))}'
+                    + (f'<div class="gref">{" ".join(refs)}</div>' if refs else "") + '</dd></div>')
+glo_html.append("</div></section>")
+if missing:
+    print("glossary: unknown references", missing, file=sys.stderr)
+
 # toc
 toc = [f'<section class="toc" id="inhalt"><h1>{T("Inhalt", "Contents")}</h1>']
 toc.append(f'<a class="tl t0" href="#vorwort"><span class="tt">{T("Vorwort", "Foreword")}</span><span class="dots"></span><span class="pg">{page("vorwort")}</span></a>')
@@ -487,6 +550,7 @@ for p in sorted(PARTS):
         if c["part"] == p:
             toc.append(f'<a class="tl t2" href="#{c["anchor"]}"><span class="tt"><span class="tn">{c["num"]}</span>{html.escape(c["title"])}</span><span class="dots"></span><span class="pg">{page(c["anchor"])}</span></a>')
 toc.append(f'<a class="tl t1" href="#loesungen"><span class="tt">{T("Lösungen", "Solutions")}</span><span class="dots"></span><span class="pg">{page("loesungen")}</span></a>')
+toc.append(f'<a class="tl t1" href="#glossar"><span class="tt">{T("Glossar", "Glossary")}</span><span class="dots"></span><span class="pg">{page("glossar")}</span></a>')
 toc.append("</section>")
 
 img = lambda p: "file://" + os.path.abspath(os.path.join(SRC, p))
@@ -505,12 +569,12 @@ cover = f'''<section class="cover">
 
 FOREWORD_DE = '''<p class="lead">Hallo! Ich bin dein Tutor aus mbChess. Dieses Buch ist der Grundkurs der Schachschule zum Lesen, Blättern und Ausdrucken.</p>
 <p>Du fängst ganz vorn an: Wie zieht der König, wie der Springer, was ist Schach und was ist Matt? Am Ende des ersten Teils lernst du, Schachnotation zu lesen, so wie sie in Büchern und in der Analyse von mbChess steht. Danach lernst du, Figuren anzugreifen und zu verteidigen, und übst die wichtigsten Mattbilder. Im dritten Teil kommen die Taktiken, die jede Schachspielerin und jeder Schachspieler kennen sollte, und die ersten Endspiele. Zum Schluss spielst du Übungspartien.</p>
-<p>Jedes Kapitel beginnt mit einer kurzen Einleitung. In den <b>Lektionen</b> zeigen nummerierte Diagramme Schritt für Schritt, was auf dem Brett passiert. Farbige Pfeile zeigen Züge und Angriffe, umrandete Felder die wichtigen Felder. Danach kommen die <b>Aufgaben</b>. Ein kleiner Kreis neben der Aufgabe zeigt, wer am Zug ist: weiß oder schwarz. Die Lösungen stehen am Ende des Buches, ein Klick auf „Lösung“ bringt dich direkt dorthin.</p>
+<p>Jedes Kapitel beginnt mit einer kurzen Einleitung. In den <b>Lektionen</b> zeigen nummerierte Diagramme Schritt für Schritt, was auf dem Brett passiert. Farbige Pfeile zeigen Züge und Angriffe, umrandete Felder die wichtigen Felder. Danach kommen die <b>Aufgaben</b>. Ein kleiner Kreis neben der Aufgabe zeigt, wer am Zug ist: weiß oder schwarz. Die Lösungen stehen am Ende des Buches, ein Klick auf „Lösung“ bringt dich direkt dorthin. Ganz hinten erklärt ein <b>Glossar</b> die wichtigsten Begriffe aus der Schachwelt, von <i>Abzug</i> über <i>FEN</i> und <i>PGN</i> bis <i>Zugzwang</i>.</p>
 <p>Aufgaben mit dem Zeichen <span class="kind">Am Brett</span> und die Partien in Teil 4 spielst du am besten in mbChess selbst (Menü <i>Training › Schachschule</i>). Dort antwortet der Computer auf deine Züge, und der Tutor erklärt dir deine Fehler. Für die Notation gibt es außerdem <i>Training › Notation lesen</i> mit animierten Beispielen.</p>
 <p>Viel Spaß beim Lernen!</p>'''
 FOREWORD_EN = '''<p class="lead">Hello! I am your tutor from mbChess. This book is the beginners' course of the chess school for reading, browsing and printing.</p>
 <p>You start right at the beginning: how does the king move, how the knight, what is check and what is mate? At the end of the first part you learn to read chess notation, the way it is printed in books and in the analysis of mbChess. Then you learn to attack and defend pieces and practise the most important mating patterns. The third part brings the tactics every chess player should know, and the first endgames. At the end you play practice games.</p>
-<p>Every chapter starts with a short introduction. In the <b>lessons</b> numbered diagrams show step by step what happens on the board. Coloured arrows show moves and attacks, framed squares the important squares. Then come the <b>exercises</b>. A small circle next to an exercise shows who is to move: white or black. The solutions are at the end of the book; a click on "Solution" takes you straight there.</p>
+<p>Every chapter starts with a short introduction. In the <b>lessons</b> numbered diagrams show step by step what happens on the board. Coloured arrows show moves and attacks, framed squares the important squares. Then come the <b>exercises</b>. A small circle next to an exercise shows who is to move: white or black. The solutions are at the end of the book; a click on "Solution" takes you straight there. At the very end a <b>glossary</b> explains the most important terms of the chess world, from <i>castling</i> and <i>FEN</i> to <i>PGN</i> and <i>zugzwang</i>.</p>
 <p>Exercises marked <span class="kind">At the board</span> and the games in part 4 are best played in mbChess itself (menu <i>Training › Chess school</i>). There the computer answers your moves, and the tutor explains your mistakes. For notation there is also <i>Training › Reading notation</i> with animated examples.</p>
 <p>Have fun learning!</p>'''
 IMPRINT_DE = '''<b>Lerne Schach mit mbChess</b> · © Michael Bergmann 2026 · Texte, Lektionen und eigene Stellungen: mbChess, GPL-3.0-or-later.
@@ -532,7 +596,8 @@ doc = f'''<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><title>
 {foreword}
 {main}
 {"".join(sol_html)}
+{"".join(glo_html)}
 </body></html>'''
 open(OUT, "w", encoding="utf-8").write(doc)
-json.dump({'chapters': [[c['anchor'], c['num'] + ' ' + c['title'], c['part']] for c in chapters], 'parts': {p: T('Teil', 'Part') + ' %d: %s' % (p, PARTS[p][0]) for p in PARTS}, 'lang': LANG, 'title': BOOK_TITLE}, open(OUT + '.json', 'w'), ensure_ascii=False)
+json.dump({'chapters': [[c['anchor'], c['num'] + ' ' + c['title'], c['part']] for c in chapters], 'parts': {p: T('Teil', 'Part') + ' %d: %s' % (p, PARTS[p][0]) for p in PARTS}, 'lang': LANG, 'title': BOOK_TITLE, 'glossary': [[ 'g-' + e['id'], e.get('term', e['id'])] for e in sorted(GLOSSARY.values(), key=lambda e: sort_key(e.get('sort', e.get('term', e['id']))))]}, open(OUT + '.json', 'w'), ensure_ascii=False)
 print("chapters", len(chapters), "lessons", n_lessons, "exercises", total_ex, file=sys.stderr)

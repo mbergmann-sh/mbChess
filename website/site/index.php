@@ -41,7 +41,7 @@ header('Content-Type: text/html; charset=utf-8');
   <?php foreach (MB_PLATFORMS as $key => $p):
       [$current, $older] = mb_split_current(mb_builds($key));
       $older = array_slice($older, 0, max(0, (int)$cfg['older_builds']));
-      $sum   = array_sum($counts[$key] ?? []);
+      $sum   = mb_platform_sum($counts, $key);
   ?>
     <section class="card">
       <h2><?= h($p['label']) ?></h2>
@@ -69,7 +69,7 @@ header('Content-Type: text/html; charset=utf-8');
             <dl>
               <dt>Datei</dt><dd><?= h($b['name']) ?></dd>
               <dt>Größe</dt><dd><?= mb_size($b['size']) ?></dd>
-              <dt>Downloads</dt><dd><?= (int)($counts[$key][$b['name']] ?? 0) ?></dd>
+              <dt>Downloads</dt><dd><?= mb_file_count($counts, $key, $b['name']) ?></dd>
               <?php if ($sha): ?><dt>SHA-256</dt><dd class="hash"><?= h($sha) ?></dd><?php endif; ?>
             </dl>
           </div>
@@ -82,7 +82,7 @@ header('Content-Type: text/html; charset=utf-8');
             <?php foreach ($older as $b): ?>
               <li>
                 <a href="download.php?p=<?= h($key) ?>&amp;f=<?= h(rawurlencode($b['name'])) ?>"><?= h($b['name']) ?></a>
-                <span><?= mb_size($b['size']) ?> · <?= date('d.m.Y', $b['mtime']) ?> · <?= (int)($counts[$key][$b['name']] ?? 0) ?> Downloads</span>
+                <span><?= mb_size($b['size']) ?> · <?= date('d.m.Y', $b['mtime']) ?> · <?= mb_file_count($counts, $key, $b['name']) ?> Downloads</span>
               </li>
             <?php endforeach; ?>
             </ul>

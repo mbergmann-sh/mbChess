@@ -1,0 +1,870 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# mbChess - glossary of the school book ("Lerne Schach mit mbChess" / "Learn chess with mbChess").
+# One block per term: [id], then
+#   term.de / term.en   the headword (sorted alphabetically in each language)
+#   text.de / text.en   the short explanation (**bold** and *italic* work)
+#   chapter:            optional, id of the school chapter that teaches it (src/app/resources/school)
+#   sort.de / sort.en   optional, the spelling used for sorting (e.g. for terms starting with a digit)
+#   see:                optional, ids of related terms, separated by spaces
+# Read by tools/school-book/build.py.
+
+[ablenkung]
+term.de: Ablenkung
+term.en: Deflection
+text.de: Eine Taktik: Man zwingt eine gegnerische Figur, ihren Posten zu verlassen, meist durch ein Opfer oder ein Schach. Danach fehlt sie bei der Verteidigung.
+text.en: A tactic: you force an enemy piece to leave its post, usually with a sacrifice or a check. Afterwards it is missing from the defence.
+chapter: deflection
+see: ueberlastung
+
+[abzug]
+term.de: Abzug, Abzugsangriff
+term.en: Discovery, discovered attack
+text.de: Eine Figur zieht weg und gibt dabei die Linie eines eigenen Langschrittlers (Dame, Turm oder Läufer) frei, der nun angreift. Die abziehende Figur kann gleichzeitig selbst etwas angreifen.
+text.en: A piece moves away and so opens the line of one of your own long-range pieces (queen, rook or bishop), which now attacks. The moving piece can attack something itself at the same time.
+chapter: discoveredattack
+see: abzugsschach
+
+[abzugsschach]
+term.de: Abzugsschach
+term.en: Discovered check
+text.de: Ein Abzug, bei dem die freigegebene Figur dem König Schach bietet. Gibt auch die abziehende Figur Schach, ist es ein **Doppelschach**.
+text.en: A discovery where the uncovered piece gives check to the king. If the moving piece gives check as well, it is a **double check**.
+chapter: discoveredcheck
+see: abzug doppelschach
+
+[bauerneinheit]
+term.de: Bauerneinheit
+term.en: Pawn unit, centipawn
+text.de: Das Maß für Material und für die Bewertung einer Stellung: Ein Bauer ist eine Bauerneinheit wert. Engines rechnen intern in Hundertstel Bauerneinheiten (englisch *centipawns*).
+text.en: The measure for material and for the evaluation of a position: a pawn is worth one pawn unit. Engines count internally in hundredths of a pawn, called *centipawns*.
+chapter: material
+see: bewertung figurenwert
+
+[bedenkzeit]
+term.de: Bedenkzeit
+term.en: Time control
+text.de: Die Zeit, die jede Seite für ihre Züge hat. Grob unterscheidet man **Bullet** (unter 3 Minuten je Spieler), **Blitz** (3 bis 10 Minuten), **Schnellschach** (über 10 bis unter 60 Minuten) und **klassische** Partien mit einer Stunde und mehr. „5+3“ heißt: 5 Minuten plus 3 Sekunden je Zug.
+text.en: The time each side has for its moves. Roughly there are **bullet** (under 3 minutes per player), **blitz** (3 to 10 minutes), **rapid** (more than 10 and less than 60 minutes) and **classical** games of an hour or more. "5+3" means 5 minutes plus 3 seconds per move.
+see: inkrement schachuhr zeitnot
+
+[beruehrt]
+term.de: Berührt – geführt
+term.en: Touch-move
+text.de: Die Regel bei Turnierpartien: Wer eine eigene Figur absichtlich berührt, muss mit ihr ziehen, wenn das möglich ist. Wer eine gegnerische Figur berührt, muss sie schlagen, wenn das geht.
+text.en: The rule in tournament games: if you deliberately touch one of your pieces, you must move it if you can. If you touch an enemy piece, you must capture it if possible.
+chapter: manners
+see: jadoube
+
+[bewertung]
+term.de: Bewertung
+term.en: Evaluation
+text.de: Die Zahl, mit der eine Engine die Stellung beurteilt, in Bauerneinheiten aus Sicht von Weiß: **+1.50** heißt, Weiß steht etwa anderthalb Bauern besser, **−0.80**, Schwarz steht besser, **0.00** ist ausgeglichen. **#3** oder **M3** bedeutet Matt in drei Zügen.
+text.en: The number with which an engine judges the position, in pawn units from White's point of view: **+1.50** means White is about one and a half pawns better, **−0.80** that Black is better, **0.00** is equal. **#3** or **M3** means mate in three moves.
+see: bauerneinheit engine hauptvariante
+
+[blindschach]
+term.de: Blindschach
+term.en: Blindfold chess
+text.de: Schach ohne Blick auf das Brett. Die Züge werden nur angesagt, die Stellung behält man im Kopf.
+text.en: Chess without looking at the board. The moves are only announced, and you keep the position in your head.
+
+[chess960]
+term.de: Chess960, Fischer-Random-Schach
+term.en: Chess960, Fischer Random
+text.de: Eine Schachvariante von Bobby Fischer: Die Figuren der Grundreihe werden ausgelost (960 mögliche Startstellungen), die Läufer stehen auf verschiedenfarbigen Feldern und der König zwischen den Türmen. So hilft auswendig gelerntes Eröffnungswissen nicht mehr.
+text.en: A chess variant by Bobby Fischer: the pieces of the back rank are drawn by lot (960 possible starting positions), the bishops stand on squares of different colours and the king between the rooks. So memorised opening knowledge no longer helps.
+see: rochade
+
+[dauerschach]
+term.de: Dauerschach
+term.en: Perpetual check
+text.de: Eine Seite kann ohne Ende Schach geben, und der König kann nicht entkommen. Die Partie endet remis, weil sich die Stellung wiederholt.
+text.en: One side can give check without end, and the king cannot escape. The game is drawn because the position repeats.
+chapter: draws
+see: remis stellungswiederholung
+
+[dgt]
+term.de: DGT-Brett
+term.en: DGT board
+text.de: Ein elektronisches Schachbrett der Firma DGT, das die Züge der echten Figuren erkennt und an den Computer meldet, über USB oder Bluetooth. mbChess kann damit spielen.
+text.en: An electronic chessboard by the company DGT that recognises the moves of the real pieces and reports them to the computer via USB or Bluetooth. mbChess can play with it.
+
+[diagonale]
+term.de: Diagonale, Linie, Reihe
+term.en: Diagonal, file, rank
+text.de: Die **Linien** a bis h laufen von unten nach oben, die **Reihen** 1 bis 8 von links nach rechts. **Diagonalen** sind die schrägen Reihen gleichfarbiger Felder.
+text.en: The **files** a to h run from bottom to top, the **ranks** 1 to 8 from left to right. **Diagonals** are the slanting lines of squares of the same colour.
+chapter: setup
+see: offenelinie
+
+[doppelangriff]
+term.de: Doppelangriff
+term.en: Double attack
+text.de: Ein Zug, der zwei Ziele zugleich angreift. Der Gegner kann meist nur eins retten. Greift ein Springer oder Bauer an, nennt man es **Gabel**.
+text.en: A move that attacks two targets at once. The opponent can usually save only one. When a knight or pawn attacks, it is called a **fork**.
+chapter: fork
+see: gabel
+
+[doppelbauer]
+term.de: Doppelbauer
+term.en: Doubled pawns
+text.de: Zwei Bauern derselben Farbe auf einer Linie. Sie können sich nicht gegenseitig decken und gelten meist als Schwäche.
+text.en: Two pawns of the same colour on one file. They cannot protect each other and usually count as a weakness.
+see: isolani bauernstruktur
+
+[doppelschach]
+term.de: Doppelschach
+term.en: Double check
+text.de: Zwei Figuren geben gleichzeitig Schach. Dagegen hilft nur ein Königszug, denn man kann nicht beide Figuren schlagen oder beide Linien verstellen.
+text.en: Two pieces give check at the same time. Only a king move helps, because you cannot capture both pieces or block both lines.
+chapter: discoveredcheck
+see: abzugsschach
+
+[dwz]
+term.de: DWZ
+term.en: DWZ
+text.de: Die *Deutsche Wertungszahl* des Deutschen Schachbundes. Sie misst die Spielstärke wie die Elo-Zahl und wird nach Turnieren und Ligapartien in Deutschland berechnet.
+text.en: The *Deutsche Wertungszahl* of the German Chess Federation. Like the Elo rating it measures playing strength and is calculated from tournaments and league games in Germany.
+see: elo
+
+[elo]
+term.de: Elo-Zahl
+term.en: Elo rating
+text.de: Die Wertungszahl für die Spielstärke, benannt nach Arpad Elo. Wer gewinnt, gewinnt Punkte, wer verliert, verliert welche. Bei 200 Punkten Unterschied erzielt der Stärkere im Schnitt etwa drei von vier Punkten. Großmeister liegen meist über 2500.
+text.en: The rating number for playing strength, named after Arpad Elo. Winning gains points, losing costs points. With a difference of 200 points the stronger player scores about three out of four points on average. Grandmasters are usually above 2500.
+see: dwz fide grossmeister
+
+[enpassant]
+term.de: En passant
+term.en: En passant
+text.de: Französisch für „im Vorübergehen“. Zieht ein Bauer zwei Felder vor und landet neben einem gegnerischen Bauern, darf dieser ihn im **sofort folgenden Zug** so schlagen, als wäre er nur ein Feld gezogen.
+text.en: French for "in passing". If a pawn moves two squares and lands next to an enemy pawn, that pawn may capture it on the **very next move** as if it had moved only one square.
+chapter: pawn
+
+[endspiel]
+term.de: Endspiel
+term.en: Endgame
+text.de: Die letzte Phase der Partie, wenn nur noch wenige Figuren auf dem Brett sind. Jetzt wird der König zur kämpfenden Figur, und Freibauern werden besonders wichtig.
+text.en: The last phase of the game, when only a few pieces are left on the board. Now the king becomes a fighting piece, and passed pawns become especially important.
+see: eroeffnung mittelspiel tablebase opposition
+
+[engine]
+term.de: Engine
+term.en: Engine
+text.de: Ein Schachprogramm, das nur rechnet und keine eigene Oberfläche hat, zum Beispiel Stockfish. Eine Oberfläche wie mbChess startet die Engine und spricht über ein Protokoll wie UCI mit ihr.
+text.en: A chess program that only calculates and has no user interface of its own, for example Stockfish. An interface such as mbChess starts the engine and talks to it through a protocol such as UCI.
+see: uci winboard bewertung nnue
+
+[epd]
+term.de: EPD
+term.en: EPD
+text.de: *Extended Position Description*: eine Stellungsbeschreibung wie FEN, aber ohne die beiden Zugzähler und mit Zusätzen wie **bm** (*best move*, bester Zug). Wird vor allem für Aufgaben- und Testsammlungen für Engines benutzt.
+text.en: *Extended Position Description*: a position description like FEN, but without the two move counters and with additions such as **bm** (best move). Used mainly for puzzle and test collections for engines.
+see: fen
+
+[entwicklung]
+term.de: Entwicklung
+term.en: Development
+text.de: Das Herausbringen der Springer und Läufer (und später der Dame und Türme) von der Grundreihe in der Eröffnung. Wer schneller entwickelt, hat mehr Figuren im Spiel.
+text.en: Bringing the knights and bishops (and later the queen and rooks) out from the back rank in the opening. Whoever develops faster has more pieces in play.
+chapter: opening
+see: eroeffnung tempo
+
+[eroeffnung]
+term.de: Eröffnung
+term.en: Opening
+text.de: Die erste Phase der Partie, etwa die ersten zehn bis fünfzehn Züge. Ziele: das Zentrum besetzen, die Figuren entwickeln, den König durch die Rochade in Sicherheit bringen. Bekannte Eröffnungen haben Namen wie „Italienische Partie“ oder „Sizilianische Verteidigung“.
+text.en: The first phase of the game, roughly the first ten to fifteen moves. The goals: occupy the centre, develop the pieces, bring the king to safety by castling. Well-known openings have names such as the "Italian Game" or the "Sicilian Defence".
+chapter: opening
+see: entwicklung zentrum offenespiele theorie gambit
+
+[eroeffnungsbuch]
+term.de: Eröffnungsbuch
+term.en: Opening book
+text.de: Eine Datei mit bewährten Eröffnungszügen, aus der ein Schachprogramm zieht, ohne zu rechnen. Verbreitete Formate sind **Polyglot** (*.bin*) und das ChessBase-Format *.ctg*.
+text.en: A file with proven opening moves from which a chess program plays without calculating. Common formats are **Polyglot** (*.bin*) and the ChessBase format *.ctg*.
+see: polyglot eroeffnung
+
+[erstickt]
+term.de: Ersticktes Matt
+term.en: Smothered mate
+text.de: Ein Springermatt, bei dem der König von seinen eigenen Figuren eingeschlossen ist und nicht ausweichen kann.
+text.en: A mate by a knight where the king is hemmed in by its own pieces and cannot escape.
+chapter: smothered
+
+[fen]
+term.de: FEN
+term.en: FEN
+text.de: *Forsyth-Edwards-Notation*: eine Zeile Text, die eine ganze Stellung beschreibt. Die Grundstellung lautet **rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1**. Die sechs Teile sind: die Figuren Reihe für Reihe von der 8. zur 1. Reihe (Großbuchstaben Weiß, Kleinbuchstaben Schwarz, Ziffern für leere Felder, englische Buchstaben K Q R B N P), wer am Zug ist (w oder b), die Rochaderechte, das En-passant-Feld, die Halbzüge seit dem letzten Bauernzug oder Schlagen und die Zugnummer.
+text.en: *Forsyth-Edwards Notation*: one line of text that describes a whole position. The starting position reads **rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1**. The six parts are: the pieces rank by rank from the 8th to the 1st (capitals for White, small letters for Black, digits for empty squares, letters K Q R B N P), who is to move (w or b), the castling rights, the en passant square, the half-moves since the last pawn move or capture, and the move number.
+see: pgn epd enpassant fuenfzig
+
+[fesselung]
+term.de: Fesselung
+term.en: Pin
+text.de: Ein Langschrittler greift eine Figur an, hinter der eine wertvollere steht. Steht dahinter der König, darf die gefesselte Figur gar nicht ziehen (**absolute Fesselung**), sonst nur mit Verlust (**relative Fesselung**).
+text.en: A long-range piece attacks a piece with a more valuable one behind it. If the king stands behind it, the pinned piece may not move at all (**absolute pin**), otherwise only at a loss (**relative pin**).
+chapter: pin
+see: spiess
+
+[fianchetto]
+term.de: Fianchetto
+term.en: Fianchetto
+text.de: Italienisch für „an der Flanke“. Der Läufer wird nach b2 oder g2 (Schwarz: b7 oder g7) gestellt, nachdem der Springerbauer ein Feld vorgezogen wurde. Von dort wirkt er auf der langen Diagonale.
+text.en: Italian for "on the flank". The bishop goes to b2 or g2 (Black: b7 or g7) after the knight's pawn has moved one square. From there it works along the long diagonal.
+
+[fide]
+term.de: FIDE
+term.en: FIDE
+text.de: Der Weltschachbund (*Fédération Internationale des Échecs*). Er legt die Schachregeln fest, führt die internationale Elo-Liste und vergibt Titel wie Großmeister.
+text.en: The International Chess Federation (*Fédération Internationale des Échecs*). It sets the rules of chess, keeps the international Elo list and awards titles such as grandmaster.
+see: elo grossmeister
+
+[fics]
+term.de: FICS
+term.en: FICS
+text.de: Der *Free Internet Chess Server*, einer der ältesten kostenlosen Schachserver im Internet. mbChess kann dort online spielen.
+text.en: The *Free Internet Chess Server*, one of the oldest free chess servers on the internet. mbChess can play online there.
+see: lichess
+
+[figurenwert]
+term.de: Figurenwert
+term.en: Piece values
+text.de: Die übliche Faustregel: Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9 Bauerneinheiten. Der König ist unbezahlbar.
+text.en: The usual rule of thumb: pawn 1, knight 3, bishop 3, rook 5, queen 9 pawn units. The king is priceless.
+chapter: material
+see: bauerneinheit qualitaet leichtfigur
+
+[freibauer]
+term.de: Freibauer
+term.en: Passed pawn
+text.de: Ein Bauer, vor dem auf seiner Linie und den beiden Nachbarlinien kein gegnerischer Bauer mehr steht. Kein Bauer kann ihn mehr aufhalten, deshalb ist er im Endspiel oft entscheidend.
+text.en: A pawn with no enemy pawn in front of it on its own file or the two neighbouring files. No pawn can stop it any more, so in the endgame it is often decisive.
+chapter: pawnchess
+see: quadrat umwandlung bauernstruktur
+
+[fuenfzig]
+term.de: 50-Züge-Regel
+sort.de: Fünfzig-Züge-Regel
+term.en: Fifty-move rule
+text.de: Haben beide Seiten 50 Züge lang keinen Bauern gezogen und nichts geschlagen, kann remis beansprucht werden. Nach 75 solchen Zügen ist die Partie automatisch remis.
+text.en: If both sides have made 50 moves without moving a pawn or capturing, a draw can be claimed. After 75 such moves the game is drawn automatically.
+chapter: draws
+see: remis
+
+[gabel]
+term.de: Gabel
+term.en: Fork
+text.de: Ein Doppelangriff durch einen Springer oder einen Bauern. Besonders gefürchtet ist die Springergabel gegen König und Dame.
+text.en: A double attack by a knight or a pawn. The knight fork against king and queen is especially feared.
+chapter: fork
+see: doppelangriff
+
+[gambit]
+term.de: Gambit
+term.en: Gambit
+text.de: Eine Eröffnung, in der eine Seite einen Bauern (selten eine Figur) opfert, um schneller zu entwickeln oder anzugreifen, zum Beispiel das Königsgambit 1.e4 e5 2.f4.
+text.en: An opening in which one side sacrifices a pawn (rarely a piece) to develop or attack faster, for example the King's Gambit 1.e4 e5 2.f4.
+see: koenigsgambit damengambit evans eroeffnung opfer tempo
+
+[grossmeister]
+term.de: Großmeister
+term.en: Grandmaster
+text.de: Der höchste Titel, den die FIDE auf Lebenszeit vergibt (Abkürzung **GM**). Darunter gibt es Internationaler Meister (**IM**), FIDE-Meister (**FM**) und Candidate Master (**CM**), für Frauen auch eigene Titel wie **WGM**.
+text.en: The highest title the FIDE awards for life (abbreviation **GM**). Below it are International Master (**IM**), FIDE Master (**FM**) and Candidate Master (**CM**), and there are also women's titles such as **WGM**.
+see: fide elo
+
+[grundreihenmatt]
+term.de: Grundreihenmatt
+term.en: Back rank mate
+text.de: Ein Turm oder die Dame setzt den König auf seiner Grundreihe matt, weil die eigenen Bauern vor ihm die Flucht versperren. Ein „Luftloch“ (zum Beispiel h3 oder h6) beugt vor.
+text.en: A rook or the queen mates the king on its back rank, because its own pawns in front of it block the escape. A "luft" (an escape square, for example h3 or h6) prevents it.
+chapter: materook
+see: matt
+
+[halbzug]
+term.de: Halbzug
+term.en: Half-move, ply
+text.de: Der Zug einer Seite. In der Notation ist ein „Zug“ der weiße und der schwarze Halbzug zusammen. Die Rechentiefe von Engines wird in Halbzügen angegeben.
+text.en: The move of one side. In notation a "move" is White's and Black's half-move together. The search depth of engines is given in half-moves (plies).
+see: rechentiefe
+
+[hash]
+term.de: Hashtabelle
+term.en: Hash table
+text.de: Ein Speicherbereich, in dem eine Engine bereits untersuchte Stellungen ablegt, damit sie sie nicht noch einmal berechnen muss. Mehr Hash hilft vor allem bei langen Bedenkzeiten.
+text.en: An area of memory in which an engine stores positions it has already examined, so that it does not have to calculate them again. More hash helps mainly with long time controls.
+see: engine
+
+[hauptvariante]
+term.de: Hauptvariante
+term.en: Principal variation
+text.de: Die Zugfolge, die eine Engine für beide Seiten als beste ansieht (englisch *principal variation*, kurz **PV**). Mit **Multi-PV** zeigt sie mehrere Varianten nebeneinander.
+text.en: The sequence of moves an engine considers best for both sides (**PV** for short). With **Multi-PV** it shows several lines side by side.
+see: engine bewertung
+
+[inkrement]
+term.de: Inkrement
+term.en: Increment
+text.de: Eine Zeitgutschrift für jeden ausgeführten Zug, auch Fischer-Bonus genannt. Bei „3+2“ hat jede Seite 3 Minuten und bekommt nach jedem Zug 2 Sekunden dazu. So kann man in Zeitnot nicht ganz ohne Zeit dastehen.
+text.en: A time bonus for every move played, also called the Fischer increment. In "3+2" each side has 3 minutes and gets 2 seconds added after every move. So you can never be left completely without time in time trouble.
+see: bedenkzeit schachuhr
+
+[isolani]
+term.de: Isolani
+term.en: Isolated pawn
+text.de: Ein Bauer, auf dessen beiden Nachbarlinien keine eigenen Bauern mehr stehen. Er kann nur von Figuren gedeckt werden. Der isolierte Damenbauer auf d4 oder d5 ist der bekannteste.
+text.en: A pawn with no friendly pawns on either neighbouring file. Only pieces can protect it. The isolated queen's pawn on d4 or d5 is the best known.
+see: doppelbauer bauernstruktur
+
+[jadoube]
+term.de: J'adoube
+term.en: J'adoube
+text.de: Französisch für „ich rücke zurecht“. Wer eine Figur auf ihrem Feld nur gerade rücken will, sagt das vorher. Dann gilt die Regel „berührt – geführt“ nicht.
+text.en: French for "I adjust". If you only want to straighten a piece on its square, you say so first. Then the touch-move rule does not apply.
+chapter: manners
+see: beruehrt
+
+[kombination]
+term.de: Kombination
+term.en: Combination
+text.de: Eine erzwungene Zugfolge, meist mit einem Opfer, die ein klares Ziel erreicht: Matt, Materialgewinn oder eine gewonnene Stellung.
+text.en: A forced sequence of moves, usually with a sacrifice, that reaches a clear goal: mate, winning material or a won position.
+see: opfer taktik
+
+[kommentar]
+term.de: Kommentarzeichen
+term.en: Annotation symbols
+text.de: Kurzzeichen hinter Zügen: **!** guter Zug, **!!** glänzender Zug, **?** Fehler, **??** grober Fehler, **!?** interessant, **?!** zweifelhaft. Für die Stellung: **=** ausgeglichen, **⩲** / **⩱** leichter Vorteil für Weiß / Schwarz, **±** / **∓** klarer Vorteil, **+−** / **−+** gewinnt. In PGN-Dateien stehen dafür oft Zahlen wie $1 oder $2.
+text.en: Short marks after moves: **!** good move, **!!** brilliant move, **?** mistake, **??** blunder, **!?** interesting, **?!** dubious. For the position: **=** equal, **⩲** / **⩱** slight advantage for White / Black, **±** / **∓** clear advantage, **+−** / **−+** winning. In PGN files numbers like $1 or $2 often stand for them.
+chapter: readingnotation
+see: pgn san
+
+[lan]
+term.de: Lange Notation
+term.en: Long algebraic notation
+text.de: Die Schreibweise mit Start- und Zielfeld, zum Beispiel **e2-e4** oder **Sg1-f3**, beim Schlagen mit „x“: **Lc4xf7+**. Leichter zu lesen, aber länger als die Kurznotation.
+text.en: The notation with start and target square, for example **e2-e4** or **Ng1-f3**, with "x" for captures: **Bc4xf7+**. Easier to read, but longer than the short notation.
+chapter: readingnotation
+see: san uci
+
+[leichtfigur]
+term.de: Leichtfigur, Schwerfigur
+term.en: Minor piece, major piece
+text.de: Springer und Läufer sind **Leichtfiguren**, Turm und Dame **Schwerfiguren**.
+text.en: Knights and bishops are **minor pieces**, rooks and queens **major pieces**.
+see: figurenwert qualitaet
+
+[laeuferpaar]
+term.de: Läuferpaar
+term.en: Bishop pair
+text.de: Wer noch beide Läufer hat, während der Gegner einen davon getauscht hat, besitzt das Läuferpaar. In offenen Stellungen ist es ein kleiner, aber dauerhafter Vorteil.
+text.en: Whoever still has both bishops while the opponent has given up one of theirs has the bishop pair. In open positions it is a small but lasting advantage.
+
+[lichess]
+term.de: Lichess
+term.en: Lichess
+text.de: Ein kostenloser, werbefreier Schachserver mit offenem Quelltext (lichess.org). Viele Aufgaben in diesem Buch stammen aus der Lichess-Aufgabendatenbank, und mbChess kann auf Lichess online spielen.
+text.en: A free, ad-free open-source chess server (lichess.org). Many exercises in this book come from the Lichess puzzle database, and mbChess can play online on Lichess.
+see: fics
+
+[matt]
+term.de: Matt
+term.en: Checkmate
+text.de: Der König steht im Schach und kann sich auf keine Weise retten: nicht wegziehen, nicht dazwischenziehen, den Angreifer nicht schlagen. Damit ist die Partie gewonnen. Zeichen: **#**.
+text.en: The king is in check and cannot escape in any way: not by moving, not by blocking, not by capturing the attacker. The game is won. Symbol: **#**.
+chapter: mate
+see: schach patt
+
+[mittelspiel]
+term.de: Mittelspiel
+term.en: Middlegame
+text.de: Die Phase nach der Eröffnung, wenn die Figuren entwickelt sind und noch viel Material auf dem Brett ist. Hier entscheiden oft Pläne und Taktik.
+text.en: The phase after the opening, when the pieces are developed and there is still a lot of material on the board. Plans and tactics often decide here.
+see: eroeffnung endspiel taktik
+
+[nnue]
+term.de: NNUE
+term.en: NNUE
+text.de: *Efficiently Updatable Neural Network*: ein kleines neuronales Netz, mit dem moderne Engines wie Stockfish Stellungen bewerten. Es wird mit Millionen von Stellungen trainiert und meist als eigene Datei (*.nnue*) mitgeliefert.
+text.en: *Efficiently Updatable Neural Network*: a small neural network with which modern engines such as Stockfish evaluate positions. It is trained on millions of positions and usually comes as a separate file (*.nnue*).
+see: engine bewertung
+
+[offenelinie]
+term.de: Offene Linie
+term.en: Open file
+text.de: Eine Linie ohne Bauern. Türme stehen dort am stärksten. Steht nur noch ein gegnerischer Bauer darauf, ist sie **halboffen**.
+text.en: A file without pawns. Rooks are strongest there. If only an enemy pawn is left on it, it is **half-open**.
+see: diagonale
+
+[opfer]
+term.de: Opfer
+term.en: Sacrifice
+text.de: Man gibt absichtlich Material her, um dafür etwas Wertvolleres zu bekommen: einen Angriff, ein Matt oder später mehr Material.
+text.en: You give up material on purpose to get something more valuable in return: an attack, a mate or more material later.
+see: kombination gambit
+
+[opposition]
+term.de: Opposition
+term.en: Opposition
+text.de: Die Könige stehen sich mit einem Feld Abstand gegenüber. Wer **nicht** am Zug ist, „hat die Opposition“ und zwingt den anderen König zum Ausweichen. Im Bauernendspiel ist das oft entscheidend.
+text.en: The kings face each other with one square between them. The side **not** to move "has the opposition" and forces the other king to give way. In pawn endgames this is often decisive.
+chapter: opposition
+see: zugzwang endspiel
+
+[patt]
+term.de: Patt
+term.en: Stalemate
+text.de: Die Seite am Zug hat keinen erlaubten Zug, steht aber **nicht** im Schach. Die Partie endet sofort remis. Vorsicht, wenn du viel mehr Material hast!
+text.en: The side to move has no legal move but is **not** in check. The game is drawn immediately. Be careful when you are far ahead in material!
+chapter: stalemate
+see: matt remis
+
+[pgn]
+term.de: PGN
+term.en: PGN
+text.de: *Portable Game Notation*: das übliche Textformat für Schachpartien (Dateiendung *.pgn*). Vorn stehen Angaben in eckigen Klammern wie **[White "Carlsen"]** oder **[Result "1-0"]**, danach die Züge in Kurznotation mit englischen Buchstaben (K Q R B N), Kommentare in { } und Varianten in ( ). Eine PGN-Datei kann beliebig viele Partien enthalten und dient so als einfache Datenbank.
+text.en: *Portable Game Notation*: the usual text format for chess games (file extension *.pgn*). At the top are tags in square brackets such as **[White "Carlsen"]** or **[Result "1-0"]**, then the moves in short algebraic notation, comments in { } and variations in ( ). A PGN file can hold any number of games and so serves as a simple database.
+chapter: readingnotation
+see: san fen kommentar
+
+[polyglot]
+term.de: Polyglot
+term.en: Polyglot
+text.de: Ein offenes Format für Eröffnungsbücher (*.bin*), benannt nach dem Programm von Fabien Letouzey. Fast alle Schachoberflächen können es lesen, auch mbChess.
+text.en: An open format for opening books (*.bin*), named after the program by Fabien Letouzey. Almost all chess interfaces can read it, mbChess included.
+see: eroeffnungsbuch
+
+[ponder]
+term.de: Ponder
+term.en: Ponder
+text.de: Die Engine rechnet auch, während der Gegner nachdenkt, und rät dabei seinen Zug voraus. Trifft sie ihn, spart sie Zeit. Auch *permanent brain* genannt.
+text.en: The engine keeps calculating while the opponent is thinking and guesses their move in advance. If it guesses right, it saves time. Also called *permanent brain*.
+see: engine
+
+[quadrat]
+term.de: Quadratregel
+term.en: Rule of the square
+text.de: Eine Faustregel, ob ein König einen Freibauern noch einholt: Man denkt sich ein Quadrat vom Bauern bis zur Umwandlungsreihe. Kann der König in dieses Quadrat ziehen, holt er den Bauern ein.
+text.en: A rule of thumb for whether a king can still catch a passed pawn: imagine a square from the pawn to the promotion rank. If the king can step into this square, it catches the pawn.
+chapter: square
+see: freibauer
+
+[qualitaet]
+term.de: Qualität
+term.en: The exchange
+text.de: Der Wertunterschied zwischen einem Turm und einer Leichtfigur. Wer einen Turm gegen einen Springer oder Läufer bekommt, hat „die Qualität gewonnen“.
+text.en: The difference in value between a rook and a minor piece. Whoever gets a rook for a knight or bishop has "won the exchange".
+see: figurenwert leichtfigur
+
+[rechentiefe]
+term.de: Rechentiefe
+term.en: Search depth
+text.de: Wie viele Halbzüge eine Engine vorausrechnet. Wichtige Züge wie Schachs und Schlagzüge verfolgt sie oft noch tiefer.
+text.en: How many half-moves an engine calculates ahead. Important moves such as checks and captures are often followed even deeper.
+see: halbzug engine
+
+[remis]
+term.de: Remis
+term.en: Draw
+text.de: Unentschieden, jede Seite bekommt einen halben Punkt (½–½). Gründe: Patt, Einigung, dreimalige Stellungswiederholung, 50-Züge-Regel, zu wenig Material zum Mattsetzen (zum Beispiel König gegen König und Läufer) oder Dauerschach.
+text.en: A tie, each side gets half a point (½–½). Reasons: stalemate, agreement, threefold repetition, the fifty-move rule, not enough material to mate (for example king against king and bishop) or perpetual check.
+chapter: draws
+see: patt stellungswiederholung fuenfzig dauerschach
+
+[rochade]
+term.de: Rochade
+term.en: Castling
+text.de: Der einzige Zug, bei dem zwei Figuren ziehen: Der König geht zwei Felder zum Turm, der Turm springt über ihn. Kurze Rochade **0-0**, lange Rochade **0-0-0** (in PGN mit dem Buchstaben O). Nicht erlaubt, wenn König oder Turm schon gezogen haben, der König im Schach steht oder über ein angegriffenes Feld muss.
+text.en: The only move in which two pieces move: the king goes two squares towards the rook, and the rook jumps over it. Short castling **O-O**, long castling **O-O-O**. Not allowed if the king or rook has already moved, the king is in check or has to cross an attacked square.
+chapter: castling
+
+[rueckstaendig]
+term.de: Rückständiger Bauer
+term.en: Backward pawn
+text.de: Ein Bauer, dessen Nachbarbauern schon weiter vorn stehen und ihn nicht mehr decken können. Das Feld vor ihm ist oft ein guter Vorposten für den Gegner.
+text.en: A pawn whose neighbouring pawns are already further forward and can no longer protect it. The square in front of it is often a good outpost for the opponent.
+see: bauernstruktur vorposten
+
+[bauernstruktur]
+term.de: Bauernstruktur
+term.en: Pawn structure
+text.de: Die Anordnung der Bauern beider Seiten. Sie ändert sich nur langsam und bestimmt oft die Pläne: wo die Figuren gut stehen und wo es Schwächen gibt.
+text.en: The arrangement of both sides' pawns. It changes only slowly and often decides the plans: where the pieces stand well and where the weaknesses are.
+see: doppelbauer isolani freibauer rueckstaendig
+
+[san]
+term.de: Kurznotation (SAN)
+term.en: Short algebraic notation (SAN)
+text.de: Die übliche Schreibweise: Figurenbuchstabe und Zielfeld, zum Beispiel **Sf3** oder **e4**, mit „x“ beim Schlagen und „+“ bei Schach. Deutsche Buchstaben: K, D, T, L, S. Englische (auch in PGN-Dateien): K, Q, R, B, N.
+text.en: The usual notation: piece letter and target square, for example **Nf3** or **e4**, with "x" for captures and "+" for check. Letters: K, Q, R, B, N. In German books you will see K, D, T, L, S instead.
+chapter: notation
+see: lan pgn kommentar
+
+[schach]
+term.de: Schach
+term.en: Check
+text.de: Der König wird angegriffen. Die angegriffene Seite muss das sofort beheben, durch Wegziehen, Dazwischenziehen oder Schlagen des Angreifers. Zeichen: **+**.
+text.en: The king is attacked. The side under attack must deal with it at once, by moving away, blocking or capturing the attacker. Symbol: **+**.
+chapter: check
+see: matt doppelschach
+
+[schachuhr]
+term.de: Schachuhr
+term.en: Chess clock
+text.de: Eine Doppeluhr, bei der immer nur die Zeit des Spielers am Zug läuft. Nach dem Zug drückt man seinen Knopf. Wessen Zeit abläuft, verliert, außer der Gegner kann gar nicht mehr mattsetzen, dann ist es remis.
+text.en: A double clock where only the time of the player to move runs. After moving you press your button. Whoever runs out of time loses, unless the opponent cannot possibly mate any more; then it is a draw.
+see: bedenkzeit zeitnot
+
+[schaefermatt]
+term.de: Schäfermatt
+term.en: Scholar's mate
+text.de: Das schnelle Matt **1.e4 e5 2.Lc4 Sc6 3.Dh5 Sf6?? 4.Dxf7#**. Dame und Läufer zielen auf f7, das nur der König deckt. Noch schneller ist das **Narrenmatt** 1.f3 e5 2.g4 Dh4#.
+text.en: The quick mate **1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6?? 4.Qxf7#**. Queen and bishop aim at f7, which only the king protects. Even quicker is **Fool's mate** 1.f3 e5 2.g4 Qh4#.
+chapter: earlymate
+see: matt
+
+[schweizer]
+term.de: Schweizer System
+term.en: Swiss system
+text.de: Eine Turnierform für viele Teilnehmer: In jeder Runde spielen Spieler mit gleich vielen Punkten gegeneinander, aber niemand zweimal gegen denselben. Beim **Rundenturnier** spielt dagegen jeder gegen jeden.
+text.en: A tournament format for many players: in each round, players with the same number of points play each other, but nobody plays the same opponent twice. In a **round robin**, by contrast, everyone plays everyone.
+
+[simultan]
+term.de: Simultanvorstellung
+term.en: Simultaneous exhibition
+text.de: Ein starker Spieler spielt gleichzeitig gegen viele Gegner. Er geht von Brett zu Brett und macht an jedem einen Zug.
+text.en: A strong player plays many opponents at the same time, walking from board to board and making one move at each.
+
+[spiess]
+term.de: Spieß
+term.en: Skewer
+text.de: Die umgekehrte Fesselung: Die wertvollere Figur steht vorn und muss ausweichen, dann geht die Figur dahinter verloren.
+text.en: The reverse of a pin: the more valuable piece stands in front and must move away, then the piece behind it is lost.
+chapter: skewer
+see: fesselung
+
+[stellungswiederholung]
+term.de: Stellungswiederholung
+term.en: Threefold repetition
+text.de: Steht dieselbe Stellung mit demselben Spieler am Zug zum dritten Mal auf dem Brett, kann remis beansprucht werden. Nach der fünften Wiederholung ist die Partie automatisch remis.
+text.en: If the same position with the same player to move appears for the third time, a draw can be claimed. After the fifth repetition the game is drawn automatically.
+chapter: draws
+see: remis dauerschach
+
+[tablebase]
+term.de: Endspieldatenbank
+term.en: Endgame tablebase
+text.de: Eine fertig berechnete Datenbank, die für jede Stellung mit wenigen Steinen das perfekte Ergebnis und den besten Zug kennt. Bekannt sind **Syzygy** (bis 7 Steine) und **Gaviota** (bis 5 Steine). mbChess kann Syzygy-Dateien nutzen.
+text.en: A precomputed database that knows the perfect result and the best move for every position with few pieces. Well known are **Syzygy** (up to 7 pieces) and **Gaviota** (up to 5 pieces). mbChess can use Syzygy files.
+see: endspiel engine
+
+[taktik]
+term.de: Taktik, Strategie
+term.en: Tactics, strategy
+text.de: **Taktik** sind kurze, konkrete Zugfolgen mit Drohungen wie Gabel, Fesselung oder Spieß. **Strategie** ist der langfristige Plan: wo die Figuren hingehören, welche Schwächen man angreift.
+text.en: **Tactics** are short, concrete sequences of moves with threats such as forks, pins or skewers. **Strategy** is the long-term plan: where the pieces belong and which weaknesses to attack.
+see: kombination doppelangriff fesselung spiess
+
+[tempo]
+term.de: Tempo
+term.en: Tempo
+text.de: Ein Zug als Zeiteinheit. Wer „ein Tempo gewinnt“, erreicht sein Ziel einen Zug schneller, zum Beispiel weil der Gegner mit seiner angegriffenen Dame noch einmal ziehen muss.
+text.en: A move as a unit of time. Whoever "gains a tempo" reaches their goal one move faster, for example because the opponent has to move their attacked queen again.
+see: entwicklung gambit
+
+[uci]
+term.de: UCI
+term.en: UCI
+text.de: Das *Universal Chess Interface*: das heute übliche Protokoll, über das Schachoberflächen und Engines miteinander sprechen. Die Züge schreibt es mit Start- und Zielfeld ohne Figurenbuchstaben, zum Beispiel **e2e4** oder **e7e8q** für eine Umwandlung in eine Dame.
+text.en: The *Universal Chess Interface*: today's usual protocol through which chess interfaces and engines talk to each other. It writes moves as start and target square without piece letters, for example **e2e4**, or **e7e8q** for a promotion to a queen.
+see: engine winboard lan
+
+[ueberlastung]
+term.de: Überlastung
+term.en: Overloading
+text.de: Eine Figur muss zwei Aufgaben auf einmal erfüllen, zum Beispiel zwei Figuren decken. Zwingt man sie, eine davon zu erledigen, bricht die andere zusammen.
+text.en: A piece has to do two jobs at once, for example protect two pieces. If you force it to do one of them, the other one collapses.
+chapter: overload
+see: ablenkung
+
+[umwandlung]
+term.de: Umwandlung
+term.en: Promotion
+text.de: Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer Dame, einem Turm, Läufer oder Springer seiner Farbe. Meist nimmt man die Dame. Wählt man eine andere Figur, heißt das **Unterverwandlung**.
+text.en: When a pawn reaches the last rank, it immediately becomes a queen, rook, bishop or knight of its colour. Usually you take the queen. Choosing another piece is called **underpromotion**.
+chapter: pawn
+see: freibauer quadrat
+
+[vorgabe]
+term.de: Vorgabe
+term.en: Odds
+text.de: Der stärkere Spieler gibt vor Beginn etwas Material ab, zum Beispiel einen Springer oder die Dame, damit die Partie spannend bleibt.
+text.en: Before the start the stronger player gives up some material, for example a knight or the queen, so that the game stays exciting.
+chapter: odds
+
+[vorposten]
+term.de: Vorposten
+term.en: Outpost
+text.de: Ein Feld in der gegnerischen Hälfte, das von einem eigenen Bauern gedeckt ist und von keinem gegnerischen Bauern mehr angegriffen werden kann. Ein Springer steht dort besonders stark.
+text.en: A square in the opponent's half that is protected by one of your pawns and can no longer be attacked by an enemy pawn. A knight is especially strong there.
+see: rueckstaendig
+
+[winboard]
+term.de: WinBoard/XBoard
+term.en: WinBoard/XBoard
+text.de: Ein älteres Protokoll zwischen Schachoberfläche und Engine (auch *CECP* genannt), das vor UCI verbreitet war. Engines wie Crafty oder GNU Chess sprechen es.
+text.en: An older protocol between chess interface and engine (also called *CECP*) that was common before UCI. Engines such as Crafty or GNU Chess speak it.
+see: uci engine
+
+[zeitnot]
+term.de: Zeitnot
+term.en: Time trouble
+text.de: Nur noch wenig Zeit auf der Uhr für viele Züge. In Zeitnot passieren die meisten groben Fehler. Wird die Zeit ganz überschritten, ist die Partie in der Regel verloren.
+text.en: Little time left on the clock for many moves. Most blunders happen in time trouble. If the time runs out completely, the game is usually lost.
+see: bedenkzeit schachuhr
+
+[zentrum]
+term.de: Zentrum
+term.en: Centre
+text.de: Die vier mittleren Felder d4, e4, d5 und e5. Figuren im Zentrum wirken in alle Richtungen, deshalb kämpft man in der Eröffnung darum.
+text.en: The four middle squares d4, e4, d5 and e5. Pieces in the centre work in all directions, which is why you fight for it in the opening.
+chapter: opening
+see: eroeffnung entwicklung
+
+[zugzwang]
+term.de: Zugzwang
+term.en: Zugzwang
+text.de: Die Seite am Zug würde am liebsten passen, denn jeder Zug verschlechtert ihre Stellung. Im Schach darf man aber nicht aussetzen. Zugzwang entscheidet viele Endspiele.
+text.en: German for "compulsion to move": the side to move would rather pass, because every move makes its position worse. But in chess you may not skip a move. Zugzwang decides many endgames.
+see: opposition endspiel
+
+[zwischenzug]
+term.de: Zwischenzug
+term.en: In-between move
+text.de: Statt der erwarteten Antwort, zum Beispiel dem Zurückschlagen, schiebt man zuerst einen anderen, stärkeren Zug ein, oft ein Schach oder eine Drohung.
+text.en: Instead of the expected reply, for example recapturing, you first insert another, stronger move, often a check or a threat. Also called *zwischenzug* or *intermezzo*.
+chapter: intermezzo
+
+# ---- openings and opening terms
+
+[offenespiele]
+term.de: Offene, halboffene und geschlossene Spiele
+term.en: Open, semi-open and closed games
+text.de: Eine grobe Einteilung der Eröffnungen: **Offene Spiele** beginnen mit 1.e4 e5, **halboffene Spiele** mit 1.e4 und einer anderen Antwort (etwa Sizilianisch oder Französisch), **geschlossene Spiele** mit 1.d4 d5. Alle anderen Anfänge nennt man oft **Flankeneröffnungen**.
+text.en: A rough classification of openings: **open games** start with 1.e4 e5, **semi-open games** with 1.e4 and another reply (such as the Sicilian or French), **closed games** with 1.d4 d5. All other starts are often called **flank openings**.
+chapter: opening
+see: eroeffnung
+
+[variante]
+term.de: Variante
+term.en: Variation, line
+text.de: Eine Zugfolge, die von der Hauptfolge abweicht, zum Beispiel ein anderer Zug an einer bestimmten Stelle der Eröffnung. Bekannte Varianten haben eigene Namen, etwa die „Drachenvariante“ der Sizilianischen Verteidigung. In der Notation stehen Varianten in Klammern.
+text.en: A sequence of moves that branches off the main line, for example a different move at a certain point of the opening. Well-known variations have names of their own, such as the "Dragon Variation" of the Sicilian Defence. In notation variations are written in brackets.
+see: theorie hauptvariante
+
+[theorie]
+term.de: Eröffnungstheorie
+term.en: Opening theory
+text.de: Das gesammelte Wissen über die besten Züge in den Eröffnungen, aus Meisterpartien und Engine-Analysen. Für den Anfang wichtiger als auswendig gelernte Züge sind die Grundideen: Zentrum, Entwicklung, Rochade.
+text.en: The collected knowledge about the best moves in the openings, from master games and engine analysis. For beginners the basic ideas matter more than memorised moves: centre, development, castling.
+chapter: opening
+see: eroeffnung repertoire eroeffnungsbuch
+
+[repertoire]
+term.de: Repertoire
+term.en: Repertoire
+text.de: Die Auswahl an Eröffnungen, die ein Spieler regelmäßig spielt, zum Beispiel 1.e4 mit Weiß und die Französische Verteidigung mit Schwarz. Ein kleines, gut verstandenes Repertoire ist besser als viele halb gelernte Eröffnungen.
+text.en: The set of openings a player plays regularly, for example 1.e4 with White and the French Defence with Black. A small, well understood repertoire beats many half-learned openings.
+see: theorie
+
+[zugumstellung]
+term.de: Zugumstellung
+term.en: Transposition
+text.de: Man erreicht dieselbe Stellung über eine andere Zugreihenfolge. So kann aus einer Eröffnung plötzlich eine ganz andere werden.
+text.en: Reaching the same position by a different order of moves. In this way one opening can suddenly turn into a completely different one.
+see: eroeffnung
+
+[abtausch]
+term.de: Abtausch
+term.en: Exchange (trade)
+text.de: Beide Seiten schlagen nacheinander gleichwertige Figuren, zum Beispiel Springer gegen Springer. Wer mehr Material hat, sollte tauschen, wer angreift, eher nicht.
+text.en: Both sides capture pieces of equal value one after the other, for example knight for knight. Whoever is ahead in material should trade, whoever is attacking usually not.
+see: figurenwert qualitaet
+
+[spanisch]
+term.de: Spanische Partie
+term.en: Ruy Lopez (Spanish Opening)
+text.de: **1.e4 e5 2.Sf3 Sc6 3.Lb5**. Benannt nach dem spanischen Priester Ruy López (16. Jahrhundert). Der Läufer greift den Springer an, der e5 deckt. Eine der ältesten und bis heute meistgespielten Eröffnungen bis hinauf zur Weltmeisterschaft.
+text.en: **1.e4 e5 2.Nf3 Nc6 3.Bb5**. Named after the Spanish priest Ruy López (16th century). The bishop attacks the knight that protects e5. One of the oldest openings and still one of the most played, right up to world championship level.
+chapter: opening
+see: offenespiele italienisch
+
+[italienisch]
+term.de: Italienische Partie
+term.en: Italian Game
+text.de: **1.e4 e5 2.Sf3 Sc6 3.Lc4**. Der Läufer zielt auf den schwachen Punkt f7. Eine klassische, leicht verständliche Eröffnung, ideal für den Anfang. Die ruhige Hauptvariante heißt *Giuoco Piano* („ruhiges Spiel“).
+text.en: **1.e4 e5 2.Nf3 Nc6 3.Bc4**. The bishop aims at the weak point f7. A classical opening that is easy to understand and ideal for beginners. The quiet main line is called *Giuoco Piano* ("quiet game").
+chapter: opening
+see: offenespiele evans spanisch
+
+[schottisch]
+term.de: Schottische Partie
+term.en: Scotch Game
+text.de: **1.e4 e5 2.Sf3 Sc6 3.d4**. Weiß öffnet sofort das Zentrum. Benannt nach einem Fernschachwettkampf von Edinburgh gegen London (1824).
+text.en: **1.e4 e5 2.Nf3 Nc6 3.d4**. White opens the centre at once. Named after a correspondence match between Edinburgh and London (1824).
+see: offenespiele
+
+[russisch]
+term.de: Russische Verteidigung (Petrow)
+term.en: Petrov's Defence (Russian Game)
+text.de: **1.e4 e5 2.Sf3 Sf6**. Schwarz deckt e5 nicht, sondern greift selbst e4 an. Sehr solide. Vorsicht: Nach 3.Sxe5 ist 3…Sxe4? ein bekannter Fehler wegen 4.De2.
+text.en: **1.e4 e5 2.Nf3 Nf6**. Black does not protect e5 but attacks e4 instead. Very solid. Careful: after 3.Nxe5, 3…Nxe4? is a well-known mistake because of 4.Qe2.
+see: offenespiele
+
+[wiener]
+term.de: Wiener Partie
+term.en: Vienna Game
+text.de: **1.e4 e5 2.Sc3**. Weiß entwickelt zuerst den Damenspringer und hält sich den Vorstoß f2-f4 offen, ähnlich wie im Königsgambit.
+text.en: **1.e4 e5 2.Nc3**. White develops the queen's knight first and keeps the push f2-f4 in reserve, similar to the King's Gambit.
+see: offenespiele koenigsgambit
+
+[koenigsgambit]
+term.de: Königsgambit
+term.en: King's Gambit
+text.de: **1.e4 e5 2.f4**. Weiß opfert den f-Bauern, um das Zentrum zu erobern und über die f-Linie anzugreifen. Die romantische Lieblingseröffnung des 19. Jahrhunderts, scharf und riskant für beide Seiten.
+text.en: **1.e4 e5 2.f4**. White sacrifices the f-pawn to take the centre and attack along the f-file. The romantic favourite of the 19th century, sharp and risky for both sides.
+see: gambit offenespiele
+
+[evans]
+term.de: Evansgambit
+term.en: Evans Gambit
+text.de: **1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.b4**. Ein Bauernopfer in der Italienischen Partie, erfunden von Kapitän William Evans (um 1827). Weiß gewinnt Zeit für einen schnellen Angriff.
+text.en: **1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4**. A pawn sacrifice in the Italian Game, invented by Captain William Evans (around 1827). White gains time for a quick attack.
+see: gambit italienisch
+
+[sizilianisch]
+term.de: Sizilianische Verteidigung
+term.en: Sicilian Defence
+text.de: **1.e4 c5**. Die häufigste Antwort auf 1.e4 bei starken Spielern. Schwarz kämpft von der Seite um d4 und spielt auf Sieg. Bekannte Varianten sind Najdorf, Drachen und Scheveningen.
+text.en: **1.e4 c5**. The most common reply to 1.e4 among strong players. Black fights for d4 from the side and plays for a win. Well-known variations are the Najdorf, the Dragon and the Scheveningen.
+see: offenespiele variante
+
+[franzoesisch]
+term.de: Französische Verteidigung
+term.en: French Defence
+text.de: **1.e4 e6** mit 2.d4 d5. Schwarz baut eine feste Bauernkette und greift später mit …c5 das weiße Zentrum an. Der Nachteil ist oft der eingesperrte Läufer auf c8.
+text.en: **1.e4 e6**, followed by 2.d4 d5. Black builds a firm pawn chain and later attacks White's centre with …c5. The drawback is often the locked-in bishop on c8.
+see: offenespiele bauernstruktur
+
+[carokann]
+term.de: Caro-Kann-Verteidigung
+term.en: Caro-Kann Defence
+text.de: **1.e4 c6** mit 2.d4 d5. Benannt nach Horatio Caro und Marcus Kann. Wie Französisch, aber der weißfeldrige Läufer kommt vorher noch heraus. Sehr solide.
+text.en: **1.e4 c6**, followed by 2.d4 d5. Named after Horatio Caro and Marcus Kann. Like the French, but the light-squared bishop gets out first. Very solid.
+see: offenespiele franzoesisch
+
+[skandinavisch]
+term.de: Skandinavische Verteidigung
+term.en: Scandinavian Defence
+text.de: **1.e4 d5**. Schwarz greift e4 sofort an. Nach 2.exd5 Dxd5 3.Sc3 muss die Dame allerdings schon wieder ziehen und Weiß gewinnt ein Tempo.
+text.en: **1.e4 d5**. Black attacks e4 at once. After 2.exd5 Qxd5 3.Nc3, though, the queen has to move again and White gains a tempo.
+see: offenespiele tempo
+
+[pirc]
+term.de: Pirc-Verteidigung
+term.en: Pirc Defence
+text.de: **1.e4 d6 2.d4 Sf6 3.Sc3 g6**. Benannt nach Vasja Pirc. Schwarz überlässt Weiß zunächst das Zentrum, stellt den Läufer ins Fianchetto nach g7 und greift das Zentrum später an.
+text.en: **1.e4 d6 2.d4 Nf6 3.Nc3 g6**. Named after Vasja Pirc. Black lets White have the centre at first, puts the bishop on g7 in a fianchetto and attacks the centre later.
+see: offenespiele fianchetto
+
+[aljechin]
+term.de: Aljechin-Verteidigung
+term.en: Alekhine's Defence
+text.de: **1.e4 Sf6**. Benannt nach Weltmeister Alexander Aljechin. Schwarz lockt die weißen Bauern nach vorn, um sie später als Ziele anzugreifen.
+text.en: **1.e4 Nf6**. Named after world champion Alexander Alekhine. Black lures White's pawns forward in order to attack them later as targets.
+see: offenespiele
+
+[damengambit]
+term.de: Damengambit
+term.en: Queen's Gambit
+text.de: **1.d4 d5 2.c4**. Weiß bietet den c-Bauern an, um Schwarz vom Zentrum abzulenken. Ein echtes Opfer ist es meist nicht, denn Weiß bekommt den Bauern fast immer zurück. Nimmt Schwarz mit 2…dxc4, heißt es **angenommen**, nach 2…e6 **abgelehnt**.
+text.en: **1.d4 d5 2.c4**. White offers the c-pawn to draw Black away from the centre. It is rarely a real sacrifice, because White almost always wins the pawn back. If Black takes with 2…dxc4 it is the Queen's Gambit **Accepted**, after 2…e6 **Declined**.
+see: gambit geschlossen slawisch
+
+[slawisch]
+term.de: Slawische Verteidigung
+term.en: Slav Defence
+text.de: **1.d4 d5 2.c4 c6**. Schwarz deckt d5 mit dem c-Bauern und hält dem weißfeldrigen Läufer den Weg nach f5 oder g4 offen.
+text.en: **1.d4 d5 2.c4 c6**. Black protects d5 with the c-pawn and keeps the way to f5 or g4 open for the light-squared bishop.
+see: damengambit
+
+[koenigsindisch]
+term.de: Königsindische Verteidigung
+term.en: King's Indian Defence
+text.de: **1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6**. Schwarz lässt Weiß ein großes Bauernzentrum bauen und greift es später an, oft mit einem Angriff am Königsflügel. Eine Lieblingseröffnung von Garri Kasparow und Bobby Fischer.
+text.en: **1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6**. Black lets White build a big pawn centre and attacks it later, often with an attack on the kingside. A favourite of Garry Kasparov and Bobby Fischer.
+see: indisch fianchetto
+
+[nimzoindisch]
+term.de: Nimzowitsch-Indische Verteidigung
+term.en: Nimzo-Indian Defence
+text.de: **1.d4 Sf6 2.c4 e6 3.Sc3 Lb4**. Benannt nach Aron Nimzowitsch. Der Läufer fesselt den Springer c3 und kämpft so um das Feld e4. Gilt als eine der besten Verteidigungen gegen 1.d4.
+text.en: **1.d4 Nf6 2.c4 e6 3.Nc3 Bb4**. Named after Aron Nimzowitsch. The bishop pins the knight on c3 and so fights for the square e4. Regarded as one of the best defences against 1.d4.
+see: indisch fesselung
+
+[gruenfeld]
+term.de: Grünfeld-Indische Verteidigung
+term.en: Grünfeld Defence
+text.de: **1.d4 Sf6 2.c4 g6 3.Sc3 d5**. Benannt nach Ernst Grünfeld. Schwarz greift das weiße Zentrum sofort mit Bauern und dem Läufer auf g7 an.
+text.en: **1.d4 Nf6 2.c4 g6 3.Nc3 d5**. Named after Ernst Grünfeld. Black attacks White's centre at once with pawns and the bishop on g7.
+see: indisch
+
+[indisch]
+term.de: Indische Verteidigungen
+term.en: Indian Defences
+text.de: Sammelname für die Antworten **1.d4 Sf6**, bei denen Schwarz das Zentrum nicht sofort mit …d5 besetzt, sondern mit Figuren kontrolliert, oft mit einem Läufer im Fianchetto. Dazu gehören Königsindisch, Nimzowitsch-Indisch, Damenindisch und Grünfeld-Indisch.
+text.en: The general name for the replies **1.d4 Nf6** in which Black does not occupy the centre at once with …d5 but controls it with pieces, often with a fianchettoed bishop. They include the King's Indian, Nimzo-Indian, Queen's Indian and Grünfeld.
+see: koenigsindisch nimzoindisch gruenfeld fianchetto
+
+[hollaendisch]
+term.de: Holländische Verteidigung
+term.en: Dutch Defence
+text.de: **1.d4 f5**. Schwarz kämpft mit dem f-Bauern um e4 und plant oft einen Angriff am Königsflügel. Etwas riskant, weil die Diagonale zum König geschwächt wird.
+text.en: **1.d4 f5**. Black fights for e4 with the f-pawn and often plans an attack on the kingside. A little risky, because the diagonal to the king is weakened.
+see: geschlossen
+
+[geschlossen]
+term.de: Damenbauerspiele
+term.en: Queen's pawn openings
+text.de: Alle Eröffnungen mit **1.d4**. Sie führen meist zu ruhigeren Stellungen mit mehr Manövern als die Partien nach 1.e4 e5. Beispiele: Damengambit, Londoner System, Indische Verteidigungen.
+text.en: All openings with **1.d4**. They usually lead to quieter positions with more manoeuvring than the games after 1.e4 e5. Examples: the Queen's Gambit, the London System, the Indian Defences.
+see: offenespiele damengambit london indisch
+
+[london]
+term.de: Londoner System
+term.en: London System
+text.de: Ein Aufbau für Weiß mit **1.d4**, schnellem **Lf4** sowie e3, Sf3 und c3, der gegen fast jede schwarze Antwort funktioniert. Beliebt, weil man wenig Theorie lernen muss.
+text.en: A set-up for White with **1.d4**, an early **Bf4** and e3, Nf3 and c3, which works against almost any reply by Black. Popular because there is little theory to learn.
+see: geschlossen theorie
+
+[katalanisch]
+term.de: Katalanische Eröffnung
+term.en: Catalan Opening
+text.de: **1.d4 Sf6 2.c4 e6 3.g3**. Weiß stellt den Läufer nach g2 ins Fianchetto, wo er von weitem auf den Damenflügel wirkt. Eine Verbindung aus Damengambit und Réti.
+text.en: **1.d4 Nf6 2.c4 e6 3.g3**. White puts the bishop on g2 in a fianchetto, from where it works on the queenside from afar. A mix of the Queen's Gambit and the Réti.
+see: geschlossen fianchetto reti
+
+[englisch]
+term.de: Englische Eröffnung
+term.en: English Opening
+text.de: **1.c4**. Benannt nach dem Engländer Howard Staunton. Weiß kontrolliert d5 von der Seite. Oft entsteht eine Art umgekehrtes Sizilianisch.
+text.en: **1.c4**. Named after the Englishman Howard Staunton. White controls d5 from the side. Often a kind of reversed Sicilian arises.
+see: reti sizilianisch zugumstellung
+
+[reti]
+term.de: Réti-Eröffnung
+term.en: Réti Opening
+text.de: **1.Sf3** mit späterem c4 und g3. Benannt nach Richard Réti, einem Vertreter der „hypermodernen“ Schule, die das Zentrum lieber aus der Ferne kontrolliert als mit Bauern besetzt.
+text.en: **1.Nf3**, followed later by c4 and g3. Named after Richard Réti, a member of the "hypermodern" school, which prefers to control the centre from afar rather than occupy it with pawns.
+see: englisch fianchetto zugumstellung

@@ -109,6 +109,14 @@ static void getExecutablePath(std::string &path) {
     if (ret > 0) {
         path = std::string(pathbuf);
     }
+#elif defined(__ANDROID__)
+    // mbChess: on Android the program is a link <app data>/engines/arasan/arasan to
+    // libarasan.so in the app's native library folder, and /proc/self/exe names that
+    // folder, where the network is not. mbChess starts the engine in its own folder
+    // (network, book), so take the working directory.
+    char result[PATH_MAX];
+    if (getcwd(result, sizeof(result)) != nullptr)
+        path = std::string(result) + "/arasan";
 #else
     // Assumes Linux. TBD: support for other platforms.
     char result[PATH_MAX];

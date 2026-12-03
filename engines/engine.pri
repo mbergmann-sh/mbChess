@@ -37,7 +37,9 @@ unix:!macx:!android: LIBS += -lpthread
 android {
     CONFIG += android_app                        # keep TARGET, no -soname
     CONFIG -= android_install android_deployment_settings
-    QMAKE_LFLAGS_APP = -Wl,--build-id=sha1 -Wl,-z,noexecstack -pie
+    # max-page-size=16384: newer Android devices use 16 KB memory pages and refuse to load
+    # programs aligned for 4 KB (NDK 27 still links executables for 4 KB). Works on 4 KB too.
+    QMAKE_LFLAGS_APP = -Wl,--build-id=sha1 -Wl,-z,noexecstack -pie -Wl,-z,max-page-size=16384
     QMAKE_LFLAGS += -static-libstdc++
     QMAKE_CFLAGS_RELEASE   = -O3
     QMAKE_CXXFLAGS_RELEASE = -O3

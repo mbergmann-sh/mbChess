@@ -8,7 +8,7 @@
 #   python3 tools/make-linux-package.py --build-dir <build folder>
 # or with qmake on Linux:  qmake CONFIG+=installer ...   (runs this script last)
 #
-# Upload the archive by hand into builds/linux/ of the beta download website
+# Upload the archive by hand into builds/linux/ (Raspberry Pi: builds/raspberry/) of the beta download website
 # (website/), the Windows installers from install/output into builds/windows/.
 
 import argparse
@@ -144,7 +144,8 @@ def pack(ver, build_dir, out_dir):
         add_text(tar, "LIESMICH-LINUX.txt", LINUX_README.format(version=ver))
     tmp.replace(out_dir / name)
     say(f"{(out_dir / name).resolve()}")
-    say("upload it into builds/linux/ of the beta download website")
+    folder = "raspberry" if raspberry_tag() else "linux"
+    say(f"upload it into builds/{folder}/ of the beta download website")
 
 
 def main():

@@ -168,6 +168,7 @@ private:
     void handleLine(const QString &line);
     void rememberOutput(const QString &line);
     QString crashMessage() const;
+    QString exitMessage(int code) const;
 
     QStringList m_lastOutput;   // last lines of the engine (stdout + stderr), for crash reports
 

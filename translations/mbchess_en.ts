@@ -10202,6 +10202,16 @@ See you on the board!
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="0"/>
+        <source>The engine &quot;%1&quot; stopped unexpectedly (exit code %2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="0"/>
+        <source>The engine &quot;%1&quot; does not answer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/libs/engine/uciengine.cpp" line="558"/>
         <source>The engine &quot;%1&quot; crashed.</source>
         <translation type="unfinished"></translation>

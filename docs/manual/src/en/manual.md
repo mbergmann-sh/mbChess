@@ -659,6 +659,17 @@ screens (phone, tablet in portrait) the info card is below the board and the but
 Many exercises in parts 2 and 3 come from the free puzzle database of lichess.org (CC0); they
 have "(lichess)" in their title.
 
+### The book as PDF
+
+The whole course is also available as a book for reading and printing: **Help → Book "Learn chess
+with mbChess" (PDF)** opens it in the PDF viewer (German: "Lerne Schach mit mbChess"). It contains
+all lessons as diagrams, all exercises with solutions and at the end a **glossary** with short
+explanations of more than 110 terms from the chess world: technical terms such as zugzwang or
+pin, file formats and program terms such as FEN, PGN, UCI or Elo, and the best-known openings from
+the Ruy Lopez to the Queen's Gambit. The table of contents, the solutions and the references in
+the glossary are clickable. The script `tools/school-book/run.sh` rebuilds both books; the terms
+are in `tools/school-book/glossary.txt`.
+
 ### Your own chapters
 
 Every chapter is a text file. Put your own chapters into the folder `Training/School` next to

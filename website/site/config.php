@@ -1,6 +1,6 @@
 <?php
 // mbChess Beta-Downloadseite: Einstellungen
-// Neue Builds einfach per FTP in builds/windows/, builds/linux/,
+// Neue Builds einfach per FTP in builds/windows/, builds/linux/, builds/raspberry/,
 // builds/macos/ bzw. builds/android/ hochladen.
 // Angezeigt wird jeweils die neueste Datei (nach Änderungsdatum), ältere
 // Builds erscheinen darunter als "Frühere Builds".

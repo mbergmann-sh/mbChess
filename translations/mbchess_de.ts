@@ -10271,6 +10271,16 @@ Bis gleich am Brett!
         <translation>Die Engine „%1“ braucht einen Prozessor mit AVX2 und läuft auf diesem Rechner nicht. Bitte wähle eine andere Engine.</translation>
     </message>
     <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="0"/>
+        <source>The engine &quot;%1&quot; stopped unexpectedly (exit code %2).</source>
+        <translation>Die Engine „%1“ hat sich unerwartet beendet (Exit-Code %2).</translation>
+    </message>
+    <message>
+        <location filename="../src/libs/engine/uciengine.cpp" line="0"/>
+        <source>The engine &quot;%1&quot; does not answer.</source>
+        <translation>Die Engine „%1“ antwortet nicht.</translation>
+    </message>
+    <message>
         <location filename="../src/libs/engine/uciengine.cpp" line="558"/>
         <source>The engine &quot;%1&quot; crashed.</source>
         <translation>Die Engine „%1“ ist abgestürzt.</translation>
