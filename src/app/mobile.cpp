@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mobile.h"
+#include "fontutil.h"
 
 #include <QAbstractScrollArea>
+#include <QComboBox>
+#include <QFormLayout>
+#include <QTextDocument>
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -52,28 +56,82 @@ protected:
     }
 
 private:
-    // Phone in portrait: a dialog wider than the screen first gets its long labels
-    // wrapped; if it still does not fit, its content goes into a scroll area.
+    // The smallest size the dialog can take: its explicit minimum (setMinimumWidth...)
+    // counts as well as what its layout needs.
+    static QSize smallest(const QWidget *w)
+    {
+        return w->minimumSize().expandedTo(w->minimumSizeHint());
+    }
+
+    // A dialog larger than the screen (a phone in portrait above all): first its long
+    // labels get wrapped and fixed minimum widths that are wider than the screen are
+    // dropped; if it still does not fit, its content goes into a scroll area. Checked
+    // again at every show, so a dialog first opened in landscape also fits after turning.
     static void narrow(QWidget *w, const QRect &avail)
     {
         if (w->property("mbcNarrowed").toBool() || !w->layout())
             return;
-        w->setProperty("mbcNarrowed", true);
         const auto fits = [w, &avail] {
-            const QSize m = w->minimumSizeHint();
+            const QSize m = smallest(w);
             return m.width() <= avail.width() && m.height() <= avail.height();
         };
         if (fits())
             return;
+        // the dialog itself must not insist on a desktop width
+        if (w->minimumWidth() > avail.width())
+            w->setMinimumWidth(0);
+        if (w->minimumHeight() > avail.height())
+            w->setMinimumHeight(0);
         const auto labels = w->findChildren<QLabel *>();
         for (QLabel *l : labels) {
             if (!l->wordWrap() && l->text().size() > 30)
                 l->setWordWrap(true);
         }
+        // child widgets with a fixed minimum wider than the screen (lists, text fields)
+        const int roomy = avail.width() - 48;
+        const auto children = w->findChildren<QWidget *>();
+        for (QWidget *c : children) {
+            if (c->minimumWidth() > roomy && c->maximumWidth() != c->minimumWidth())
+                c->setMinimumWidth(0);
+            // choice boxes with long entries (folders, engine names) may get narrower
+            if (auto *combo = qobject_cast<QComboBox *>(c)) {
+                if (combo->minimumSizeHint().width() > roomy / 2) {
+                    combo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+                    combo->setMinimumContentsLength(8);
+                }
+            }
+        }
+        // forms: the caption above its field when both do not fit side by side
+        const auto forms = w->findChildren<QFormLayout *>();
+        for (QFormLayout *f : forms)
+            f->setRowWrapPolicy(QFormLayout::WrapLongRows);
+        // a long folder name breaks after its slashes
+        for (QLabel *l : labels) {
+            const QString t = l->text();
+            if (l->wordWrap() && t.size() > 30 && t.contains(QLatin1Char('/')) && !Qt::mightBeRichText(t))
+                l->setText(QString(t).replace(QLatin1Char('/'), QStringLiteral("/\u200b")));
+        }
         w->layout()->activate();
         if (fits())
             return;
+        // still too wide: the dialog is scaled down a little (smaller font), not below 85 %
+        if (smallest(w).width() > avail.width()) {
+            const QFont base = w->font();
+            for (const double factor : { 0.92, 0.85 }) {
+                QFont f = base;
+                fontutil::scale(f, factor);
+                w->setFont(f);
+                w->layout()->activate();
+                if (smallest(w).width() <= avail.width())
+                    break;
+            }
+            if (fits())
+                return;
+        }
+        w->setProperty("mbcNarrowed", true);
         QLayout *content = w->layout();
+        // a layout that pins the dialog to its size hint would pin it beyond the screen
+        content->setSizeConstraint(QLayout::SetDefaultConstraint);
         // OK/Cancel stay below the scroll area, always reachable
         QDialogButtonBox *buttons = w->findChild<QDialogButtonBox *>(QString(), Qt::FindDirectChildrenOnly);
         if (buttons && content->indexOf(buttons) >= 0)
@@ -107,7 +165,7 @@ private:
             return;
         const QRect avail = screen->availableGeometry();
         const bool box = qobject_cast<QMessageBox *>(w) != nullptr;
-        if (!box && isPhone())
+        if (!box)
             narrow(w, avail);
         // Big dialogs take the whole screen (there are no window frames to move them);
         // on a phone already from three quarters, on a tablet from half the screen.

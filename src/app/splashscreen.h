@@ -23,6 +23,7 @@ protected:
 
 private:
     int m_percent = 0;
+    qreal m_scale = 1.0; // below 1 on screens smaller than the picture
     QString m_text;
 };
 

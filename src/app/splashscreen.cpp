@@ -11,6 +11,7 @@
 #include <QPointer>
 #include <QScreen>
 #include <QSettings>
+#include <QtMath>
 
 namespace {
 const int kWidth = 640;
@@ -21,11 +22,20 @@ QPointer<SplashScreen> g_splash;
 
 SplashScreen::SplashScreen()
 {
-    const qreal dpr = qApp->primaryScreen() ? qApp->primaryScreen()->devicePixelRatio() : 1.0;
-    QPixmap pm(QSize(kWidth, kHeight) * dpr);
+    const QScreen *screen = qApp->primaryScreen();
+    const qreal dpr = screen ? screen->devicePixelRatio() : 1.0;
+    // a phone in portrait is narrower than the picture: the whole picture is scaled down
+    // (with a small margin) instead of being cut at the edges
+    if (screen) {
+        const QSize avail = screen->availableGeometry().size();
+        m_scale = qMin(1.0, qMin((avail.width() - 16) / qreal(kWidth), (avail.height() - 16) / qreal(kHeight)));
+        m_scale = qMax(0.3, m_scale);
+    }
+    QPixmap pm(QSize(qCeil(kWidth * m_scale * dpr), qCeil(kHeight * m_scale * dpr)));
     pm.setDevicePixelRatio(dpr);
     pm.fill(Qt::transparent);
     QPainter p(&pm);
+    p.scale(m_scale, m_scale);
     p.setRenderHint(QPainter::Antialiasing);
     p.setRenderHint(QPainter::SmoothPixmapTransform);
     QLinearGradient bg(0, 0, kWidth, kHeight);
@@ -91,6 +101,7 @@ void SplashScreen::step(int percent, const QString &text)
 
 void SplashScreen::drawContents(QPainter *p)
 {
+    p->scale(m_scale, m_scale);
     p->setRenderHint(QPainter::Antialiasing);
     const int x = kPhotoWidth + 24;
     const int w = kWidth - x - 24;

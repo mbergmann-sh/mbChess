@@ -5,6 +5,7 @@
 #include <QCoreApplication>
 #include <QGridLayout>
 #include <QLabel>
+#include <QStyle>
 #include <QStringList>
 #include <QTimer>
 
@@ -152,6 +153,43 @@ ClockWidget::ClockWidget(ChessClock *clock, QWidget *parent)
     }
     connect(clock, &ChessClock::changed, this, &ClockWidget::refresh);
     refresh();
+}
+
+void ClockWidget::setCompact(bool on)
+{
+    if (on == m_compact)
+        return;
+    m_compact = on;
+    for (int c = 0; c < 2; ++c) {
+        auto *v = static_cast<QGridLayout *>(m_panel[c]->layout());
+        v->removeWidget(m_name[c]);
+        v->removeWidget(m_time[c]);
+        QFont f = font();
+        fontutil::scale(f, on ? 1.5 : 2.2);
+        f.setBold(true);
+        f.setStyleHint(QFont::Monospace);
+        m_time[c]->setFont(f);
+        if (on) {
+            // one line: name on the left, time on the right, as low as the text
+            v->setContentsMargins(8, 2, 8, 2);
+            m_name[c]->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+            m_time[c]->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+            v->addWidget(m_name[c], 0, 0);
+            v->addWidget(m_time[c], 0, 1);
+            v->setColumnStretch(0, 1);
+        } else {
+            const int m = style()->pixelMetric(QStyle::PM_LayoutLeftMargin);
+            v->setContentsMargins(m, m, m, m);
+            m_name[c]->setAlignment(Qt::AlignCenter);
+            m_time[c]->setAlignment(Qt::AlignCenter);
+            v->addWidget(m_name[c], 0, 0);
+            v->addWidget(m_time[c], 1, 0);
+            v->setColumnStretch(0, 0);
+        }
+    }
+    // compact: never taller than the text needs, the panels below get the rest
+    setSizePolicy(QSizePolicy::Preferred, on ? QSizePolicy::Fixed : QSizePolicy::Preferred);
+    updateGeometry();
 }
 
 void ClockWidget::setNames(const QString &white, const QString &black)

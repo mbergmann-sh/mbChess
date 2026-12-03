@@ -115,6 +115,7 @@
 #include <QFile>
 #include <QSettings>
 #include <QStatusBar>
+#include <QScreen>
 #include <QTimer>
 #include <QToolBar>
 #include <QVBoxLayout>
@@ -1028,6 +1029,7 @@ void MainWindow::applyMobileLayout()
                                          m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock };
     const bool portrait = height() > width();
     const bool first = m_mobilePortrait == -1;
+    m_clockWidget->setCompact(true); // touch screens: the clocks as small as possible
     const bool turned = int(portrait) != m_mobilePortrait;
     m_mobilePortrait = portrait;
     if (first || turned) {
@@ -1078,14 +1080,43 @@ void MainWindow::applyMobileLayout()
     // the board gets a square, the panels the rest
     const int bars = (m_toolBar && m_toolBar->isVisible() ? m_toolBar->height() : 0)
         + (menuBar()->isVisible() ? menuBar()->height() : 0) + statusBar()->sizeHint().height();
+    const int clock = m_clockDock->isHidden() ? 0 : m_clockDock->sizeHint().height();
     if (portrait) {
-        const int clock = m_clockDock->isHidden() ? 0 : m_clockDock->sizeHint().height();
         const int rest = height() - bars - clock - width() - 8;
         resizeDocks({ m_notationDock }, { qMax(140, rest) }, Qt::Vertical);
     } else {
         const int board = height() - bars - 8;
         resizeDocks({ m_notationDock }, { qMax(260, width() - board - 8) }, Qt::Horizontal);
+        // the column on the right: the clock only as high as its line, the panels below
+        // get everything else (no dragging needed after turning the device)
+        if (clock > 0) {
+            const int column = height() - bars - 8;
+            if (mobile::isPhone())
+                resizeDocks({ m_clockDock, m_notationDock }, { clock, qMax(120, column - clock) }, Qt::Vertical);
+            else
+                resizeDocks({ m_clockDock, m_engineDock, m_notationDock },
+                            { clock, qMax(80, (column - clock) / 3), qMax(160, (column - clock) * 2 / 3) },
+                            Qt::Vertical);
+        }
     }
+    // While turning, the window keeps the minimum size of the old layout for a moment
+    // (portrait needs more height than a phone on its side has) and then stays too large:
+    // its lower part (input line, status bar) lay below the screen. Once the new layout
+    // is in place, the window gets the screen again.
+    // (At most twice per turn, so it can never fight with the system over the size.)
+    if (first || turned)
+        setProperty("mbcScreenFits", 0);
+    QTimer::singleShot(0, this, [this] {
+        const QScreen *sc = screen();
+        const int tries = property("mbcScreenFits").toInt();
+        if (!sc || !isVisible() || tries >= 2)
+            return;
+        const QRect avail = sc->availableGeometry();
+        if (width() > avail.width() || height() > avail.height()) {
+            setProperty("mbcScreenFits", tries + 1);
+            setGeometry(avail);
+        }
+    });
 }
 
 void MainWindow::createToolBar()
