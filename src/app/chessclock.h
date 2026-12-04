@@ -63,7 +63,7 @@ public:
     explicit ClockWidget(ChessClock *clock, QWidget *parent = nullptr);
     void setNames(const QString &white, const QString &black);
     void refresh();
-    // Touch screens: name and time in one line, never taller than needed.
+    // Name and time in one line, never taller than needed (used on all platforms).
     void setCompact(bool on);
 
 private:

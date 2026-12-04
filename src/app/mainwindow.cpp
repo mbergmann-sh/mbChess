@@ -755,6 +755,7 @@ void MainWindow::createUi()
     };
 
     m_clockWidget = new ClockWidget(m_gm->clock(), this);
+    m_clockWidget->setCompact(true); // all platforms: the clocks as flat as possible, the panels get the rest
     m_clockDock = makeDock("clockDock", m_clockWidget);
 
     auto *enginePanel = new QWidget(this);
@@ -1029,7 +1030,6 @@ void MainWindow::applyMobileLayout()
                                          m_trainingDock, m_explainDock, m_onlineDock, m_explorerDock };
     const bool portrait = height() > width();
     const bool first = m_mobilePortrait == -1;
-    m_clockWidget->setCompact(true); // touch screens: the clocks as small as possible
     const bool turned = int(portrait) != m_mobilePortrait;
     m_mobilePortrait = portrait;
     if (first || turned) {

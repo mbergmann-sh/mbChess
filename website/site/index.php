@@ -46,6 +46,9 @@ header('Content-Type: text/html; charset=utf-8');
     <section class="card">
       <h2><?= h($p['label']) ?></h2>
       <p class="hint"><?= h($p['hint']) ?></p>
+      <?php foreach ($p['about'] ?? [] as $para): ?>
+        <p class="about"><?= preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', h($para)) ?></p>
+      <?php endforeach; ?>
       <?php if (!empty($p['steps'])): ?>
         <details class="howto">
           <summary>Kurzanleitung: Installation</summary>
@@ -89,7 +92,7 @@ header('Content-Type: text/html; charset=utf-8');
           </details>
         <?php endif; ?>
       <?php else: ?>
-        <p class="empty">Noch kein Build verfügbar.</p>
+        <p class="empty"><?= h($p['empty'] ?? 'Noch kein Build verfügbar.') ?></p>
       <?php endif; ?>
     </section>
   <?php endforeach; ?>

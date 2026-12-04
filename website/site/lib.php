@@ -70,6 +70,19 @@ const MB_PLATFORMS = [
             'Neue Version: die neue .apk genauso über die alte installieren, Einstellungen bleiben erhalten.',
         ],
     ],
+    'amiga' => [
+        'label' => 'Amiga',
+        'hint'  => '„mbChess AMIGA“ für AmigaOS 3.x mit MUI, in Vorbereitung',
+        // "about": erklärender Text (Absätze), "empty": Text, solange kein Build da ist
+        'about' => [
+            'mbChess AMIGA wird eine Portierung von mbChess auf den klassischen Amiga, mit MUI-Oberfläche '
+            . 'und gebaut mit amiga-gcc. Sie soll so viel wie irgend möglich vom großen mbChess übernehmen.',
+            'Zur Ausführung ist ein **hoch aufgerüsteter Amiga** erforderlich: eine RTG-Grafikkarte, '
+            . 'eine CPU ab MC68020 und so viel RAM wie irgend möglich, zum Beispiel ein Amiga mit '
+            . 'PiStorm/Emu68 und FrameThrower. Außerdem muss MUI installiert sein.',
+        ],
+        'empty' => 'Noch kein Build verfügbar. mbChess AMIGA ist in Vorbereitung.',
+    ],
 ];
 
 function mb_config(): array
@@ -275,7 +288,7 @@ function mb_label(string $name): string
     if (str_ends_with($n, '.pkg')) {
         return $lang !== '' ? 'Installer ' . $lang : 'Installer (.pkg)';
     }
-    foreach (['.dmg' => 'Disk-Image (.dmg)', '.appimage' => 'AppImage', '.deb' => 'Debian-Paket', '.tar.gz' => 'Archiv (.tar.gz)',
+    foreach (['.lha' => 'LhA-Archiv (.lha)', '.lzx' => 'LZX-Archiv', '.adf' => 'Disk-Image (.adf)', '.dmg' => 'Disk-Image (.dmg)', '.appimage' => 'AppImage', '.deb' => 'Debian-Paket', '.tar.gz' => 'Archiv (.tar.gz)',
               '.tar.xz' => 'Archiv (.tar.xz)', '.tgz' => 'Archiv (.tgz)', '.zip' => 'Zip-Archiv', '.7z' => '7-Zip-Archiv'] as $ext => $l) {
         if (str_ends_with($n, $ext)) {
             return ($lang !== '' ? $l . ' ' . $lang : $l) . mb_pi_model($n);

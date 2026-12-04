@@ -41,6 +41,7 @@ zurückkopiert hast.
 | Raspberry Pi | `install/output/mbchess_<Version>~<System>+rpi4+400_arm64.deb` bzw. `+rpi5_arm64.deb`, `mbChess-<Version>-<System>+<Pi>-aarch64.tar.gz` | `builds/raspberry/` |
 | macOS   | `install/output/mbChess-<Version>-macos10.15-x86_64.dmg` | `builds/macos/` |
 | Android | die signierte `.apk` (sobald der Android-Build fertig ist) | `builds/android/` |
+| Amiga   | „mbChess AMIGA“ (geplant, MUI/amiga-gcc), z. B. `mbChess-AMIGA-<Version>.lha` | `builds/amiga/` |
 
 Die Windows-Installer entstehen auf Windows mit `qmake CONFIG+=installer`
 (oder `install\make-installer.bat`), das Linux-Archiv auf Linux mit
@@ -64,7 +65,7 @@ Pakete nach `builds/raspberry/` gehören. Pi-Pakete, die noch in
   Dann zeigt die Seite keine Versionsnummer, und der Zähler einer Datei zählt
   über alle Versionen weiter.
 - Erlaubte Endungen: zip, exe, msi, 7z, AppImage, apk, deb, dmg, pkg, tar.gz, tar.xz, tgz
-  (in `config.php` änderbar). Andere Dateien werden ignoriert.
+  (in `config.php` änderbar; für den Amiga auch lha, lzx, adf). Andere Dateien werden ignoriert.
 
 ## Update-Suche im Programm
 

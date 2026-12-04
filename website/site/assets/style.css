@@ -60,3 +60,4 @@ footer p { margin: 4px 0; }
 .file + .file { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .file dl { margin-top: 10px; }
 .sum { margin: 16px 0 0; color: var(--muted); font-size: .85rem; }
+.about { margin: 0 0 12px; font-size: .92rem; }
