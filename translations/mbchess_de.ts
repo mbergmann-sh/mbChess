@@ -10950,6 +10950,66 @@ Bis gleich am Brett!
         <translation>Eine klassische Engine der 2000er-Jahre ohne neuronales Netz, mit voller Stärke: spielt klares, prinzipientreues Schach.</translation>
     </message>
     <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Tal</source>
+        <translation>Wie Tal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Mikhail Tal: sacrifices for the attack and loves wild complications.</source>
+        <translation>Rodent IV im Stil von Michail Tal: opfert für den Angriff und liebt wilde Verwicklungen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Morphy</source>
+        <translation>Wie Morphy</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Paul Morphy: quick development, open lines, attack.</source>
+        <translation>Rodent IV im Stil von Paul Morphy: schnelle Entwicklung, offene Linien, Angriff.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Kasparov</source>
+        <translation>Wie Kasparow</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Garry Kasparov: dynamic, always looking for the initiative.</source>
+        <translation>Rodent IV im Stil von Garri Kasparow: dynamisch, immer auf der Suche nach der Initiative.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Fischer</source>
+        <translation>Wie Fischer</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Bobby Fischer: clear, active, classical chess.</source>
+        <translation>Rodent IV im Stil von Bobby Fischer: klares, aktives, klassisches Schach.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Karpov</source>
+        <translation>Wie Karpow</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Anatoly Karpov: small advantages, slowly squeezed.</source>
+        <translation>Rodent IV im Stil von Anatoli Karpow: kleine Vorteile, langsam ausgepresst.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Petrosian</source>
+        <translation>Wie Petrosjan</translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Tigran Petrosian: prevents every counterplay and defends tenaciously.</source>
+        <translation>Rodent IV im Stil von Tigran Petrosjan: verhindert jedes Gegenspiel und verteidigt zäh.</translation>
+    </message>
+    <message>
         <location filename="../src/app/opponents.cpp" line="115"/>
         <source>%1 (about %2 Elo)</source>
         <translation>%1 (etwa %2 Elo)</translation>

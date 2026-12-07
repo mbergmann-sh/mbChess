@@ -181,7 +181,7 @@ merkt sich `GameManager::gameSerial()`: solange die Nummer gleich ist, gehört d
 ## Engines
 
 Mitgeliefert und aus dem Quelltext gebaut (`engines/`, siehe [engines/README.md](../engines/README.md)):
-Stockfish (GPL-3), Arasan (MIT), Toga II (GPL-2+), Fruit 2.1 (GPL-2+), Glaurung 2.2 (GPL-3), GNU Chess (GPL-3, nicht unter
+Stockfish (GPL-3), Arasan (MIT), Toga II (GPL-2+), Fruit 2.1 (GPL-2+), Glaurung 2.2 (GPL-3), Rodent IV (GPL-3), Phalanx XXV (GPL-2+), Sjeng 11.2 (GPL-2+), GNU Chess (GPL-3, nicht unter
 Windows), Viridithas (AGPL-3, nur mit Rust), Texel (GPL-3), Patricia (MIT, C++20), Tarrasch Toy
 Engine (MIT, `mbchess_port.h` ersetzt die Windows-Aufrufe). Crafty (XBoard-Protokoll, `xboard.cpp` in
 der Engine-Bibliothek) wird nicht mitgeliefert: der Build lädt den Quelltext und kompiliert ihn

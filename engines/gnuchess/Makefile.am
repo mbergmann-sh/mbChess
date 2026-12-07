@@ -2,7 +2,7 @@
 # and all subdirectories).
 # Makefile for the top-level directory of GNU Chess.
 #
-# Copyright (C) 2001-2015 Free Software Foundation, Inc.
+# Copyright (C) 2001-2025 Free Software Foundation, Inc.
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ ACLOCAL_AMFLAGS = --install -I m4
 # Subdirectories to descend into.
 SUBDIRS = src doc po man
 
-dist_pkgdata_DATA = src/gnuchess.ini src/smallbook.bin
+dist_pkgdata_DATA = src/smallbook.bin
 
 # For recognition and usage by GUIs
 pluginsdir=@PLUGINSDIR@
@@ -33,9 +33,8 @@ logodir=$(pluginsdir)/logos
 logo_DATA = misc/gnuchess.png
 
 # Additional files to distribute.
-EXTRA_DIST = config.rpath m4/ChangeLog  TODO src/gnuchess.ini src/smallbook.bin src/gnuchessx src/gnuchessu doc/quotes.rb lib/gettext.h misc/gnuchess.eng misc/gnuchess.png
+EXTRA_DIST = config.rpath TODO src/smallbook.bin src/gnuchessx src/gnuchessu doc/quotes.rb lib/gettext.h misc/gnuchess.eng misc/gnuchess.png
 
 DISTCLEANFILES = *~ src/GCint.h
-pkgdatadir =$(datadir)/gnuchess
 
 AM_CPPFLAGS = -I$(top_srcdir)/lib -I$(top_builddir)/lib

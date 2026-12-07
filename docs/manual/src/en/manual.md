@@ -29,7 +29,7 @@ At a glance:
   repertoire, guessing the moves of master games, holding out against the strongest engine,
   endgames and exercises for board vision and memory.
 - **Engines included**: Stockfish 19, Stockfish (dev), Arasan, Fruit, Toga II, Glaurung, GNU Chess, Viridithas,
-  Texel, Patricia and the Tarrasch Toy Engine. More UCI engines can be added.
+  Texel, Patricia, Rodent IV (with personalities), Phalanx, Sjeng and the Tarrasch Toy Engine. More UCI engines can be added.
 - **Analysis** with an engine, evaluation graph, variations and comments.
 - **Game databases** in PGN format, even with tens of thousands of games.
 - **Board editor** and **mate search**.
@@ -315,6 +315,16 @@ control and books of "New game".
 | Positional player | about 1800 Elo | plays calmly, improves its pieces and waits for your mistakes (Arasan) |
 | Materialist | about 1800 Elo | grabs every pawn it can get and defends it (Texel) |
 | Classic | about 2600 Elo | a classic engine of the 2000s without a neural network, at full strength: clear, principled chess (Fruit, Toga II or Glaurung) |
+| Like Tal | about 2000 Elo | sacrifices for the attack and loves wild complications (Rodent IV) |
+| Like Morphy | about 2000 Elo | quick development, open lines, attack (Rodent IV) |
+| Like Kasparov | about 2000 Elo | dynamic, always looking for the initiative (Rodent IV) |
+| Like Fischer | about 2000 Elo | clear, active, classical chess (Rodent IV) |
+| Like Karpov | about 2000 Elo | small advantages, slowly squeezed (Rodent IV) |
+| Like Petrosian | about 2000 Elo | prevents every counterplay and defends tenaciously (Rodent IV) |
+
+The six "Like ..." opponents are played by the engine Rodent IV with one of its personalities.
+Rodent comes with 38 of them (files in the folder `engines/rodent/personalities`); in "Manage
+engines" you can set any of them with the option "Personality".
 
 ## Blitz
 
@@ -331,7 +341,7 @@ Choose the two engines and the time control and watch. For many games under equa
 there is the engine benchmark (chapter "Engine benchmark").
 
 The **strength** applies to both engines, but only if both can be set to a lower strength
-(Stockfish, Texel, Patricia, Arasan and others). Glaurung, Fruit and Toga have no such setting;
+(Stockfish, Texel, Patricia, Arasan, Rodent IV and others). Glaurung, Fruit, Toga, Phalanx and Sjeng have no such setting;
 if one of them plays, both engines play at full strength and the status bar says so. So a
 held-down engine never plays against one at full strength. To compare the real playing
 strength, choose "Full strength".
@@ -1424,7 +1434,10 @@ step through it with the right arrow key.
 | Patricia | strong, very aggressive | neural network, Syzygy, adjustable strength |
 | Toga II, Fruit | medium to strong | classic, PolyGlot book |
 | Glaurung | medium to strong | classic |
-| GNU Chess | medium | own book |
+| Rodent IV | strong | classic, 38 personalities (Tal, Petrosian, Morphy ...), adjustable strength |
+| GNU Chess | medium | version 6.3.0, own book |
+| Phalanx | medium | classic, XBoard protocol, own book |
+| Sjeng | medium | classic, XBoard protocol, also plays chess variants |
 | Tarrasch Toy Engine | weak | small and simple, good for beginners |
 
 Crafty is not included because its licence forbids redistribution. If you build mbChess
@@ -1759,7 +1772,7 @@ mbChess uses Qt (The Qt Company, LGPL) and material of many free projects: the "
 pieces by Colin M.L. Burnett, boards and pieces from AmiChess and Lucas Chess, the voice
 "Thorsten" by Thorsten Müller, the voice "LibriTTS", the opening names and the mate and tactics
 puzzles of lichess.org (puzzle database under CC0) and the engines Stockfish, Arasan, Fruit,
-Toga II, Glaurung, GNU Chess, Viridithas, Texel, Patricia and the Tarrasch Toy Engine with their
+Toga II, Glaurung, GNU Chess, Viridithas, Texel, Patricia, Rodent IV, Phalanx, Sjeng and the Tarrasch Toy Engine with their
 authors, as well as the Gaviota probing code by Miguel A. Ballicora. Many ideas for the Play and
 Training menus come from Lucas Chess by Lucas Monge. The full list is in the file `CREDITS.md`
 of the source code.

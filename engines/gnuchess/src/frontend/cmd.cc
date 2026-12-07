@@ -2,7 +2,7 @@
 
    GNU Chess frontend
 
-   Copyright (C) 2001-2017 Free Software Foundation, Inc.
+   Copyright (C) 2001-2025 Free Software Foundation, Inc.
 
    GNU Chess is based on the two research programs
    Cobalt by Chua Kong-Sian and Gazebo by Stuart Cracraft.
@@ -59,6 +59,7 @@ char *endptr;
 static int hardFlag=0;
 static int postFlag=0;
 
+static const char setboard_cmd[] = "setboard ";
 
 static void split_input(void)
 {
@@ -90,6 +91,93 @@ static int tokeneq(const char *s, const char *t)
     if (*s++ != *t++) return 0;
   }
   return (!*s || isspace(*s)) && (!*t || isspace(*t));
+}
+
+/*
+ * Remove a trailing \n and return NULL if last character is not \n.
+ */
+static char *trim_newline(char *line)
+{
+  if (line == NULL) {
+    return NULL;
+  }
+  const size_t line_len = strlen(line);
+  const size_t last_char_index = strlen(line) - 1;
+  if (line_len <= 0 || line[last_char_index] != '\n') {
+    return NULL;
+  }
+  line[last_char_index] = '\0';
+  return line;
+}
+
+/*
+ * Takes an EPD filename as input and returns the contents as a
+ * 'setboard <epd-position>' command.
+ */
+static char *build_setboard_cmd_from_epd_file(char *data, const char *epd_filename, unsigned int data_len)
+{
+  char *result = NULL;
+  char *epdline = (char *)calloc(data_len, sizeof(char));
+
+  if (epdline == NULL) {
+    return NULL;
+  }
+  FILE *epdfile = fopen(epd_filename, "r");
+  if (epdfile == NULL) {
+    return NULL;
+  }
+  if (fgets(epdline, data_len, epdfile) && trim_newline(epdline) && strlen(setboard_cmd) + strlen(epdline) < data_len) {
+    strcpy(data, setboard_cmd);
+    strcat(data, epdline);
+    result = data;
+  }
+  fclose(epdfile);
+  free(epdline);
+
+  return result;
+}
+
+/*
+ * Takes a PGN filename as input and returns the contents as a
+ * 'setboard <epd-position>' command.
+ */
+static char *build_setboard_cmd_from_pgn_file(char *data, const char *pgn_filename, unsigned int data_len)
+{
+  char *result = NULL;
+  char *epdline = (char *)calloc(data_len, sizeof(char));
+
+  if (epdline == NULL) {
+    return NULL;
+  }
+  PGNReadFromFile (pgn_filename, 0);
+  EPD2str(epdline);
+  if (strlen(setboard_cmd) + strlen(epdline) < data_len) {
+    strcpy(data, setboard_cmd);
+    strcat(data, epdline);
+    result = data;
+  }
+  free(epdline);
+
+  return result;
+}
+
+/*
+ * Loads a PGN file. Returns 1 on success, 0 on error.
+ */
+static int pgnload(const char *pgn_filename)
+{
+  int success;
+  char data[MAXSTR]="";
+
+  if (build_setboard_cmd_from_pgn_file(data, pgn_filename, sizeof(data))) {
+    SetDataToEngine( data );
+    SetAutoGo( true );
+    success = 1;
+  } else {
+    printf( _("Error loading PGN file '%s'.\n"), pgn_filename );
+    success = 0;
+  }
+  return success;
 }
 
 void cmd_accepted(void)
@@ -145,21 +233,21 @@ void cmd_book(void)
     }
   } else if (tokeneq (token[1], "on") || tokeneq(token[1], "prefer")) {
     strcpy( data, "book on" );
-    printf(_("Book is now on\n"));
+    printf(_("Book is now on.\n"));
   } else if (tokeneq (token[1], "off")) {
     strcpy( data, "book off" );
-    printf(_("Book is now off\n"));
+    printf(_("Book is now off.\n"));
   } else if (tokeneq (token[1], "best")) {
     strcpy( data, "book best" );
-    printf(_("Book is now best\n"));
+    printf(_("Book is now best.\n"));
   } else if (tokeneq (token[1], "worst")) {
     strcpy( data, "book worst" );
-    printf(_("Book is now worst\n"));
+    printf(_("Book is now worst.\n"));
   } else if (tokeneq (token[1], "random")) {
     strcpy( data, "book random" );
-    printf(_("Book is now random\n"));
+    printf(_("Book is now random.\n"));
   } else {
-    printf( _("Incorrect book option: '%s'\n"), token[1] );
+    printf( _("Incorrect book option: '%s'.\n"), token[1] );
     return;
   }
   SetDataToEngine( data );
@@ -296,8 +384,9 @@ void cmd_list(void)
 
 void cmd_load(void)
 {
+  char *epd_filename = token[1];
   char data[MAXSTR]="";
-  LoadEPD (token[1]);
+  LoadEPD (epd_filename);
   pgnloaded = 0;
   check_board();
   if (!ValidateBoard()) {
@@ -305,24 +394,11 @@ void cmd_load(void)
     printf (_("Board is wrong!\n"));
   } else {
     /* Read EPD file and send contents to engine */
-    FILE *epdfile = fopen( token[1], "r" );
-    char epdline[MAXSTR]="";
-    if ( epdfile == NULL ) {
-      printf(_("Error reading file '%s'.\n"), token[1] );
+    if (build_setboard_cmd_from_epd_file(data, epd_filename, sizeof(data))) {
+      SetDataToEngine( data );
+      SetAutoGo( true );
     } else {
-      if ( fgets( epdline, MAXSTR, epdfile ) == NULL ) {
-        printf(_("Error reading file '%s'.\n"), token[1] );
-      } else {
-        strcpy( data, "setboard " );
-        int i=0;
-        while ( epdline[i] != '\n' ) {
-          data[i+9] = epdline[i];
-          ++i;
-        }
-        data[i+9] = '\0';
-        SetDataToEngine( data );
-        SetAutoGo( true );
-      }
+      printf( _("Error loading EPD file '%s'.\n"), epd_filename );
     }
   }
 }
@@ -430,59 +506,25 @@ void cmd_otim(void)
    SetDataToEngine( token[0] );
 }
 
+/*
+ * Load a file containing a game in PGN format.
+ *
+ * The file contents will be passed on to the adapter
+ * in EPD notation (the adapter expectes FEN actually,
+ * but EPD and FEN are similar (possible issue here?),
+ * hence a PGN -> EPD conversion in done first.
+ */
 void cmd_pgnload(void)
 {
-  char tmp_epd[]=".tmp.epd";
-  char data[MAXSTR]="";
-  FILE *epdfile=NULL;
-  char epdline[MAXSTR]="";
-
-  PGNReadFromFile (token[1],0);
-  SaveEPD( tmp_epd );
-  epdfile = fopen( tmp_epd, "r" );
-  if ( fgets( epdline, MAXSTR, epdfile ) == NULL ) {
-    printf( _("Incorrect epd file.\n") );
-    return;
-  }
-  strcpy( data, "setboard " );
-  int i=0;
-  while ( epdline[i] != '\n' ) {
-    data[i+9] = epdline[i];
-    ++i;
-  }
-  data[i+9] = '\0';
-  SetDataToEngine( data );
-  SetAutoGo( true );
-  pgnloaded = 0;
+  pgnload(token[1]);
 }
 
+/* See comment above in cmd_pgnload about PGN -> EPD conversion. */
 void cmd_pgnreplay(void)
 {
-  char tmp_epd[]=".tmp.epd";
-  char data[MAXSTR]="";
-  FILE *epdfile=NULL;
-  char epdline[MAXSTR]="";
-
-  PGNReadFromFile (token[1],1);
-
-  SaveEPD( tmp_epd );
-  epdfile = fopen( tmp_epd, "r" );
-  if ( fgets( epdline, MAXSTR, epdfile ) == NULL ) {
-    printf( _("Incorrect epd file.\n") );
+  if (!pgnload(token[1])) {
     return;
   }
-
-  strcpy( data, "setboard " );
-  int i=0;
-  while ( epdline[i] != '\n' ) {
-    data[i+9] = epdline[i];
-    ++i;
-  }
-  data[i+9] = '\0';
-
-  SetDataToEngine( data );
-  SetAutoGo( true );
-
   pgnloaded = 1;
   pgncnt = GameCnt;
 
@@ -655,7 +697,7 @@ void cmd_quit(void) { SET (flags, QUIT); }
 void cmd_random(void)
 {
   printf( _("Command 'random' is currently not supported.\n") );
-  SetDataToEngine( token[0] );
+  //SetDataToEngine( token[0] );
 }
 
 void cmd_rating(void)
@@ -770,54 +812,59 @@ void cmd_usage(void)
       printf ( "\n" );
       printf ( _("\
 Usage: %s [OPTION]...\n\n"), progname );
-      fputs( _("\
-Play the game of chess.\n\n"), stdout );
-      fputs( _("Options:\n"), stdout );
-      fputs( _("\
- -h, --help         display this help and exit\n"), stdout );
-      fputs( _("\
- -v, --version      display version information and exit\n"), stdout );
-      fputs( _("\
- -q, --quiet        make the program silent on startup\n"), stdout );
-      fputs( _("\
-     --silent       same as -q\n"), stdout );
-      fputs( _("\
-\n"), stdout );
-      fputs( _("\
- -x, --xboard       start in engine mode\n"), stdout );
-      fputs( _("\
- -p, --post         start up showing thinking\n"), stdout );
-      fputs( _("\
- -e, --easy         disable thinking in opponents time\n"), stdout );
-      fputs( _("\
- -m, --manual       enable manual mode\n"), stdout );
-      fputs( _("\
- -u, --uci          enable UCI protocol (externally behave as UCI engine)\n"), stdout );
-      fputs( _("\
- -M size, --memory=size   specify memory usage in MB for hashtable\n"), stdout );
-      fputs( _("\
- -a filename, --addbook=filename   compile book.bin from pgn book 'filename'\n"), stdout );
-      fputs( _("\
- -g, --graphic      enable graphic mode\n"), stdout );
-      fputs( _("\
-\n"), stdout );
-      fputs( _("\
- Options xboard and post are accepted without leading dashes\n\
- for backward compatibility.\n\
-\n"), stdout );
-      fputs( _("\
- Moves are accepted either in standard algebraic notation (SAN) or\n\
- in coordinate algebraic notation.\n\
-\n"), stdout );
-      fputs( _("\
- The file 'gnuchess.ini' allows setting config options. See\n\
- 'info gnuchess' for details. The file will be looked up in the current\n\
- directory or, if not found there, in the directory pointed to by\n\
- environment variable GNUCHESS_PKGDATADIR.\n\
-\n"), stdout );
-      fputs( _("\
-Report bugs to <bug-gnu-chess@gnu.org>.\n\
-\n"), stdout );
+      printf( _("\
+Play the game of chess.\n\n") );
+      printf( _("Options:\n") );
+      printf( _("\
+ -h, --help                        display this help and exit\n") );
+      printf( _("\
+ -v, --version                     display version information and exit\n") );
+      printf( _("\
+ -q, --quiet                       make the program silent on startup\n") );
+      printf( _("\
+     --silent                      same as -q\n") );
+      printf( _("\
+\n") );
+      printf( _("\
+ -x, --xboard                      start in engine mode\n") );
+      printf( _("\
+ -p, --post                        start up showing thinking\n") );
+      printf( _("\
+ -e, --easy                        disable thinking in opponents time\n") );
+      printf( _("\
+ -m, --manual                      enable manual mode\n") );
+      printf( _("\
+ -u, --uci                         enable UCI protocol (that is: behave like an\n\
+                                   UCI engine); incompatible with other options\n") );
+      printf( _("\
+ -M SIZE, --memory=SIZE            specify memory usage in MB for hashtable\n") );
+      printf( _("\
+ -a FILENAME, --addbook=FILENAME   compile book.bin from pgn book FILENAME\n") );
+      printf( _("\
+ -g, --graphic                     enable graphic mode\n") );
+      printf( _("\
+\n") );
+      printf( _("\
+Options xboard and post are accepted without leading dashes\n\
+for backward compatibility.\n\
+\n") );
+      printf( _("\
+Moves are accepted either in standard algebraic notation (SAN) or\n\
+in coordinate algebraic notation.\n\
+\n") );
+      printf( _("\
+The file 'gnuchess.ini' allows setting configuration options, but it is\n\
+ignored if the --uci option is used. See 'info gnuchess' for details\n\
+about the options. The program will look for 'gnuchess.ini' in\n\
+$XDG_CONFIG_HOME/gnuchess/ and $HOME/.config/gnuchess/ in that order,\n\
+and it will use the first one it finds, if any.\n\
+\n") );
+      printf( _("\
+Report bugs to: <bug-gnu-chess@gnu.org>.\n") );
+      printf( _("\
+%s home page: <https://www.gnu.org/software/chess/>\n"), PACKAGE_NAME );
+      printf( _("\
+General help using GNU software: <https://www.gnu.org/gethelp/>\n\n") );
      }
 
 
@@ -870,10 +917,13 @@ void cmd_usermove(void)
 
 void cmd_version(void)
 {
-   if (!(flags & XBOARD))
-     printf ("%s %s\n", PROGRAM, VERSION);
-   else
-     printf ("Chess\n");
+    printf ("%s\n", PACKAGE_STRING);
+    printf ( _("\
+Copyright (C) %s Free Software Foundation, Inc.\n\
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\n\
+This is free software: you are free to change and redistribute it.\n\
+There is NO WARRANTY, to the extent permitted by law.\n"),
+             "2025" );
 }
 
 void cmd_coords(void) {
@@ -1005,7 +1055,7 @@ static const char * const helpstr[] = {
    "help",
    gettext_noop(" Produces a help blurb corresponding to this list of commands."),
    "book",
-   gettext_noop(" add - compiles book.bin from a pgn book file"),
+   gettext_noop(" add FILENAME - compiles book.bin from pgn book FILENAME"),
    gettext_noop(" on - enables use of book (default)"),
    gettext_noop(" off - disables use of book"),
    gettext_noop(" worst - plays worst move from book"),
@@ -1127,7 +1177,7 @@ static const char * const helpstr[] = {
    "coords",
    gettext_noop(" Displays the chessboard rank and file in both graphic and classical views."),
    "nocoords",
-   gettext_noop(" Does not display the chessboard rank nor file in either mode (graphic nor classical)"),
+   gettext_noop(" Does not display the chessboard rank nor file in either mode (graphic nor classical)."),
    NULL,
    NULL
 };
@@ -1153,7 +1203,7 @@ void cmd_help (void)
            return;
         }
       }
-      printf(_("Help for command %s not found\n\n"), token[1]);
+      printf(_("Help for command '%s' not found.\n\n"), token[1]);
    }
    printf(_("List of commands: (help COMMAND to get more help)\n"));
    for (p=helpstr, count=0; *p; p++) {
@@ -1283,14 +1333,15 @@ void parse_input(void)
    }
 
    /* OK, no known command, this should be a move */
-   ptr = ValidateMove (token[0]);
+   char cleanMove[MAXSTR]="";
+   ptr = ValidateMove (token[0], cleanMove);
    if (ptr != NULL) {
      /* Since the user entered a move:
       * 1. The move must be sent to the engine.
       * 2. A reply is expected from the engine.
       */
      SetUserInputValidMove( 1 );
-     SetDataToEngine( token[0] );
+     SetDataToEngine( cleanMove );
      pgnloaded = 0;
      ExpectAnswerFromEngine( true );
      SANMove (ptr->move, 1);

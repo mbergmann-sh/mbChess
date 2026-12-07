@@ -2,7 +2,7 @@
 
    GNU Chess protocol adapter
 
-   Copyright (C) 2001-2012 Free Software Foundation, Inc.
+   Copyright (C) 2001-2025 Free Software Foundation, Inc.
 
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -719,6 +719,7 @@ static void xboard_step() {
       } else if ( strcmp( token, "off" ) == 0 ) {
 
          option_set("Book","false");
+         uci_send_option(Uci,"OwnBook","%s","false");
 
       } else if ( strcmp( token, "best" ) == 0 ) {
 

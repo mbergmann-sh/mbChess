@@ -10,7 +10,7 @@
 
 TEMPLATE = subdirs
 
-isEmpty(MBCHESS_ENGINES): MBCHESS_ENGINES = stockfish stockfish_dev arasan fruit toga glaurung gnuchess viridithas texel patricia tarrasch crafty
+isEmpty(MBCHESS_ENGINES): MBCHESS_ENGINES = stockfish stockfish_dev arasan fruit toga glaurung gnuchess viridithas texel patricia tarrasch rodent phalanx sjeng crafty
 
 # Android: Crafty is never shipped (licence), so it is not built there either.
 android: MBCHESS_ENGINES -= crafty

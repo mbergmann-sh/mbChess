@@ -7,11 +7,11 @@
 #define PACKAGE "gnuchess"
 #define PACKAGE_NAME "GNU Chess"
 #define PACKAGE_TARNAME "gnuchess"
-#define PACKAGE_VERSION "6.2.5e"
-#define PACKAGE_STRING "GNU Chess 6.2.5e"
+#define PACKAGE_VERSION "6.3.0"
+#define PACKAGE_STRING "GNU Chess 6.3.0"
 #define PACKAGE_BUGREPORT "bug-gnu-chess@gnu.org"
 #define PACKAGE_URL "https://www.gnu.org/software/chess/"
-#define VERSION "6.2.5e"
+#define VERSION "6.3.0"
 
 /* The book and gnuchess.ini are looked up in the working directory, which
    mbChess sets to the engine's own folder. */

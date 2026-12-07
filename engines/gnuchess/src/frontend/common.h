@@ -2,7 +2,7 @@
 
    GNU Chess frontend
 
-   Copyright (C) 2001-2017 Free Software Foundation, Inc.
+   Copyright (C) 2001-2025 Free Software Foundation, Inc.
 
    GNU Chess is based on the two research programs
    Cobalt by Chua Kong-Sian and Gazebo by Stuart Cracraft.
@@ -430,7 +430,7 @@ void FilterIllegalMoves (short);
 void MakeMove (int, int *);
 void UnmakeMove (int, int *);
 void SANMove (int, int);
-leaf *ValidateMove (char *);
+leaf *ValidateMove (char *, char *cleanMove=0);
 leaf *IsInMoveList (int, int, int, char);
 char *AlgbrMove (int);
 
@@ -448,6 +448,7 @@ short ReadEPDFile (const char *, short);
 int ParseEPD (char *);
 void LoadEPD (char *);
 void SaveEPD (char *);
+void EPD2str (char *);
 
 /* Error codes for ParseEPD */
 enum {
@@ -514,7 +515,7 @@ void input_wakeup(void);
  * Input routine, initialized to one of the specific
  * input routines. The given argument is the prompt.
  */
-extern void (*get_line) (char *);
+extern int (*get_line) (char *);
 
 #define BUF_SIZE 4096
 

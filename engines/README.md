@@ -16,6 +16,9 @@ bin/engines/viridithas/viridithas(.exe)
 bin/engines/texel/texel(.exe)
 bin/engines/patricia/patricia(.exe)
 bin/engines/tarrasch/tarrasch(.exe)
+bin/engines/rodent/rodent(.exe)      + personalities/
+bin/engines/phalanx/phalanx(.exe)    + pbook.phalanx, sbook.phalanx, eco.phalanx
+bin/engines/sjeng/sjeng(.exe)        + sjeng.rc, *.opn (Varianten-Bücher)
 bin/engines/crafty/crafty(.exe)  + book.bin   (Quelltext wird beim Bauen geladen, s. u.)
 ```
 
@@ -33,10 +36,13 @@ einem anderen Ort lässt sich im Dialog „Neue Partie“ über „Andere Engine
 | Fruit | 2.1 | GPL-2.0-or-later | [Warpten/Fruit-2.1](https://github.com/Warpten/Fruit-2.1) (09627df) | `fruit.pro` |
 | Toga II | 1.2.1a (Mehrkern) | GPL-2.0-or-later | [zwegner/toga-mp](https://github.com/zwegner/toga-mp) (e329b97) | `toga.pro` |
 | Glaurung | 2.2 | GPL-3.0-or-later | [phenri/glaurung](https://github.com/phenri/glaurung) (1ac8827), von Tord Romstad, Vorläufer von Stockfish | `glaurung.pro` |
-| GNU Chess | 6.2.5e | GPL-3.0-or-later | [madnight/gnuchess](https://github.com/madnight/gnuchess) (f910dd4) | `gnuchess.pro` |
+| GNU Chess | 6.3.0 | GPL-3.0-or-later | `gnuchess-6.3.0.tar.gz` von [gnu.org](https://www.gnu.org/software/chess/) (August 2025) | `gnuchess.pro` |
 | Viridithas | 21.0.0 | AGPL-3.0 | [cosmobobak/viridithas](https://github.com/cosmobobak/viridithas) (4609ff2) | `viridithas.pro` (Rust) |
 | Texel | 1.13a7 | GPL-3.0-or-later | [peterosterlund2/texel](https://github.com/peterosterlund2/texel) (b1883f8), von Peter Österlund; Netz `nndata.tbin.compr` (6 MB) im Quelltext, eingebettet | `texel.pro` |
 | Patricia | 5.1 | MIT | [Adam-Kulju/Patricia](https://github.com/Adam-Kulju/Patricia) (8a19bab), sehr angriffslustig; drei kleine Netze (`engine/nets`, je 1,5 MB) eingebettet, Fathom für Syzygy | `patricia.pro` (C++20) |
+| Rodent IV | 0.33 | GPL-3.0-or-later | [nescitus/rodent-iv](https://github.com/nescitus/rodent-iv) (e8d84c8), von Pawel Koziol; mit 38 Persönlichkeiten (`rodent/personalities`), ohne die großen Eröffnungsbücher | `rodent.pro` |
+| Phalanx | XXV | GPL-2.0-or-later | `phalanx-XXV-source.tgz` von [SourceForge](https://sourceforge.net/projects/phalanx/) (2016), von Dusan Dobes; XBoard-Engine | `phalanx.pro` |
+| Sjeng | 11.2 (Sjeng-Free) | GPL-2.0-or-later | [gcp/sjeng](https://github.com/gcp/sjeng) (4c7ddc3), von Gian-Carlo Pascutto; XBoard-Engine | `sjeng.pro` |
 | Tarrasch Toy Engine | 0.908 | MIT | [billforsternz/tarrasch-toy-engine](https://github.com/billforsternz/tarrasch-toy-engine) (96319e7), die kleine Demo-Engine der Tarrasch-GUI, schwach – gut für Anfänger | `tarrasch.pro` |
 
 ### Endspiel-Datenbanken (Syzygy und Gaviota)
@@ -45,7 +51,7 @@ Stockfish, Arasan, Viridithas, Texel, Patricia (Option `SyzygyPath`) und Crafty
 (`tbpath`/`egtb`) lesen Syzygy-Tabellen. mbChess übergibt ihnen den Ordner aus
 „Engines → Endspiel-Datenbanken“ (Vorgabe: `Syzygy` neben dem Programm), sobald dort Tabellen
 liegen; der Dialog lädt die Tabellen mit 3–5 Steinen von tablebase.lichess.ovh oder
-tablebase.sesse.net herunter. Fruit, Toga II, Glaurung, GNU Chess und Tarrasch spielen ohne Tabellen.
+tablebase.sesse.net herunter. Fruit, Toga II, Glaurung, GNU Chess, Rodent, Phalanx, Sjeng und Tarrasch spielen ohne Tabellen.
 
 **Gaviota-Tabellen** (`*.gtb.cp4`, Abstand bis zum Matt) liest Texel (Option `GaviotaTbPath`).
 mbChess selbst liest sie ebenfalls, mit dem Probecode aus
@@ -99,6 +105,24 @@ setzt mbChess über `Skill_Level` (1–20 für etwa 500–3000 Elo, 21 = volle S
 Glaurung: `timeoday.cpp` (nur für MSVC) wird nicht mitgebaut, die fertigen Programme, das
 Makefile und `polyglot.ini` aus dem Original sind nicht übernommen. Glaurung liest
 PolyGlot-Bücher über die Option „Book File“; mbChess setzt dort sein eigenes Buch.
+
+GNU Chess 6.3.0: `gnuchess/src/components.cc` (mit `mbChess:` markiert) beendet die Threads unter
+Android ohne `pthread_cancel()`, das es dort nicht gibt. `gnuchess.ini` ist aus `doc/gnuchess.ini.in`
+erzeugt (Bücher im Engine-Ordner); 6.3.0 sucht die Datei selbst nur noch in `~/.config/gnuchess`.
+
+Rodent IV: übernommen sind `sources/src` (als `rodent/src`) und `personalities`. Die
+Eröffnungsbücher (70 MB) fehlen, mbChess spielt die Eröffnung aus seinem eigenen Buch.
+`rodent/src/rodenthome.cpp` (mit `mbChess:` markiert) sucht `personalities/basic.ini` zuerst im
+Arbeitsordner, den mbChess auf den Engine-Ordner setzt (sonst fände Rodent sie unter macOS und
+Android nicht). Die Persönlichkeit wählt die UCI-Option `Personality` (Tal, Petrosian, Morphy …);
+im Menü „Spielen → Gegner mit Charakter“ stehen sechs davon, auf etwa 2000 Elo gebremst.
+
+Phalanx XXV und Sjeng 11.2 sprechen das XBoard-Protokoll wie Crafty. Phalanx liest seine Bücher
+aus dem Arbeitsordner, Lernen ist aus. Sjeng: `sjeng-config/config.h` ersetzt `configure`;
+`sjeng/mbchess_nobook.c` ersetzt `newbook.c` (das Binärbuch braucht die GDBM-Bibliothek, die es
+unter Windows und Android nicht gibt); `sjeng.c` legt keine Lerndateien (`*.lrn`) im
+Programmordner an. Sjeng kennt weder `memory` noch `cores`: mbChess schickt beides nur an
+XBoard-Engines, die es mit `feature memory=1`/`smp=1` anbieten (und an Crafty).
 
 Für GNU Chess ersetzen `gnuchess-config/` (`config.h`, `configmake.h`, `GCint.h`) das sonst
 nötige `configure`. `qmake/arasan_tbprobe.cpp` bindet Fathoms C-Code als C++ ein, wie es Arasans
@@ -165,8 +189,8 @@ blendet Viridithas auf Prozessoren ohne AVX2 aus (`needsAvx2()` in `uciengine.cp
   `x86_64-pc-windows-gnu` (`rustup default stable-x86_64-pc-windows-gnu` oder MSYS2:
   `pacman -S mingw-w64-x86_64-rust`).
 - **Spielstärke-Stufen** (Elo) wirken bei Engines mit `UCI_LimitStrength` (Stockfish, Arasan,
-  Texel), `Skill Level` oder `Skill_Level` (Patricia). Fruit, Toga, GNU Chess und Tarrasch
-  spielen immer mit voller Stärke.
+  Texel, Rodent IV), `Skill Level` oder `Skill_Level` (Patricia). Fruit, Toga, GNU Chess, Phalanx,
+  Sjeng und Tarrasch spielen immer mit voller Stärke.
 
 ## Engines aktualisieren
 

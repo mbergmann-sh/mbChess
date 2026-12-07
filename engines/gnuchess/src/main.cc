@@ -1,6 +1,6 @@
 /* GNU Chess 6 - main.cc - entry point
 
-   Copyright (c) 2001-2017 Free Software Foundation, Inc.
+   Copyright (c) 2001-2025 Free Software Foundation, Inc.
 
    GNU Chess is based on the two research programs
    Cobalt by Chua Kong-Sian and Gazebo by Stuart Cracraft.
@@ -23,7 +23,7 @@
      cracraft@ai.mit.edu, cracraft@stanfordalumni.org, cracraft@earthlink.net
 */
 
-#include "components.h"
+#include "config.h"
 
 #include <time.h>
 #include <string.h>
@@ -35,8 +35,10 @@
 #include <locale.h>
 #include <signal.h>
 
-#include "frontend/common.h"
 #include "gettext.h"
+
+#include "components.h"
+#include "frontend/common.h"
 
 #define _(str) gettext (str)
 
@@ -218,8 +220,8 @@ extern char userinputbuf[];
 
 void EndProg( int sig __attribute__ ((unused)) )
 {
-    system( "stty sane" );
-    exit(0);
+    int r = system( "stty sane" );
+    exit(r);
 }
 
 int main (int argc, char *argv[])
@@ -378,21 +380,18 @@ int main (int argc, char *argv[])
   }
   if (opt_manual ==1)
     SET (flags, MANUAL);
-  cmd_version();
 
   /* If the version option was specified we can exit here */
-  if (opt_version == 1)
+  if (opt_version == 1) {
+    cmd_version();
 	return(0);
-
-  /* Startup output */
-  if ( !( flags & XBOARD ) && ( !opt_quiet ) && ( !opt_uci) ) {
-    printf ( _("\
-Copyright (C) %s Free Software Foundation, Inc.\n\
-License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\n\
-This is free software: you are free to change and redistribute it.\n\
-There is NO WARRANTY, to the extent permitted by law.\n"),
-             "2017" );
   }
+
+  if ( !opt_quiet )
+    if ( !( flags & XBOARD ) )
+      printf ("%s\n", PACKAGE_NAME);
+    else
+      printf ("Chess\n");
 
   /* If a usage statement is required output it here */
   if (opt_help == 1){
@@ -412,8 +411,9 @@ There is NO WARRANTY, to the extent permitted by law.\n"),
   sigaction( SIGINT, &action, NULL );
 
   Initialize ();
-  InitFrontend();
   if ( ! (flags & UCI ) ) {
+    /* Initialize the frontend */
+    InitFrontend();
     /* Initialize the adapter, which in turn initializes the engine */
     InitAdapter();
   } else {
@@ -423,10 +423,9 @@ There is NO WARRANTY, to the extent permitted by law.\n"),
 
   /* Compile book if the addbook option was specified. Ignore any other options. */
   if ( strlen( opt_addbook ) > 0 ) {
-    char data[9+MAXSTR+1+4]="";
+    char data[9+MAXSTR+1+4+1]="";
     sprintf( data, "book add %s\nquit", opt_addbook );
     SendToEngine( data );
-    SET (flags, QUIT);
   }
 
   if ( opt_easy == 0 )
@@ -494,25 +493,28 @@ There is NO WARRANTY, to the extent permitted by law.\n"),
 
   //usleep(3000); /* So that Polyglot's and Fruit's banner has enough time to be displayed */
   //strcpy( userinputbuf, "protover 2\n" );
-  while (!(flags & QUIT)) {
+    while (!(flags & QUIT)) {
     if ( flags & UCI ) {
       /* In UCI mode, just forward input/output to/from engine - no adapter */
       ForwardUserInputToEngine();
       ForwardEngineOutputToUser();
     } else { /* Classical GNU Chess mode */
       /* Check if there is a new command from the user */
-      NextUserCmd();
+            NextUserCmd();
       /* Show thinking message */
       if ((flags & THINK) && !(flags & MANUAL) && !(flags & ENDED)) {
         if (!(flags & XBOARD)) printf(_("Thinking...\n"));
         CLEAR (flags, THINK);
       }
       /* Check if there is a new command from the engine */
-      NextEngineCmd();
+            NextEngineCmd();
       /* Check if user input ready for reading. If so, store it in a buffer. */
-      ReadFromUser();
+            ReadFromUser();
       /* Check if engine input ready for reading. If so, store it in a buffer. */
-      ReadFromEngine();
+            ReadFromEngine();
+      /* Check if engine thread is flagged to quit */
+      if (IsEngineToQuit())
+        break;
     }
     /* Avoid using 100% CPU */
     usleep(100);

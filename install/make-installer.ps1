@@ -182,11 +182,14 @@ $engineNames = @{
     "fruit"     = @("Fruit 2.1", "GPL-2.0-or-later")
     "toga"      = @("Toga II", "GPL-2.0-or-later")
     "glaurung"  = @("Glaurung 2.2", "GPL-3.0-or-later")
-    "gnuchess"  = @("GNU Chess", "GPL-3.0-or-later")
+    "gnuchess"  = @("GNU Chess 6.3.0", "GPL-3.0-or-later")
     "viridithas"= @("Viridithas", "AGPL-3.0")
     "texel"     = @("Texel", "GPL-3.0-or-later")
     "patricia"  = @("Patricia", "MIT")
     "tarrasch"  = @("Tarrasch Toy Engine", "MIT")
+    "rodent"    = @("Rodent IV", "GPL-3.0-or-later")
+    "phalanx"   = @("Phalanx XXV", "GPL-2.0-or-later")
+    "sjeng"     = @("Sjeng 11.2", "GPL-2.0-or-later")
 }
 $engines = @()
 $engineRoot = Join-Path $BinDir "engines"

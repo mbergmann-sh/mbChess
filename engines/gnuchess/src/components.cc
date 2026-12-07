@@ -1,6 +1,6 @@
 /* GNU Chess 6 - components.cc - Pipes shared across modules
 
-   Copyright (c) 2001-2017 Free Software Foundation, Inc.
+   Copyright (c) 2001-2025 Free Software Foundation, Inc.
 
    GNU Chess is based on the two research programs
    Cobalt by Chua Kong-Sian and Gazebo by Stuart Cracraft.
@@ -28,7 +28,6 @@
 #include <cstring>
 #include <unistd.h>
 #include <pthread.h>
-#include <signal.h>
 
 #include "frontend/common.h"
 #include "components.h"
@@ -45,6 +44,8 @@ namespace adapter {
 /* Main loop of engine */
 namespace engine {
   int main_engine(int argc,char *argv[]);
+  extern pthread_mutex_t engine_quit_mutex;
+  extern bool engine_quit;
 }
 
 /* Input thread */
@@ -150,6 +151,8 @@ void InitEngine()
     exit( 1 );
   }
 
+  pthread_mutex_init(&engine::engine_quit_mutex, NULL);
+
   /* Start engine thread */
   pthread_create(&engine_thread, NULL, engine_func, NULL);
 }
@@ -158,6 +161,9 @@ int SendToEngine( char msg[] );
 
 void TerminateAdapterEngine()
 {
+#ifdef __ANDROID__
+  /* mbChess: Android's C library has no pthread_cancel(); as in GNU Chess 6.2.5 the
+     engine thread is asked to quit and then joined. */
   if ( ! (flags & UCI ) ) {
     char data[9];
     strcpy( data, "quit" );
@@ -167,16 +173,36 @@ void TerminateAdapterEngine()
   if ( ! (flags & UCI ) ) {
     pthread_join( adapter_thread, NULL );
   }
+#else
+  pthread_cancel( engine_thread );
+  pthread_join( engine_thread, NULL );
+  if ( ! (flags & UCI ) ) {
+    pthread_cancel( adapter_thread );
+    pthread_join( adapter_thread, NULL );
+  }
+#endif
 }
 
 void TerminateInput()
 {
+  if ( ! (flags & UCI ) ) {
 #ifdef __ANDROID__
-  /* mbChess: Android's C library has no pthread_cancel(); the program ends right
-     after this anyway, so the input thread is simply left behind. */
-  pthread_detach( input_thread );
+    /* mbChess: Android's C library has no pthread_cancel(); the program ends right
+       after this anyway, so the input thread is simply left behind. */
+    pthread_detach( input_thread );
 #else
-  pthread_cancel( input_thread );
-  pthread_join( input_thread, NULL );
+    pthread_cancel( input_thread );
+    pthread_join( input_thread, NULL );
 #endif
+  }
 }
+
+bool IsEngineToQuit()
+{
+  bool quit;
+  pthread_mutex_lock( &engine::engine_quit_mutex );
+  quit = engine::engine_quit;
+  pthread_mutex_unlock( &engine::engine_quit_mutex );
+  return quit;
+}
+

@@ -2,7 +2,7 @@
  
    GNU Chess frontend
 
-   Copyright (C) 2001-2015 Free Software Foundation, Inc.
+   Copyright (C) 2001-2025 Free Software Foundation, Inc.
 
    GNU Chess is based on the two research programs
    Cobalt by Chua Kong-Sian and Gazebo by Stuart Cracraft.
@@ -28,7 +28,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include <signal.h>
 #include <errno.h>
 #include <assert.h>
 #include <unistd.h>
@@ -149,11 +148,16 @@ int ReadFromEngine( void )
     printf( "Error reading engine input.\n" );
   } else if ( engineinputready > 0 ) {
     /* There are some data from the engine. Store it in buffer */
-    strncpy( engineinputaux, zerochar, BUF_SIZE );
     nread = read( pipefd_a2f[0], engineinputaux, BUF_SIZE );
+    int prev_len = strlen(engineinputbuf);
+    int nremaining = sizeof(engineinputbuf) - prev_len - 1;
+    if (nread > nremaining) {
+      printf( "Overflow reading engine input. Some input has been cut off.\n" );
+      nread = nremaining;
+    }
     /*write( STDOUT_FILENO, engineinputaux, BUF_SIZE );*/
-    strcat( engineinputbuf, engineinputaux );
-    engineinputbuf[strlen( engineinputbuf ) + nread] = '\0';
+    memcpy(engineinputbuf + prev_len, engineinputaux, nread);
+    engineinputbuf[prev_len + nread] = '\0';
   }
 
   return ( engineinputready );
@@ -184,10 +188,15 @@ void ReadFromUser( void )
     printf( "Error reading user input.\n" );
   } else if ( userinputready > 0 ) {
     /* There are some data from the user. Store it in buffer */
-    strncpy( userinputaux, zerochar, BUF_SIZE );
     nread = read( pipefd_i2f[0], userinputaux, BUF_SIZE );
-    strcat( userinputbuf, userinputaux );
-    userinputbuf[strlen( userinputbuf ) + nread] = '\0';
+    int prev_len = strlen(userinputbuf);
+    int nremaining = sizeof(userinputbuf) - prev_len - 1;
+    if (nread > nremaining) {
+      printf( "Overflow reading user input. Some input has been cut off.\n" );
+      nread = nremaining;
+    }
+    memcpy(userinputbuf + prev_len, userinputaux, nread);
+    userinputbuf[prev_len + nread] = '\0';
   }
 }
 
@@ -372,7 +381,7 @@ static int UserInputIsAValidMove(void)
 static int GetNextLine( char buf[], char line[] )
 {
   char bufaux[BUF_SIZE]="";
-  int i=0;
+  unsigned int i=0;
   int found=0;
 
   for ( i=0; i<strlen( buf ); ++i ) {
@@ -400,7 +409,7 @@ static int GetNextLine( char buf[], char line[] )
  */
 static int GetNextLineNoRemove( char buf[], char line[] )
 {
-  int i=0;
+  unsigned int i=0;
   int found=0;
 
   for ( i=0; i<strlen( buf ); ++i ) {
@@ -505,15 +514,18 @@ void ForwardUserInputToEngine( void )
     printf( "Error reading user input.\n" );
   } else if ( userinputready > 0 ) {
     /* There are some data from the user. Read the data */
-    strncpy( userinputaux, zerochar, BUF_SIZE );
-    nread = read( STDIN_FILENO, userinputaux, BUF_SIZE );
+    nread = read( STDIN_FILENO, userinputaux, BUF_SIZE-2 );
+    if ( nread == -1 ) {
+      printf( "Error reading message from user.\n" );
+      return;
+   }
     /* Send the data to the engine */
-    assert( nread+1 < BUF_SIZE-1 );
-    if ( strcmp(userinputaux,"quit") == 0 || strcmp(userinputaux,"quit\n") == 0 ) {
-	  SET (flags, QUIT);
-    }
+    assert( nread <= BUF_SIZE-2 );
     userinputaux[nread] = '\n';
     userinputaux[nread+1] = '\0';
+    if ( nread == 0 || strcmp(userinputaux,"quit\n") == 0 || strcmp(userinputaux,"quit\n\n") == 0 ) {
+         SET (flags, QUIT);
+    }
     int outError=0;
     int msg_count=0;
     msg_count = write( pipefd_a2e[1], userinputaux, nread+1 );
@@ -552,11 +564,16 @@ void ForwardEngineOutputToUser( void )
     printf( "Error reading engine input.\n" );
   } else if ( engineinputready > 0 ) {
     /* There are some data from the engine. Read the data */
-    strncpy( engineinputaux, zerochar, BUF_SIZE );
     nread = read( pipefd_e2a[0], engineinputaux, BUF_SIZE );
+    if ( nread == -1 ) {
+      printf( "Error reading message from engine.\n" );
+      return;
+    }
     /* Write data to output */
-    assert( nread < BUF_SIZE-1 );
-    engineinputaux[nread] = '\0';
-    write( STDOUT_FILENO, engineinputaux, nread );
+    assert( nread <= BUF_SIZE );
+    ssize_t r = write( STDOUT_FILENO, engineinputaux, nread );
+    if ( r == -1 ) {
+      printf( "Error sending message to engine.\n" );
+    }
   }
 }

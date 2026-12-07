@@ -2,7 +2,7 @@
 
    GNU Chess protocol adapter
 
-   Copyright (C) 2001-2015 Free Software Foundation, Inc.
+   Copyright (C) 2001-2025 Free Software Foundation, Inc.
 
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -168,7 +168,7 @@ static void parse_option() {
    file_name = option_get_string("OptionFile");
 
    file = fopen(file_name,"r");
-   if (file == NULL) fprintf( stderr,"Can't open file \"%s\": %s - using defaults\n",file_name,strerror(errno));
+   if (file == NULL) my_fatal( "Can't open file \"%s\": %s - using defaults\n",file_name,strerror(errno));
 
    // PolyGlot options (assumed first)
 
@@ -290,19 +290,8 @@ void quit() {
 
       stop_search();
       engine_send(Engine,"quit");
-
-      pthread_exit(NULL);
-
-      // wait for the engine to quit
-
-      while (true) {
-         engine_get(Engine,string,StringSize); // HACK: calls exit() on receiving EOF
-      }
-
-      uci_close(Uci);
    }
 
-   //exit(EXIT_SUCCESS);
 }
 
 // stop_search()

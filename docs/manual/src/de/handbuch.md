@@ -30,7 +30,7 @@ Das Wichtigste in Kürze:
   Partien von Meistern nachraten, Durchhalten gegen die stärkste Engine, Endspiele und
   Übungen für Brett und Gedächtnis.
 - **Mitgelieferte Engines**: Stockfish 19, Stockfish (dev), Arasan, Fruit, Toga II, Glaurung, GNU Chess,
-  Viridithas, Texel, Patricia und die Tarrasch Toy Engine. Weitere UCI-Engines lassen sich
+  Viridithas, Texel, Patricia, Rodent IV (mit Persönlichkeiten), Phalanx, Sjeng und die Tarrasch Toy Engine. Weitere UCI-Engines lassen sich
   hinzufügen.
 - **Analyse** mit einer Engine, Bewertungsgraph, Varianten und Kommentaren.
 - **Partiedatenbanken** im PGN-Format, auch mit zehntausenden Partien.
@@ -330,6 +330,16 @@ der Bedenkzeit und den Büchern aus „Neue Partie“.
 | Positionsspieler | etwa 1800 Elo | spielt ruhig, verbessert seine Figuren und wartet auf Ihre Fehler (Arasan) |
 | Materialist | etwa 1800 Elo | schnappt sich jeden Bauern, den er bekommen kann, und verteidigt ihn (Texel) |
 | Klassiker | etwa 2600 Elo | eine klassische Engine der 2000er-Jahre ohne neuronales Netz, mit voller Stärke: klares, prinzipientreues Schach (Fruit, Toga II oder Glaurung) |
+| Wie Tal | etwa 2000 Elo | opfert für den Angriff und liebt wilde Verwicklungen (Rodent IV) |
+| Wie Morphy | etwa 2000 Elo | schnelle Entwicklung, offene Linien, Angriff (Rodent IV) |
+| Wie Kasparow | etwa 2000 Elo | dynamisch, immer auf der Suche nach der Initiative (Rodent IV) |
+| Wie Fischer | etwa 2000 Elo | klares, aktives, klassisches Schach (Rodent IV) |
+| Wie Karpow | etwa 2000 Elo | kleine Vorteile, langsam ausgepresst (Rodent IV) |
+| Wie Petrosjan | etwa 2000 Elo | verhindert jedes Gegenspiel und verteidigt zäh (Rodent IV) |
+
+Die sechs „Wie …“-Gegner spielt die Engine Rodent IV mit einer ihrer Persönlichkeiten. Rodent
+bringt 38 davon mit (Dateien im Ordner `engines/rodent/personalities`); in „Engines verwalten“
+lässt sich jede über die Option „Personality“ einstellen.
 
 ## Blitzschach
 
@@ -346,7 +356,7 @@ Wählen Sie die beiden Engines und die Bedenkzeit und schauen Sie zu. Für viele
 gleichen Bedingungen gibt es den Engine-Benchmark (Kapitel „Engine-Benchmark“).
 
 Die **Stärke** gilt für beide Engines, aber nur, wenn sich beide schwächer einstellen lassen
-(Stockfish, Texel, Patricia, Arasan und andere). Glaurung, Fruit und Toga haben keine solche
+(Stockfish, Texel, Patricia, Arasan, Rodent IV und andere). Glaurung, Fruit, Toga, Phalanx und Sjeng haben keine solche
 Einstellung; ist eine davon dabei, spielen beide Engines mit voller Stärke, und die Statuszeile
 sagt das. So spielt nie eine gebremste Engine gegen eine ungebremste. Wollen Sie die echte
 Spielstärke vergleichen, wählen Sie „Volle Stärke“.
@@ -1486,7 +1496,10 @@ Lösung in die Partie ein; mit der Pfeiltaste nach rechts gehen Sie sie durch.
 | Patricia | stark, sehr angriffslustig | neuronales Netz, Syzygy, Spielstärke einstellbar |
 | Toga II, Fruit | mittel bis stark | klassisch, PolyGlot-Buch |
 | Glaurung | mittel bis stark | klassisch |
-| GNU Chess | mittel | eigenes Buch |
+| Rodent IV | stark | klassisch, 38 Persönlichkeiten (Tal, Petrosjan, Morphy …), Spielstärke einstellbar |
+| GNU Chess | mittel | Version 6.3.0, eigenes Buch |
+| Phalanx | mittel | klassisch, XBoard-Protokoll, eigenes Buch |
+| Sjeng | mittel | klassisch, XBoard-Protokoll, spielt auch Schachvarianten |
 | Tarrasch Toy Engine | schwach | klein und einfach, gut für Anfänger |
 
 Crafty wird nicht mitgeliefert, weil seine Lizenz die Weitergabe verbietet. Wer mbChess selbst
@@ -1832,8 +1845,8 @@ mbChess verwendet Qt (The Qt Company, LGPL) sowie Material vieler freier Projekt
 „cburnett“ von Colin M.L. Burnett, Bretter und Figuren aus AmiChess und Lucas Chess, die Stimme
 „Thorsten“ von Thorsten Müller, die Stimme „LibriTTS“, die Eröffnungsnamen und die Matt- und
 Taktikaufgaben von lichess.org (Aufgabendatenbank unter CC0) und die Engines Stockfish, Arasan,
-Fruit, Toga II, Glaurung, GNU Chess, Viridithas, Texel, Patricia und die Tarrasch Toy Engine
-mit ihren Autoren sowie den Gaviota-Probecode von Miguel A. Ballicora. Viele Ideen für die
+Fruit, Toga II, Glaurung, GNU Chess, Viridithas, Texel, Patricia, Rodent IV, Phalanx, Sjeng und die
+Tarrasch Toy Engine mit ihren Autoren sowie den Gaviota-Probecode von Miguel A. Ballicora. Viele Ideen für die
 Menüs Spielen und Training stammen aus Lucas Chess von Lucas Monge. Die vollständige Liste
 steht in der Datei `CREDITS.md` des Quelltexts.
 

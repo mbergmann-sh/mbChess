@@ -10881,6 +10881,66 @@ See you on the board!
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Tal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Mikhail Tal: sacrifices for the attack and loves wild complications.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Morphy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Paul Morphy: quick development, open lines, attack.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Kasparov</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Garry Kasparov: dynamic, always looking for the initiative.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Fischer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Bobby Fischer: clear, active, classical chess.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Karpov</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Anatoly Karpov: small advantages, slowly squeezed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Like Petrosian</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/opponents.cpp" line="102"/>
+        <source>Rodent IV in the style of Tigran Petrosian: prevents every counterplay and defends tenaciously.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/app/opponents.cpp" line="115"/>
         <source>%1 (about %2 Elo)</source>
         <translation type="unfinished"></translation>

@@ -1,3 +1,271 @@
+2025-08-21  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Release 6.3.0
+
+2025-07-13  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.3.0-pre4
+
+2025-07-11  Rudolf Polzer  <divverent@gmail.com>  (tiny change)
+
+	* Fix array out of bound on empty move
+	* Fix endless loop on empty input or end of input
+
+2025-07-06  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.3.0-pre3
+
+2025-07-06  Rudolf Polzer  <divverent@gmail.com>  (tiny change)
+
+	* Fix potential buffer overflows
+
+2025-06-01  Rudolf Polzer  <divverent@gmail.com>  (tiny change)
+
+	* Fix for load EPD
+
+2025-05-18  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.3.0-pre2
+
+2025-05-18  Benno Schulenberg  <bensberg@telfort.nl>  (tiny change)
+
+	* Suggestions to improve the output of help, man and info
+
+2025-05-17  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.3.0-pre1
+
+2025-05-17  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Fix autoreconf warnings
+
+2025-05-15  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Check for C++ compiler
+	* Disable engine book on 'book off'
+	* Improve style of some help messages
+
+2025-05-11  Antonio Ceballos  <aceballos@gmail.com>
+
+	* More graceful program termination if book does not exist
+
+2025-04-28  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Dynamically configure gnuchess.ini from gnuchess.ini.in
+
+2025-04-20  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Look for gnuchess.ini in XDG_CONFIG_HOME or ~/.config/
+
+2025-04-19  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Release 6.2.11
+
+2025-04-19  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Release 6.2.10
+
+2025-04-17  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.2.10-pre1
+
+2025-04-17  Antonio Ceballos  <aceballos@gmail.com>
+
+	* 'book_small.bin' replaced by 'smallbook.ini' in the default options
+	of the engine
+	* 'register' keyword removed, deprecated in C++17.
+
+2025-04-17  Daniel Díaz <dani.diaz@mail.com>
+
+	* Tempo bonus added in the evaluation function
+
+2021-07-13  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Release 6.2.9
+
+2021-07-04  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.2.9-pre3
+
+2021-07-04  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.2.9-pre2
+
+2021-07-03  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.2.9-pre1
+
+2021-06-27  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Get rid of temporary EPD file in PGN load operations: .tmp.epd
+	* Fixed CVE-2021-30184: buffer overflow on pgnload and pgnreplay
+
+2021-05-15  Benno Schulenberg  <bensberg@telfort.nl>  (tiny change)
+
+	* More correct usage for gnuchess.ini
+
+2021-05-09  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Release 6.2.8
+
+2021-03-24  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Info on how to run XBoard to play GNU Chess agaisnt itself
+
+2021-03-24  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Avoid error message after reading EPD file
+
+2021-03-16  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Pre-release 6.2.8-pre1
+
+2021-03-16  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Fix frontend wrongly stripping engine output in UCI mode
+
+2021-01-08  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Do not modify stdin/stdout buffering from adapter thread
+
+2020-11-23  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Better help about integration with XBoard
+
+2020-11-02  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Basic test for command 'pgnsave'
+
+2020-10-25  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Modify command 'pgnsave file': if file exists, do not save
+
+2020-10-24  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Remove compilation warnings: unused variables, signed-unsigned
+
+2020-10-23  Simon Waters <simon@technocool.net>
+
+	* Avoid overlapping strings on 'pgnsave'
+
+2020-05-31  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Release 6.2.7
+
+2020-05-04  David Seifert <soap@gentoo.org>  (tiny change)
+
+	* Pre-release 6.2.7-pre1
+	* Patch for hardcoded ar
+
+2020-05-02  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Basic test for command 'pgnload'
+	* Basic test for commands 'load' and 'epdload'
+
+2020-04-26  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Test harness based on Catch2
+	* Add translatable string
+
+2020-04-21  Jens.Schleusener <Jens.Schleusener@fossies.org>  (tiny change)
+
+	* Fix 'unsinged' typo for 'unsigned'
+
+2020-04-19  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Remove temporary EPD file after loading PGN file
+
+2020-04-18  Antonio Ceballos  <aceballos@gmail.com>
+
+	* ChangeLog: Release 6.2.6
+	* NEWS: Release 6.2.6
+	* configure.ac: Release 6.2.6
+	* doc/version.texi: Release 6.2.6
+	* po/gnuchess.pot: Update POT file
+	* po/*.po: Update translations
+
+2020-04-05  Antonio Ceballos  <aceballos@gmail.com>
+
+	* ChangeLog: Pre-release 6.2.6-pre3
+	* NEWS: Pre-release 6.2.6-pre3
+	* configure.ac: Pre-release 6.2.6-pre3
+	* doc/version.texi: Pre-release 6.2.6-pre3
+
+2020-04-05  Antonio Ceballos  <aceballos@gmail.com>
+
+	* po/gnuchess.pot: Update POT file.
+
+2020-04-05  Antonio Ceballos  <aceballos@gmail.com>
+
+	* src/frontend/cmd.cc: Fix buffer overflow while copying string
+
+2020-04-05  Antonio Ceballos  <aceballos@gmail.com>
+
+	* src/frontend/pgn.cc: Improve comment for translators.
+
+2020-04-05  Antonio Ceballos  <aceballos@gmail.com>
+
+	* test/commands/test_command.tcl: Add colon at the end of expected output.
+
+2020-03-22  Antonio Ceballos  <aceballos@gmail.com>
+
+	* NEWS: Pre-release 6.2.6-pre2
+	* configure.ac: Pre-release 6.2.6-pre2
+	* doc/version.texi: Pre-release 6.2.6-pre2
+	* src/frontend/cmd.cc: More consistent use of periods in translatable
+	texts
+	* src/frontend/common.h: More consistent use of periods in translatable
+	texts
+	* src/frontend/move.cc: More consistent use of periods in translatable
+	texts
+
+
+2020-03-22  Antonio Ceballos  <aceballos@gmail.com>
+
+	* po/gnuchess.pot: Update POT file and list of tanslations
+
+2020-03-22  Antonio Ceballos  <aceballos@gmail.com>
+
+	* src/frontend/cmd.cc: Fix inconsistent behaviour when clearing a move
+	such as '0-0'
+	* src/frontend/common.h: Fix inconsistent behaviour when clearing a move
+	such as '0-0'
+	* src/frontend/move.cc: Fix inconsistent behaviour when clearing a move
+	such as '0-0'
+
+2020-03-15  Antonio Ceballos  <aceballos@gmail.com>
+
+	* po/gnuchess.pot: Update POT file and list of tanslations
+	* po/LINGUAS: Update POT file and list of tanslations
+
+2020-03-15  Antonio Ceballos  <aceballos@gmail.com>
+
+	* Makefile.am: Pre-release 6.2.6-pre1
+	* NEWS: Pre-release 6.2.6-pre1
+	* configure.ac: Pre-release 6.2.6-pre1
+	* doc/gnuchess.texi: Pre-release 6.2.6-pre1
+	* doc/version.texi: Pre-release 6.2.6-pre1
+	* src/main.cc: Pre-release 6.2.6-pre1
+
+2020-02-23  Antonio Ceballos  <aceballos@gmail.com>
+
+	* src/main.cc: avoid compilation warning by assigning
+	function return value to a variable.
+	* src/frontend/engine.cc: avoid compilation warning by assigning 
+	function return value to a variable.
+	* src/frontend/epd.cc: handle return value of fgets.
+	* src/frontend/input.cc: delete sprintf copy of zero-length format
+	string.
+
+2020-02-22  Antonio Ceballos  <aceballos@gmail.com>
+
+	* misc/svn-ignore/: files ignored by Subversion.
+	* 'svn propset svn:ignore' set
+
+2020-02-18  Antonio Ceballos  <aceballos@gmail.com>
+
+	* src/main.cc: initialize frontend only if not UCI mode.
+
 2017-07-26  Antonio Ceballos  <aceballos@gmail.com>
 
 	* configure.ac: version 6.2.5e.
@@ -671,7 +939,7 @@
 	* src/frontend/engine.c: comment out extra output write.
 	* src/adapter/adapter.cpp: remove debug trace.
 
-Copyright (C) 2001-2017 Free Software Foundation, Inc.
+Copyright (C) 2001-2025 Free Software Foundation, Inc.
 
 Copying and distribution of this file, with or without modification,
 are permitted in any medium without royalty provided the copyright

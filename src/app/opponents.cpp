@@ -31,6 +31,13 @@ Opponent make(const char *name, const char *style, int elo, int engineElo, QStri
     return o;
 }
 
+// An opponent with character played by Rodent IV with one of its personalities
+Opponent rodent(const char *name, const char *style, const QString &personality)
+{
+    return make(name, style, 2000, 2000, { QStringLiteral("Rodent IV") },
+                { { QStringLiteral("Personality"), personality } });
+}
+
 } // namespace
 
 QVector<Opponent> list(Group group)
@@ -100,6 +107,32 @@ QVector<Opponent> list(Group group)
                  QT_TRANSLATE_NOOP("opponents", "A classic engine of the 2000s without a neural network, at full "
                                                 "strength: plays clear, principled chess."),
                  2600, 0, { QStringLiteral("Fruit"), QStringLiteral("Toga II"), QStringLiteral("Glaurung") }),
+            // Rodent IV plays in the style of famous players (option "Personality",
+            // files in engines/rodent/personalities), held down with UCI_Elo.
+            rodent(QT_TRANSLATE_NOOP("opponents", "Like Tal"),
+                   QT_TRANSLATE_NOOP("opponents", "Rodent IV in the style of Mikhail Tal: sacrifices for the attack and "
+                                                  "loves wild complications."),
+                   QStringLiteral("Tal")),
+            rodent(QT_TRANSLATE_NOOP("opponents", "Like Morphy"),
+                   QT_TRANSLATE_NOOP("opponents", "Rodent IV in the style of Paul Morphy: quick development, open lines, "
+                                                  "attack."),
+                   QStringLiteral("Morphy")),
+            rodent(QT_TRANSLATE_NOOP("opponents", "Like Kasparov"),
+                   QT_TRANSLATE_NOOP("opponents", "Rodent IV in the style of Garry Kasparov: dynamic, always looking for "
+                                                  "the initiative."),
+                   QStringLiteral("Kasparov")),
+            rodent(QT_TRANSLATE_NOOP("opponents", "Like Fischer"),
+                   QT_TRANSLATE_NOOP("opponents", "Rodent IV in the style of Bobby Fischer: clear, active, classical "
+                                                  "chess."),
+                   QStringLiteral("Fischer")),
+            rodent(QT_TRANSLATE_NOOP("opponents", "Like Karpov"),
+                   QT_TRANSLATE_NOOP("opponents", "Rodent IV in the style of Anatoly Karpov: small advantages, slowly "
+                                                  "squeezed."),
+                   QStringLiteral("Karpov")),
+            rodent(QT_TRANSLATE_NOOP("opponents", "Like Petrosian"),
+                   QT_TRANSLATE_NOOP("opponents", "Rodent IV in the style of Tigran Petrosian: prevents every counterplay "
+                                                  "and defends tenaciously."),
+                   QStringLiteral("Petrosian")),
         };
     }
     return {};

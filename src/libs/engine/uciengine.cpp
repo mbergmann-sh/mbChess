@@ -225,7 +225,11 @@ EngineInfo engineInfo(const QString &path)
         { "texel",      "Texel",      nullptr },
         { "patricia",   "Patricia",   nullptr },
         { "tarrasch",   "Tarrasch Toy Engine", nullptr },
+        { "rodent",     "Rodent IV",  nullptr },
         { "crafty",     "Crafty",     "xboard" },
+        // XBoard engines without a command line switch
+        { "phalanx",    "Phalanx",    "" },
+        { "sjeng",      "Sjeng",      "" },
     };
     EngineInfo info;
     info.path = QFileInfo(path).absoluteFilePath();
@@ -234,8 +238,10 @@ EngineInfo engineInfo(const QString &path)
     for (const auto &k : known) {
         if (base.startsWith(QLatin1String(k.prefix), Qt::CaseInsensitive)) {
             info.name = QLatin1String(k.name);
-            if (k.argument)
+            if (k.argument && *k.argument)
                 info.arguments << QLatin1String(k.argument);
+            if (k.argument && !*k.argument)
+                info.protocol = Protocol::XBoard; // Phalanx, Sjeng
             if (qstrcmp(k.prefix, "crafty") == 0) {
                 // XBoard engine; "log off": no log files in the engine folder
                 info.protocol = Protocol::XBoard;

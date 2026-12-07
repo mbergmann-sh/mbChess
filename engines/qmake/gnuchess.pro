@@ -1,4 +1,4 @@
-# GNU Chess 6.2.5 (GPL-3.0-or-later), sources in gnuchess/src
+# GNU Chess 6.3.0 (GPL-3.0-or-later), sources in gnuchess/src
 #
 # Built without "configure": gnuchess-config/config.h replaces the generated one.
 # Linux and macOS only (GNU Chess needs POSIX pipes and select()).

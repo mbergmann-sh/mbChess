@@ -193,6 +193,8 @@ private:
     bool m_xbUsermove = false;
     bool m_xbSetboard = true;
     bool m_xbAnalyze = false;
+    bool m_xbMemory = false; // feature memory=1: understands "memory <MB>"
+    bool m_xbSmp = false;    // feature smp=1: understands "cores <n>"
     bool m_xbAnalyzing = false;
     int m_xbPing = 0;
     int m_xbReadyPing = -1;   // pong that makes the engine ready

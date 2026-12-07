@@ -163,7 +163,8 @@ Copyright: 2026 Michael Bergmann
 License: GPL-3+
 
 Comment: mbChess ships free chess engines (Stockfish, Stockfish (dev), Fruit,
- Toga, GNU Chess, Arasan, Viridithas, Texel, Patricia, Tarrasch, Glaurung) in /opt/mbChess/engines,
+ Toga, GNU Chess, Arasan, Viridithas, Texel, Patricia, Tarrasch, Glaurung,
+ Rodent IV, Phalanx, Sjeng) in /opt/mbChess/engines,
  each under its own free licence (mostly GPL-3+), and themes from AmiChess and
  Lucas Chess (GPL). See CREDITS.md in this folder. Crafty is not included.
 

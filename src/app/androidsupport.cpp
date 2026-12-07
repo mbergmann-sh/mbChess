@@ -23,7 +23,7 @@ QJniObject context()
 
 // The engines mbChess knows (lib<name>.so in the APK).
 const char *const kEngines[] = { "stockfish", "stockfish-dev", "arasan", "fruit", "toga", "glaurung", "gnuchess",
-                                 "viridithas", "texel", "patricia", "tarrasch" };
+                                 "viridithas", "texel", "patricia", "tarrasch", "rodent", "phalanx", "sjeng" };
 
 void copyTree(const QString &from, const QString &to)
 {

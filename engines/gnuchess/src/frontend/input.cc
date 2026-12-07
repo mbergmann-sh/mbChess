@@ -1,8 +1,8 @@
-/* GNU Chess 5.0 - input.c - Input thread and related
-   Copyright (c) 2002 Free Software Foundation, Inc.
+/* input.c
 
-   GNU Chess is based on the two research programs 
-   Cobalt by Chua Kong-Sian and Gazebo by Stuart Cracraft.
+   GNU Chess frontend
+
+   Copyright (C) 2001-2025 Free Software Foundation, Inc.
 
    GNU Chess is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -38,7 +38,6 @@
 #include <unistd.h>
 #include <errno.h>
 #include <assert.h>
-#include <signal.h>
 
 #include "common.h"
 #include "components.h"
@@ -55,7 +54,7 @@ extern char* readline(char *);
 extern void add_history(char *);
 # endif
 #endif
-void (*get_line)(char * p);
+int (*get_line)(char * p);
 
 /* Variable used to communicate with the main thread */
 volatile int input_status = INPUT_NONE;
@@ -72,7 +71,7 @@ pthread_mutex_t     input_mutex = PTHREAD_MUTEX_INITIALIZER;
  */
 
 #ifdef HAVE_LIBREADLINE
-void getline_readline(char * p)
+int getline_readline(char * p)
 {
   char *inp;
 
@@ -87,25 +86,26 @@ void getline_readline(char * p)
   if (inp) {
     free(inp);
   }
+  return inp != NULL;
 }
 #endif /* HAVE_LIBREADLINE */
 
 /* The generic input routine */
 
-void getline_standard(char *p)
+int getline_standard(char *p)
 {
   if (!(flags & XBOARD)) {
     fputs(p, stdout);
     fflush(stdout);
   }
-  fgets(userinputstr, MAXSTR, stdin);
+  return fgets(userinputstr, MAXSTR, stdin) != NULL;
 }
 
 /*
  * Sends a char string message from the input to the frontend.
  * The message must be a command or a move.
  */
-int SendToFrontend( char msg[] )
+int SendToFrontend( const char msg[] )
 {
     int outError=0;
     int msg_size = strlen( msg );
@@ -150,13 +150,14 @@ void *input_func(void *arg __attribute__((unused)) )
       sprintf(prompt,"%s (%d) : ", 
 	      RealSide ? _("Black") : _("White"), 
 	      (RealGameCnt+1)/2 + 1 );
-    } else {
-      sprintf(prompt,"");
     }
-    get_line(prompt);
+    if (!get_line(prompt)) {
+      SET(flags, QUIT);
+    }
     SendToFrontend( userinputstr );
 #ifdef HAVE_LIBREADLINE
-    SendToFrontend( "\n" );
+    const char new_line[]="\n";
+    SendToFrontend( new_line );
 #endif
     pthread_mutex_lock( &input_mutex );
     wait_for_input = 0;

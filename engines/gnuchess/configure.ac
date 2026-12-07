@@ -1,6 +1,6 @@
 dnl Process this file with autoconf to produce a configure script.
 dnl
-dnl Copyright (C) 2001-2017 Free Software Foundation, Inc.
+dnl Copyright (C) 2001-2025 Free Software Foundation, Inc.
 dnl
 dnl This file is free software; as a special exception the author gives
 dnl unlimited permission to copy and/or distribute it, with or without
@@ -10,7 +10,7 @@ dnl This program is distributed in the hope that it will be useful, but
 dnl WITHOUT ANY WARRANTY, to the extent permitted by law; without even the
 dnl implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-AC_INIT([GNU Chess], [6.2.5e], [bug-gnu-chess@gnu.org], [gnuchess])
+AC_INIT([GNU Chess], [6.3.0], [bug-gnu-chess@gnu.org], [gnuchess])
 AC_PREREQ(2.69)
 AC_CONFIG_HEADERS(src/config.h)
 AC_CONFIG_SRCDIR([src/main.cc])
@@ -19,6 +19,7 @@ AM_INIT_AUTOMAKE
 dnl Checks for programs.
 AC_PROG_CC
 AC_PROG_CXX
+AM_PROG_AR
 AC_PROG_RANLIB
 AC_PROG_INSTALL
 AC_PROG_AWK
@@ -26,9 +27,18 @@ AC_PROG_LN_S
 AC_STRUCT_TM
 AM_PROG_LEX
 
+dnl Check for a C++ compiler.
+if test "$CXX" = "no"; then
+    AC_MSG_ERROR([C++ compiler not found but is required])
+fi
+
+pkgdatadir=${datadir}/${PACKAGE}
+AC_DEFINE_DIR([PKGDATADIR], [pkgdatadir], [Where data are placed to.])
+AC_SUBST(PACKAGE_NAME)
+
 dnl --with and --enable things
 AC_ARG_WITH(readline, 
-	AC_HELP_STRING([--with-readline],
+	AS_HELP_STRING([--with-readline],
 	[use readline library if available (default is YES)]),
 	ac_cv_use_readline=$withval,
 	ac_cv_use_readline=yes)
@@ -39,9 +49,6 @@ if test x"$ac_cv_use_readline" = "xyes"; then
 	AC_CHECK_LIB(readline, readline)
 	AC_CHECK_HEADERS(readline/readline.h readline/history.h)
 fi
-
-dnl Checks for header files.
-AC_HEADER_STDC
 
 dnl Either we should make these checks fail with an
 dnl AC_MSG_ERROR or we should treat missing headers
@@ -56,11 +63,9 @@ AC_FUNC_REALLOC
 AC_HEADER_STDBOOL
 AC_C_INLINE
 AC_TYPE_SIZE_T
-AC_HEADER_TIME
 AX_CREATE_STDINT_H(src/GCint.h)
 
 dnl Checks for library functions.
-AC_TYPE_SIGNAL
 AC_FUNC_MALLOC
 AC_FUNC_MEMCMP
 
@@ -85,7 +90,7 @@ else
 fi
 
 # Support from GNU gettext.
-AM_GNU_GETTEXT_VERSION([0.18.3])
+AM_GNU_GETTEXT_VERSION([0.21])
 AM_GNU_GETTEXT([external])
 
 AC_ARG_WITH([pluginsdir],
@@ -96,5 +101,5 @@ AC_ARG_WITH([pluginsdir],
 
 AC_SUBST(PLUGINSDIR)
 
-AC_CONFIG_FILES(Makefile src/Makefile src/frontend/Makefile src/adapter/Makefile src/engine/Makefile doc/Makefile po/Makefile.in man/Makefile)
+AC_CONFIG_FILES(Makefile src/Makefile src/frontend/Makefile src/adapter/Makefile src/engine/Makefile doc/Makefile po/Makefile.in man/Makefile doc/gnuchess.ini doc/pkg.texi)
 AC_OUTPUT

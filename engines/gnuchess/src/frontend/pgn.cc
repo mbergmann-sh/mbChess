@@ -2,7 +2,7 @@
 
    GNU Chess frontend
 
-   Copyright (C) 2001-2017 Free Software Foundation, Inc.
+   Copyright (C) 2001-2020 Free Software Foundation, Inc.
 
    GNU Chess is based on the two research programs
    Cobalt by Chua Kong-Sian and Gazebo by Stuart Cracraft.
@@ -48,9 +48,8 @@ extern int yylex (void);
 void PGNSaveToFile (const char *file, const char *resultstr)
 /****************************************************************************
  *
- *  To save a game into PGN format to a file.  If the file does not exist,
- *  it will create it.  If the file exists, the user will be asked for
- *  permission to overwrite the existing one.
+ *  To save a game into PGN format to a file, if the file does not exist.
+ *  If the file exists, it will not be written and the user will be informed.
  *
  ****************************************************************************/
 {
@@ -59,47 +58,20 @@ void PGNSaveToFile (const char *file, const char *resultstr)
    int len;
    char *p;
    int i;
-   char answer = '\0'; /* Default: invalid */
    time_t secs;
    struct tm *timestruct;
-   /* TRANSLATORS: "y" for "yes" */
-   const char *yes = _("y");
-   /* TRANSLATORS: "n" for "no" */
-   const char *no = _("n");
 
    fp = fopen(file, "r");
    if (fp) {
      fclose(fp);
-     printf(_("File with name %s already exists.\n"), file);
-     do {
-       /* TRANSLATORS: translate "y/n", for "yes/no". */
-       printf(_("Overwrite file? [y/n]: "));
-       answer = getchar();
-       
-       if ( answer == '\n' ) {
-         printf(_("Invalid answer! "));         
-         continue;
-       }
-       
-       while( getchar() != '\n' );
-       
-       if (tolower(answer) == *no) {
-         printf(_("File not saved.\n"));
-         return;
-       }
-       else if (tolower(answer) == *yes) {
-         printf(_("File %s is overwritten.\n"), file);
-       }
-       else {
-         printf(_("Invalid answer! "));
-       } 
-     } while (tolower(answer) != *no && tolower(answer) != *yes);
+     printf(_("File '%s' already exists. Please delete it first, or choose a different file name.\n"), file);
+     return;
    }
    
    fp = fopen (file, "w");
    if (fp == NULL)
    {
-      printf ("Cannot write to file %s\n", file);
+      printf(_("Cannot write to file %s\n"), file);
       return;
    }
 
@@ -166,9 +138,12 @@ void PGNSaveToFile (const char *file, const char *resultstr)
    for (i = 0; i <= GameCnt; i++)
    {
       if (! (i % 2)) {
-        sprintf (s, "%s%d. ", s, i/2 + 1);
+          char num[6];
+          sprintf(num, "%d. ", i/2 + 1);
+          strcat(s, num);
       }
-      sprintf (s, "%s%s ", s, Game[i].SANmv);
+      strcat(s, Game[i].SANmv);
+      strcat(s, " ");
       if (strlen (s) > 80)
       {
          p = s + 79;
@@ -206,7 +181,7 @@ void PGNReadFromFile (const char *file, int showheading)
    fp = fopen (file, "r");
    if (fp == NULL)
    {
-      printf ("Cannot open file %s\n", file);
+      printf(_("Cannot open file %s\n"), file);
       return;
    }
    yyin = fp;
@@ -350,7 +325,7 @@ static const char *const trusted_players[] = {
 int IsTrustedPlayer(const char *name)
 /* Return 1 if name in trusted_players list, else 0 */
 {
-	int i;
+	unsigned int i;
 	for (i = 0; i < (sizeof(trusted_players) / sizeof(*trusted_players));
 	    	i++) {
 		if (strstr(name, trusted_players[i]) != NULL)

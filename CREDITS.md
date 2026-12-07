@@ -31,11 +31,14 @@
 | Fruit 2.1 | Fabien Letouzey | GPL-2.0-or-later |
 | Toga II | Thomas Gaksch, Zach Wegner u. a., auf Basis von Fruit | GPL-2.0-or-later |
 | Glaurung 2.2 | Tord Romstad | GPL-3.0-or-later |
-| GNU Chess 6.2.5 | Free Software Foundation | GPL-3.0-or-later |
+| GNU Chess 6.3.0 | Free Software Foundation | GPL-3.0-or-later |
 | Viridithas 21 | Cosmo Bobak | AGPL-3.0; Netze CC0-1.0 |
 | Texel 1.13a7 (mit Netz `nndata.tbin.compr` und Gaviota-Probecode) | Peter Österlund | GPL-3.0-or-later |
 | Patricia 5.1 (mit Fathom für Syzygy) | Adam Kulju | MIT |
 | Tarrasch Toy Engine 0.908 | Bill Forster | MIT |
+| Rodent IV 0.33 (mit Persönlichkeiten) | Pawel Koziol, Bernhard C. Maerz, auf Basis von Sungorus 1.4 (Pablo Vazquez) | GPL-3.0-or-later |
+| Phalanx XXV (mit Eröffnungsbüchern) | Dusan Dobes u. a. | GPL-2.0-or-later |
+| Sjeng 11.2 (Sjeng-Free) | Gian-Carlo Pascutto | GPL-2.0-or-later |
 | Crafty 25.2 (nicht enthalten, beim Bauen geladen) | Robert Hyatt | nur privater Gebrauch, keine Weitergabe |
 | Gaviota-Tablebases, Probecode (`src/libs/gaviota/gtb/`, mit LZMA, zlib, LZF, Huffman) | Miguel A. Ballicora (LZMA: Igor Pavlov, zlib: Jean-loup Gailly und Mark Adler, LZF: Marc Lehmann) | MIT (LZMA: Public Domain, zlib: zlib-Lizenz, LZF: BSD-2-Clause) |
 | Fathom, Syzygy-Probecode in mbChess selbst (`src/libs/syzygy/fathom/`, aus Patricia 5.1) | Ronald de Man, basil00, Jon Dart | MIT |

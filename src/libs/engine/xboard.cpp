@@ -184,6 +184,8 @@ void UciEngine::xbStart()
     m_xbUsermove = false;
     m_xbSetboard = true;
     m_xbAnalyze = false;
+    m_xbMemory = false;
+    m_xbSmp = false;
     m_xbAnalyzing = false;
     m_xbPing = 0;
     m_xbReadyPing = -1;
@@ -238,9 +240,17 @@ void UciEngine::xbFeaturesDone()
 void UciEngine::xbSetOption(const QString &name, const QString &value)
 {
     QString cmd;
+    // Crafty understands "memory" and "cores" without announcing them; other engines
+    // (Sjeng) would take an unknown command for an illegal move.
+    const bool crafty = m_name.startsWith(QLatin1String("Crafty"), Qt::CaseInsensitive)
+        || QFileInfo(m_program).completeBaseName().startsWith(QLatin1String("crafty"), Qt::CaseInsensitive);
     if (name.compare(QLatin1String("Hash"), Qt::CaseInsensitive) == 0) {
+        if (m_xbFeaturesDone && !crafty && !m_xbMemory)
+            return;
         cmd = QStringLiteral("memory %1").arg(value.toInt());
     } else if (name.compare(QLatin1String("Threads"), Qt::CaseInsensitive) == 0) {
+        if (m_xbFeaturesDone && !crafty && !m_xbSmp)
+            return;
         // Crafty: one thread is "0" (no parallel search), "1" is rejected
         cmd = QStringLiteral("cores %1").arg(value.toInt() <= 1 ? 0 : value.toInt());
     } else if (name.compare(QLatin1String("Skill Level"), Qt::CaseInsensitive) == 0) {
@@ -404,6 +414,10 @@ void UciEngine::xbHandleLine(const QString &line)
                 m_xbUsermove = v == QLatin1String("1");
             } else if (k == QLatin1String("setboard")) {
                 m_xbSetboard = v == QLatin1String("1");
+            } else if (k == QLatin1String("memory")) {
+                m_xbMemory = v == QLatin1String("1");
+            } else if (k == QLatin1String("smp")) {
+                m_xbSmp = v == QLatin1String("1");
             } else if (k == QLatin1String("analyze")) {
                 m_xbAnalyze = v == QLatin1String("1");
             } else if (k == QLatin1String("san")) {
@@ -415,7 +429,7 @@ void UciEngine::xbHandleLine(const QString &line)
             } else if (k == QLatin1String("variants") || k == QLatin1String("ping") || k == QLatin1String("time")
                        || k == QLatin1String("draw") || k == QLatin1String("sigint") || k == QLatin1String("sigterm")
                        || k == QLatin1String("reuse") || k == QLatin1String("colors") || k == QLatin1String("name")
-                       || k == QLatin1String("playother") || k == QLatin1String("memory") || k == QLatin1String("smp")
+                       || k == QLatin1String("playother")
                        || k == QLatin1String("nps") || k == QLatin1String("debug") || k == QLatin1String("pause")
                        || k == QLatin1String("ics") || k == QLatin1String("egt") || k == QLatin1String("exclude")
                        || k == QLatin1String("setscore") || k == QLatin1String("highlight")) {
