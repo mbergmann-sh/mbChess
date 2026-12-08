@@ -472,33 +472,152 @@ count; it can be played later.
 ## Matches and tournaments
 
 **Play → Matches and tournaments…** shows all challenges, matches and tournaments: the list on
-the left, table and games of the chosen entry on the right.
+the left, the chosen entry on the right with the pages **Standings**, **Crosstable** (Swiss
+system: **Progress table**), **Chart** and **Games**. This is enough to run a club tournament
+with guests from other clubs.
 
-![A round robin with crosstable](images/roundrobin.png)
+![A Swiss system tournament](images/swiss.png)
 
 - **Challenge…** creates a game, a rated game or a match (as above).
-- **New tournament…** creates a tournament: name, system, time control, rated or not and the
-  participants (at least three).
-- **Play this game** starts the chosen game on the board (a double click does the same).
-- **Enter result…** enters the result of a game played on a wooden board; the game is then
-  marked "(by hand)".
-- **Open games** opens the played games of the entry as a game database.
+- **New tournament…** creates a tournament (see below).
+- **Play** starts the next open game (or the one chosen on the page "Games") on this computer,
+  on the screen board or on a DGT board.
+- **Enter result…** enters the result of a game played on a wooden board, also forfeits
+  (+:-, -:+, -:-).
+- **Round sheet…** shows all games of a round to enter the results.
+- **Participants…** and **Settings…** change a running tournament.
+- **Export** saves the report, pairing list, standings, games or chart (see below).
+- **Open games** opens the played games as a game database.
 - **Delete** removes the entry with its games; ratings and statistics stay.
-- **Players…** opens "Players and business card".
+- **Player management…** opens "Players and business card".
+
+### Creating a tournament
+
+**New tournament…** has three pages:
+
+- **Tournament:** name, town, arbiter, system (round robin single or double, Swiss system with
+  the number of rounds), time control, the **rating** for the start list and the evaluation
+  (Elo, DWZ or mbChess rating; if a participant has none, mbChess takes one of the others),
+  the points for a **bye** in a Swiss tournament (1 or ½) and whether the tournament is
+  **rated** (then games between players of the player management change their mbChess
+  ratings; guests have none).
+- **Participants:** all players with title, name, club, Elo, DWZ and country.
+- **Tie-breaks:** which tie-breaks decide equal points, and in which order.
+
+![Participants of a new tournament](images/tournament-new.png)
+
+Participants join in three ways:
+
+- **Guest…** – somebody who is not in the player management, e.g. from another club: name,
+  title (GM, IM, FM, CM, WGM …), club, Elo, DWZ, country (FIDE code such as GER), FIDE ID and
+  year of birth. Guests exist in this tournament only.
+- **From player management…** – players with a business card on this computer (or from the
+  club server). Club and Elo come from the business card and can be changed for the tournament.
+- **Import list…** – a CSV file, e.g. saved from a spreadsheet: one participant per line,
+  columns separated by semicolons, commas or tabs. A header line may name the columns (name or
+  first name/last name, club, Elo, DWZ, title, FIDE ID, country, year of birth); without one
+  the order is name, club, Elo, DWZ, title. Names already in the list are skipped.
+
+### Tournament systems
 
 **Round robin:** everyone plays everyone, once or twice (second cycle with colours swapped).
 The pairings are fixed from the start (Berger tables); with an odd number of players one is
-free in each round. The **crosstable** shows each result (1, ½, 0; · for open), the points and
-the Sonneborn-Berger score (SB) as first tie-break.
+free in each round. The **crosstable** shows each result (1, ½, 0, + and - for forfeits, · for
+open) and the points.
+
+![A round robin with crosstable](images/roundrobin.png)
 
 **Swiss system:** a fixed number of rounds (at most as many as possible without anyone meeting
-the same opponent twice). The first round is paired by mbChess rating, each further round as
-soon as the one before is complete: by points, within a score group top half against bottom
-half, without repeats, White to the player who had it less often. With an odd number the
-lowest player without a bye gets the bye and one point. The table is ordered by points, then
-**Buchholz** (sum of the opponents' points) and Sonneborn-Berger.
+the same opponent twice). The start list is sorted by the chosen rating. Round one pairs the
+top half against the bottom half (1–6, 2–7, … with ten players), each further round is paired
+as soon as the one before is complete: by points, top half against bottom half in each score
+group, without repeats. Nobody gets the same colour three times in a row or two more games
+with one colour than with the other if it can be avoided. With an odd number the lowest player
+without a bye gets the **bye**. The **progress table** shows the opponent (start number), the
+colour (w/b), the result and in brackets the points after each round; F means bye, P pause.
 
-![A Swiss system tournament](images/swiss.png)
+![Progress table](images/tournament-progress.png)
+
+### Results and the round sheet
+
+A game played with **Play** on the board (also on a DGT board) enters its result itself and
+goes into the game database of the tournament with the tournament name, round, board, Elo,
+title and club of the players. For games on wooden boards there is the **round sheet**: all
+boards of a round with the points before the round and a result choice for each board (1-0,
+½-½, 0-1, +:-, -:+, -:-). **Save** takes all results at once; if the round is complete then,
+mbChess pairs the next one of a Swiss tournament and shows it right away.
+
+![The round sheet](images/roundsheet.png)
+
+- A wrong result can be changed on the round sheet as long as the next round is not paired
+  (round robin: at any time). Ratings and statistics stay as they are.
+- **Swap colours** and **Swap opponents** (select two boards) change the pairings as long as
+  the round has no result; **Pair again** pairs it again in a Swiss tournament.
+- **Pairing list…** saves the pairings of the round as PDF or HTML to hang up, with fields for
+  the results.
+- **Play here** plays the selected game on this computer.
+
+### Participants in a running tournament
+
+**Participants…** shows the list of the chosen tournament.
+
+![Participants of a running tournament](images/tournament-participants.png)
+
+- **Edit…** changes title, club, Elo, DWZ and the other data.
+- **Late entries:** in a Swiss tournament somebody can join at any time and plays from the
+  next round on (from the current one if it has no result yet). In a round robin this is only
+  possible before the first result; then all pairings are made again. The same applies to
+  **Remove**.
+- **Withdraw…** – a player leaves the tournament: open games are lost by forfeit (round robin:
+  all remaining ones, Swiss system: the one of the current round), and a Swiss player is not
+  paired any more. The results so far stay.
+- **Pause…** (Swiss system) – a player sits out a round that has not started yet and gets the
+  points for an announced pause (settings: 0, ½ or 1).
+
+### Standings and tie-breaks
+
+The **standings** are ordered by points, then by the tie-breaks of the tournament. You choose
+their order when creating the tournament or under **Settings…**; the tooltip of a column header
+explains the tie-break.
+
+| Short | Tie-break | Meaning |
+|---|---|---|
+| BH | Buchholz | sum of the points of all opponents; a round without a game (bye, forfeit, pause) counts with the player's own points |
+| BH-1 | Buchholz cut 1 | Buchholz without the weakest opponent |
+| BH-M | Median Buchholz | without the strongest and the weakest opponent |
+| SB | Sonneborn-Berger | points of the beaten opponents plus half the points of the opponents with a draw |
+| DE | Direct encounter | points among the players with equal points (only if they all played each other) |
+| Wins | Number of wins | games won over the board |
+| Black | Games with Black | games played with Black |
+| Prog | Progressive score | sum of the points after each round |
+| ARO | Average rating of opponents | average rating of the opponents |
+| Perf | Tournament performance | average rating of the opponents plus the FIDE difference for the score in percent |
+
+Default for the Swiss system: BH-1, BH, SB, DE; for a round robin: DE, SB, Wins. The **chart**
+shows the standings as bars like the ranking list of the players: medals for the first three,
+green for won points, grey for drawn ones.
+
+![Tournament standings as a chart](images/tournament-chart.png)
+
+### Export
+
+- **Report as PDF** – standings with tie-breaks, crosstable or progress table and all rounds
+  with results, to print or send.
+- **Pairing list of the current round as PDF** – to hang up.
+- **Report as HTML** – the same report for the club website.
+- **Standings as CSV** – for Excel or LibreOffice (semicolons).
+- **FIDE tournament report (TRF)** – the FIDE format (TRF-16) with the start list and all
+  results, e.g. for a rating evaluation.
+- **Games as PGN** and **Chart as PNG**.
+
+### Several boards in a club
+
+With the **club server** (see below) all club computers know the same tournament. So each board
+can have a computer, also with a DGT board: there you choose your own game and **Play**. The
+other computers show in "Games" and on the round sheet where a game is being played ("being
+played on …"). Results entered on different computers are merged; when the round is complete,
+all computers pair the same next round. The tournament director enters games on wooden boards
+on the round sheet.
 
 Matches and tournaments are saved all the time and can be played over several evenings.
 

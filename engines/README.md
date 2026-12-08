@@ -119,6 +119,7 @@ im Menü „Spielen → Gegner mit Charakter“ stehen sechs davon, auf etwa 200
 
 Phalanx XXV und Sjeng 11.2 sprechen das XBoard-Protokoll wie Crafty. Phalanx liest seine Bücher
 aus dem Arbeitsordner, Lernen ist aus. Sjeng: `sjeng-config/config.h` ersetzt `configure`;
+`sjeng-config/android/sys/timeb.h` ersetzt unter Android die fehlende `sys/timeb.h`;
 `sjeng/mbchess_nobook.c` ersetzt `newbook.c` (das Binärbuch braucht die GDBM-Bibliothek, die es
 unter Windows und Android nicht gibt); `sjeng.c` legt keine Lerndateien (`*.lrn`) im
 Programmordner an. Sjeng kennt weder `memory` noch `cores`: mbChess schickt beides nur an

@@ -9,6 +9,7 @@ SUBDIRS += \
     tst_engine \
     tst_net \
     tst_ranking \
+    tst_events \
     tst_notation \
     tst_match
 

@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // mbChess - dialogs for games between players (events.h):
 // ChallengeDialog   menu Play > Challenge a player: a game, a rated game or a match
-// TournamentDialog  a new tournament: round robin (single/double) or Swiss system
-// EventsDialog      menu Play > Matches and tournaments: all events with crosstable or
-//                   standings, the games of each round; play a game, enter a result by
-//                   hand, open the games (PGN).
+// TournamentDialog  a new tournament: round robin (single/double) or Swiss system with
+//                   participants (players and guests), rating, tie-breaks
+// EventsDialog      menu Play > Matches and tournaments: all events with standings,
+//                   crosstable or progress table, chart and the games of each round;
+//                   play a game (also on a DGT board), enter results on the round
+//                   sheet, participants, settings, export (PDF, HTML, CSV, TRF, PGN, PNG).
 #pragma once
 
 #include "events.h"
@@ -20,6 +22,13 @@ class QPushButton;
 class QRadioButton;
 class QSpinBox;
 class QTableWidget;
+class QTabWidget;
+class RankingChart;
+
+namespace tournament {
+class ParticipantsEditor;
+class TiebreakEditor;
+}
 
 class ChallengeDialog : public QDialog
 {
@@ -54,20 +63,28 @@ public:
     explicit TournamentDialog(QWidget *parent = nullptr);
     events::Event createdEvent() const { return m_event; }
 
+signals:
+    void managePlayersRequested();
+
 protected:
     void accept() override;
 
 private:
     void updateTexts();
-    QStringList chosenPlayers() const;
 
     QLineEdit *m_name;
+    QLineEdit *m_site;
+    QLineEdit *m_arbiter;
     QComboBox *m_system;
     QSpinBox *m_rounds;
     QLabel *m_roundsLabel;
-    QListWidget *m_players;
     QComboBox *m_time;
+    QComboBox *m_rating;
+    QComboBox *m_bye;
+    QLabel *m_byeLabel;
     QCheckBox *m_rated;
+    tournament::ParticipantsEditor *m_participants;
+    tournament::TiebreakEditor *m_tiebreaks;
     QLabel *m_info;
     events::Event m_event;
 };
@@ -88,23 +105,39 @@ signals:
 private:
     void fillList(const QString &selectId);
     void showDetails(int row);
+    void fillStandings(const QVector<events::Standing> &table);
+    void fillCross(const QVector<events::Standing> &table);
+    void fillChart(const QVector<events::Standing> &table);
+    void fillGames();
     void updateButtons();
     int selectedPairing() const;
     void play();
     void enterResult();
+    void roundSheet();
+    void editParticipants();
+    void editSettings();
+    void exportAs(int kind);
     void newChallenge();
     void newTournament();
     void removeEvent();
+    void reload();
 
     QVector<events::Event> m_events;
     events::Event m_current;
     QListWidget *m_list;
     QLabel *m_title;
     QLabel *m_info;
-    QTableWidget *m_table;     // crosstable or standings
+    QTabWidget *m_tabs;
+    QTableWidget *m_table;     // standings
+    QTableWidget *m_cross;     // crosstable (round robin) or progress table (Swiss)
+    RankingChart *m_chart;
     QTableWidget *m_games;     // all pairings
     QPushButton *m_play;
     QPushButton *m_result;
+    QPushButton *m_sheet;
+    QPushButton *m_participants;
+    QPushButton *m_settings;
+    QPushButton *m_export;
     QPushButton *m_pgn;
     QPushButton *m_remove;
     QString m_playEvent;

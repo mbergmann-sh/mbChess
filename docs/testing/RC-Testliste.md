@@ -193,6 +193,12 @@ Bisher nur mit drei Programmen **auf einem Rechner** geprüft. Jetzt zwischen ec
 | Android: Server wird gefunden (Broadcast kann dort blockiert sein – dann Adresse von Hand) | M | – | – | – | – | [ ] | [ ] |
 | Rangliste als Balkendiagramm (Strg+Umschalt+L), Export | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Spielerverwaltung und Visitenkarte (Foto, neu, löschen) | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Turnier (beta29): neues Schweizer-System-Turnier mit Gästen (Gast…, CSV-Import), Startliste nach Elo/DWZ | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Turnier: Rundenblatt – Ergebnisse inkl. +:-/-:+/-:- eintragen, nächste Runde wird ausgelost; Farben/Gegner tauschen | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Turnier: Nachmeldung, Zurückziehen, Pause; Feinwertungen umstellen; Tabelle/Fortschrittstabelle/Grafik | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Turnier: Export PDF-Bericht, Paarungsliste, HTML, CSV (Excel/LibreOffice), TRF, PGN, PNG | M | [ ] | [ ] | [ ] | [ ] | – | – |
+| Turnier: Partie mit „Spielen“ auf dem DGT-Brett, Ergebnis und PGN (Runde, Brett, Elo, Verein) kommen an | M | [ ] | [ ] | [ ] | [ ] | [ ] | – |
+| Turnier über Vereinsserver: zwei Bretter an zwei Rechnern gleichzeitig, „läuft an …“, Ergebnisse auf beiden, gleiche nächste Runde | M | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Abgleich, Übernahme, Konflikte (Unit-Tests) | A | [ ] | [ ] | [ ] | [ ] | – | – |
 
 ## 10. Training, Notation lesen, Schachschule, Tutor

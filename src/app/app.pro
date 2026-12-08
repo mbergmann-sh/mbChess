@@ -75,6 +75,8 @@ HEADERS += \
     clubdialog.h \
     playerdialog.h \
     events.h \
+    eventexport.h \
+    tournamentwidgets.h \
     eventsdialog.h \
     ranking.h \
     rankingdialog.h \
@@ -141,6 +143,9 @@ SOURCES += \
     clubdialog.cpp \
     playerdialog.cpp \
     events.cpp \
+    eventlogic.cpp \
+    eventexport.cpp \
+    tournamentwidgets.cpp \
     eventsdialog.cpp \
     ranking.cpp \
     rankingsource.cpp \

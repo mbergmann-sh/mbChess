@@ -116,6 +116,7 @@
 #include <QSettings>
 #include <QStatusBar>
 #include <QScreen>
+#include <QSysInfo>
 #include <QTimer>
 #include <QToolBar>
 #include <QVBoxLayout>
@@ -1765,49 +1766,87 @@ void MainWindow::startEventGame(const QString &eventId, int index)
         showStatus(tr("Not possible while the benchmark runs."), 5000);
         return;
     }
-    const events::Event e = events::load(eventId);
+    events::Event e = events::load(eventId);
     if (!e.isValid() || index < 0 || index >= e.pairings.size())
         return;
     const events::Pairing p = e.pairings.at(index);
-    const players::Profile w = players::get(p.white), b = players::get(p.black);
-    if (p.played() || p.isBye() || !w.isValid() || !b.isValid())
+    if (p.played() || p.isBye())
         return;
     if (!confirmEndGame(e.name, tr("A new game ends this game.")))
         return;
+    // players of the player management or guests of a tournament
+    const players::Profile w = players::get(p.white), b = players::get(p.black);
+    const events::Participant pw = e.participant(p.white), pb = e.participant(p.black);
+    auto pgnName = [](const players::Profile &profile, const events::Participant &part) {
+        if (profile.isValid())
+            return profile.pgnName();
+        const QString n = part.name.simplified();
+        const int space = int(n.lastIndexOf(QLatin1Char(' ')));
+        return space < 0 || n.contains(QLatin1Char(',')) ? n : n.mid(space + 1) + QStringLiteral(", ") + n.left(space);
+    };
     GameSettings g = GameSettings::load(); // books, auto queen, ...
     g.mode = GameSettings::HumanVsHuman;
     g.timeControl.baseMs = e.baseMs;
     g.timeControl.incrementMs = e.incrementMs;
     g.opponentName.clear();
-    g.whiteName = w.displayName();
-    g.blackName = b.displayName();
+    g.whiteName = e.playerName(p.white);
+    g.blackName = e.playerName(p.black);
     g.extraTags.clear();
     g.extraTags.insert(QStringLiteral("Event"), e.name);
-    if (!w.city.isEmpty())
+    if (!e.site.isEmpty())
+        g.extraTags.insert(QStringLiteral("Site"), e.site);
+    else if (w.isValid() && !w.city.isEmpty())
         g.extraTags.insert(QStringLiteral("Site"), w.city);
     g.extraTags.insert(QStringLiteral("Round"), e.type == events::Type::Game ? QStringLiteral("-")
                                                 : e.type == events::Type::Match
                                                 ? QString::number(p.round)
                                                 : QStringLiteral("%1.%2").arg(p.round).arg(p.board));
-    g.extraTags.insert(QStringLiteral("White"), w.pgnName());
-    g.extraTags.insert(QStringLiteral("Black"), b.pgnName());
-    if (w.officialElo > 0)
-        g.extraTags.insert(QStringLiteral("WhiteElo"), QString::number(w.officialElo));
-    if (b.officialElo > 0)
-        g.extraTags.insert(QStringLiteral("BlackElo"), QString::number(b.officialElo));
+    if (e.isTournament())
+        g.extraTags.insert(QStringLiteral("Board"), QString::number(p.board));
+    g.extraTags.insert(QStringLiteral("White"), pgnName(w, pw));
+    g.extraTags.insert(QStringLiteral("Black"), pgnName(b, pb));
+    if (pw.elo > 0)
+        g.extraTags.insert(QStringLiteral("WhiteElo"), QString::number(pw.elo));
+    if (pb.elo > 0)
+        g.extraTags.insert(QStringLiteral("BlackElo"), QString::number(pb.elo));
+    if (!pw.title.isEmpty())
+        g.extraTags.insert(QStringLiteral("WhiteTitle"), pw.title);
+    if (!pb.title.isEmpty())
+        g.extraTags.insert(QStringLiteral("BlackTitle"), pb.title);
+    if (!pw.club.isEmpty())
+        g.extraTags.insert(QStringLiteral("WhiteTeam"), pw.club);
+    if (!pb.club.isEmpty())
+        g.extraTags.insert(QStringLiteral("BlackTeam"), pb.club);
+    if (!pw.fideId.isEmpty())
+        g.extraTags.insert(QStringLiteral("WhiteFideId"), pw.fideId);
+    if (!pb.fideId.isEmpty())
+        g.extraTags.insert(QStringLiteral("BlackFideId"), pb.fideId);
     startGame(g, Position::startPosition());
     m_eventSerial = m_gm->gameSerial();
     m_eventId = e.id;
     m_eventPairing = index;
-    showStatus(tr("%1: %2 (White) against %3 (Black).").arg(e.name, w.displayName(), b.displayName()), 8000);
+    // the other club computers see where this game is being played
+    if (e.isTournament()) {
+        e.pairings[index].playingOn = QSysInfo::machineHostName();
+        events::save(e);
+    }
+    showStatus(tr("%1: %2 (White) against %3 (Black).").arg(e.name, g.whiteName, g.blackName), 8000);
     updateView();
 }
 
 void MainWindow::finishEventGame(Result result)
 {
     m_eventSerial = -1;
-    if (result == Result::Unknown)
-        return; // not counted; the game can be played again
+    if (result == Result::Unknown) {
+        // not counted; the game can be played again
+        events::Event e = events::load(m_eventId);
+        if (e.isValid() && m_eventPairing >= 0 && m_eventPairing < e.pairings.size()
+            && !e.pairings.at(m_eventPairing).playingOn.isEmpty()) {
+            e.pairings[m_eventPairing].playingOn.clear();
+            events::save(e);
+        }
+        return;
+    }
     events::Event e = events::load(m_eventId);
     if (!e.isValid() || m_eventPairing < 0 || m_eventPairing >= e.pairings.size())
         return;
@@ -1833,14 +1872,14 @@ void MainWindow::finishEventGame(Result result)
         const QVector<events::Standing> table = events::standings(e);
         QStringList rows;
         for (const events::Standing &s : table.mid(0, 5))
-            rows << tr("%1. %2: %3").arg(s.rank).arg(s.name).arg(s.points);
+            rows << tr("%1. %2: %3").arg(s.rank).arg(s.name, events::pointsText(s.points));
         text += tr("<p>%1 (%2):<br>%3</p>").arg(e.name, events::statusText(e), rows.join(QStringLiteral("<br>")));
     }
     const int next = e.nextOpenPairing();
     bool nextPlayable = false;
     if (next >= 0) {
         const events::Pairing &n = e.pairings.at(next);
-        nextPlayable = !n.isBye() && players::get(n.white).isValid() && players::get(n.black).isValid();
+        nextPlayable = !n.isBye() && n.playingOn.isEmpty();
         if (nextPlayable)
             text += tr("<p>Next game: %1 – %2</p>").arg(e.playerName(n.white), e.playerName(n.black));
     }

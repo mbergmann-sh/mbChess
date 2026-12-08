@@ -1069,8 +1069,22 @@ bool ClubSync::applyEvent(ClubItem &item)
         pairings.append(po);
     }
     o.insert(QStringLiteral("pairings"), pairings);
-    events::save(events::fromJsonObject(id, o));
-    const QString pgn = str(item.data, "pgn");
+    events::Event incoming = events::fromJsonObject(id, o);
+    QString pgn = str(item.data, "pgn");
+    // a tournament with several boards: results and games entered here that the other
+    // computer did not have yet stay (and go back to the club with the next collect())
+    bool mergedHere = false;
+    const events::Event local = events::load(id);
+    if (local.isValid() && local.type == incoming.type && local.players == incoming.players) {
+        mergedHere = events::mergeResults(incoming, local);
+        const QString localPgn = QString::fromUtf8(readFile(events::pgnFile(id)));
+        const QString merged = events::mergePgn(pgn, localPgn);
+        if (!localPgn.trimmed().isEmpty() && merged != events::mergePgn(pgn, QString())) {
+            pgn = merged;
+            mergedHere = true;
+        }
+    }
+    events::save(incoming);
     if (pgn.isEmpty()) {
         QFile::remove(events::pgnFile(id));
     } else {
@@ -1080,9 +1094,10 @@ bool ClubSync::applyEvent(ClubItem &item)
             f.commit();
         }
     }
+    // an empty fingerprint: collect() sends the merged event as a new version
     item.local = QJsonObject{ { QStringLiteral("id"), id },
                               { QStringLiteral("applied"), item.version() },
-                              { QStringLiteral("fp"), eventFingerprint(id) } };
+                              { QStringLiteral("fp"), mergedHere ? QString() : eventFingerprint(id) } };
     return true;
 }
 

@@ -492,35 +492,157 @@ neue Partie) zählt nicht; sie kann später gespielt werden.
 ## Matches und Turniere
 
 **Spielen → Matches und Turniere …** zeigt alle Herausforderungen, Matches und Turniere: links
-die Liste, rechts Tabelle und Partien des gewählten Eintrags.
+die Liste, rechts der gewählte Eintrag mit den Seiten **Tabelle**, **Kreuztabelle** (beim
+Schweizer System **Fortschrittstabelle**), **Grafik** und **Partien**. Damit lässt sich auch
+ein Vereinsturnier mit Gästen aus anderen Vereinen ausrichten.
 
-![Ein Rundenturnier mit Kreuztabelle](images/roundrobin.png)
+![Ein Turnier nach Schweizer System](images/swiss.png)
 
 - **Herausfordern …** legt eine Partie, Wertungspartie oder ein Match an (wie oben).
-- **Neues Turnier …** legt ein Turnier an: Name, System, Bedenkzeit, gewertet oder nicht und
-  die Teilnehmer (mindestens drei).
-- **Diese Partie spielen** startet die gewählte Partie auf dem Brett (auch per Doppelklick).
+- **Neues Turnier …** legt ein Turnier an (siehe unten).
+- **Spielen** startet die nächste offene Partie (oder die auf der Seite „Partien“ gewählte)
+  an diesem Computer, am Bildschirmbrett oder an einem DGT-Brett.
 - **Ergebnis eintragen …** trägt das Ergebnis einer Partie ein, die am Holzbrett gespielt
-  wurde; die Partie ist dann mit „(von Hand)“ markiert.
-- **Partien öffnen** öffnet die gespielten Partien des Eintrags als Partiedatenbank.
+  wurde, auch kampflos (+:-, -:+, -:-).
+- **Rundenblatt …** zeigt alle Partien einer Runde zum Eintragen der Ergebnisse.
+- **Teilnehmer …** und **Einstellungen …** ändern ein laufendes Turnier.
+- **Exportieren** speichert Bericht, Paarungsliste, Tabelle, Partien oder Grafik (siehe unten).
+- **Partien öffnen** öffnet die gespielten Partien als Partiedatenbank.
 - **Löschen** entfernt den Eintrag mit seinen Partien; Wertungszahlen und Statistik bleiben.
-- **Spieler …** öffnet „Spieler und Visitenkarte“.
+- **Spielerverwaltung …** öffnet „Spieler und Visitenkarte“.
+
+### Ein Turnier anlegen
+
+**Neues Turnier …** hat drei Seiten:
+
+- **Turnier:** Name, Ort, Schiedsrichter, System (Rundenturnier einfach oder doppelt,
+  Schweizer System mit Rundenzahl), Bedenkzeit, die **Wertungszahl** für Startliste und
+  Auswertung (Elo, DWZ oder mbChess-Wertung; fehlt sie bei einem Teilnehmer, nimmt mbChess eine
+  der anderen), beim Schweizer System die Punkte für ein **Freilos** (1 oder ½) und ob das
+  Turnier **gewertet** ist (dann ändern Partien zwischen Spielern der Spielerverwaltung deren
+  mbChess-Wertung; Gäste haben keine).
+- **Teilnehmer:** alle Spieler mit Titel, Name, Verein, Elo, DWZ und Land.
+- **Feinwertungen:** welche Feinwertungen bei Punktgleichheit entscheiden und in welcher
+  Reihenfolge.
+
+![Teilnehmer eines neuen Turniers](images/tournament-new.png)
+
+Teilnehmer kommen auf drei Wegen ins Turnier:
+
+- **Gast …** – jemand, der nicht in der Spielerverwaltung steht, etwa aus einem anderen
+  Verein: Name, Titel (GM, IM, FM, CM, WGM …), Verein, Elo, DWZ, Land (FIDE-Kürzel wie GER),
+  FIDE-ID und Geburtsjahr. Gäste gibt es nur in diesem Turnier.
+- **Aus der Spielerverwaltung …** – Spieler mit Visitenkarte auf diesem Computer (oder über den
+  Vereinsserver). Verein und Elo kommen von der Visitenkarte und lassen sich für das Turnier
+  ändern.
+- **Liste importieren …** – eine CSV-Datei, z. B. aus einer Tabellenkalkulation gespeichert:
+  ein Teilnehmer pro Zeile, Spalten getrennt durch Semikolon, Komma oder Tabulator. Eine
+  Kopfzeile darf die Spalten benennen (Name oder Vorname/Nachname, Verein, Elo, DWZ, Titel,
+  FIDE-ID, Land, Geburtsjahr); ohne Kopfzeile gilt die Reihenfolge Name, Verein, Elo, DWZ, Titel.
+  Namen, die schon in der Liste stehen, werden übersprungen.
+
+### Turniersysteme
 
 **Rundenturnier:** jeder spielt gegen jeden, einfach oder doppelt (Hin- und Rückrunde mit
 getauschten Farben). Die Paarungen stehen von Anfang an fest (Berger-Tabellen); bei ungerader
 Teilnehmerzahl ist in jeder Runde einer spielfrei. Die **Kreuztabelle** zeigt jedes Ergebnis
-(1, ½, 0; · für noch offen), die Punkte und die Sonneborn-Berger-Wertung (SB) als erste
-Feinwertung.
+(1, ½, 0, + und - für kampflos, · für noch offen) und die Punkte.
+
+![Ein Rundenturnier mit Kreuztabelle](images/roundrobin.png)
 
 **Schweizer System:** eine feste Zahl von Runden (höchstens so viele, dass niemand zweimal
-gegen denselben spielen muss). Die erste Runde wird nach der mbChess-Wertung ausgelost, jede
-weitere, sobald die vorige fertig ist: nach Punkten, innerhalb einer Punktgruppe die obere
-Hälfte gegen die untere, ohne Wiederholung, Weiß an den, der seltener Weiß hatte. Bei
-ungerader Teilnehmerzahl ist der Letzte ohne Freilos spielfrei und bekommt einen Punkt. Die
-Tabelle ordnet nach Punkten, dann **Buchholz** (Summe der Punkte der Gegner) und
-Sonneborn-Berger.
+gegen denselben spielen muss). Die Startliste ist nach der gewählten Wertungszahl sortiert. Die
+erste Runde lost die obere Hälfte gegen die untere aus (1–6, 2–7, … bei zehn Spielern), jede
+weitere, sobald die vorige komplett ist: nach Punkten, in jeder Punktgruppe die obere Hälfte
+gegen die untere, ohne Wiederholung. Bei den Farben bekommt niemand dreimal hintereinander
+dieselbe Farbe oder zwei Partien mehr mit einer Farbe als mit der anderen, wenn es sich
+vermeiden lässt. Bei ungerader Teilnehmerzahl bekommt der Letzte ohne Freilos ein **Freilos**.
+Die **Fortschrittstabelle** zeigt für jede Runde Gegner (Startnummer), Farbe (w/s), Ergebnis
+und in Klammern die Punkte danach; F steht für Freilos, P für Pause.
 
-![Ein Turnier nach Schweizer System](images/swiss.png)
+![Fortschrittstabelle](images/tournament-progress.png)
+
+### Ergebnisse und das Rundenblatt
+
+Eine Partie, die mit **Spielen** am Brett (auch am DGT-Brett) gespielt wird, trägt ihr
+Ergebnis selbst ein und landet mit Turniername, Runde, Brett, Elo, Titel und Verein der Spieler
+in der Partiedatenbank des Turniers. Für Partien an Holzbrettern gibt es das **Rundenblatt**:
+alle Bretter einer Runde mit den Punkten vor der Runde und einer Ergebnis-Auswahl je Brett
+(1-0, ½-½, 0-1, +:-, -:+, -:-). **Speichern** übernimmt alle Ergebnisse auf einmal; ist die
+Runde damit komplett, lost mbChess beim Schweizer System die nächste aus und zeigt sie gleich an.
+
+![Das Rundenblatt](images/roundsheet.png)
+
+- Ein falsch eingetragenes Ergebnis lässt sich im Rundenblatt ändern, solange die nächste
+  Runde noch nicht ausgelost ist (Rundenturnier: jederzeit). Wertungszahlen und Statistik
+  bleiben dabei, wie sie sind.
+- **Farben tauschen** und **Gegner tauschen** (zwei Bretter markieren) ändern die Paarungen,
+  solange die Runde noch kein Ergebnis hat; **Neu auslosen** lost sie beim Schweizer System neu
+  aus.
+- **Paarungsliste …** speichert die Paarungen der Runde als PDF oder HTML zum Aushängen, mit
+  Feldern für die Ergebnisse.
+- **Hier spielen** spielt die markierte Partie an diesem Computer.
+
+### Teilnehmer im laufenden Turnier
+
+**Teilnehmer …** zeigt die Liste des gewählten Turniers.
+
+![Teilnehmer im laufenden Turnier](images/tournament-participants.png)
+
+- **Bearbeiten …** ändert Titel, Verein, Elo, DWZ und die anderen Angaben.
+- **Nachmelden:** Beim Schweizer System kann jederzeit jemand dazukommen und spielt ab der
+  nächsten Runde (ab der aktuellen, wenn sie noch kein Ergebnis hat). Beim Rundenturnier geht
+  das nur vor dem ersten Ergebnis; dann werden alle Paarungen neu erstellt. Ebenso **Entfernen**.
+- **Zurückziehen …** – ein Spieler verlässt das Turnier: Offene Partien gehen kampflos
+  verloren (Rundenturnier: alle restlichen, Schweizer System: die der laufenden Runde), beim
+  Schweizer System wird er nicht mehr ausgelost. Die bisherigen Ergebnisse bleiben.
+- **Pause …** (Schweizer System) – ein Spieler setzt eine Runde aus, die noch nicht begonnen
+  hat. Er bekommt die Punkte für eine angemeldete Pause (Einstellungen: 0, ½ oder 1).
+
+### Tabelle und Feinwertungen
+
+Die **Tabelle** ordnet nach Punkten, dann nach den Feinwertungen des Turniers. Die Reihenfolge
+legst du beim Anlegen oder unter **Einstellungen …** fest; ein Mausverweis auf den
+Spaltenkopf erklärt die Wertung.
+
+| Kürzel | Feinwertung | Bedeutung |
+|---|---|---|
+| BH | Buchholz | Summe der Punkte aller Gegner; eine Runde ohne Partie (Freilos, kampflos, Pause) zählt mit den eigenen Punkten |
+| BH-1 | Buchholz mit Streichwertung | Buchholz ohne den schwächsten Gegner |
+| BH-M | Mittlere Buchholz | ohne den stärksten und den schwächsten Gegner |
+| SB | Sonneborn-Berger | Punkte der besiegten Gegner plus die halben Punkte der Remis-Gegner |
+| DV | Direkter Vergleich | Punkte der Punktgleichen untereinander (nur wenn alle gegeneinander gespielt haben) |
+| Siege | Anzahl Siege | am Brett gewonnene Partien |
+| Schwarz | Schwarzpartien | mit Schwarz gespielte Partien |
+| Fort. | Fortschrittswertung | Summe der Punkte nach jeder Runde |
+| Ø Geg. | Wertungsschnitt der Gegner | Durchschnitt der Wertungszahlen der Gegner |
+| Leist. | Turnierleistung | Wertungsschnitt der Gegner plus FIDE-Differenz für das Ergebnis in Prozent |
+
+Vorgabe beim Schweizer System: BH-1, BH, SB, DV; beim Rundenturnier: DV, SB, Siege. Die
+**Grafik** zeigt die Tabelle als Balken wie die Rangliste der Spieler: Medaillen für die
+ersten drei, grün die gewonnenen, grau die Remis-Punkte.
+
+![Turniertabelle als Grafik](images/tournament-chart.png)
+
+### Exportieren
+
+- **Bericht als PDF** – Tabelle mit Feinwertungen, Kreuz- oder Fortschrittstabelle und alle
+  Runden mit Ergebnissen, zum Drucken oder Verschicken.
+- **Paarungsliste der aktuellen Runde als PDF** – zum Aushängen.
+- **Bericht als HTML** – derselbe Bericht für die Vereins-Webseite.
+- **Tabelle als CSV** – für Excel oder LibreOffice (Semikolon, deutsches Komma).
+- **FIDE-Turnierbericht (TRF)** – das Format der FIDE (TRF-16) mit Startliste und allen
+  Ergebnissen, z. B. für eine Elo- oder DWZ-Auswertung.
+- **Partien als PGN** und **Grafik als PNG**.
+
+### Mehrere Bretter im Verein
+
+Mit dem **Vereinsserver** (siehe unten) kennen alle Vereinscomputer dasselbe Turnier. So kann an
+jedem Brett ein Computer stehen, auch mit DGT-Brett: Dort wählt man die eigene Partie und
+**Spielen**. Die anderen Computer sehen in „Partien“ und im Rundenblatt, wo eine Partie gerade
+läuft („läuft an …“). Ergebnisse, die an verschiedenen Computern eingetragen werden,
+führt mbChess zusammen; ist die Runde komplett, losen alle Computer dieselbe nächste Runde aus.
+Partien an Holzbrettern trägt der Turnierleiter im Rundenblatt ein.
 
 Matches und Turniere werden laufend gespeichert und können über mehrere Abende gespielt
 werden.

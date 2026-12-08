@@ -16,6 +16,8 @@ SOURCES += $$SJ/attacks.c $$SJ/crazy.c $$SJ/epd.c $$SJ/learn.c $$SJ/partner.c $$
            $$SJ/leval.c $$SJ/draw.c $$SJ/see.c $$SJ/segtb.c $$SJ/mbchess_nobook.c
 HEADERS += $$SJ/protos.h $$SJ/extvars.h $$SJ/sjeng.h $$SJ/squares.h
 INCLUDEPATH += $$PWD/../sjeng-config $$SJ
+# Android (NDK) has no sys/timeb.h: a small replacement with the struct only
+android: INCLUDEPATH += $$PWD/../sjeng-config/android
 DEFINES += HAVE_CONFIG_H
 QMAKE_CFLAGS += -std=gnu89 -fcommon
 !win32:!android: LIBS += -lm
