@@ -455,5 +455,15 @@ private slots:
     }
 };
 
-QTEST_GUILESS_MAIN(TestMatch)
+// The round robin of all built engines (13 and more since beta27) takes longer than the
+// 5 minutes QtTest allows a test function by default, so the watchdog aborted it (RC1).
+int main(int argc, char **argv)
+{
+    if (qEnvironmentVariableIsEmpty("QTEST_FUNCTION_TIMEOUT"))
+        qputenv("QTEST_FUNCTION_TIMEOUT", QByteArray::number(6 * 3600 * 1000)); // 6 hours
+    QCoreApplication app(argc, argv);
+    TestMatch tc;
+    QTEST_SET_MAIN_SOURCE_PATH
+    return QTest::qExec(&tc, argc, argv);
+}
 #include "tst_match.moc"

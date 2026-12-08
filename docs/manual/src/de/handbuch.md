@@ -134,6 +134,10 @@ Eine neue Version läuft wieder volle sechs Wochen. Einstellungen, Partien, Wert
 Engines bleiben beim Wechsel erhalten. **Hilfe → Über mbChess** zeigt, bis wann Ihre Version
 läuft.
 
+Release Candidates (zum Beispiel 1.0.0-rc1) und die fertige Version laufen ohne Ablaufdatum.
+Sie zeigen beim Start keinen Hinweis; **Hilfe → Nach Updates suchen** findet trotzdem neuere
+Versionen.
+
 ### Nach Updates suchen
 
 Kennt Ihre Version die Adresse der Download-Seite, schaut mbChess einige Sekunden nach dem Start

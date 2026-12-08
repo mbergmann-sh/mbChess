@@ -205,6 +205,7 @@ private:
     Position m_xbRoot;          // position of the running search
     QStringList m_xbRootMoves;
     QString m_xbLastPvMove;     // first move of the last analysis line
+    int m_xbGoSerial = 0;       // counts "go" commands (hard move-time limit, see xbGo)
 };
 
 } // namespace mbc::engine

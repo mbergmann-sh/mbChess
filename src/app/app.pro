@@ -244,10 +244,12 @@ android {
     write_file($$MBCHESS_ROOT/android/mbchess-paths.properties, mbc_paths)
     ANDROID_VERSION_NAME = $$MBCHESS_VERSION
     # version code (must grow with every version, else Android refuses the update):
-    # x.y.z-betaN -> x*100000000 + y*100000 + z*100 + N, the final x.y.z gets 99:
-    # 1.0.0-beta1 -> 100000001, 1.0.0 -> 100000099 (0.1.x builds had 1000 + x)
+    # x.y.z-betaN -> x*100000000 + y*100000 + z*100 + N, x.y.z-rcN -> ... + 90 + N,
+    # the final x.y.z gets 99: 1.0.0-beta1 -> 100000001, 1.0.0-rc1 -> 100000091,
+    # 1.0.0 -> 100000099 (0.1.x builds had 1000 + x)
     mbc_v = $$split(MBCHESS_VERSION_NUMBER, .)
     mbc_n = $$replace(MBCHESS_VERSION_SUFFIX, [^0-9], )
+    contains(MBCHESS_VERSION_SUFFIX, ^[rR][cC].*): mbc_n = $$num_add(90, $$mbc_n)
     isEmpty(MBCHESS_VERSION_SUFFIX): mbc_n = 99
     isEmpty(mbc_n): mbc_n = 0
     ANDROID_VERSION_CODE = $$num_add($$member(mbc_v, 0)00000000, $$member(mbc_v, 1)00000, $$member(mbc_v, 2)00, $$mbc_n)

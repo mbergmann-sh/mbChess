@@ -14,6 +14,13 @@ import os
 import sys
 
 import chess
+# python-chess 2.x renamed some status flags; keep the old names working
+for _old, _new in (("STATUS_BAD_CASTLING_RIGHTS", "STATUS_INVALID_CASTLING_RIGHTS"),
+                   ("STATUS_NO_WHITE_KING", "STATUS_MISSING_KING"),
+                   ("STATUS_NO_BLACK_KING", "STATUS_MISSING_KING"),
+                   ("STATUS_EMPTY", "STATUS_EMPTY_BOARD")):
+    if not hasattr(chess, _old) and hasattr(chess, _new):
+        setattr(chess, _old, getattr(chess, _new))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHOOL = os.path.join(ROOT, "src", "app", "resources", "school")

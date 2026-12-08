@@ -127,6 +127,9 @@ install the current version soon; after that it only shows where to get the new 
 A new version runs for another full six weeks. Settings, games, ratings and engines are kept
 when you change versions. **Help → About mbChess** shows until when your version runs.
 
+Release candidates (for example 1.0.0-rc1) and the final release have no expiry date. They
+show no notice at the start; **Help → Check for updates** still finds newer versions.
+
 ### Check for updates
 
 If your version knows the address of the download page, mbChess looks once a day, a few

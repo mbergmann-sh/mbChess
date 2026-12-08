@@ -161,7 +161,7 @@ void checkNow(QWidget *parent)
 
 bool isNewer(const QString &remote, const QString &local)
 {
-    // x.y.z, test versions with a suffix: 1.0.0-beta1 < 1.0.0-beta2 < 1.0.0
+    // x.y.z, test versions with a suffix: 1.0.0-beta1 < 1.0.0-beta2 < 1.0.0-rc1 < 1.0.0-rc2 < 1.0.0
     const auto number = [](const QString &v) { return QVersionNumber::fromString(v.section(QLatin1Char('-'), 0, 0)); };
     if (const int c = QVersionNumber::compare(number(remote), number(local)))
         return c > 0;
@@ -173,7 +173,9 @@ bool isNewer(const QString &remote, const QString &local)
         for (QChar ch : s)
             if (ch.isDigit())
                 digits += ch;
-        return digits.toLongLong();
+        // a release candidate comes after every beta of the same x.y.z
+        const qint64 rc = s.startsWith(QLatin1String("rc"), Qt::CaseInsensitive) ? Q_INT64_C(1) << 30 : 0;
+        return rc + digits.toLongLong();
     };
     return suffixRank(remote) > suffixRank(local);
 }

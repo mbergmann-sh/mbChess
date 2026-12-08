@@ -15,10 +15,11 @@ CONFIG -= debug_and_release debug_and_release_target
 # Keep the code free of APIs that were already deprecated in Qt 5.15.
 DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00
 
-# Version: x.y.z, a test version with a suffix (1.0.0-beta1, 1.0.0-beta2, ..., then 1.0.0).
+# Version: x.y.z, a test version with a suffix (1.0.0-beta1, 1.0.0-beta2, ...,
+# release candidates 1.0.0-rc1, 1.0.0-rc2, ..., then 1.0.0).
 # MBCHESS_VERSION_NUMBER is the plain x.y.z for places that only take numbers (Windows
 # resources, macOS bundle, installer).
-MBCHESS_VERSION = 1.0.0-beta29
+MBCHESS_VERSION = 1.0.0-rc1
 MBCHESS_VERSION_NUMBER = $$section(MBCHESS_VERSION, -, 0, 0)
 MBCHESS_VERSION_SUFFIX = $$section(MBCHESS_VERSION, -, 1)
 MBCHESS_CODENAME = Uppers and Downers
@@ -28,7 +29,8 @@ DEFINES += MBCHESS_VERSION=\\\"$$MBCHESS_VERSION\\\"
 # version (src/app/betaexpiry.h); 0: no limit (for a release). MBCHESS_BETA_URL: where the
 # testers get the current build, shown in the notices (empty: "from the developer").
 # Both can be set on the qmake command line, e.g. "MBCHESS_BETA_DAYS=0".
-isEmpty(MBCHESS_BETA_DAYS): MBCHESS_BETA_DAYS = 42
+# Release candidates and the release: 0 (betas had 42).
+isEmpty(MBCHESS_BETA_DAYS): MBCHESS_BETA_DAYS = 0
 isEmpty(MBCHESS_BETA_URL): MBCHESS_BETA_URL = https://mbergmann-sh.de/software
 DEFINES += MBCHESS_BETA_DAYS=$$MBCHESS_BETA_DAYS
 !isEmpty(MBCHESS_BETA_URL): DEFINES += MBCHESS_BETA_URL=\\\"$$MBCHESS_BETA_URL\\\"

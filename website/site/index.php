@@ -34,7 +34,8 @@ header('Content-Type: text/html; charset=utf-8');
     Diese Builds sind Vorabversionen und ändern sich häufig. Es kann noch Fehler geben,
     Funktionen können sich ändern oder wegfallen. Jede Beta-Version läuft
     <strong>6 Wochen nach dem ersten Start</strong> ab. Danach einfach den aktuellen Build
-    von dieser Seite holen.
+    von dieser Seite holen. Der <strong>Release Candidate</strong> (z.&nbsp;B. 1.0.0-rc1)
+    läuft ohne Ablaufdatum.
   </section>
 
   <div class="cards">

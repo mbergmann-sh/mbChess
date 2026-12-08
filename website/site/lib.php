@@ -190,7 +190,7 @@ function mb_builds(string $platform): array
             'path'    => $path,
             'size'    => filesize($path),
             'mtime'   => filemtime($path),
-            'version' => preg_match('/(\d+\.\d+\.\d+(?:[-~]beta\d+)?)/i', $f, $m) ? str_replace('~', '-', $m[1]) : '',
+            'version' => preg_match('/(\d+\.\d+\.\d+(?:[-~](?:beta|rc)\d+)?)/i', $f, $m) ? str_replace('~', '-', $m[1]) : '',
         ];
     }
     usort($list, fn($a, $b) => $b['mtime'] <=> $a['mtime'] ?: strcmp($b['name'], $a['name']));

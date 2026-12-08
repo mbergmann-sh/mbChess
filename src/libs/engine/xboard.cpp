@@ -320,6 +320,7 @@ void UciEngine::xbGo(const QString &startFen, const QStringList &uciMoves, const
     m_xbSyncedMoves = uciMoves;
 
     ++m_outstandingSearches;
+    ++m_xbGoSerial;
     m_currentDiscarded = false;
     m_stopSent = false;
     setState(State::Thinking);
@@ -341,6 +342,18 @@ void UciEngine::xbGo(const QString &startFen, const QStringList &uciMoves, const
             send(QStringLiteral("st %1").arg(qMax<qint64>(10, params.moveTime) / 1000.0, 0, 'f', 2));
         else
             send(QStringLiteral("st %1").arg(qMax<qint64>(1, (params.moveTime + 500) / 1000)));
+        // Some engines read "st" as an average and only check the clock between iterations
+        // (Phalanx thought for over 15 s on "st 1" in a lost endgame, RC1 engine test). If
+        // no move has come after twice the time plus a second, ask for it with "?".
+        const qint64 sentMs = crafty ? qMax<qint64>(10, params.moveTime)
+                                     : qMax<qint64>(1, (params.moveTime + 500) / 1000) * 1000;
+        const int serial = m_xbGoSerial;
+        QTimer::singleShot(int(qMin<qint64>(sentMs * 2 + 1000, 24 * 3600 * 1000)), this,
+                           [this, serial, p = QPointer<QProcess>(m_process)] {
+                               if (p && p == m_process && serial == m_xbGoSerial && m_state == State::Thinking
+                                   && !m_xbAnalyzing && !m_stopSent && m_xbIgnoreUntilPong < 0)
+                                   send(QStringLiteral("?"));
+                           });
     } else if (params.depth > 0) {
         send(QStringLiteral("sd %1").arg(params.depth));
     } else {

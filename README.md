@@ -284,12 +284,17 @@ etwas fehlt. `.gitattributes` hält Shell-Skripte und Makefiles auch unter Windo
 Seit 0.1.20 läuft jeder Build 42 Tage (6 Wochen) ab seinem ersten Start; jede neue Version
 startet ihre eigenen 6 Wochen. Beim ersten Start weist mbChess darauf hin, in der letzten Woche
 erinnert es, danach nennt es nur noch die Download-Adresse und beendet sich. Einstellbar in
-`common.pri` oder beim Aufruf von qmake:
+`common.pri` oder beim Aufruf von qmake. Seit 1.0.0-rc1 steht `MBCHESS_BETA_DAYS` in
+`common.pri` auf 0: Release Candidates und die fertige Version laufen ohne Ablaufdatum. Für
+weitere Beta-Builds:
 
 ```sh
 qmake MBCHESS_BETA_URL=https://example.org/mbchess/ ../mbChess.pro   # Download-Adresse in den Hinweisen
-qmake MBCHESS_BETA_DAYS=0 ../mbChess.pro                              # ohne Ablauf (Release)
+qmake MBCHESS_BETA_DAYS=42 ../mbChess.pro                             # Testversion mit 6 Wochen Ablauf
 ```
+
+Versionsreihenfolge (Update-Suche, Android-Versionscode, Debian-Paket):
+1.0.0-beta1 < … < 1.0.0-beta29 < 1.0.0-rc1 < 1.0.0-rc2 < 1.0.0.
 
 ### Windows-Installer
 

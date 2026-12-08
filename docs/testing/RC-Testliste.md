@@ -1,6 +1,6 @@
 # mbChess – Testliste bis zum Release Candidate
 
-Stand: 1.0.0-beta11 (1. Dezember 2026). Ab jetzt keine neuen Funktionen mehr, nur noch Fehler beheben.
+Stand: 1.0.0-rc1 (8. Dezember 2026). Angelegt mit 1.0.0-beta11; ab jetzt keine neuen Funktionen mehr, nur noch Fehler beheben. Die Turnier-Zeilen in Abschnitt 9 kamen mit beta29 dazu.
 
 ## So benutzt du die Liste
 
@@ -254,10 +254,27 @@ Bisher nur mit drei Programmen **auf einem Rechner** geprüft. Jetzt zwischen ec
 3. Keine offenen Fehler der Klasse „Absturz“ oder „Datenverlust“.
 4. Für das RC-Paket: `MBCHESS_VERSION = 1.0.0-rc1` und `MBCHESS_BETA_DAYS=0` (kein Ablaufdatum) in `common.pri`, Handbuch neu gebaut.
 
+## Cloud-Ergebnis 1.0.0-rc1 (8. Dezember 2026)
+
+Geprüft unter Ubuntu 24.04 (Linux x86-64) ohne Bildschirm:
+
+| Was | Ergebnis |
+|---|---|
+| Build Qt 6.4.2, alles inkl. Engines | fehlerfrei; Stockfish, Stockfish (dev) und Viridithas fehlen nur, weil die Cloud keine Netz-Dateien laden darf (für den Test: Stockfish 16 aus apt) |
+| Build Qt 5.15 (`CONFIG+=no_engines`) | fehlerfrei, alle 10 Testprogramme grün (tst_match: Engine-Grundtests mit den Qt-6-Engines) |
+| `rc-smoke.py` (Qt 6) | **grün**: 9 Unit-Testprogramme (217 Tests, inkl. 22 Turnier-Tests tst_events), tst_match mit 13 Engines (Grundtests, Rundenturnier, Stärkebegrenzung Arasan/Rodent IV/Stockfish/Texel je 4 aus 4), Programmstart `--version` = 1.0.0-rc1, Fenster DE/EN |
+| Schachschule `tools/check-school.py` | 47 Kapitel, 316 Übungen, 0 Fehler |
+| Handbuch `tools/build-manual.py` | PDF + CHM, DE und EN, ohne Fehler |
+| Versionsreihenfolge | 1.0.0-beta29 < 1.0.0-rc1 in Update-Suche, Android-Versionscode (100000029 → 100000091), Debian-Paket (`1.0.0~beta29` < `1.0.0~rc1`), Website |
+
+Die **M**-Punkte (Geräte, Installer, DGT, Netz, Android) und die Turnier-Zeilen in Abschnitt 9 bleiben für dich auf den Geräten.
+
 ## Fehlertabelle
 
 | Nr. | Gerät | Abschnitt | Was passiert | Schritte | Schwere (Absturz/Datenverlust/Fehler/Kosmetik) | Behoben in |
 |---|---|---|---|---|---|---|
 | F1 | Win | 4.2 | Engine gegen Engine: nach Wechsel der schwarzen Engine (hier auf Crafty) zieht Schwarz nie, Uhr läuft | EvE-Partie, dann neue EvE-Partie mit anderer Engine für Schwarz | Fehler | 1.0.0-beta12 |
 | F2 | Win (Laptop i7-3740QM) | 4 | Alle Engines „abgestürzt“ gleich beim Partiestart | Engines sind AVX2-Builds, Prozessor ohne AVX2 | Fehler | 1.0.0-beta15 |
-| F3 | | | | | | |
+| F3 | alle (Cloud-Test) | 4 | Phalanx denkt bei fester Zugzeit („st 1“) in verlorener Stellung über 15 s und zieht nicht; Rundenturnier-Test brach ab | tst_match Phalanx gegen Patricia | Fehler | 1.0.0-rc1 (XBoard-Engines bekommen nach 2× Zugzeit + 1 s ein „?“ = sofort ziehen) |
+| F4 | alle (Cloud-Test) | 1 | tst_match: Rundenturnier mit 13 Engines dauert länger als die 5 Minuten, die QtTest einer Testfunktion erlaubt | rc-smoke.py | Fehler (nur Test) | 1.0.0-rc1 (Grenze 6 Stunden) |
+| F5 | | | | | | |
