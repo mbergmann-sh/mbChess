@@ -10,6 +10,8 @@
 //   host -> guest  {"t":"welcome","name":"...","player":""} or {"t":"refused","reason":"code|busy|version"}
 //   host -> guest  {"t":"start","white":"...","black":"...","hostColor":"white","base":ms,"inc":ms,"fen":""}
 //   both           {"t":"move","uci":"e2e4","ply":1,"wtime":ms,"btime":ms}   (clocks after the move)
+//                  optional with the move: "cp":35 or "mate":-3 (White's view) and "depth":18,
+//                  the evaluation of the engine that played it (for the evaluation graph)
 //                  {"t":"draw","a":"offer|accept|decline"}, {"t":"resign"}, {"t":"abort"},
 //                  {"t":"flag"} (the sender's time ran out), {"t":"over","result":"1-0"} (mate etc.),
 //                  {"t":"chat","text":"..."}, {"t":"rematch"}, {"t":"ping"}
@@ -20,6 +22,8 @@
 #pragma once
 
 #include "session.h"
+
+#include <chesscore/game.h>
 
 #include <QDateTime>
 #include <QHostAddress>
@@ -81,6 +85,9 @@ public:
     static QString makeCode();
     // The clocks the next sendMove() reports (the window's clock after the move)
     void setClocks(qint64 whiteMs, qint64 blackMs);
+    // The evaluation the next sendMove() carries (an engine played the move; White's view).
+    // sendMove() resets it.
+    void setMoveEvaluation(const Evaluation &eval) { m_moveEval = eval; }
     // The game ended on the board (mate, stalemate, draw by rule): both sides see it
     void gameOverOnBoard(Result result, const QString &reason);
 
@@ -113,6 +120,8 @@ signals:
     void peerChanged();
     void videoFrameReceived(const QByteArray &jpeg);
     void peerCameraChanged(bool on);
+    // The peer's engine evaluated its move "ply" (1 = White's first move), White's view
+    void peerEvaluation(int ply, const mbc::Evaluation &eval);
 
 private:
     void onNewConnection();
@@ -140,6 +149,7 @@ private:
     QString m_peerName, m_peerPlayer;
     bool m_welcomed = false;
     qint64 m_whiteMs = 0, m_blackMs = 0;
+    Evaluation m_moveEval;
     bool m_drawOfferedByUs = false, m_drawOfferedByPeer = false;
     bool m_rematchUs = false, m_rematchPeer = false;
     QString m_lastHostColor;

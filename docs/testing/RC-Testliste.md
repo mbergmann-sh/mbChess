@@ -277,4 +277,5 @@ Die **M**-Punkte (Geräte, Installer, DGT, Netz, Android) und die Turnier-Zeilen
 | F2 | Win (Laptop i7-3740QM) | 4 | Alle Engines „abgestürzt“ gleich beim Partiestart | Engines sind AVX2-Builds, Prozessor ohne AVX2 | Fehler | 1.0.0-beta15 |
 | F3 | alle (Cloud-Test) | 4 | Phalanx denkt bei fester Zugzeit („st 1“) in verlorener Stellung über 15 s und zieht nicht; Rundenturnier-Test brach ab | tst_match Phalanx gegen Patricia | Fehler | 1.0.0-rc1 (XBoard-Engines bekommen nach 2× Zugzeit + 1 s ein „?“ = sofort ziehen) |
 | F4 | alle (Cloud-Test) | 1 | tst_match: Rundenturnier mit 13 Engines dauert länger als die 5 Minuten, die QtTest einer Testfunktion erlaubt | rc-smoke.py | Fehler (nur Test) | 1.0.0-rc1 (Grenze 6 Stunden) |
-| F5 | | | | | | |
+| F5 | alle (Micha, Windows gegen mbChess AMIGA) | 3 | Netzpartie mbChess gegen mbChess: die Bewertungsgrafik zeigt die Bewertungen der Gegner-Engine nicht (nur Züge und Uhren gingen übers Netz) | Online > Partie anbieten, Gegner-Engine spielt | Fehler | 1.0.0-rc2 (Zug-Nachricht trägt optional "cp"/"mate"/"depth"; mbChess AMIGA zieht nach) |
+| F6 | | | | | | |

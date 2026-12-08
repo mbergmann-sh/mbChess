@@ -294,13 +294,41 @@ void TestNet::lanGame()
 
     // moves with clocks
     QSignalSpy guestClocks(&guest, &Session::clocksChanged);
+    QList<QPair<int, mbc::Evaluation>> guestEvals, hostEvals;
+    connect(&guest, &mbc::net::LanSession::peerEvaluation, this,
+            [&guestEvals](int ply, const mbc::Evaluation &e) { guestEvals.append({ ply, e }); });
+    connect(&host, &mbc::net::LanSession::peerEvaluation, this,
+            [&hostEvals](int ply, const mbc::Evaluation &e) { hostEvals.append({ ply, e }); });
     host.setClocks(301000, 300000);
+    mbc::Evaluation eval;
+    eval.valid = true;
+    eval.value = 35;
+    eval.depth = 18;
+    host.setMoveEvaluation(eval); // the engine's evaluation goes with the move
     host.sendMove(QStringLiteral("e2e4"));
     QTRY_COMPARE(guest.moves(), QStringList{ QStringLiteral("e2e4") });
     QTRY_VERIFY(!guestClocks.isEmpty());
     QCOMPARE(guestClocks.last().at(0).toLongLong(), qint64(301000));
-    guest.sendMove(QStringLiteral("e7e5"));
+    QTRY_COMPARE(guestEvals.size(), 1);
+    QCOMPARE(guestEvals.at(0).first, 1);
+    QVERIFY(guestEvals.at(0).second.valid && !guestEvals.at(0).second.mate);
+    QCOMPARE(guestEvals.at(0).second.value, 35);
+    QCOMPARE(guestEvals.at(0).second.depth, 18);
+    guest.sendMove(QStringLiteral("e7e5")); // a human: no evaluation
     QTRY_COMPARE(host.moves().size(), 2);
+    mbc::Evaluation mate;
+    mate.valid = mate.mate = true;
+    mate.value = -3; // Black mates in 3
+    guest.setClocks(300000, 300000);
+    host.sendMove(QStringLiteral("g1f3")); // evaluation was reset by the last sendMove
+    QTRY_COMPARE(guest.moves().size(), 3);
+    guest.setMoveEvaluation(mate);
+    guest.sendMove(QStringLiteral("b8c6"));
+    QTRY_COMPARE(hostEvals.size(), 1);
+    QCOMPARE(hostEvals.at(0).first, 4);
+    QVERIFY(hostEvals.at(0).second.mate);
+    QCOMPARE(hostEvals.at(0).second.value, -3);
+    QCOMPARE(guestEvals.size(), 1);
 
     // draw offered and declined, then accepted
     QSignalSpy hostDraw(&host, &Session::drawOffered);

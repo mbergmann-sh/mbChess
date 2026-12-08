@@ -19,7 +19,7 @@ DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00
 # release candidates 1.0.0-rc1, 1.0.0-rc2, ..., then 1.0.0).
 # MBCHESS_VERSION_NUMBER is the plain x.y.z for places that only take numbers (Windows
 # resources, macOS bundle, installer).
-MBCHESS_VERSION = 1.0.0-rc1
+MBCHESS_VERSION = 1.0.0-rc2
 MBCHESS_VERSION_NUMBER = $$section(MBCHESS_VERSION, -, 0, 0)
 MBCHESS_VERSION_SUFFIX = $$section(MBCHESS_VERSION, -, 1)
 MBCHESS_CODENAME = Uppers and Downers

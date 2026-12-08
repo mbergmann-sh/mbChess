@@ -382,6 +382,20 @@ void LanSession::onMessage(const QJsonObject &m)
         setMoves(list);
         emit clocksChanged(qint64(m.value(QLatin1String("wtime")).toDouble()), qint64(m.value(QLatin1String("btime")).toDouble()),
                            true);
+        // the evaluation of the peer's engine (mbChess 1.0.0-rc2 / mbChess AMIGA), if it sent one
+        Evaluation eval;
+        if (m.contains(QLatin1String("mate"))) {
+            eval.valid = true;
+            eval.mate = true;
+            eval.value = m.value(QLatin1String("mate")).toInt();
+        } else if (m.contains(QLatin1String("cp"))) {
+            eval.valid = true;
+            eval.value = qBound(-100000, m.value(QLatin1String("cp")).toInt(), 100000);
+        }
+        if (eval.valid) {
+            eval.depth = qMax(0, m.value(QLatin1String("depth")).toInt());
+            emit peerEvaluation(ply, eval);
+        }
     } else if (t == QLatin1String("draw")) {
         const QString a = m.value(QLatin1String("a")).toString();
         if (a == QLatin1String("accept") || (a == QLatin1String("offer") && m_drawOfferedByUs)) {
@@ -456,11 +470,18 @@ void LanSession::sendMove(const QString &uci)
     QStringList list = moves();
     list.append(uci);
     m_drawOfferedByUs = m_drawOfferedByPeer = false;
-    send({ { QStringLiteral("t"), QStringLiteral("move") },
-           { QStringLiteral("uci"), uci },
-           { QStringLiteral("ply"), int(list.size()) },
-           { QStringLiteral("wtime"), double(m_whiteMs) },
-           { QStringLiteral("btime"), double(m_blackMs) } });
+    QJsonObject o { { QStringLiteral("t"), QStringLiteral("move") },
+                    { QStringLiteral("uci"), uci },
+                    { QStringLiteral("ply"), int(list.size()) },
+                    { QStringLiteral("wtime"), double(m_whiteMs) },
+                    { QStringLiteral("btime"), double(m_blackMs) } };
+    if (m_moveEval.valid) { // older mbChess ignore the extra fields
+        o.insert(m_moveEval.mate ? QStringLiteral("mate") : QStringLiteral("cp"), m_moveEval.value);
+        if (m_moveEval.depth > 0)
+            o.insert(QStringLiteral("depth"), m_moveEval.depth);
+    }
+    m_moveEval = Evaluation();
+    send(o);
     setMoves(list);
 }
 

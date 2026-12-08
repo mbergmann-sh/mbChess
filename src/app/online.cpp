@@ -63,6 +63,7 @@ OnlineController::OnlineController(GameManager *gm, QWidget *window)
     , m_cameraPanel(new CameraPanel(window))
     , m_camera(new CameraSource(this))
 {
+
     connect(m_cameraPanel, &CameraPanel::cameraToggled, this, &OnlineController::setCameraOn);
     connect(m_camera, &CameraSource::frame, this, [this](const QImage &image) {
         m_cameraPanel->showOwnFrame(image);
@@ -270,6 +271,11 @@ void OnlineController::setSession(Session *session)
         return;
     if (auto *lan = qobject_cast<net::LanSession *>(session)) {
         connect(lan, &net::LanSession::peerChanged, this, &OnlineController::updateCamera);
+        // the opponent's engine sends its evaluation with the move: into the evaluation graph
+        connect(lan, &net::LanSession::peerEvaluation, this, [this](int ply, const Evaluation &eval) {
+            if (gameOnBoard())
+                m_gm->setMoveEvaluation(ply, eval);
+        });
         connect(lan, &net::LanSession::videoFrameReceived, this, [this](const QByteArray &jpeg) {
             const QImage image = QImage::fromData(jpeg, "JPG");
             if (!image.isNull())
@@ -430,8 +436,10 @@ void OnlineController::onMovesChanged(const QStringList &moves)
 
 void OnlineController::rebuildGame(const QStringList &moves)
 {
-    const Game::NodeId oldEnd = m_gm->mainLineEnd();
-    Q_UNUSED(oldEnd)
+    // the evaluations of the moves so far stay (the graph would lose them otherwise)
+    QVector<Evaluation> evals;
+    for (int ply = 1; ply <= moves.size(); ++ply)
+        evals.append(m_gm->moveEvaluation(ply));
     if (startGame)
         startGame(m_gameSettings, m_startPosition);
     else
@@ -442,6 +450,10 @@ void OnlineController::rebuildGame(const QStringList &moves)
         if (m.isNull() || !m_gm->applyRemoteMove(m))
             break;
     }
+    const QStringList now = boardMoves();
+    for (int i = 0; i < evals.size() && i < now.size() && now.at(i) == moves.at(i); ++i)
+        if (evals.at(i).valid)
+            m_gm->setMoveEvaluation(i + 1, evals.at(i));
     m_panel->refresh();
 }
 
@@ -466,8 +478,11 @@ void OnlineController::onLocalMove(const QString &uci)
 {
     if (!m_session || !m_session->inGame() || !gameOnBoard())
         return;
-    if (auto *lan = qobject_cast<net::LanSession *>(m_session.data()))
+    if (auto *lan = qobject_cast<net::LanSession *>(m_session.data())) {
         lan->setClocks(m_gm->clock()->remaining(White), m_gm->clock()->remaining(Black));
+        // our engine's evaluation goes with the move, so that the other side's graph shows it
+        lan->setMoveEvaluation(m_gm->game().evaluation(m_gm->mainLineEnd()));
+    }
     m_session->sendMove(uci);
 }
 

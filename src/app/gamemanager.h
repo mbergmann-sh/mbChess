@@ -101,6 +101,10 @@ public:
     void applyMove(mbc::Move move);       // from board or keyboard
     // Online games: a move of the opponent from the server (no localMoveMade signal).
     bool applyRemoteMove(mbc::Move move);
+    // Evaluation of the main line's move "ply" (1 = first move), e.g. sent by the opponent's
+    // engine in a game with another mbChess; false if there is no such move.
+    bool setMoveEvaluation(int ply, const mbc::Evaluation &eval);
+    mbc::Evaluation moveEvaluation(int ply) const;
     // Online games: the clocks as the server has them; running: the side to move's clock runs.
     void syncClock(qint64 whiteMs, qint64 blackMs, bool running);
     void takeBack();

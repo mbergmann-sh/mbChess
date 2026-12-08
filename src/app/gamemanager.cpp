@@ -413,6 +413,33 @@ bool GameManager::applyRemoteMove(Move move)
     return ok;
 }
 
+static Game::NodeId mainLineNode(const Game &game, int ply)
+{
+    if (ply < 1)
+        return -1;
+    int n = 0;
+    for (const Game::NodeId id : game.mainLine())
+        if (id != Game::RootNode && ++n == ply)
+            return id;
+    return -1;
+}
+
+bool GameManager::setMoveEvaluation(int ply, const Evaluation &eval)
+{
+    const Game::NodeId id = mainLineNode(m_game, ply);
+    if (id < 0 || !eval.valid)
+        return false;
+    m_game.setEvaluation(id, eval);
+    emit changed();
+    return true;
+}
+
+Evaluation GameManager::moveEvaluation(int ply) const
+{
+    const Game::NodeId id = mainLineNode(m_game, ply);
+    return id < 0 ? Evaluation() : m_game.evaluation(id);
+}
+
 void GameManager::syncClock(qint64 whiteMs, qint64 blackMs, bool running)
 {
     if (!m_clock->timeControl().enabled() || m_gameOver)

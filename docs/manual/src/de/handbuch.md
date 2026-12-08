@@ -1240,6 +1240,10 @@ WLAN nutzt mbChess zusätzlich UDP-Port 16017.
 Während der Partie gehen Züge, Uhrzeiten, Remisangebote, Aufgabe, Revanche (mit vertauschten
 Farben) und Nachrichten direkt zwischen den beiden mbChess hin und her. Matt, Patt und Remis nach
 den Regeln erkennen beide Seiten selbst; bricht die Verbindung ab, endet die Partie ohne Ergebnis.
+Spielt auf einer Seite eine Engine, schickt mbChess ihre Bewertung mit jedem Zug mit: Die
+**Bewertungsgrafik** zeigt so auf beiden Rechnern die Bewertungen beider Engines (auch gegen
+mbChess AMIGA, sobald es die Bewertung ebenfalls mitschickt). Züge eines Menschen und Buchzüge
+haben keine Bewertung.
 
 ![Eine Partie gegen ein anderes mbChess](images/lan-game.png)
 

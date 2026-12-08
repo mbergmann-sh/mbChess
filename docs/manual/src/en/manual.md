@@ -1186,6 +1186,9 @@ the first time you offer a game. To find games in the WLAN mbChess also uses UDP
 During the game moves, clock times, draw offers, resignation, rematch (with colours swapped) and
 messages go directly between the two mbChess. Mate, stalemate and draws by rule are detected by
 both sides; if the connection breaks, the game ends without a result.
+If an engine plays on one side, mbChess sends its evaluation with every move: the **evaluation
+graph** on both computers shows the evaluations of both engines (also against mbChess AMIGA, once
+it sends its evaluation too). Moves of a human and book moves have no evaluation.
 
 ![A game against another mbChess](images/lan-game.png)
 
