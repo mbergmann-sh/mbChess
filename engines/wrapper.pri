@@ -17,6 +17,13 @@ TEMPLATE = aux
 CONFIG  -= debug_and_release
 QMAKE_EXTRA_TARGETS += first
 
+# When an engine does not compile, make runs once more with g++'s if-conversion switched off:
+# it only compiles what is missing. This helps when the compiler itself crashed ("internal
+# compiler error", seen with the g++ 13.1 of Qt for Windows), also when that was by chance.
+MBCHESS_ENGINE_RETRY =
+!android:!cross_compile:if(win32-g++*|linux-g++*): \
+    MBCHESS_ENGINE_RETRY = \"CC=$$QMAKE_CC -fno-if-conversion\" \"CXX=$$QMAKE_CXX -fno-if-conversion\"
+
 defineTest(mbchessEngineWrapper) {
     name  = $$1
     simd  = $$2
@@ -40,7 +47,9 @@ defineTest(mbchessEngineWrapper) {
     # mbChess, the other engines and the installer step are still built.
     $${name}_build.target   = $${name}_build
     $${name}_build.depends  = $$mk
-    $${name}_build.commands = $(MAKE) -f $$mk || \
+    retry =
+    !isEmpty(MBCHESS_ENGINE_RETRY): retry = $(MAKE) -f $$mk $$MBCHESS_ENGINE_RETRY ||
+    $${name}_build.commands = $(MAKE) -f $$mk || $$retry \
         echo "mbChess: WARNUNG - Engine $$name nicht gebaut, siehe Fehler oben / WARNING - engine $$name not built, see the errors above"
 
     first.depends += $${name}_build
@@ -57,7 +66,8 @@ defineTest(mbchessEngineWrapper) {
         $${name}_cqmake.commands = $(QMAKE) -o $$cmk $$shell_quote($$shell_path($$inner)) $$cargs
         $${name}_compat.target   = $${name}_compat
         $${name}_compat.depends  = $$cmk $${name}_build
-        $${name}_compat.commands = $(MAKE) -f $$cmk || \
+        !isEmpty(MBCHESS_ENGINE_RETRY): retry = $(MAKE) -f $$cmk $$MBCHESS_ENGINE_RETRY ||
+        $${name}_compat.commands = $(MAKE) -f $$cmk || $$retry \
             echo "mbChess: WARNUNG - Engine $$name ohne AVX2 nicht gebaut / WARNING - engine $$name without AVX2 not built"
         first.depends += $${name}_compat
         QMAKE_EXTRA_TARGETS += $${name}_cqmake $${name}_compat

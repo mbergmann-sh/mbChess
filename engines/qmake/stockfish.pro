@@ -32,6 +32,9 @@ equals(MBCHESS_ENGINE_CPU, avx2) {
 } else: equals(MBCHESS_ENGINE_CPU, sse41) {
     DEFINES += USE_SSE41 USE_SSSE3 USE_SSE2 USE_POPCNT
     QMAKE_CXXFLAGS += -msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt
+    # The g++ 13.1 that comes with Qt for Windows can crash in search.cpp ("during RTL pass:
+    # ce2 ... internal compiler error: Segmentation fault"). This switches that pass off.
+    win32-g++*: QMAKE_CXXFLAGS += -fno-if-conversion
 } else: equals(MBCHESS_ENGINE_CPU, neon) {
     DEFINES += USE_NEON=8 USE_POPCNT
     macx: DEFINES += USE_NEON_DOTPROD
