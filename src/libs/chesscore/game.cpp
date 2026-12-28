@@ -177,10 +177,15 @@ int Game::repetitionCount() const
     // Only positions since the last capture or pawn move can repeat.
     const int size = int(m_line.size());
     const int lookBack = qMin(size - 1, cur.halfmoveClock());
+    // Every double step sets the en passant square; for "the same position" it only counts if
+    // a pawn may really capture there (FIDE 9.2). So the squares are compared, not the hashes.
+    const int ep = cur.enPassantTarget();
     for (int i = size - 1 - lookBack; i < size; ++i) {
         const Position &p = node(m_line[std::size_t(i)]).position;
-        if (p.hash() == cur.hash() && p.sideToMove() == cur.sideToMove()
-            && p.castlingRights() == cur.castlingRights() && p.enPassantSquare() == cur.enPassantSquare())
+        if (p.sideToMove() != cur.sideToMove() || p.castlingRights() != cur.castlingRights())
+            continue;
+        if (p.enPassantSquare() == cur.enPassantSquare() ? p.hash() == cur.hash()
+                                                         : p.samePlacement(cur) && p.enPassantTarget() == ep)
             ++count;
     }
     return count;

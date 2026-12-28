@@ -179,6 +179,8 @@ private slots:
         QTest::newRow("bad piece") << QStringLiteral("7k/8/8/8/8/8/8/K6X w - - 0 1");
         QTest::newRow("long rank") << QStringLiteral("7k/9/8/8/8/8/8/K7 w - - 0 1");
         QTest::newRow("bad ep") << QStringLiteral("7k/8/8/8/8/8/8/K7 w - e4 0 1");
+        QTest::newRow("17 pieces") << QStringLiteral("4k3/8/8/8/8/N7/PPPPPPPP/RNBQKBNR w - - 0 1");
+        QTest::newRow("two kings") << QStringLiteral("4k3/8/8/8/8/8/8/K3K3 w - - 0 1");
         QTest::newRow("opponent in check") << QStringLiteral("k7/8/8/8/8/8/8/R3K3 w - - 0 1");
     }
 
@@ -200,6 +202,19 @@ private slots:
     }
 
     // --- SAN ---
+    void fenDropsImpossibleEnPassant()
+    {
+        Position p; // no black pawn on d5: exd6 would capture nothing
+        QVERIFY(p.setFromFen(QStringLiteral("4k3/8/8/4P3/8/8/8/4K3 w - d6 0 1")));
+        QCOMPARE(p.enPassantSquare(), int(NoSquare));
+        QVERIFY(p.setFromFen(QStringLiteral("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1")));
+        QCOMPARE(p.enPassantTarget(), parseSquare(QStringLiteral("d6")));
+        // the pawn is pinned: the square is there, the capture is not legal
+        QVERIFY(p.setFromFen(QStringLiteral("3kr3/8/8/3pP3/8/8/8/4K3 w - d6 0 1")));
+        QCOMPARE(p.enPassantSquare(), parseSquare(QStringLiteral("d6")));
+        QCOMPARE(p.enPassantTarget(), int(NoSquare));
+    }
+
     void sanOutput_data()
     {
         QTest::addColumn<QString>("fen");

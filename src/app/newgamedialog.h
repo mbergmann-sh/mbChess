@@ -70,6 +70,7 @@ struct GameSettings
     // A game over the network (menu Online): the opponent plays elsewhere. The local side
     // is played by the human (mode HumanVsHuman) or by an engine (mode with the engine on
     // the local colour). Not stored.
+    bool serverRules = false;           // FICS, Lichess: threefold repetition and 50 moves end nothing here
     bool online = false;
     mbc::Color remoteColor = mbc::Black;
     QString onlineWhite, onlineBlack;    // names (with rating) for clock and PGN

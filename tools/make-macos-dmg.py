@@ -18,7 +18,7 @@
 #      a short read-me (German and English) and, in the folder Extras, the voice recorder
 #      and the book of the chess school (docs/school-book, optional: copy it if you like)
 #
-# Upload the .dmg by hand into builds/macos/ of the beta download website (website/).
+# Upload the .dmg by hand into builds/macos/ of the download website (website/).
 # The oldest macOS is 10.15 Catalina (common.pri: QMAKE_MACOSX_DEPLOYMENT_TARGET); build
 # with the Qt 5.15 kit for Catalina (Qt 6.5 and newer need macOS 11 or newer).
 
@@ -36,8 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = "mbChess.app"
 MIN_MACOS = "10.15"
 
-README = """mbChess {version} für macOS (Beta)
-==================================
+README = """mbChess {version} für macOS
+===========================
 
 Installieren:
   mbChess.app auf den Ordner „Programme“ (Applications) ziehen.
@@ -65,12 +65,11 @@ Lehrbuch „Lerne Schach mit mbChess“ (PDF, wahlweise):
   ~/Library/Application Support/mbChess/ (sonst einfach irgendwohin, wo man es findet).
 
 Die Schach-Engines liegen in der App und werden automatisch gefunden.
-Diese Beta-Version läuft 6 Wochen nach dem ersten Start ab.
 Benötigt macOS {minos} (Catalina) oder neuer.
 
 
-mbChess {version} for macOS (beta)
-==================================
+mbChess {version} for macOS
+===========================
 
 Install: drag mbChess.app onto the Applications folder.
 
@@ -83,8 +82,8 @@ Your own files (opening books, game collections, tablebases, themes) go into
 ~/Library/Application Support/mbChess/ (folders Openings, Chessbooks, Syzygy, Gaviota,
 Training, themes). The book "Learn chess with mbChess" (PDF, optional) is in the folder
 Extras; copy it into ~/Library/Application Support/mbChess/ to open it from the Help
-menu. The engines are inside the app. This beta expires 6 weeks after the
-first start. Requires macOS {minos} (Catalina) or newer.
+menu. The engines are inside the app.
+Requires macOS {minos} (Catalina) or newer.
 """
 
 
@@ -259,7 +258,7 @@ def main():
         make_dmg(staging, out_dir / name, f"mbChess {ver}")
 
     say(f"{(out_dir / name).resolve()}")
-    say("upload it into builds/macos/ of the beta download website")
+    say("upload it into builds/macos/ of the download website")
 
 
 if __name__ == "__main__":

@@ -21,6 +21,12 @@ bool samePlacement(const Position &a, const Position &b)
     return true;
 }
 
+// half moves played, from move number and side to move
+int plyOf(const Style12 &s)
+{
+    return (qMax(1, s.moveNumber) - 1) * 2 + (s.position.sideToMove() == Black ? 1 : 0);
+}
+
 QString stripPrompt(QString line)
 {
     static const QString prompt = QStringLiteral("fics% ");
@@ -182,6 +188,7 @@ void FicsClient::connectToServer(const QString &host, quint16 port, const QStrin
         m_user = QStringLiteral("guest");
     m_loginSent = m_passwordSent = false;
     m_buffer.clear();
+    m_telnetRest.clear();
     m_gameNumber = 0;
     m_seeks.clear();
     m_challenges.clear();
@@ -212,11 +219,18 @@ void FicsClient::onReadyRead()
     // telnet commands (IAC ...): the server switches echo off for the password
     QByteArray clean;
     clean.reserve(data.size());
+    data.prepend(m_telnetRest);
+    m_telnetRest.clear();
     for (int i = 0; i < data.size(); ++i) {
         const auto c = static_cast<unsigned char>(data.at(i));
-        if (c == 0xFF && i + 1 < data.size()) {
-            const auto cmd = static_cast<unsigned char>(data.at(i + 1));
-            i += (cmd >= 0xFB && cmd <= 0xFE) ? 2 : 1;
+        if (c == 0xFF) {
+            const auto cmd = i + 1 < data.size() ? static_cast<unsigned char>(data.at(i + 1)) : 0;
+            const int len = cmd >= 0xFB && cmd <= 0xFE ? 3 : 2;
+            if (i + len > data.size() || cmd == 0) { // the rest comes with the next data
+                m_telnetRest = data.mid(i);
+                break;
+            }
+            i += len - 1;
             continue;
         }
         if (c == '\r' || c == 0x07) // bell
@@ -441,10 +455,18 @@ void FicsClient::handleStyle12(const Style12 &s)
         g.site = m_host;
         m_lastOpponent = g.localColor == White ? s.black : s.white;
         m_positions = { s.position };
+        m_startPly = plyOf(s);
+        m_pendingOwn = false;
         beginGame(g);
         emit clocksChanged(s.whiteMs, s.blackMs, false);
         return;
     }
+    // Our move is on its way and the server sends the board before it once more (refresh,
+    // draw offer ...): no takeback, our move stays.
+    const int ply = plyOf(s) - m_startPly;
+    if (m_pendingOwn && m_positions.size() > 1 && ply == m_positions.size() - 2
+        && samePlacement(m_positions.at(m_positions.size() - 2), s.position))
+        return;
     m_pendingOwn = false;
     QStringList moves = this->moves();
     if (samePlacement(m_positions.last(), s.position)) {
@@ -457,10 +479,11 @@ void FicsClient::handleStyle12(const Style12 &s)
         } else {
             // taken back? Look for the position further back.
             int back = -1;
-            for (int i = m_positions.size() - 2; i >= 0; --i)
+            if (ply >= 0 && ply < m_positions.size() - 1 && samePlacement(m_positions.at(ply), s.position))
+                back = ply; // the same position can occur more than once
+            for (int i = int(m_positions.size()) - 2; i >= 0 && back < 0; --i)
                 if (samePlacement(m_positions.at(i), s.position)) {
                     back = i;
-                    break;
                 }
             if (back < 0) {
                 emit message(tr("The game on the server does not fit the moves here any more: starting from "
@@ -469,6 +492,7 @@ void FicsClient::handleStyle12(const Style12 &s)
                 g.startFen = s.position.toFen();
                 g.moves.clear();
                 m_positions = { s.position };
+                m_startPly = plyOf(s);
                 beginGame(g);
                 emit clocksChanged(s.whiteMs, s.blackMs, false);
                 return;

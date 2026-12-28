@@ -348,6 +348,7 @@ void OnlineController::onGameStarted(const net::GameStart &g)
     GameSettings s = GameSettings::load();
     s.mode = GameSettings::HumanVsHuman;
     s.online = true;
+    s.serverRules = !qobject_cast<net::LanSession *>(m_session.data());
     s.remoteColor = ~g.localColor;
     auto named = [](const QString &name, int rating) {
         return rating > 0 ? QStringLiteral("%1 (%2)").arg(name).arg(rating) : name;

@@ -7,6 +7,8 @@
 
 #include <QString>
 
+#include <algorithm>
+#include <iterator>
 #include <vector>
 
 namespace mbc {
@@ -30,6 +32,10 @@ public:
     Color sideToMove() const { return m_side; }
     int castlingRights() const { return m_castling; }
     int enPassantSquare() const { return m_epSquare; }
+    // the en passant square if a pawn may legally capture there, otherwise NoSquare
+    int enPassantTarget() const;
+    // the same pieces on the same squares (nothing else is compared)
+    bool samePlacement(const Position &o) const { return std::equal(std::begin(m_board), std::end(m_board), std::begin(o.m_board)); }
     int halfmoveClock() const { return m_halfmove; }
     int fullmoveNumber() const { return m_fullmove; }
     std::uint64_t hash() const { return m_hash; }

@@ -521,19 +521,23 @@ void ForwardUserInputToEngine( void )
    }
     /* Send the data to the engine */
     assert( nread <= BUF_SIZE-2 );
-    userinputaux[nread] = '\n';
-    userinputaux[nread+1] = '\0';
-    if ( nread == 0 || strcmp(userinputaux,"quit\n") == 0 || strcmp(userinputaux,"quit\n\n") == 0 ) {
+    /* mbChess: the data go on as they are. An extra '\n' after every read cut long
+       "position ... moves" lines (over 4 KB, about 400 moves) in two, and the engine
+       thought about an old position. */
+    userinputaux[nread] = '\0';
+    if ( nread == 0 || strcmp(userinputaux,"quit\n") == 0 || strcmp(userinputaux,"quit\r\n") == 0 ) {
          SET (flags, QUIT);
+         strcpy( userinputaux, "quit\n" );
+         nread = strlen( userinputaux );
     }
     int outError=0;
     int msg_count=0;
-    msg_count = write( pipefd_a2e[1], userinputaux, nread+1 );
+    msg_count = write( pipefd_a2e[1], userinputaux, nread );
     if (msg_count == -1)
       outError = errno;
     else
       outError = 0;
-    if ( ! ( ( msg_count == nread+1 ) && ( outError == 0 ) ) ) {
+    if ( ! ( ( msg_count == nread ) && ( outError == 0 ) ) ) {
         printf( "Error sending message to engine.\n" );
         assert( 0 );
     }

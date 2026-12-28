@@ -131,6 +131,7 @@ private:
     QPointer<QNetworkReply> m_seek;
     QString m_gameId;
     QString m_outgoingChallenge;
+    bool m_movePending = false;  // our move is sent, the server has not confirmed it yet
     QStringList m_serverMoves;  // the moves as the server last reported them
     bool m_opponentOffersDraw = false;
     QString m_lastOpponent;    // for "rematch": a new challenge

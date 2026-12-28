@@ -365,6 +365,9 @@ bool Position::setFromFen(const QString &fen, QString *error)
     }
     if (popCount(p.m_bb[WhiteKing]) != 1 || popCount(p.m_bb[BlackKing]) != 1)
         return fail(QStringLiteral("Each side needs exactly one king"));
+    // no game gets there, and engines with fixed piece lists crash on it
+    if (popCount(p.m_occ[White]) > 16 || popCount(p.m_occ[Black]) > 16)
+        return fail(QStringLiteral("More than 16 pieces on one side"));
 
     // 2. Side to move
     if (f.at(1) == QLatin1String("w"))
@@ -442,7 +445,9 @@ bool Position::setFromFen(const QString &fen, QString *error)
     if (p.isSquareAttacked(p.kingSquare(~p.m_side), p.m_side))
         return fail(QStringLiteral("The side not to move is in check"));
 
-    p.computeHash();
+    // An en passant square without the pawn that has just made its double step is dropped:
+    // a pawn could "capture" nothing there.
+    p.setEnPassantSquare(p.m_epSquare); // computes the hash, too
     *this = p;
     return true;
 }
@@ -683,6 +688,16 @@ void Position::makeMove(Move m)
         ++m_fullmove;
     m_side = ~us;
     computeHash();
+}
+
+int Position::enPassantTarget() const
+{
+    if (m_epSquare == NoSquare || !(attacks::pawn(~m_side, m_epSquare) & pieces(m_side, Pawn)))
+        return NoSquare;
+    for (const Move m : legalMoves())
+        if (m.isEnPassant())
+            return m_epSquare;
+    return NoSquare;
 }
 
 bool Position::isCheckmate() const

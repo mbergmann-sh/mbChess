@@ -387,7 +387,8 @@ QVector<Game> read(const QString &text, QStringList *errors)
             int k = 0;
             while (k < token.size() && token.at(k).isDigit())
                 ++k;
-            if (k > 0 && k < token.size() && token.at(k) == QLatin1Char('.')) {
+            // also dots alone, as in "12. ... Nf6"
+            if (k < token.size() && token.at(k) == QLatin1Char('.')) {
                 while (k < token.size() && token.at(k) == QLatin1Char('.'))
                     ++k;
                 token = token.mid(k);
@@ -395,7 +396,7 @@ QVector<Game> read(const QString &text, QStringList *errors)
                 continue; // bare number
             }
         }
-        if (token.isEmpty())
+        if (token.isEmpty() || token == QLatin1String("e.p.")) // "exd6 e.p."
             continue;
 
         b.hasContent = true;

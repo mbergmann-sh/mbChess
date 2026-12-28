@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # mbChess - packs a Linux build (bin/ of the build folder) into
-# install/output/mbChess-<version>-<system>-<machine>.tar.gz for the beta testers (x86_64, aarch64)
+# install/output/mbChess-<version>-<system>-<machine>.tar.gz (x86_64, aarch64)
 # (<system> from /etc/os-release, e.g. debian13, ubuntu24.04).
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
@@ -8,7 +8,7 @@
 #   python3 tools/make-linux-package.py --build-dir <build folder>
 # or with qmake on Linux:  qmake CONFIG+=installer ...   (runs this script last)
 #
-# Upload the archive by hand into builds/linux/ (Raspberry Pi: builds/raspberry/) of the beta download website
+# Upload the archive by hand into builds/linux/ (Raspberry Pi: builds/raspberry/) of the download website
 # (website/), the Windows installers from install/output into builds/windows/.
 
 import argparse
@@ -22,8 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-LINUX_README = """mbChess {version} für Linux (Beta)
-================================
+LINUX_README = """mbChess {version} für Linux
+=========================
 
 Entpacken und starten:
     tar xzf mbChess-{version}-*.tar.gz
@@ -36,10 +36,9 @@ Unter Debian 12 / Ubuntu 24.04 und neuer:
         libqt6serialport6 libqt6multimedia6 qt6-qpa-plugins
 
 Die Schach-Engines liegen im Ordner engines/ und werden automatisch gefunden.
-Diese Beta-Version läuft 6 Wochen nach dem ersten Start ab.
 
-mbChess {version} for Linux (beta): unpack, install the Qt 6 packages above and
-run ./mbchess. This beta expires 6 weeks after the first start.
+mbChess {version} for Linux: unpack, install the Qt 6 packages above and
+run ./mbchess.
 """
 
 DATA_FOLDERS = {
@@ -145,7 +144,7 @@ def pack(ver, build_dir, out_dir):
     tmp.replace(out_dir / name)
     say(f"{(out_dir / name).resolve()}")
     folder = "raspberry" if raspberry_tag() else "linux"
-    say(f"upload it into builds/{folder}/ of the beta download website")
+    say(f"upload it into builds/{folder}/ of the download website")
 
 
 def main():

@@ -177,6 +177,7 @@ void LichessClient::post(const QString &path, const QByteArray &body, const QStr
         emit errorOccurred(what.isEmpty() ? text : what + QLatin1Char(' ') + text);
         if (what == QLatin1String("move")) {
             // the move was not accepted: back to the server's moves
+            m_movePending = false;
             setMoves(m_serverMoves);
         }
     });
@@ -360,6 +361,7 @@ void LichessClient::onGameLine(const QJsonObject &obj)
         g.blackMs = qint64(state.value(QLatin1String("btime")).toDouble());
         m_lastOpponent = g.localColor == White ? b.value(QLatin1String("id")).toString() : w.value(QLatin1String("id")).toString();
         m_serverMoves = g.moves;
+        m_movePending = false;
         beginGame(g);
         onGameState(state);
     } else if (type == QLatin1String("gameState")) {
@@ -387,7 +389,12 @@ void LichessClient::onGameState(const QJsonObject &state)
         return;
     const QStringList moves = state.value(QLatin1String("moves")).toString().split(QLatin1Char(' '), Qt::SkipEmptyParts);
     m_serverMoves = moves;
-    setMoves(moves);
+    // Our move is on its way and this state (a draw offer ...) is from before it: it stays.
+    const QStringList have = this->moves();
+    if (!m_movePending || moves.size() != have.size() - 1 || have.mid(0, moves.size()) != moves) {
+        m_movePending = false;
+        setMoves(moves);
+    }
     const QString status = state.value(QLatin1String("status")).toString();
     const bool running = status == QLatin1String("started");
     emit clocksChanged(qint64(state.value(QLatin1String("wtime")).toDouble()),
@@ -411,6 +418,7 @@ void LichessClient::sendMove(const QString &uci)
     post(QStringLiteral("/api/board/game/%1/move/%2").arg(m_gameId, uci), QByteArray(), QStringLiteral("move"));
     QStringList list = moves();
     list.append(uci);
+    m_movePending = true;
     setMoves(list); // counted at once; the server's state confirms it
 }
 

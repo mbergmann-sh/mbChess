@@ -19,6 +19,7 @@ namespace {
 constexpr int kProtocolVersion = 1;
 constexpr int kPingMs = 10000;
 constexpr int kTimeoutMs = 40000;
+constexpr int kHelloMs = 10000; // a connection that says nothing must not keep others out for long
 
 QString tcText(int minutes, int inc)
 {
@@ -180,6 +181,11 @@ void LanSession::attach(QTcpSocket *socket)
         socket->deleteLater();
     });
     m_pingTimer->start();
+    if (m_host)
+        QTimer::singleShot(kHelloMs, socket, [this, socket] {
+            if (socket == m_socket && !m_welcomed)
+                peerLost(tr("No answer from %1 any more.").arg(tr("the other mbChess")));
+        });
 }
 
 void LanSession::join(const QString &host, quint16 port, const QString &code, const QString &name, const QString &player)

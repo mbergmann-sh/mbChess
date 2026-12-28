@@ -205,6 +205,16 @@ void TestNet::ficsGame()
     fake.send("Illegal move (Nf3).");
     QTRY_COMPARE(fics.moves().size(), 2);
 
+    // our move is on its way and the server repeats the board before it: the move stays
+    fics.sendMove(QStringLiteral("g1f3"));
+    QVERIFY(fake.waitFor(QStringLiteral("Nf3")));
+    fake.send(kAfterE5);
+    fake.send("GuestB tells you: hi");
+    QTest::qWait(200);
+    QCOMPARE(fics.moves().size(), 3);
+    fake.send("Illegal move (Nf3).");
+    QTRY_COMPARE(fics.moves().size(), 2);
+
     // a take back by the server (back to the start position)
     fake.send(kStart12);
     QTRY_COMPARE(fics.moves().size(), 0);
@@ -375,6 +385,15 @@ void TestNet::lanWrongCode()
     QVERIFY(errors.at(0).at(0).toString().contains(QStringLiteral("code")));
     QTRY_COMPARE(guest.state(), Session::State::Disconnected);
     QVERIFY(!host.inGame());
+
+    // someone who connects and says nothing keeps the place for a few seconds only
+    QTcpSocket silent;
+    silent.connectToHost(QHostAddress::LocalHost, host.port());
+    QVERIFY(silent.waitForConnected(2000));
+    QTRY_COMPARE_WITH_TIMEOUT(silent.state(), QAbstractSocket::UnconnectedState, 13000);
+    LanSession second;
+    second.join(QStringLiteral("127.0.0.1"), host.port(), host.joinCode(), QStringLiteral("Anna"), QString());
+    QTRY_VERIFY(second.inGame());
 }
 
 void TestNet::lanVideo()

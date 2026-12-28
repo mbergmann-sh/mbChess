@@ -134,6 +134,8 @@ typedef time_t rtime_t;
 
 #define STR_BUFF 256
 #define MOVE_BUFF 512
+/* mbChess: half moves of a game plus search depth (was 600, longer games crashed) */
+#define MAX_HISTORY 12000
 #define INF 1000000
 #define PV_BUFF 300
 

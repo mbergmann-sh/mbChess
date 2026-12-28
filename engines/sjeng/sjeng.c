@@ -45,7 +45,7 @@ long int nodes, raw_nodes, qnodes,  killer_scores[PV_BUFF],
 
 unsigned long history_h[144][144];
 
-unsigned long hash_history[600];
+unsigned long hash_history[MAX_HISTORY];
 int move_number;
 
 bool captures, searching_pv, post, time_exit, time_failure;
@@ -99,8 +99,8 @@ int main (int argc, char *argv[]) {
   bool force_mode, show_board;
   double nps, elapsed;
   clock_t cpu_start, cpu_end;
-  move_s game_history[600];
-  move_x game_history_x[600];
+  static move_s game_history[MAX_HISTORY];
+  static move_x game_history_x[MAX_HISTORY];
   int is_edit_mode, edit_color;
   int pingnum;
   int braindeadinterface;
@@ -441,6 +441,9 @@ int main (int argc, char *argv[]) {
 
     /* check to see if we have a move.  If it's legal, play it. */
     if (!is_edit_mode && is_move (&input[0])) {
+      /* mbChess: every move starts at ply 0. In force mode ply grew with each move and
+         after 300 of them (a long game sent as a whole) path_x[] ran over its end. */
+      ply = 0;
       if (verify_coord (input, &move)) {
 	
 	game_history[move_number] = move;

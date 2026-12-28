@@ -1,6 +1,6 @@
 # mbChess – Testliste bis zum Release Candidate
 
-Stand: 1.0.0-rc1 (8. Dezember 2026). Angelegt mit 1.0.0-beta11; ab jetzt keine neuen Funktionen mehr, nur noch Fehler beheben. Die Turnier-Zeilen in Abschnitt 9 kamen mit beta29 dazu.
+Stand: 1.0.0 (28. Dezember 2026). Angelegt mit 1.0.0-beta11; ab jetzt keine neuen Funktionen mehr, nur noch Fehler beheben. Die Turnier-Zeilen in Abschnitt 9 kamen mit beta29 dazu.
 
 ## So benutzt du die Liste
 
@@ -269,6 +269,20 @@ Geprüft unter Ubuntu 24.04 (Linux x86-64) ohne Bildschirm:
 
 Die **M**-Punkte (Geräte, Installer, DGT, Netz, Android) und die Turnier-Zeilen in Abschnitt 9 bleiben für dich auf den Geräten.
 
+## Cloud-Ergebnis 1.0.0 (28. Dezember 2026)
+
+Geprüft unter Ubuntu 24.04 (Linux x86-64) ohne Bildschirm:
+
+| Was | Ergebnis |
+|---|---|
+| Build Qt 6.4.2 mit Engines | fehlerfrei; Stockfish, Stockfish (dev) und Viridithas fehlen nur, weil die Cloud keine Netz-Dateien laden darf |
+| Build Qt 5.15 (`CONFIG+=no_engines`) | fehlerfrei |
+| Unit-Tests | 9 Testprogramme, 221 Tests, mit Qt 6 und Qt 5.15 grün |
+| Lange Partien (700, 1.500, 2.400 Halbzüge) | Sjeng, GNU Chess, Phalanx, Rodent IV, Fruit, Toga II, Glaurung, Crafty in Ordnung |
+| Netzpartie gegen den Netzhelfer von mbChess AMIGA | bis zum Matt, Züge, Uhren und Ergebnis auf beiden Seiten gleich |
+
+Offen auf den Geräten: Installer und Pakete für Windows, macOS, Raspberry Pi und Android.
+
 ## Fehlertabelle
 
 | Nr. | Gerät | Abschnitt | Was passiert | Schritte | Schwere (Absturz/Datenverlust/Fehler/Kosmetik) | Behoben in |
@@ -278,4 +292,9 @@ Die **M**-Punkte (Geräte, Installer, DGT, Netz, Android) und die Turnier-Zeilen
 | F3 | alle (Cloud-Test) | 4 | Phalanx denkt bei fester Zugzeit („st 1“) in verlorener Stellung über 15 s und zieht nicht; Rundenturnier-Test brach ab | tst_match Phalanx gegen Patricia | Fehler | 1.0.0-rc1 (XBoard-Engines bekommen nach 2× Zugzeit + 1 s ein „?“ = sofort ziehen) |
 | F4 | alle (Cloud-Test) | 1 | tst_match: Rundenturnier mit 13 Engines dauert länger als die 5 Minuten, die QtTest einer Testfunktion erlaubt | rc-smoke.py | Fehler (nur Test) | 1.0.0-rc1 (Grenze 6 Stunden) |
 | F5 | alle (Micha, Windows gegen mbChess AMIGA) | 3 | Netzpartie mbChess gegen mbChess: die Bewertungsgrafik zeigt die Bewertungen der Gegner-Engine nicht (nur Züge und Uhren gingen übers Netz) | Online > Partie anbieten, Gegner-Engine spielt | Fehler | 1.0.0-rc2 (Zug-Nachricht trägt optional "cp"/"mate"/"depth"; mbChess AMIGA zieht nach) |
-| F6 | | | | | | |
+| F6 | alle (Cloud-Test) | 4 | Sjeng stürzt in Partien über 300 Halbzüge ab; GNU Chess und Rodent IV rechnen ab etwa 800 Halbzügen an einer alten Stellung | sehr lange Partie als `position startpos moves ...` übergeben | Absturz | 1.0.0 |
+| F7 | alle (Vergleich mit mbChess AMIGA) | 8 | Dreifache Wiederholung nach einem Doppelschritt zu spät erkannt | 1.e4 Sf6 2.Sf3 Sg8 3.Sg1 Sf6 4.Sf3 Sg8 5.Sg1 | Fehler | 1.0.0 |
+| F8 | alle (Codeprüfung) | 8 | FICS/Lichess: wiederholte Servermeldung nimmt den eigenen Zug zurück; Partie endet hier ohne Remisanspruch | Remisangebot des Gegners, während der eigene Zug unterwegs ist | Fehler | 1.0.0 |
+| F9 | alle (Codeprüfung) | 8 | Stumme Verbindung blockiert eine angebotene Partie 40 s | Verbindung zum Port ohne Anmeldung | Fehler | 1.0.0 (10 s) |
+| F10 | alle (Codeprüfung) | 5 | PGN mit „12. ... Sf6“ oder „e.p.“: Rest der Partie fehlt | Datei öffnen | Datenverlust | 1.0.0 |
+| F11 | | | | | | |

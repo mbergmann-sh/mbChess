@@ -160,6 +160,36 @@ private slots:
         QCOMPARE(g.status(), GameStatus::Ongoing);
     }
 
+    void repetitionAfterDoubleStep()
+    {
+        // e2e4 sets the en passant square, but nobody can capture there: the position after
+        // 1. e4 counts as the first of three
+        Game g = playSan({ "e4", "Nf6", "Nf3", "Ng8", "Ng1", "Nf6", "Nf3", "Ng8" });
+        QCOMPARE(g.status(), GameStatus::Ongoing);
+        QVERIFY(g.addMove(parseSan(g.position(), QStringLiteral("Ng1"))));
+        QCOMPARE(g.repetitionCount(), 3);
+        QCOMPARE(g.status(), GameStatus::ThreefoldRepetition);
+        // here Black could capture on e3: that right makes the first position a different one
+        Position start;
+        QVERIFY(start.setFromFen(QStringLiteral("rnbqkbnr/ppp1pppp/8/8/3p4/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")));
+        Game h(start);
+        for (const char *m : { "e4", "Nf6", "Nf3", "Ng8", "Ng1", "Nf6", "Nf3", "Ng8", "Ng1" })
+            QVERIFY(h.addMove(parseSan(h.position(), QString::fromLatin1(m))));
+        QCOMPARE(h.repetitionCount(), 2);
+    }
+
+    void readOtherPrograms()
+    {
+        // dots on their own and "e.p.", as some programs write them
+        QStringList errors;
+        const QVector<Game> games = pgn::read(
+            QStringLiteral("1. e4 {a} 1. ... Nf6 2. e5 {b} 2 ... d5 3. exd6 e.p. {c} 3... cxd6 1/2-1/2"), &errors);
+        QVERIFY2(errors.isEmpty(), qPrintable(errors.join(QLatin1Char('\n'))));
+        QCOMPARE(games.size(), 1);
+        QCOMPARE(games.first().plyCount(), 6);
+        QCOMPARE(games.first().result(), Result::Draw);
+    }
+
     void gameRejectsIllegalMove()
     {
         Game g;

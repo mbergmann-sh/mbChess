@@ -94,6 +94,8 @@ private:
     QString m_gameType;
     QVector<Position> m_positions;   // after each ply; [0] the start
     QString m_lastOpponent;
+    int m_startPly = 0;             // half moves before m_positions[0], from the server's move number
+    QByteArray m_telnetRest;        // telnet command cut off at the end of the last data
     bool m_pendingOwn = false;      // our move is sent, the server has not confirmed it yet
 
     QVector<Offer> m_seeks;

@@ -57,7 +57,8 @@ const char *ParseToken(const char *string, char *token) {
 
 void UciLoop() {
 
-    char command[4096], token[80]; const char *ptr;
+    static char command[65536]; char token[80]; // mbChess: long games (was 4096)
+    const char *ptr;
     POS p[1];
 
     setbuf(stdin, NULL);

@@ -368,10 +368,15 @@ void GameManager::checkGameEnd()
     case GameStatus::Checkmate:
         endGame(m_game.position().sideToMove() == White ? Result::BlackWins : Result::WhiteWins, statusReason(status));
         break;
-    case GameStatus::Stalemate:
-    case GameStatus::InsufficientMaterial:
     case GameStatus::FiftyMoveRule:
     case GameStatus::ThreefoldRepetition:
+        // On FICS and Lichess a player has to claim these draws: the game goes on until the server ends it.
+        if (m_settings.online && m_settings.serverRules)
+            break;
+        endGame(Result::Draw, statusReason(status));
+        break;
+    case GameStatus::Stalemate:
+    case GameStatus::InsufficientMaterial:
         endGame(Result::Draw, statusReason(status));
         break;
     case GameStatus::Ongoing:

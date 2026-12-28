@@ -171,7 +171,7 @@ extern int userealholdings;
 extern char realholdings[255];
 
 extern int move_number;
-extern unsigned long hash_history[600];
+extern unsigned long hash_history[MAX_HISTORY];
 
 extern int moveleft;
 extern int movetotal;

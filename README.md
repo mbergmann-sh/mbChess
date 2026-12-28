@@ -59,6 +59,28 @@ DGT-Brett hängt per USB-OTG dran.*
   oder „Dunkles Design“, Zuggeräusche und Zugansagen (eigene Stimmen mit der Sprachaufnahme).
 - **Handbuch** auf Deutsch und Englisch als PDF und (Windows) als CHM-Hilfe mit F1.
 
+## Neu in 1.0.0
+
+Gegenüber 1.0.0-rc2 nur Fehlerkorrekturen, keine neuen Funktionen:
+
+- **Lange Partien mit Engines**: Sjeng stürzte ab, wenn eine Partie mit mehr als 300 Halbzügen auf
+  einmal übergeben wurde. GNU Chess (ab etwa 810 Halbzügen) und Rodent IV (ab etwa 800) bekamen
+  nur einen Teil der Züge und rechneten an einer alten Stellung, auch die Zugspeicher von Phalanx und
+  Sjeng sind jetzt groß genug. Geprüft bis 2.400 Halbzüge.
+- **Dreifache Stellungswiederholung**: Nach einem Doppelschritt des Bauern zählt das
+  En-passant-Feld nur noch, wenn der Schlagzug wirklich möglich ist. Das Remis wurde sonst zu spät
+  erkannt; in einer Netzpartie gegen mbChess AMIGA konnte die Partie auf einer Seite schon zu Ende sein
+  und auf der anderen nicht.
+- **FICS und Lichess**: Dreifache Wiederholung und 50-Züge-Regel beenden die Partie nicht mehr von
+  selbst, denn dort muss das Remis beansprucht werden. Wiederholte Stellungs- und
+  Statusmeldungen des Servers nehmen den eigenen, gerade gesendeten Zug nicht mehr zurück.
+- **Eigener Server**: Eine Verbindung, die sich nicht als mbChess meldet, blockiert den Platz nur noch
+  10 statt 40 Sekunden.
+- **PGN**: „12. ... Sf6“ (Punkte mit Leerzeichen) und „e.p.“ hinter einem Zug werden gelesen; vorher ging der
+  Rest der Partie verloren.
+- **FEN**: Stellungen mit mehr als 16 Figuren einer Farbe werden abgelehnt, ein unmögliches
+  En-passant-Feld wird weggelassen.
+
 ## In English
 
 mbChess is a free (GPL-3.0-or-later) chess program written in C++/Qt for Windows 10/11, Linux,
@@ -294,7 +316,7 @@ qmake MBCHESS_BETA_DAYS=42 ../mbChess.pro                             # Testvers
 ```
 
 Versionsreihenfolge (Update-Suche, Android-Versionscode, Debian-Paket):
-1.0.0-beta1 < … < 1.0.0-beta29 < 1.0.0-rc1 < 1.0.0-rc2 < 1.0.0.
+1.0.0-beta1 < … < 1.0.0-beta29 < 1.0.0-rc1 < 1.0.0-rc2 < 1.0.0. Die Release-Version ist 1.0.0.
 
 ### Windows-Installer
 
