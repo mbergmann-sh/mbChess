@@ -31,6 +31,7 @@
 #include <QPushButton>
 #include <QSettings>
 #include <QSpinBox>
+#include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
 #include <QVBoxLayout>
@@ -102,13 +103,7 @@ OnlineController::OnlineController(GameManager *gm, QWidget *window)
         if (m_session && m_session->inGame())
             m_session->abort();
     });
-    connect(m_panel, &OnlinePanel::rematchRequested, this, [this] {
-        if (!m_session)
-            return;
-        if (confirmEndGame && !confirmEndGame(tr("Rematch"), tr("A new game ends this game.")))
-            return;
-        m_session->rematch();
-    });
+    connect(m_panel, &OnlinePanel::rematchRequested, this, &OnlineController::rematch);
     connect(m_panel, &OnlinePanel::inviteRequested, this, &OnlineController::inviteByMail);
     connect(m_panel, &OnlinePanel::disconnectRequested, this, &OnlineController::disconnectSession);
     connect(m_panel, &OnlinePanel::challengeRequested, this, [this](const QString &player) {
@@ -260,17 +255,23 @@ void OnlineController::setSession(Session *session)
 {
     if (m_session) {
         m_session->disconnectFromServer();
+        disconnect(m_session, nullptr, this, nullptr);
+        disconnect(m_session, nullptr, m_panel, nullptr);
         m_session->deleteLater();
     }
     if (m_camera->isRunning())
         setCameraOn(false);
+    closeRematchBox();
     m_session = session;
     m_panel->setSession(session);
     updateCamera();
     if (!session)
         return;
+    clearOldGame();
     if (auto *lan = qobject_cast<net::LanSession *>(session)) {
         connect(lan, &net::LanSession::peerChanged, this, &OnlineController::updateCamera);
+        connect(lan, &net::LanSession::peerChanged, this, &OnlineController::closeRematchBox);
+        connect(lan, &net::LanSession::rematchRequested, this, &OnlineController::askRematch);
         // the opponent's engine sends its evaluation with the move: into the evaluation graph
         connect(lan, &net::LanSession::peerEvaluation, this, [this](int ply, const Evaluation &eval) {
             if (gameOnBoard())
@@ -319,6 +320,27 @@ void OnlineController::setSession(Session *session)
         showPanel();
 }
 
+// A new connection starts with an empty message list and, if the last online game is still on
+// the board, with the start position. A game of the user's own stays until the new one begins.
+void OnlineController::clearOldGame()
+{
+    m_panel->clearMessages();
+    if (!m_gm->settings().online)
+        return;
+    m_serial = -1;
+    GameSettings s = GameSettings::load();
+    s.mode = GameSettings::HumanVsHuman;
+    s.online = false;
+    s.timeControl = TimeControl();
+    s.builtinPlayer = GameSettings::NoBuiltin;
+    s.opponentName.clear();
+    s.ponder = false;
+    if (startGame)
+        startGame(s, Position::startPosition());
+    else
+        m_gm->startGame(s, Position::startPosition());
+}
+
 void OnlineController::disconnectSession()
 {
     if (!m_session)
@@ -337,8 +359,58 @@ void OnlineController::disconnectSession()
 // ---------------------------------------------------------------------------
 // The game
 
+void OnlineController::rematch()
+{
+    closeRematchBox();
+    if (!m_session)
+        return;
+    if (confirmEndGame && !confirmEndGame(tr("Rematch"), tr("A new game ends this game.")))
+        return;
+    if (m_session) // it may have ended while the question was open
+        m_session->rematch();
+}
+
+void OnlineController::askRematch()
+{
+    auto *lan = qobject_cast<net::LanSession *>(m_session.data());
+    if (!lan || !lan->canRematch() || !lan->rematchOffered() || m_rematchBox)
+        return;
+    // not exec(): the connection goes on behind the question
+    auto *box = new QMessageBox(QMessageBox::Question, tr("Rematch"),
+                                tr("%1 would like a rematch. Start a new game with colours swapped?").arg(lan->peerName()),
+                                QMessageBox::NoButton, m_window);
+    box->setAttribute(Qt::WA_DeleteOnClose);
+    QPushButton *accept = box->addButton(tr("&Accept"), QMessageBox::AcceptRole);
+    QPushButton *decline = box->addButton(tr("&Decline"), QMessageBox::RejectRole);
+    box->setDefaultButton(accept);
+    box->setEscapeButton(decline);
+    m_rematchBox = box;
+    connect(box, &QMessageBox::buttonClicked, this, [this, accept](QAbstractButton *button) {
+        m_rematchBox = nullptr;
+        if (button == accept) {
+            QTimer::singleShot(0, this, &OnlineController::rematch); // after the box has closed
+        } else if (auto *peer = qobject_cast<net::LanSession *>(m_session.data())) {
+            peer->sendText(tr("No rematch, thank you.")); // the protocol has no refusal of its own
+        }
+    });
+    box->open();
+    if (showStatus)
+        showStatus(tr("%1 would like a rematch.").arg(lan->peerName()), 8000);
+}
+
+void OnlineController::closeRematchBox()
+{
+    if (!m_rematchBox)
+        return;
+    QMessageBox *box = m_rematchBox;
+    m_rematchBox = nullptr;
+    box->hide();
+    box->deleteLater();
+}
+
 void OnlineController::onGameStarted(const net::GameStart &g)
 {
+    closeRematchBox();
     if (confirmEndGame && m_gm->gameInProgress() && !gameOnBoard()) {
         // a game of the user's own is on the board: it ends (the server game has started already)
         if (showStatus)
@@ -386,6 +458,8 @@ void OnlineController::onGameStarted(const net::GameStart &g)
         m_gm->startGame(s, start);
     m_serial = m_gm->gameSerial();
     m_panel->setDrawOffered(false);
+    if (auto *lan = qobject_cast<net::LanSession *>(m_session.data()))
+        lan->setEnginePlays(!m_localEngine.isEmpty());
     for (const QString &uci : g.moves) {
         const Move m = net::parseUciLenient(m_gm->game().nodePosition(m_gm->mainLineEnd()), uci);
         if (m.isNull() || !m_gm->applyRemoteMove(m))
@@ -416,7 +490,9 @@ void OnlineController::onMovesChanged(const QStringList &moves)
 {
     if (!gameOnBoard())
         return;
-    m_panel->setDrawOffered(false);
+    // between two mbChess an offer stays open for some moves
+    const auto *lan = qobject_cast<const net::LanSession *>(m_session.data());
+    m_panel->setDrawOffered(lan && lan->drawOfferOpen());
     const QStringList have = boardMoves();
     if (have == moves)
         return;
@@ -469,10 +545,10 @@ void OnlineController::onGameEnded(Result result, const QString &reason)
     m_panel->setDrawOffered(false);
     m_panel->addMessage(tr("Game over: %1 %2").arg(reason, resultToString(result)), Session::Info);
     m_panel->refresh();
-    if (!gameOnBoard())
-        return;
-    if (!m_gm->isGameOver())
+    if (gameOnBoard() && !m_gm->isGameOver())
         m_gm->endGame(result, reason);
+    // the other side may have asked before our game was over
+    QTimer::singleShot(0, this, &OnlineController::askRematch);
 }
 
 void OnlineController::onLocalMove(const QString &uci)
@@ -537,7 +613,12 @@ void OnlineController::hostLanGame()
     auto *lan = new net::LanSession(this);
     setSession(lan);
     QString error;
-    if (!lan->startHost(dialog.port(), offer, &error)) {
+    bool ok = lan->startHost(dialog.port(), offer, &error);
+    // the usual port is taken, for example by WinUAE with slirp_ports=16016: the next free one
+    // (16017 is the search in the network); the panel shows it, others find it by themselves
+    for (int port = net::kLanDiscoveryPort + 1; !ok && dialog.port() == net::kLanPort && port <= net::kLanDiscoveryPort + 8; ++port)
+        ok = lan->startHost(quint16(port), offer, nullptr);
+    if (!ok) {
         m_panel->addMessage(error, Session::Error);
         QMessageBox::warning(m_window, tr("Offer a game"), error);
         setSession(nullptr);

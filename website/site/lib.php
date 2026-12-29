@@ -72,16 +72,23 @@ const MB_PLATFORMS = [
     ],
     'amiga' => [
         'label' => 'Amiga',
-        'hint'  => '„mbChess AMIGA“ für AmigaOS 3.x mit MUI, in Vorbereitung',
+        'hint'  => '„mbChess AMIGA“ für AmigaOS 3.x mit MUI 4 oder 5',
         // "about": erklärender Text (Absätze), "empty": Text, solange kein Build da ist
         'about' => [
-            'mbChess AMIGA wird eine Portierung von mbChess auf den klassischen Amiga, mit MUI-Oberfläche '
-            . 'und gebaut mit amiga-gcc. Sie soll so viel wie irgend möglich vom großen mbChess übernehmen.',
+            'mbChess AMIGA bringt mbChess auf den klassischen Amiga, mit MUI-Oberfläche: Partien gegen '
+            . 'acht Engines, Tutor, Training, Schachuhren, PGN, FICS und Lichess. Im lokalen Netz spielt es '
+            . 'auch gegen das große mbChess.',
             'Zur Ausführung ist ein **hoch aufgerüsteter Amiga** erforderlich: eine RTG-Grafikkarte, '
-            . 'eine CPU ab MC68020 und so viel RAM wie irgend möglich, zum Beispiel ein Amiga mit '
+            . 'eine CPU ab MC68020 mit FPU und so viel RAM wie irgend möglich, zum Beispiel ein Amiga mit '
             . 'PiStorm/Emu68 und FrameThrower. Außerdem muss MUI installiert sein.',
         ],
-        'empty' => 'Noch kein Build verfügbar. mbChess AMIGA ist in Vorbereitung.',
+        'steps' => [
+            'Das Archiv auf dem Amiga entpacken. Es enthält die Schublade `mbChess` mit Icon.',
+            'Die Schublade an einen beliebigen Ort auf der Festplatte ziehen.',
+            '`mbChess040` für 68040, 68060 und PiStorm/Emu68 starten, `mbChess020` für 68020 und 68030 mit FPU.',
+            'Für Online-Partien ist ein TCP/IP-Stack nötig, für Lichess zusätzlich AmiSSL v6.',
+            'Das Handbuch öffnet sich im Programm mit Projekt > Handbuch.',
+        ],
     ],
 ];
 

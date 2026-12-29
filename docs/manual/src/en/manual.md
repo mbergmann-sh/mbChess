@@ -1183,8 +1183,33 @@ enters the public address of this router (shown in the router's settings or on p
 is my IP"). A firewall on the computer must allow incoming connections for mbChess; Windows asks
 the first time you offer a game. To find games in the WLAN mbChess also uses UDP port 16017.
 
+**mbChess AMIGA in WinUAE.** If the opponent is mbChess AMIGA in the WinUAE emulator, the connection
+depends on the emulator's network (in WinUAE under **Hardware → Expansions**):
+
+- **bsdsocket.library** (WinUAE provides the TCP/IP stack): the Amiga uses the address and the
+  network of the PC. Use mbChess AMIGA 1.0.5 or later for this.
+- **uaenet.device with SLIRP** (no extra program): the Amiga sits as if behind a router, usually
+  with the address 10.0.2.15, and cannot be reached from outside.
+    - *The Amiga offers the game:* the WinUAE configuration file (.uae) needs the line
+      `slirp_ports=16016` (quit WinUAE first, start it again afterwards). Without it the game appears in the
+      list, but the connection is refused. The address is that of the PC that runs WinUAE, 127.0.0.1 on
+      the same PC.
+    - *This mbChess offers the game:* the Amiga does not find it by itself. Type address, port and join
+      code there; if WinUAE runs on the same PC, the address is 10.0.2.2. With `slirp_ports=16016` in the
+      configuration WinUAE occupies port 16016 of its PC. mbChess then takes the next free port, mostly
+      16018; the Online window shows it.
+- **uaenet.device with the PC's network card** (needs the program Npcap): the Amiga gets an address
+  of its own in the home network, and games are found in both directions. In a WLAN some cards
+  and routers do not allow this.
+
+If the PC has several network connections (for example LAN and VPN), its game may appear in the
+Amiga's list several times with different addresses. It is the same game; the address from the
+home network is the best choice.
+
 During the game moves, clock times, draw offers, resignation, rematch (with colours swapped) and
-messages go directly between the two mbChess. Mate, stalemate and draws by rule are detected by
+messages go directly between the two mbChess. If an engine plays for you, you can still accept a
+draw offer some moves later; a move of your own refuses it. If your opponent would like a rematch, mbChess asks
+you; **Accept** starts the new game. Mate, stalemate and draws by rule are detected by
 both sides; if the connection breaks, the game ends without a result.
 If an engine plays on one side, mbChess sends its evaluation with every move: the **evaluation
 graph** on both computers shows the evaluations of both engines (also against mbChess AMIGA, once

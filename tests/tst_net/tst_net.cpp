@@ -346,8 +346,21 @@ void TestNet::lanGame()
     QTRY_COMPARE(hostDraw.count(), 1);
     host.declineDraw();
     QSignalSpy guestEnd(&guest, &Session::gameEnded), hostEnd(&host, &Session::gameEnded);
+    // the offer stays open while an engine moves for the host, a move of a human refuses it
     guest.offerDraw();
     QTRY_COMPARE(hostDraw.count(), 2);
+    QVERIFY(host.drawOfferOpen());
+    host.sendMove(QStringLiteral("f1b5"));
+    QVERIFY(!host.drawOfferOpen());
+    QTRY_COMPARE(guest.moves().size(), 5);
+    guest.sendMove(QStringLiteral("a7a6"));
+    QTRY_COMPARE(host.moves().size(), 6);
+    host.setEnginePlays(true);
+    guest.offerDraw();
+    QTRY_COMPARE(hostDraw.count(), 3);
+    host.sendMove(QStringLiteral("b5a4"));
+    QTRY_COMPARE(guest.moves().size(), 7);
+    QVERIFY(host.drawOfferOpen());
     host.offerDraw(); // = accept
     QTRY_COMPARE(guestEnd.count(), 1);
     QCOMPARE(guestEnd.at(0).at(0).value<mbc::Result>(), mbc::Result::Draw);
@@ -355,9 +368,17 @@ void TestNet::lanGame()
 
     // rematch: colours swap
     QVERIFY(host.canRematch());
+    QSignalSpy hostAsked(&host, &LanSession::rematchRequested), guestAsked(&guest, &LanSession::rematchRequested);
+    QVERIFY(!host.rematchOffered());
     guest.rematch();
+    QTRY_COMPARE(hostAsked.count(), 1);
+    QVERIFY(host.rematchOffered());
+    QVERIFY(!host.inGame());
     host.rematch();
     QTRY_COMPARE(guestStart.count(), 2);
+    QVERIFY(!host.rematchOffered());
+    QVERIFY(!guest.rematchOffered());
+    QCOMPARE(guestAsked.count(), 0); // it had asked itself
     QCOMPARE(guestStart.at(1).at(0).value<GameStart>().localColor, mbc::White);
     QTRY_VERIFY(host.inGame());
 

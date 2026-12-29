@@ -1,6 +1,6 @@
 # mbChess – Testliste bis zum Release Candidate
 
-Stand: 1.0.0 (28. Dezember 2026). Angelegt mit 1.0.0-beta11; ab jetzt keine neuen Funktionen mehr, nur noch Fehler beheben. Die Turnier-Zeilen in Abschnitt 9 kamen mit beta29 dazu.
+Stand: 1.0.2 (29. Dezember 2026). Angelegt mit 1.0.0-beta11; ab jetzt keine neuen Funktionen mehr, nur noch Fehler beheben. Die Turnier-Zeilen in Abschnitt 9 kamen mit beta29 dazu.
 
 ## So benutzt du die Liste
 
@@ -297,4 +297,7 @@ Offen auf den Geräten: Installer und Pakete für Windows, macOS, Raspberry Pi u
 | F8 | alle (Codeprüfung) | 8 | FICS/Lichess: wiederholte Servermeldung nimmt den eigenen Zug zurück; Partie endet hier ohne Remisanspruch | Remisangebot des Gegners, während der eigene Zug unterwegs ist | Fehler | 1.0.0 |
 | F9 | alle (Codeprüfung) | 8 | Stumme Verbindung blockiert eine angebotene Partie 40 s | Verbindung zum Port ohne Anmeldung | Fehler | 1.0.0 (10 s) |
 | F10 | alle (Codeprüfung) | 5 | PGN mit „12. ... Sf6“ oder „e.p.“: Rest der Partie fehlt | Datei öffnen | Datenverlust | 1.0.0 |
-| F11 | | | | | | |
+| F11 | Win (Bau mit Qt 6.12, MinGW 13.1) | 4 | Compiler stürzt bei stockfish-compat ab, das Programm für Prozessoren ohne AVX2 fehlt | mbChess.pro bauen | Fehler (Bau) | 1.0.0, Paket 2 |
+| F12 | alle (Micha, gegen mbChess AMIGA) | 8 | Netzpartie mbChess gegen mbChess: Eine Revanche-Anforderung steht nur im Nachrichtenfeld, niemand wird gefragt | Partie beenden, Gegner klickt Revanche | Fehler | 1.0.1 |
+| F13 | Win (Micha, gegen mbChess AMIGA) | 8 | Die Annahme eines Remisangebots kommt nicht an, wenn inzwischen eine Engine gezogen hat | Remis anbieten, die Gegenseite nimmt nach ihrem Zug an | Fehler | 1.0.2 |
+| F14 | Win (Micha) | 8 | Bei einer neuen Verbindung bleiben Brett und Nachrichtenverlauf der alten Partie stehen | Partie beenden, neu beitreten oder anbieten | Fehler | 1.0.2 |

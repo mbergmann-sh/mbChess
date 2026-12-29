@@ -59,6 +59,22 @@ DGT-Brett hängt per USB-OTG dran.*
   oder „Dunkles Design“, Zuggeräusche und Zugansagen (eigene Stimmen mit der Sprachaufnahme).
 - **Handbuch** auf Deutsch und Englisch als PDF und (Windows) als CHM-Hilfe mit F1.
 
+## Neu in 1.0.2
+
+- **Remis gegen ein anderes mbChess**: Spielt auf Ihrer Seite eine Engine, bleibt ein Remisangebot des
+  Gegners einige Züge lang gültig. Bisher verfiel es mit dem nächsten Zug, und die Annahme kam oft nicht an.
+- **Neue Verbindung**: Beim Anbieten, Beitreten und Anmelden wird der Nachrichtenverlauf geleert; steht noch
+  die letzte Online-Partie auf dem Brett, wird es zurückgesetzt.
+- **Port belegt**: Ist der Port 16016 schon vergeben (zum Beispiel durch WinUAE mit `slirp_ports=16016`), nimmt
+  mbChess beim Anbieten den nächsten freien ab 16018 und zeigt ihn an.
+- Handbuch: Hinweise zu WinUAE mit SLIRP berichtigt.
+
+## Neu in 1.0.1
+
+- **Revanche gegen ein anderes mbChess**: Möchte der Gegner eine Revanche, fragt mbChess in einem
+  Fenster nach (Annehmen oder Ablehnen). Bisher stand das nur im Nachrichtenfeld, und die neue Partie
+  begann erst nach einem Klick auf **Revanche**.
+
 ## Neu in 1.0.0
 
 Gegenüber 1.0.0-rc2 nur Fehlerkorrekturen, keine neuen Funktionen:
@@ -78,6 +94,10 @@ Gegenüber 1.0.0-rc2 nur Fehlerkorrekturen, keine neuen Funktionen:
   10 statt 40 Sekunden.
 - **PGN**: „12. ... Sf6“ (Punkte mit Leerzeichen) und „e.p.“ hinter einem Zug werden gelesen; vorher ging der
   Rest der Partie verloren.
+- **Bau unter Windows**: Der g++ 13.1 von Qt stürzte beim Übersetzen von Stockfish ohne AVX2 ab
+  („internal compiler error“ in `search.cpp`), das Programm für ältere Prozessoren fehlte dann. Der
+  betroffene Optimierungsschritt ist dort abgeschaltet; außerdem versucht der Bau jede Engine, die
+  nicht übersetzt, ein zweites Mal ohne ihn.
 - **FEN**: Stellungen mit mehr als 16 Figuren einer Farbe werden abgelehnt, ein unmögliches
   En-passant-Feld wird weggelassen.
 
@@ -316,7 +336,7 @@ qmake MBCHESS_BETA_DAYS=42 ../mbChess.pro                             # Testvers
 ```
 
 Versionsreihenfolge (Update-Suche, Android-Versionscode, Debian-Paket):
-1.0.0-beta1 < … < 1.0.0-beta29 < 1.0.0-rc1 < 1.0.0-rc2 < 1.0.0. Die Release-Version ist 1.0.0.
+1.0.0-beta1 < … < 1.0.0-beta29 < 1.0.0-rc1 < 1.0.0-rc2 < 1.0.0 < 1.0.1 < 1.0.2. Die Release-Version ist 1.0.2.
 
 ### Windows-Installer
 
@@ -363,9 +383,9 @@ Die Sprachaufnahme braucht Qt 6 und fehlt mit Qt 5.15. Unter macOS liegen die Da
 (`Openings`, `Chessbooks`, `Syzygy`, `Gaviota`, `Training`, `themes`) in
 `~/Library/Application Support/mbChess/`, weil die App selbst nicht beschreibbar sein soll.
 
-### Beta-Downloadseite
+### Downloadseite
 
-`website/` enthält die Downloadseite für Beta-Tester (PHP, mit Download-Zähler). Sie wird
+`website/` enthält die Downloadseite (PHP, mit Download-Zähler). Sie wird
 einmal hochgeladen, danach kommen neue Builds von Hand in `builds/windows/`,
 `builds/linux/` bzw. `builds/macos/`. Unter Linux packt `qmake CONFIG+=installer` den Build als
 `install/output/mbChess-<Version>-<System>-<Architektur>.tar.gz` (`x86_64`, auf dem Raspberry Pi `aarch64`). Einzelheiten in
@@ -387,7 +407,7 @@ tests/               Unit-Tests (Qt Test)
 docs/                Architektur-Notizen, Handbuch (docs/manual: PDF und CHM, Quelle in docs/manual/src)
 install/             Installer und Pakete (Windows: Qt Installer Framework, Linux: .deb/.tar.gz, macOS: .dmg)
 docs/screenshots/    Bilder für diese README
-website/             Downloadseite für Beta-Tester
+website/             Downloadseite
 ```
 
 Weitere Bibliotheken: `src/libs/book` (Eröffnungsbücher), `src/libs/dgt` (DGT-Brett), `src/libs/net` (FICS, Lichess),

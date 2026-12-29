@@ -7227,6 +7227,31 @@ Open the DGT board settings?</source>
 <context>
     <name>OnlineController</name>
     <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>%1 would like a rematch. Start a new game with colours swapped?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>&amp;Accept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>&amp;Decline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>No rematch, thank you.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>%1 would like a rematch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/app/online.cpp" line="92"/>
         <source>Draw offered.</source>
         <translation type="unfinished"></translation>

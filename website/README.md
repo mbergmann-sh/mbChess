@@ -1,7 +1,7 @@
-# mbChess Beta-Downloadseite
+# mbChess-Downloadseite
 
-Eine einzelne Seite, auf der Beta-Tester die aktuellen Builds für Windows und
-Linux, macOS und Android herunterladen. Jede Rubrik hat eine aufklappbare
+Eine einzelne Seite, auf der jeder die aktuellen Versionen für Windows,
+Linux, macOS, Raspberry Pi, Android und Amiga herunterlädt. Jede Rubrik hat eine aufklappbare
 Kurzanleitung zur Installation (Text in `lib.php`, `MB_PLATFORMS`). Jeder Download wird gezählt, die Zahlen stehen auf der Seite.
 Die Seite hängt nicht vom Build ab: Du lädst sie einmal hoch und legst danach
 neue Builds von Hand in den passenden Ordner, egal von welchem Rechner aus.
@@ -40,8 +40,8 @@ zurückkopiert hast.
 | Linux   | `install/output/mbChess-<Version>-<System>-x86_64.tar.gz`, `mbchess_<Version>~<System>_amd64.deb` | `builds/linux/` |
 | Raspberry Pi | `install/output/mbchess_<Version>~<System>+rpi4+400_arm64.deb` bzw. `+rpi5_arm64.deb`, `mbChess-<Version>-<System>+<Pi>-aarch64.tar.gz` | `builds/raspberry/` |
 | macOS   | `install/output/mbChess-<Version>-macos10.15-x86_64.dmg` | `builds/macos/` |
-| Android | die signierte `.apk` (sobald der Android-Build fertig ist) | `builds/android/` |
-| Amiga   | „mbChess AMIGA“ (geplant, MUI/amiga-gcc), z. B. `mbChess-AMIGA-<Version>.lha` | `builds/amiga/` |
+| Android | die signierte `.apk` | `builds/android/` |
+| Amiga   | „mbChess AMIGA“, z. B. `mbChess-AMIGA-<Version>.zip` oder `.lha` | `builds/amiga/` |
 
 Die Windows-Installer entstehen auf Windows mit `qmake CONFIG+=installer`
 (oder `install\make-installer.bat`), das Linux-Archiv auf Linux mit
@@ -58,7 +58,7 @@ Pakete nach `builds/raspberry/` gehören. Pi-Pakete, die noch in
 - Alle Dateien der **neuesten Version** werden als Hauptdownload gezeigt
   (z. B. Installer Deutsch und English). Die Versionsnummer liest die Seite
   aus dem Dateinamen (`0.1.30`), das Datum ist das Hochladedatum.
-- Ältere Versionen erscheinen unter „Frühere Builds“. Löschen = Datei
+- Ältere Versionen erscheinen unter „Frühere Versionen“. Löschen = Datei
   entfernen. Ihre Zählerstände bleiben erhalten und zählen zur Gesamtsumme.
 - **Feste Namen** gehen auch, z. B. immer `mbChess-Setup-de.exe`,
   `mbChess-Setup-en.exe`, `mbChess-linux.tar.gz` und `mbChess-macos.dmg`: einfach überschreiben.

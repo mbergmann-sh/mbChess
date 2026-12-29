@@ -343,7 +343,8 @@ void LanSession::onMessage(const QJsonObject &m)
         g.site = m_socket ? m_socket->peerAddress().toString() : QString();
         m_whiteMs = g.whiteMs;
         m_blackMs = g.blackMs;
-        m_drawOfferedByUs = m_drawOfferedByPeer = m_rematchUs = m_rematchPeer = false;
+        clearDraw();
+        m_rematchUs = m_rematchPeer = false;
         m_started = true;
         beginGame(g);
         emit clocksChanged(g.whiteMs, g.blackMs, false);
@@ -352,7 +353,9 @@ void LanSession::onMessage(const QJsonObject &m)
     if (t == QLatin1String("rematch")) {
         m_rematchPeer = true;
         emit message(tr("%1 would like a rematch.").arg(m_peerName), Chat);
-        if (m_host && m_rematchUs && !inGame())
+        if (!m_rematchUs)
+            emit rematchRequested();
+        else if (m_host && !inGame())
             startGame();
         return;
     }
@@ -384,7 +387,6 @@ void LanSession::onMessage(const QJsonObject &m)
         if (ply != list.size() + 1)
             return; // not the next move
         list.append(m.value(QLatin1String("uci")).toString());
-        m_drawOfferedByUs = m_drawOfferedByPeer = false;
         setMoves(list);
         emit clocksChanged(qint64(m.value(QLatin1String("wtime")).toDouble()), qint64(m.value(QLatin1String("btime")).toDouble()),
                            true);
@@ -404,15 +406,15 @@ void LanSession::onMessage(const QJsonObject &m)
         }
     } else if (t == QLatin1String("draw")) {
         const QString a = m.value(QLatin1String("a")).toString();
-        if (a == QLatin1String("accept") || (a == QLatin1String("offer") && m_drawOfferedByUs)) {
-            if (a == QLatin1String("offer"))
-                send({ { QStringLiteral("t"), QStringLiteral("draw") }, { QStringLiteral("a"), QStringLiteral("accept") } });
+        if (a == QLatin1String("accept")) {
             endHere(Result::Draw, tr("Draw agreed."));
+        } else if (a == QLatin1String("offer") && drawOpen(m_drawByUs)) {
+            agreeDraw();
         } else if (a == QLatin1String("offer")) {
-            m_drawOfferedByPeer = true;
+            m_drawByPeer = int(moves().size());
             emit drawOffered();
         } else if (a == QLatin1String("decline")) {
-            m_drawOfferedByUs = false;
+            m_drawByUs = -1;
             emit message(tr("%1 declines the draw.").arg(m_peerName), Info);
         }
     } else if (t == QLatin1String("resign")) {
@@ -450,7 +452,8 @@ void LanSession::startGame()
     g.site = QStringLiteral("mbChess");
     m_whiteMs = g.whiteMs;
     m_blackMs = g.blackMs;
-    m_drawOfferedByUs = m_drawOfferedByPeer = m_rematchUs = m_rematchPeer = false;
+    clearDraw();
+    m_rematchUs = m_rematchPeer = false;
     m_started = true;
     send({ { QStringLiteral("t"), QStringLiteral("start") },
            { QStringLiteral("white"), g.white },
@@ -475,7 +478,8 @@ void LanSession::sendMove(const QString &uci)
         return;
     QStringList list = moves();
     list.append(uci);
-    m_drawOfferedByUs = m_drawOfferedByPeer = false;
+    if (!m_enginePlays)
+        m_drawByPeer = -1; // a move of a human refuses the offer
     QJsonObject o { { QStringLiteral("t"), QStringLiteral("move") },
                     { QStringLiteral("uci"), uci },
                     { QStringLiteral("ply"), int(list.size()) },
@@ -491,9 +495,26 @@ void LanSession::sendMove(const QString &uci)
     setMoves(list);
 }
 
+// An offer stays open for some moves (see setEnginePlays())
+bool LanSession::drawOpen(int ply) const
+{
+    constexpr int kDrawPlies = 12;
+    return ply >= 0 && moves().size() - ply <= kDrawPlies;
+}
+
+void LanSession::agreeDraw()
+{
+    send({ { QStringLiteral("t"), QStringLiteral("draw") }, { QStringLiteral("a"), QStringLiteral("accept") } });
+    // mbChess up to 1.0.1 (Amiga: 1.0.5) forgets its offer with the next move, it ends the game by this
+    send({ { QStringLiteral("t"), QStringLiteral("over") },
+           { QStringLiteral("result"), QStringLiteral("1/2-1/2") },
+           { QStringLiteral("reason"), tr("Draw agreed.") } });
+    endHere(Result::Draw, tr("Draw agreed."));
+}
+
 void LanSession::endHere(Result result, const QString &reason)
 {
-    m_drawOfferedByUs = m_drawOfferedByPeer = false;
+    clearDraw();
     finishGame(result, reason);
 }
 
@@ -524,18 +545,17 @@ void LanSession::offerDraw()
 {
     if (!inGame())
         return;
-    if (m_drawOfferedByPeer) {
-        send({ { QStringLiteral("t"), QStringLiteral("draw") }, { QStringLiteral("a"), QStringLiteral("accept") } });
-        endHere(Result::Draw, tr("Draw agreed."));
+    if (drawOpen(m_drawByPeer)) {
+        agreeDraw();
         return;
     }
-    m_drawOfferedByUs = true;
+    m_drawByUs = int(moves().size());
     send({ { QStringLiteral("t"), QStringLiteral("draw") }, { QStringLiteral("a"), QStringLiteral("offer") } });
 }
 
 void LanSession::declineDraw()
 {
-    m_drawOfferedByPeer = false;
+    m_drawByPeer = -1;
     send({ { QStringLiteral("t"), QStringLiteral("draw") }, { QStringLiteral("a"), QStringLiteral("decline") } });
 }
 
@@ -609,6 +629,7 @@ void LanSession::peerLost(const QString &reason)
     m_pingTimer->stop();
     const bool hadPeer = m_welcomed;
     m_welcomed = false;
+    m_rematchUs = m_rematchPeer = false;
     m_binaryLeft = 0;
     m_peerVideo = false;
     if (m_peerCamera) {

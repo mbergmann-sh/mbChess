@@ -34,6 +34,7 @@ class QListWidget;
 class QLabel;
 class QLineEdit;
 class QMenu;
+class QMessageBox;
 class QSpinBox;
 class QWidget;
 
@@ -72,6 +73,7 @@ private:
     void inviteByMail();
     QString lanInvitation(const mbc::net::LanSession *lan, QString *subject);
     void disconnectSession();
+    void clearOldGame();
     void setSession(mbc::net::Session *session);
     void updateActions();
     void updateCamera();      // what the camera window can do with the current connection
@@ -82,6 +84,9 @@ private:
     void onClocksChanged(qint64 whiteMs, qint64 blackMs, bool running);
     void onGameEnded(mbc::Result result, const QString &reason);
     void onLocalMove(const QString &uci);
+    void rematch();
+    void askRematch();        // the other mbChess wants a rematch: accept or decline
+    void closeRematchBox();
     bool gameOnBoard() const;   // the board still shows the online game
     QStringList boardMoves() const;
     void rebuildGame(const QStringList &moves);
@@ -92,6 +97,7 @@ private:
     CameraPanel *m_cameraPanel;
     CameraSource *m_camera;
     QPointer<mbc::net::Session> m_session;
+    QPointer<QMessageBox> m_rematchBox;
     int m_serial = -1;             // GameManager::gameSerial() of the online game
     GameSettings m_gameSettings;   // what it was started with
     mbc::Position m_startPosition;

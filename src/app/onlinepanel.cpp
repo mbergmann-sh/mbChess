@@ -496,6 +496,11 @@ void OnlinePanel::addMessage(const QString &text, int kind)
         bar->setValue(bar->maximum());
 }
 
+void OnlinePanel::clearMessages()
+{
+    m_console->clear();
+}
+
 void OnlinePanel::setDrawOffered(bool offered)
 {
     m_drawLabel->setText(tr("Your opponent offers a draw."));

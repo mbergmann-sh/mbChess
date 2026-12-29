@@ -7256,6 +7256,31 @@ Die Einstellungen für das DGT-Brett öffnen?</translation>
 <context>
     <name>OnlineController</name>
     <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>%1 would like a rematch. Start a new game with colours swapped?</source>
+        <translation>%1 möchte eine Revanche. Neue Partie mit vertauschten Farben beginnen?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>&amp;Accept</source>
+        <translation>&amp;Annehmen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>&amp;Decline</source>
+        <translation>A&amp;blehnen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>No rematch, thank you.</source>
+        <translation>Keine Revanche, danke.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/online.cpp" line="351"/>
+        <source>%1 would like a rematch.</source>
+        <translation>%1 möchte eine Revanche.</translation>
+    </message>
+    <message>
         <location filename="../src/app/online.cpp" line="92"/>
         <source>Draw offered.</source>
         <translation>Remis angeboten.</translation>

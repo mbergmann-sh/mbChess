@@ -30,12 +30,11 @@ header('Content-Type: text/html; charset=utf-8');
   </header>
 
   <section class="notice">
-    <strong>Entwicklerversion.</strong>
-    Diese Builds sind Vorabversionen und ändern sich häufig. Es kann noch Fehler geben,
-    Funktionen können sich ändern oder wegfallen. Jede Beta-Version läuft
-    <strong>6 Wochen nach dem ersten Start</strong> ab. Danach einfach den aktuellen Build
-    von dieser Seite holen. Der <strong>Release Candidate</strong> (z.&nbsp;B. 1.0.0-rc1)
-    läuft ohne Ablaufdatum.
+    <strong>mbChess 1.0 ist da.</strong>
+    Die fertigen Versionen sind kostenlos (GPL) und laufen <strong>ohne Ablaufdatum</strong>.
+    Wer noch eine Beta-Version hat, installiert die neue einfach darüber: Einstellungen,
+    Partien und Wertungen bleiben erhalten. Steht „beta“ oder „rc“ im Dateinamen, ist es eine
+    Vorabversion zum Testen.
   </section>
 
   <div class="cards">
@@ -81,7 +80,7 @@ header('Content-Type: text/html; charset=utf-8');
         <p class="sum">Downloads für <?= h($p['label']) ?> insgesamt: <?= (int)$sum ?></p>
         <?php if ($older): ?>
           <details>
-            <summary>Frühere Builds</summary>
+            <summary>Frühere Versionen</summary>
             <ul>
             <?php foreach ($older as $b): ?>
               <li>
@@ -93,7 +92,7 @@ header('Content-Type: text/html; charset=utf-8');
           </details>
         <?php endif; ?>
       <?php else: ?>
-        <p class="empty"><?= h($p['empty'] ?? 'Noch kein Build verfügbar.') ?></p>
+        <p class="empty"><?= h($p['empty'] ?? 'Noch kein Download verfügbar.') ?></p>
       <?php endif; ?>
     </section>
   <?php endforeach; ?>

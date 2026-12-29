@@ -1237,8 +1237,33 @@ des Routers oder auf Seiten wie „Wie ist meine IP“). Eine Firewall auf dem R
 eingehende Verbindungen erlauben; Windows fragt beim ersten Anbieten danach. Für die Suche im
 WLAN nutzt mbChess zusätzlich UDP-Port 16017.
 
+**mbChess AMIGA in WinUAE.** Läuft der Gegner mbChess AMIGA im Emulator WinUAE, hängt die Verbindung
+von dessen Netzwerk ab (in WinUAE unter **Hardware → Expansions**):
+
+- **bsdsocket.library** (WinUAE stellt den TCP/IP-Stack): Der Amiga benutzt Adresse und Netzwerk
+  des PCs. Dafür mbChess AMIGA 1.0.5 oder neuer verwenden.
+- **uaenet.device mit SLIRP** (ohne Zusatzprogramm): Der Amiga sitzt wie hinter einem Router, meist
+  mit der Adresse 10.0.2.15, und ist von außen nicht erreichbar.
+    - *Der Amiga bietet an:* In die Konfigurationsdatei von WinUAE (.uae) gehört die Zeile
+      `slirp_ports=16016` (WinUAE dabei beenden, danach neu starten). Ohne sie steht die Partie zwar in der Liste,
+      die Verbindung wird aber verweigert. Die Adresse ist die des PCs mit WinUAE, auf demselben PC
+      127.0.0.1.
+    - *Dieses mbChess bietet an:* Der Amiga findet die Partie nicht von selbst. Dort Adresse, Port und
+      Beitrittscode eintippen; läuft WinUAE auf demselben PC, ist die Adresse 10.0.2.2. Steht
+      `slirp_ports=16016` in der Konfiguration, belegt WinUAE den Port 16016 auf seinem PC. mbChess
+      nimmt dann den nächsten freien Port, meist 16018; das Fenster Online zeigt ihn an.
+- **uaenet.device mit der Netzwerkkarte des PCs** (braucht das Programm Npcap): Der Amiga bekommt eine
+  eigene Adresse im Heimnetz, und die Suche geht in beide Richtungen. Im WLAN lassen manche
+  Karten und Router das nicht zu.
+
+Hat der PC mehrere Netzwerkverbindungen (zum Beispiel LAN und VPN), kann seine Partie auf dem Amiga
+mehrmals mit verschiedenen Adressen in der Liste stehen. Es ist dieselbe Partie; am besten nehmen
+Sie die Adresse aus dem Heimnetz.
+
 Während der Partie gehen Züge, Uhrzeiten, Remisangebote, Aufgabe, Revanche (mit vertauschten
-Farben) und Nachrichten direkt zwischen den beiden mbChess hin und her. Matt, Patt und Remis nach
+Farben) und Nachrichten direkt zwischen den beiden mbChess hin und her. Spielt bei Ihnen eine
+Engine, können Sie ein Remisangebot noch einige Züge lang annehmen; ziehen Sie selbst, ist es abgelehnt. Möchte der Gegner eine
+Revanche, fragt mbChess nach; mit **Annehmen** beginnt die neue Partie. Matt, Patt und Remis nach
 den Regeln erkennen beide Seiten selbst; bricht die Verbindung ab, endet die Partie ohne Ergebnis.
 Spielt auf einer Seite eine Engine, schickt mbChess ihre Bewertung mit jedem Zug mit: Die
 **Bewertungsgrafik** zeigt so auf beiden Rechnern die Bewertungen beider Engines (auch gegen

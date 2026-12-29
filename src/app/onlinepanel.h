@@ -32,6 +32,7 @@ public:
     void retranslate();
     void refresh();
     void addMessage(const QString &text, int kind);
+    void clearMessages();
     void setDrawOffered(bool offered);
     void setSeeking(bool on);
     mbc::net::SeekParams seekParams() const;

@@ -1,4 +1,4 @@
-/* mbChess Beta: VS-Code-Farben, hell/dunkel nach Systemeinstellung */
+/* mbChess: VS-Code-Farben, hell/dunkel nach Systemeinstellung */
 :root {
   --bg: #f3f3f3; --panel: #ffffff; --text: #1e1e1e; --muted: #616161;
   --border: #e0e0e0; --accent: #007acc; --accent-hover: #0062a3;

@@ -99,6 +99,11 @@ public:
     // so that moves never wait behind pictures.
     bool sendVideoFrame(const QByteArray &jpeg);
 
+    // An engine plays our side: its moves do not answer a draw offer (it moves at once, the user
+    // could not accept in time otherwise); a move of a human refuses it.
+    void setEnginePlays(bool on) { m_enginePlays = on; }
+    bool drawOfferOpen() const { return drawOpen(m_drawByPeer); }
+
     void sendMove(const QString &uci) override;
     void resign() override;
     void abort() override;
@@ -107,6 +112,8 @@ public:
     void flagFell(Color side) override;
     bool canRematch() const override { return hasPeer() && !inGame() && m_started; }
     void rematch() override;
+    // The peer wants a rematch and we have not asked for one ourselves: rematch() accepts
+    bool rematchOffered() const { return m_rematchPeer && !m_rematchUs; }
     void seek(const SeekParams &) override {}
     void cancelSeek() override {}
     void acceptOffer(const QString &) override {}
@@ -118,6 +125,7 @@ public:
 
 signals:
     void peerChanged();
+    void rematchRequested();   // by the peer, see rematchOffered()
     void videoFrameReceived(const QByteArray &jpeg);
     void peerCameraChanged(bool on);
     // The peer's engine evaluated its move "ply" (1 = White's first move), White's view
@@ -133,6 +141,9 @@ private:
     void announce();           // host, UDP
     void peerLost(const QString &reason);
     void endHere(Result result, const QString &reason);
+    bool drawOpen(int ply) const;
+    void clearDraw() { m_drawByUs = m_drawByPeer = -1; }
+    void agreeDraw();
 
     bool m_host = false;
     bool m_started = false;    // a game was started on this connection
@@ -150,7 +161,8 @@ private:
     bool m_welcomed = false;
     qint64 m_whiteMs = 0, m_blackMs = 0;
     Evaluation m_moveEval;
-    bool m_drawOfferedByUs = false, m_drawOfferedByPeer = false;
+    int m_drawByUs = -1, m_drawByPeer = -1; // open draw offers: the ply they came at, -1: none
+    bool m_enginePlays = false;
     bool m_rematchUs = false, m_rematchPeer = false;
     QString m_lastHostColor;
     bool m_peerVideo = false, m_peerCamera = false, m_cameraOn = false;
